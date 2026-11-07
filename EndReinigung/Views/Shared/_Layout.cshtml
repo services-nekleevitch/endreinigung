@@ -1,3 +1,4 @@
+@inject EndReinigung.Services.InlineCss InlineCss
 <!DOCTYPE html>
 <html lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName">
 <head>
@@ -80,8 +81,17 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" /></noscript>
 
-    <!-- Tailwind CSS (pre-built) -->
-    <link rel="stylesheet" href="~/css/tailwind.css" asp-append-version="true" />
+    <!-- Tailwind CSS (pre-built), inlined: it was the only render-blocking request on the critical
+         path. ~14 KiB compressed. Falls back to a <link> if the file can't be read. -->
+    @{ var tailwindCss = InlineCss.Get("css/tailwind.css"); }
+    @if (tailwindCss != null)
+    {
+        <style>@Html.Raw(tailwindCss)</style>
+    }
+    else
+    {
+        <link rel="stylesheet" href="~/css/tailwind.css" asp-append-version="true" />
+    }
 
     <!-- Site CSS inlined: design tokens + base styles + FAQ/carousel.
          Tiny payload (~3 KiB) but saves a round-trip — was the last item in the critical path. -->

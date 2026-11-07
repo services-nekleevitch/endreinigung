@@ -39,7 +39,15 @@ namespace EndReinigung.Services
             _directory = directory;
             _minLevel = minLevel;
             _retainDays = retainDays;
-            Directory.CreateDirectory(_directory);
+            try
+            {
+                Directory.CreateDirectory(_directory);
+            }
+            catch
+            {
+                // Same rule as WriteLoop: never take the site down. If the app pool identity can't
+                // create the folder (read-only site root on the host), writes just fail silently.
+            }
             _writer = new Thread(WriteLoop) { IsBackground = true, Name = "FileLogger" };
             _writer.Start();
         }

@@ -2,7 +2,15 @@
 <section class="py-20" style="background: linear-gradient(180deg, hsl(210 10% 96%) 0%, hsl(210 10% 93%) 60%, hsl(0 0% 100%) 100%)">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-12">
-            <h2 class="text-3xl md:text-4xl font-bold text-swiss-blue mb-4">@SharedLocalizer["faq.title_1"] <span class="text-booking-orange">@SharedLocalizer["faq.title_2"]</span></h2>
+            @* On the standalone /faq page this heading is the page's only H1; on the homepage it stays an H2. *@
+            @if (ViewData["FaqHeadingAsH1"] is true)
+            {
+                <h1 class="text-3xl md:text-4xl font-bold text-swiss-blue mb-4">@SharedLocalizer["faq.title_1"] <span class="text-booking-orange">@SharedLocalizer["faq.title_2"]</span></h1>
+            }
+            else
+            {
+                <h2 class="text-3xl md:text-4xl font-bold text-swiss-blue mb-4">@SharedLocalizer["faq.title_1"] <span class="text-booking-orange">@SharedLocalizer["faq.title_2"]</span></h2>
+            }
             <p class="text-xl text-swiss-blue/70">@SharedLocalizer["faq.subtitle"]</p>
         </div>
 

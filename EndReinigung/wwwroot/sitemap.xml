@@ -3,7 +3,7 @@
   <!-- Main pages -->
   <url>
     <loc>https://zurich-endreinigung.ch/</loc>
-    <lastmod>2026-05-28</lastmod>
+    <lastmod>2026-11-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -23,19 +23,19 @@
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/standorte</loc>
-    <lastmod>2026-05-19</lastmod>
+    <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/hochdruckreinigung-zuerich</loc>
-    <lastmod>2026-05-22</lastmod>
+    <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/calculator</loc>
-    <lastmod>2026-05-28</lastmod>
+    <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -47,7 +47,7 @@
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/abnahmegarantie</loc>
-    <lastmod>2026-05-19</lastmod>
+    <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -79,7 +79,7 @@
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/ratgeber/endreinigung-kosten-zuerich</loc>
-    <lastmod>2026-05-23</lastmod>
+    <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -133,13 +133,13 @@
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/ratgeber/abmeldung-gemeinde-umzug-schweiz</loc>
-    <lastmod>2026-05-23</lastmod>
+    <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/faq</loc>
-    <lastmod>2026-05-25</lastmod>
+    <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -151,7 +151,7 @@
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/reinigungsfirma-zuerich</loc>
-    <lastmod>2026-09-16</lastmod>
+    <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -167,17 +167,11 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-  <url>
-    <loc>https://zurich-endreinigung.ch/lp2</loc>
-    <lastmod>2026-05-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
 
   <!-- Umzugsreinigung -->
   <url>
     <loc>https://zurich-endreinigung.ch/umzugsreinigung-stadt-zuerich</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-11-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -196,18 +190,18 @@
     <priority>0.7</priority>
   </url>
   <!-- Baureinigung Bezirk landing pages -->
-  <url><loc>https://zurich-endreinigung.ch/baureinigung/affoltern</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://zurich-endreinigung.ch/baureinigung/andelfingen</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://zurich-endreinigung.ch/baureinigung/buelach</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://zurich-endreinigung.ch/baureinigung/dielsdorf</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://zurich-endreinigung.ch/baureinigung/dietikon</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://zurich-endreinigung.ch/baureinigung/hinwil</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://zurich-endreinigung.ch/baureinigung/horgen</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://zurich-endreinigung.ch/baureinigung/meilen</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://zurich-endreinigung.ch/baureinigung/pfaeffikon</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://zurich-endreinigung.ch/baureinigung/uster</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://zurich-endreinigung.ch/baureinigung/winterthur</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://zurich-endreinigung.ch/baureinigung/zuerich</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://zurich-endreinigung.ch/baureinigung/affoltern</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://zurich-endreinigung.ch/baureinigung/andelfingen</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://zurich-endreinigung.ch/baureinigung/buelach</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://zurich-endreinigung.ch/baureinigung/dielsdorf</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://zurich-endreinigung.ch/baureinigung/dietikon</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://zurich-endreinigung.ch/baureinigung/hinwil</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://zurich-endreinigung.ch/baureinigung/horgen</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://zurich-endreinigung.ch/baureinigung/meilen</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://zurich-endreinigung.ch/baureinigung/pfaeffikon</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://zurich-endreinigung.ch/baureinigung/uster</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://zurich-endreinigung.ch/baureinigung/winterthur</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://zurich-endreinigung.ch/baureinigung/zuerich</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url>
     <loc>https://zurich-endreinigung.ch/fensterreinigung</loc>
     <lastmod>2026-05-19</lastmod>
@@ -252,7 +246,7 @@
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/praxisreinigung-zuerich</loc>
-    <lastmod>2026-05-22</lastmod>
+    <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -313,67 +307,67 @@
   <!-- Bezirk landing pages -->
   <url>
     <loc>https://zurich-endreinigung.ch/umzugsreinigung-bezirk-horgen</loc>
-    <lastmod>2026-05-27</lastmod>
+    <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/umzugsreinigung-bezirk-affoltern</loc>
-    <lastmod>2026-05-27</lastmod>
+    <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/umzugsreinigung-bezirk-andelfingen</loc>
-    <lastmod>2026-05-27</lastmod>
+    <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/umzugsreinigung-bezirk-buelach</loc>
-    <lastmod>2026-05-27</lastmod>
+    <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/umzugsreinigung-bezirk-dielsdorf</loc>
-    <lastmod>2026-05-27</lastmod>
+    <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/umzugsreinigung-bezirk-dietikon</loc>
-    <lastmod>2026-05-27</lastmod>
+    <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/umzugsreinigung-bezirk-hinwil</loc>
-    <lastmod>2026-05-27</lastmod>
+    <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/umzugsreinigung-bezirk-meilen</loc>
-    <lastmod>2026-05-27</lastmod>
+    <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/umzugsreinigung-bezirk-pfaeffikon</loc>
-    <lastmod>2026-05-27</lastmod>
+    <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/umzugsreinigung-bezirk-uster</loc>
-    <lastmod>2026-05-27</lastmod>
+    <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/umzugsreinigung-bezirk-winterthur</loc>
-    <lastmod>2026-05-27</lastmod>
+    <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

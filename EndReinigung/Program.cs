@@ -31,6 +31,9 @@ namespace EndReinigung
             builder.Services.Configure<SmtpSettings>(builder.Configuration.GetSection("SmtpSettings"));
             builder.Services.AddScoped<IEmailService, EmailService>();
 
+            // Inlines tailwind.css into <head> (see _Layout.cshtml) to remove the render-blocking request.
+            builder.Services.AddSingleton<InlineCss>();
+
             // Response compression: brotli + gzip for HTML/CSS/JS/SVG. Mobile users
             // see ~85% smaller payloads on text assets. HTTPS opt-in required.
             builder.Services.AddResponseCompression(options =>
