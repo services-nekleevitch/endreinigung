@@ -1,0 +1,568 @@
+@{
+    ViewData["Title"] = "Airbnb Cleaning Zurich ✓ Fixed Turnover Prices, Same-Day";
+    ViewData["Description"] = "Reliable Airbnb cleaning in Zurich between guest turnovers. Flexible scheduling, fair prices and hotel-standard cleaning for expat hosts.";
+    ViewData["Canonical"] = "https://zurich-endreinigung.ch/en/airbnb-cleaning-zurich";
+    ViewData["Keywords"] = "Airbnb cleaning Zurich, vacation rental cleaning, guest turnover cleaning";
+    ViewData["HasCustomHreflang"] = true;
+
+    const string phoneSvg = "<svg class=\"w-5 h-5 mr-2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"></path></svg>";
+    const string starSvg = "<svg class=\"w-5 h-5 text-trust-gold\" fill=\"currentColor\" viewBox=\"0 0 20 20\"><path d=\"M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z\"></path></svg>";
+    const string checkSvg = "<svg class=\"w-5 h-5 text-cleaning-green\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\"><polyline points=\"20 6 9 17 4 12\"></polyline></svg>";
+    const string chevSvg = "<svg class=\"w-5 h-5 transition-transform group-open:rotate-180 flex-shrink-0 ml-2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\"><polyline points=\"6 9 12 15 18 9\"></polyline></svg>";
+
+    var faqs = new[] {
+        new { Q = "How short-notice can I book a cleaning?", A = "For regular customers we fix the cleaning schedule around your bookings. Short-notice one-off bookings are usually possible within 24-48 hours. Same-day jobs on request." },
+        new { Q = "What happens if the guest only checks out on the same day?", A = "No problem. We build in enough buffer and can react flexibly. Just let us know about any changes via WhatsApp — we adjust the job accordingly." },
+        new { Q = "Do you supply the cleaning products?", A = "Yes. We bring all professional cleaning products and equipment. You don't need to provide anything. If you prefer specific products (e.g. eco-friendly ones), we're happy to use them." },
+        new { Q = "Can I change the cleaning schedule if my bookings fluctuate?", A = "Of course. We are flexible. Just tell us when your bookings change — we keep adjusting the schedule. For subscription customers we only charge for the cleanings actually carried out." },
+        new { Q = "Do you also offer a laundry service?", A = "Washing and drying bed linen and towels on site is included in the Turnover and Full Service packages. If you need a separate pick-up service for larger quantities, we offer it as an add-on." },
+        new { Q = "How does the key handover work?", A = "We work with lockboxes, key safes or a personal handover — whatever suits your property best. With the Full Service package we handle the complete key management." },
+        new { Q = "Can I pass the cleaning costs on to guests as a cleaning fee?", A = "Yes, most hosts charge our fixed prices directly as the cleaning fee on Airbnb. Our transparent prices make this easy — you know exactly what you pay per cleaning and what to charge the guest." },
+        new { Q = "Do you also clean other short-term rentals (Booking.com, VRBO)?", A = "Yes. Our service works for every kind of short-term rental — Airbnb, Booking.com, VRBO, or privately rented holiday apartments. The process is identical." }
+    };
+}
+
+@section Head {
+    <link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/airbnb-reinigung-zuerich" />
+    <link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/airbnb-cleaning-zurich" />
+    <link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/airbnb-reinigung-zuerich" />
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "BreadcrumbList",
+        "itemListElement": [
+            { "@@type": "ListItem", "position": 1, "name": "Home", "item": "https://zurich-endreinigung.ch/en" },
+            { "@@type": "ListItem", "position": 2, "name": "Airbnb Cleaning", "item": "https://zurich-endreinigung.ch/en/airbnb-cleaning-zurich" }
+        ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "Service",
+        "@@id": "https://zurich-endreinigung.ch/en/airbnb-cleaning-zurich#service",
+        "url": "https://zurich-endreinigung.ch/en/airbnb-cleaning-zurich",
+        "inLanguage": "en",
+        "serviceType": "Airbnb Cleaning",
+        "name": "Airbnb Cleaning Zurich – Fixed Prices",
+        "provider": { "@@id": "https://zurich-endreinigung.ch/#business" },
+        "areaServed": { "@@type": "State", "name": "Canton of Zurich" },
+        "offers": {
+            "@@type": "AggregateOffer",
+            "priceCurrency": "CHF",
+            "lowPrice": 89,
+            "highPrice": 319,
+            "offerCount": 8,
+            "offers": [
+                { "@@type": "Offer", "name": "Express – Studio/1 room", "price": 89, "priceCurrency": "CHF", "availability": "https://schema.org/InStock", "url": "https://zurich-endreinigung.ch/en/airbnb-cleaning-zurich" },
+                { "@@type": "Offer", "name": "Express – 2 rooms", "price": 119, "priceCurrency": "CHF", "availability": "https://schema.org/InStock", "url": "https://zurich-endreinigung.ch/en/airbnb-cleaning-zurich" },
+                { "@@type": "Offer", "name": "Express – 3 rooms", "price": 149, "priceCurrency": "CHF", "availability": "https://schema.org/InStock", "url": "https://zurich-endreinigung.ch/en/airbnb-cleaning-zurich" },
+                { "@@type": "Offer", "name": "Turnover – Studio/1 room", "price": 129, "priceCurrency": "CHF", "availability": "https://schema.org/InStock", "url": "https://zurich-endreinigung.ch/en/airbnb-cleaning-zurich" },
+                { "@@type": "Offer", "name": "Turnover – 2 rooms", "price": 159, "priceCurrency": "CHF", "availability": "https://schema.org/InStock", "url": "https://zurich-endreinigung.ch/en/airbnb-cleaning-zurich" },
+                { "@@type": "Offer", "name": "Turnover – 3 rooms", "price": 199, "priceCurrency": "CHF", "availability": "https://schema.org/InStock", "url": "https://zurich-endreinigung.ch/en/airbnb-cleaning-zurich" },
+                { "@@type": "Offer", "name": "Full Service – Studio/1 room", "price": 199, "priceCurrency": "CHF", "availability": "https://schema.org/InStock", "url": "https://zurich-endreinigung.ch/en/airbnb-cleaning-zurich" },
+                { "@@type": "Offer", "name": "Full Service – 3 rooms", "price": 319, "priceCurrency": "CHF", "availability": "https://schema.org/InStock", "url": "https://zurich-endreinigung.ch/en/airbnb-cleaning-zurich" }
+            ]
+        }
+    }
+    </script>
+    <script type="application/ld+json">
+    @Html.Raw(System.Text.Json.JsonSerializer.Serialize(new Dictionary<string, object> {
+        ["@context"] = "https://schema.org",
+        ["@type"] = "FAQPage",
+        ["inLanguage"] = "en",
+        ["mainEntity"] = faqs.Select(f => new Dictionary<string, object> {
+            ["@type"] = "Question",
+            ["name"] = f.Q,
+            ["acceptedAnswer"] = new Dictionary<string, object> { ["@type"] = "Answer", ["text"] = f.A }
+        }).ToList()
+    }, new System.Text.Json.JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }))
+    </script>
+}
+
+<main class="min-h-screen">
+
+    <!-- 1. Hero Section -->
+    <section class="relative pt-20 md:pt-[6.25rem] min-h-[48vh] flex items-center overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="/img/airbnb-hero-bg.jpg" alt="" class="w-full h-full object-cover" width="1920" height="1080" />
+            <div class="absolute inset-0" style="background: linear-gradient(135deg, hsla(210,100%,15%,0.88) 0%, hsla(210,95%,25%,0.85) 50%, hsla(210,85%,35%,0.80) 100%)"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 w-full">
+            <div class="max-w-3xl">
+                <div class="flex flex-wrap gap-2 mb-3">
+                    <div class="inline-flex items-center px-4 py-1.5 bg-white/10 backdrop-blur-sm rounded-full border border-white/20 animate-fade-in">
+                        <span class="text-white/90 text-sm font-medium">Expat Friendly</span>
+                    </div>
+                    <span class="inline-block bg-trust-gold text-foreground font-semibold text-sm px-4 py-1.5 rounded-full">
+                        Fixed price
+                    </span>
+                    <span class="inline-block border-2 border-white text-white font-semibold text-sm px-4 py-1.5 rounded-full">
+                        7 days / week
+                    </span>
+                    <span class="inline-block bg-cleaning-green text-foreground font-semibold text-sm px-4 py-1.5 rounded-full">
+                        Hotel standard
+                    </span>
+                </div>
+
+                <h1 class="text-2xl md:text-4xl font-bold text-white mb-3 leading-tight">
+                    Airbnb Cleaning Zurich — Turnover Cleaning at a Fixed Price
+                </h1>
+
+                <p class="text-base md:text-lg text-white/80 mb-4 max-w-2xl">
+                    Hotel-standard cleaning for Airbnb, Booking.com, VRBO and holiday apartments in Zurich, Zug, Aargau and surrounding areas. Punctual, thorough, check-in ready — so your guests leave 5 stars.
+                </p>
+
+                <div class="space-y-1.5 mb-5">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-cleaning-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        <span class="text-white text-base md:text-lg">Fixed price per cleaning — no hidden costs</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-cleaning-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        <span class="text-white text-base md:text-lg">Bed linen, towels, waste — all taken care of</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-cleaning-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        <span class="text-white text-base md:text-lg">Liability insured with CHF 5M coverage</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4 mb-8 items-start">
+                    <a href="#pricing" class="inline-flex items-center justify-center text-lg px-8 h-12 rounded-lg bg-booking-orange text-white font-semibold hover:bg-booking-orange-dark transition-colors shadow-button">
+                        Quote and prices
+                    </a>
+                    <a href="#service-area" class="inline-flex items-center justify-center text-lg px-6 h-12 rounded-lg border-2 border-white text-swiss-blue bg-white hover:bg-white/90 font-semibold transition-colors gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        Check service area
+                    </a>
+                </div>
+
+                <div class="border-t border-white/20 pt-6">
+                    <a href="https://share.google/f60Gr7soQQux5lExT" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1 hover:opacity-80 transition-opacity">
+                        @for (var i = 0; i < 5; i++) { @Html.Raw(starSvg) }
+                        <span class="text-white/80 text-sm ml-2">5/5 rating on Google</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TL;DR -->
+    <section class="py-6 bg-gradient-to-b from-primary/5 to-transparent border-b border-border/40">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-xl border border-primary/20 bg-white/60 backdrop-blur p-5 md:p-6">
+                <div class="flex items-center gap-2 mb-3">
+                    <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+                    <span class="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">Quick summary</span>
+                </div>
+                <p class="text-sm md:text-[15px] text-foreground/80 leading-relaxed mb-4"><strong>Airbnb cleaning in Zurich</strong> between guest turnovers at a transparent fixed price. Hotel-standard turnover for Airbnb, Booking.com, VRBO and holiday apartments — punctual, thorough, check-in ready.</p>
+                <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-2 text-sm text-foreground/80">
+                    <li class="flex items-start gap-2"><span class="text-primary mt-0.5">✓</span><span>Fixed prices per cleaning from CHF 89 (Express) to CHF 389 (Full Service)</span></li>
+                    <li class="flex items-start gap-2"><span class="text-primary mt-0.5">✓</span><span>Bed linen, towels, waste and consumables included</span></li>
+                    <li class="flex items-start gap-2"><span class="text-primary mt-0.5">✓</span><span>Insured with CHF 5M liability coverage</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Pain Points Section -->
+    <section class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-foreground mb-12">
+                Sound familiar?
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="rounded-lg border bg-card text-card-foreground shadow-sm p-8 text-center border-border">
+                    <div class="flex justify-center mb-4">
+                        <svg class="w-10 h-10 text-swiss-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-foreground mb-3">Tight turnover window</h3>
+                    <p class="text-muted-foreground">Check-out at 11, check-in at 3 pm — and in between the apartment has to be spotless. Pure stress.</p>
+                </div>
+                <div class="rounded-lg border bg-card text-card-foreground shadow-sm p-8 text-center border-border">
+                    <div class="flex justify-center mb-4">
+                        <div class="relative w-10 h-10 flex items-center justify-center">
+                            <svg class="w-10 h-10 text-swiss-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-swiss-blue"><line x1="3" y1="3" x2="21" y2="21"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-foreground mb-3">Inconsistent quality</h3>
+                    <p class="text-muted-foreground">Sometimes good, sometimes not. Every missed stain costs you a star rating — and future bookings.</p>
+                </div>
+                <div class="rounded-lg border bg-card text-card-foreground shadow-sm p-8 text-center border-border">
+                    <div class="flex justify-center mb-4">
+                        <svg class="w-10 h-10 text-swiss-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-foreground mb-3">Constant organising</h3>
+                    <p class="text-muted-foreground">Coordinating cleaners, managing cancellations, checking up afterwards. You wanted passive income, not a second job.</p>
+                </div>
+            </div>
+            <p class="text-center text-lg md:text-xl font-semibold text-foreground mt-12 max-w-3xl mx-auto">
+                We solve that. One team, one fixed price, hotel standard — every time.
+            </p>
+        </div>
+    </section>
+
+    <!-- 3. Pricing Section — 3 Package Cards -->
+    <section id="pricing" class="py-16 md:py-24" style="background: linear-gradient(180deg, hsl(210 10% 96%) 0%, hsl(210 10% 93%) 60%, hsl(0 0% 100%) 100%)">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-foreground mb-4">
+                Cleaning packages for Airbnb, Booking.com &amp; short-term rentals
+            </h2>
+            <p class="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
+                Hotel-standard cleaning at a transparent fixed price — choose the package that suits your property.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="rounded-lg border bg-card text-card-foreground shadow-sm p-8 text-center">
+                    <h3 class="text-xl font-bold text-foreground mb-2">Express</h3>
+                    <p class="text-muted-foreground mb-4">Quick in-between clean</p>
+                    <div class="text-3xl font-bold text-swiss-blue mb-4">from CHF 80</div>
+                    <p class="text-sm text-muted-foreground mb-6">per cleaning</p>
+                    <a href="tel:+41765017738" class="inline-flex items-center justify-center w-full h-12 rounded-lg bg-swiss-blue text-white font-semibold hover:bg-swiss-blue-light transition-colors">
+                        Enquire now
+                    </a>
+                </div>
+                <div class="rounded-lg border-2 border-swiss-blue bg-card text-card-foreground shadow-xl p-8 text-center relative">
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-swiss-blue text-white text-xs font-bold px-4 py-1 rounded-full">Popular</div>
+                    <h3 class="text-xl font-bold text-foreground mb-2">Turnover</h3>
+                    <p class="text-muted-foreground mb-4">Complete guest-turnover cleaning</p>
+                    <div class="text-3xl font-bold text-swiss-blue mb-4">from CHF 159</div>
+                    <p class="text-sm text-muted-foreground mb-6">per cleaning</p>
+                    <a href="tel:+41765017738" class="inline-flex items-center justify-center w-full h-12 rounded-lg bg-booking-orange text-white font-semibold hover:bg-booking-orange-dark transition-colors shadow-button">
+                        Enquire now
+                    </a>
+                </div>
+                <div class="rounded-lg border bg-card text-card-foreground shadow-sm p-8 text-center">
+                    <h3 class="text-xl font-bold text-foreground mb-2">Full Service</h3>
+                    <p class="text-muted-foreground mb-4">All-inclusive, worry-free package</p>
+                    <div class="text-3xl font-bold text-swiss-blue mb-4">from CHF 249</div>
+                    <p class="text-sm text-muted-foreground mb-6">per cleaning</p>
+                    <a href="tel:+41765017738" class="inline-flex items-center justify-center w-full h-12 rounded-lg bg-swiss-blue text-white font-semibold hover:bg-swiss-blue-light transition-colors">
+                        Enquire now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Custom / Tailored Service Card -->
+    <section class="px-4 sm:px-6 lg:px-8 -mt-4 relative z-10 pb-16">
+        <div class="max-w-7xl mx-auto">
+            <div class="rounded-lg border bg-card text-card-foreground shadow-sm relative p-6 sm:p-10 bg-white border-2 border-border hover:shadow-xl transition-all duration-300">
+                <div class="absolute top-4 right-4">
+                    <div class="bg-swiss-blue text-white text-xs font-bold px-3 py-1 rounded-full">
+                        Custom
+                    </div>
+                </div>
+
+                <div class="text-center mb-6">
+                    <div class="flex items-center justify-center mb-4">
+                        <svg class="w-10 h-10 text-swiss-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3l1.912 5.813h6.116l-4.97 3.574 1.912 5.813L12 14.626 7.03 18.2l1.912-5.813L3.972 8.813h6.116z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl md:text-3xl font-bold text-foreground mb-2">
+                        Tailor-Made Airbnb Cleaning
+                    </h3>
+                    <p class="text-base text-muted-foreground font-medium mb-3">
+                        For hosts with special requirements
+                    </p>
+                    <p class="text-sm text-muted-foreground max-w-2xl mx-auto">
+                        Larger properties, special equipment, your own checklists or special requests? We create an individual cleaning concept — tailored exactly to your property and your guests.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                    <div class="flex items-center gap-2 justify-center text-sm text-foreground">
+                        <svg class="w-5 h-5 text-swiss-blue flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        <span>Villas, houses &amp; large apartments</span>
+                    </div>
+                    <div class="flex items-center gap-2 justify-center text-sm text-foreground">
+                        <svg class="w-5 h-5 text-swiss-blue flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3l1.912 5.813h6.116l-4.97 3.574 1.912 5.813L12 14.626 7.03 18.2l1.912-5.813L3.972 8.813h6.116z"></path></svg>
+                        <span>Properties with pool, sauna or garden</span>
+                    </div>
+                    <div class="flex items-center gap-2 justify-center text-sm text-foreground">
+                        <svg class="w-5 h-5 text-swiss-blue flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        <span>Your own checklist &amp; processes</span>
+                    </div>
+                    <div class="flex items-center gap-2 justify-center text-sm text-foreground">
+                        <svg class="w-5 h-5 text-swiss-blue flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        <span>Flexible billing models</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center mb-3">
+                    <a href="#contact" class="inline-flex items-center justify-center px-8 h-12 rounded-lg bg-booking-orange text-white font-semibold hover:bg-booking-orange-dark transition-colors shadow-button">
+                        Request a no-obligation quote
+                    </a>
+                    <a href="tel:+41765017738" class="inline-flex items-center justify-center px-8 h-12 rounded-lg border-2 border-swiss-blue text-swiss-blue hover:bg-swiss-blue hover:text-white transition-colors font-semibold">
+                        @Html.Raw(phoneSvg)
+                        Call directly: +41 76 501 77 38
+                    </a>
+                </div>
+                <p class="text-center text-xs text-muted-foreground">
+                    Reply within 24 hours
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. What's Included -->
+    <section class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-foreground mb-12">
+                What's included?
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                @foreach (var inc in new[] { "Thorough kitchen cleaning", "Bathroom disinfection", "Vacuuming & mopping floors", "Dusting", "Changing bed linen", "Folding & placing towels", "Waste disposal", "Restocking amenities", "Quality control with photos" })
+                {
+                    <div class="flex items-center gap-3 p-4 rounded-xl bg-secondary/50">
+                        <div class="w-8 h-8 rounded-full bg-cleaning-green/10 flex items-center justify-center flex-shrink-0">
+                            @Html.Raw(checkSvg)
+                        </div>
+                        <span class="text-foreground font-medium">@inc</span>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Recurring Discount -->
+    <section class="py-16 md:py-24" style="background: linear-gradient(180deg, hsl(210 10% 96%) 0%, hsl(0 0% 100%) 100%)">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-4">
+                    Regular cleaning? Save up to 15%
+                </h2>
+                <p class="text-muted-foreground max-w-2xl mx-auto">
+                    The more often we come, the cheaper it gets — and you don't have to worry about a thing.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-4xl mx-auto">
+                <div class="rounded-lg border bg-card text-card-foreground shadow-sm p-6 text-center border-border transition-all duration-300 hover:shadow-lg">
+                    <div class="text-2xl font-bold text-white bg-muted-foreground/40 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4">
+                        0%
+                    </div>
+                    <h3 class="text-lg font-bold text-foreground mb-1">On demand</h3>
+                    <p class="text-sm text-muted-foreground mb-2">One-off bookings at the regular price</p>
+                    <p class="text-sm font-semibold text-foreground">0% discount</p>
+                </div>
+                <div class="rounded-lg border-2 border-swiss-blue/20 bg-card text-card-foreground shadow-sm p-6 text-center transition-all duration-300 hover:shadow-lg">
+                    <div class="text-2xl font-bold text-white bg-swiss-blue-light w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4">
+                        10%
+                    </div>
+                    <h3 class="text-lg font-bold text-foreground mb-1">4+ per month</h3>
+                    <p class="text-sm text-muted-foreground mb-2">Regular cleaning schedule</p>
+                    <p class="text-sm font-semibold text-foreground">10% discount</p>
+                </div>
+                <div class="rounded-lg border-2 border-swiss-blue/40 bg-card text-card-foreground shadow-sm p-6 text-center transition-all duration-300 hover:shadow-lg">
+                    <div class="text-2xl font-bold text-white bg-swiss-blue w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4">
+                        15%
+                    </div>
+                    <h3 class="text-lg font-bold text-foreground mb-1">8+ per month</h3>
+                    <p class="text-sm text-muted-foreground mb-2">Multiple properties or frequent turnovers</p>
+                    <p class="text-sm font-semibold text-foreground">15% discount</p>
+                </div>
+            </div>
+
+            <p class="text-center text-sm text-muted-foreground mt-8 max-w-3xl mx-auto">
+                Example: Turnover package, 2 rooms, 8x per month = CHF 1'080/month instead of CHF 1'272 (you save CHF 192)
+            </p>
+        </div>
+    </section>
+
+    <!-- 7. Service Area -->
+    <section id="service-area" class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-4">Our service area</h2>
+            <p class="text-muted-foreground mb-8 max-w-2xl mx-auto">
+                We clean Airbnb apartments in Zurich, Zug, Aargau and surrounding areas. Contact us to check whether your property is within our service area.
+            </p>
+            <a href="tel:+41765017738" class="inline-flex items-center justify-center px-8 h-12 rounded-lg bg-swiss-blue text-white font-semibold hover:bg-swiss-blue-light transition-colors">
+                @Html.Raw(phoneSvg)
+                Check service area
+            </a>
+        </div>
+    </section>
+
+    <!-- 8. Steps -->
+    <section class="py-16 md:py-24" style="background: linear-gradient(180deg, hsl(210 10% 96%) 0%, hsl(0 0% 100%) 100%)">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-foreground mb-12">
+                How it works
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 rounded-full bg-swiss-blue text-white flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    </div>
+                    <div class="text-sm font-bold text-swiss-blue mb-1">Step 1</div>
+                    <h3 class="text-xl font-bold text-foreground mb-2">Tell us your package &amp; property</h3>
+                    <p class="text-muted-foreground">Tell us the size of your property and how often you need cleaning — by phone, WhatsApp or form.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 rounded-full bg-swiss-blue text-white flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    </div>
+                    <div class="text-sm font-bold text-swiss-blue mb-1">Step 2</div>
+                    <h3 class="text-xl font-bold text-foreground mb-2">Fixed cleaning schedule</h3>
+                    <p class="text-muted-foreground">We align the schedule with your bookings. Every cleaning follows our hotel-standard checklist.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 rounded-full bg-swiss-blue text-white flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3l1.912 5.813h6.116l-4.97 3.574 1.912 5.813L12 14.626 7.03 18.2l1.912-5.813L3.972 8.813h6.116z"></path></svg>
+                    </div>
+                    <div class="text-sm font-bold text-swiss-blue mb-1">Step 3</div>
+                    <h3 class="text-xl font-bold text-foreground mb-2">5-star check-in, every time</h3>
+                    <p class="text-muted-foreground">Your guests walk into a spotless apartment. You sit back and collect top reviews.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Trust Signals -->
+    <section class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-foreground mb-12">
+                Why Airbnb hosts trust us
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="flex items-start gap-4 p-5 rounded-xl bg-secondary/50">
+                    <div class="w-12 h-12 rounded-xl bg-swiss-blue/10 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-6 h-6 text-swiss-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-foreground mb-0.5">Liability insured</h3>
+                        <p class="text-sm text-muted-foreground">CHF 5M coverage</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 p-5 rounded-xl bg-secondary/50">
+                    <div class="w-12 h-12 rounded-xl bg-swiss-blue/10 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-6 h-6 text-swiss-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-foreground mb-0.5">Always the same team</h3>
+                        <p class="text-sm text-muted-foreground">Consistency with every cleaning</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 p-5 rounded-xl bg-secondary/50">
+                    <div class="w-12 h-12 rounded-xl bg-swiss-blue/10 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-6 h-6 text-swiss-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-foreground mb-0.5">7 days a week</h3>
+                        <p class="text-sm text-muted-foreground">Weekends &amp; public holidays too</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 p-5 rounded-xl bg-secondary/50">
+                    <div class="w-12 h-12 rounded-xl bg-swiss-blue/10 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-6 h-6 text-swiss-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-foreground mb-0.5">Available at short notice</h3>
+                        <p class="text-sm text-muted-foreground">Same-day on request</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 p-5 rounded-xl bg-secondary/50">
+                    <div class="w-12 h-12 rounded-xl bg-swiss-blue/10 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-6 h-6 text-swiss-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-foreground mb-0.5">WhatsApp communication</h3>
+                        <p class="text-sm text-muted-foreground">Directly with your team</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 p-5 rounded-xl bg-secondary/50">
+                    <div class="w-12 h-12 rounded-xl bg-swiss-blue/10 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-6 h-6 text-swiss-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-foreground mb-0.5">Photo documentation</h3>
+                        <p class="text-sm text-muted-foreground">Proof after every cleaning</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9b. Request / Contact Section -->
+    <section id="contact" class="py-16 md:py-24 bg-background">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-4">Request Airbnb cleaning</h2>
+            <p class="text-muted-foreground mb-8">Contact us for a no-obligation quote — we'll get back to you within 24 hours.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="tel:+41765017738" class="inline-flex items-center justify-center px-8 h-12 rounded-lg bg-booking-orange text-white font-semibold hover:bg-booking-orange-dark transition-colors shadow-button">
+                    @Html.Raw(phoneSvg)
+                    +41 76 501 77 38
+                </a>
+                <a href="https://wa.me/41765017738" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-8 h-12 rounded-lg border-2 border-swiss-blue text-swiss-blue hover:bg-swiss-blue hover:text-white transition-colors font-semibold">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. FAQ Accordion -->
+    <section class="py-16 md:py-24" style="background: linear-gradient(180deg, hsl(210 10% 96%) 0%, hsl(0 0% 100%) 100%)">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-foreground mb-3">
+                Frequently asked questions about Airbnb cleaning
+            </h2>
+            <p class="text-center text-muted-foreground mb-12">
+                Everything you need to know as a host
+            </p>
+
+            <div class="space-y-3">
+                @foreach (var f in faqs)
+                {
+                    <details class="group bg-swiss-blue rounded-lg open:bg-white open:shadow-md transition-all duration-300">
+                        <summary class="cursor-pointer text-left text-white font-semibold px-6 py-4 group-open:text-foreground list-none flex justify-between items-center">
+                            @f.Q
+                            @Html.Raw(chevSvg)
+                        </summary>
+                        <p class="text-muted-foreground px-6 pb-4">@f.A</p>
+                    </details>
+                }
+            </div>
+
+            <div class="text-center mt-10">
+                <p class="text-muted-foreground mb-2">
+                    Have more questions?
+                </p>
+                <a href="tel:+41765017738" class="inline-flex items-center gap-2 text-swiss-blue font-semibold hover:underline">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    +41 76 501 77 38 — we're happy to advise you
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. Final CTA -->
+    <section class="py-16 md:py-24" style="background: linear-gradient(135deg, hsl(210 100% 15%) 0%, hsl(210 95% 25%) 50%, hsl(210 85% 35%) 100%)">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
+                Ready for stress-free guest turnovers?
+            </h2>
+            <p class="text-white/80 text-lg mb-8">
+                Choose your package or contact us for personal advice.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#pricing" class="inline-flex items-center justify-center text-lg px-8 h-12 rounded-lg bg-booking-orange text-white font-semibold hover:bg-booking-orange-dark transition-colors shadow-button">
+                    Choose your package
+                </a>
+                <a href="https://wa.me/41765017738" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center text-lg px-8 h-12 rounded-lg border border-white text-white hover:bg-white/10 transition-colors font-semibold">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    WhatsApp: +41 76 501 77 38
+                </a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+@await Html.PartialAsync("~/Views/Shared/_Footer.cshtml")

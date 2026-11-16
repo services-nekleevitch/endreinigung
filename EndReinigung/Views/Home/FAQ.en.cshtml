@@ -1,0 +1,57 @@
+@{
+    ViewData["Title"] = "End-of-Lease Cleaning Zurich FAQ ✓ Prices, Handover";
+    ViewData["Description"] = "Answers to the most common questions about end-of-lease cleaning, costs, the handover guarantee, apartment handover and move-out cleaning in Zurich.";
+    ViewData["Canonical"] = "https://zurich-endreinigung.ch/en/faq";
+    ViewData["FaqHeadingAsH1"] = true;
+    ViewData["Keywords"] = "end-of-lease cleaning FAQ, move-out cleaning questions, handover guarantee FAQ, end-of-lease cleaning cost Zurich";
+}
+
+@section Head {
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "FAQPage",
+        "inLanguage": "en",
+        "mainEntity": [
+            {
+                "@@type": "Question",
+                "name": "How much does end-of-lease cleaning cost in Zurich?",
+                "acceptedAnswer": {
+                    "@@type": "Answer",
+                    "text": "Professional end-of-lease cleaning in Zurich costs CHF 550 for 1–1.5 rooms, CHF 650 for 2–2.5 rooms and CHF 850 for 3–3.5 rooms. The fixed price covers the agreed services including the 100% handover guarantee, and we attend the apartment handover in person."
+                }
+            },
+            {
+                "@@type": "Question",
+                "name": "Is the handover guarantee really reliable?",
+                "acceptedAnswer": {
+                    "@@type": "Answer",
+                    "text": "Our 100% handover guarantee applies to the cleaning service: we fix cleaning-related complaints free of charge and, where possible, right at the handover. The guarantee does not cover damage or other tenancy-law matters."
+                }
+            },
+            {
+                "@@type": "Question",
+                "name": "How short a notice can I book an appointment?",
+                "acceptedAnswer": {
+                    "@@type": "Answer",
+                    "text": "Short-notice appointments are possible depending on workload. For your preferred date we recommend booking as early as possible, especially at the end of the month."
+                }
+            },
+            {
+                "@@type": "Question",
+                "name": "My property is not listed — what now?",
+                "acceptedAnswer": {
+                    "@@type": "Answer",
+                    "text": "We are happy to prepare an individual quote for special properties too. Send us the key details and photos via the enquiry form, or contact us by email or phone."
+                }
+            }
+        ]
+    }
+    </script>
+}
+
+<div class="pt-16 md:pt-[6.25rem]">
+    @await Html.PartialAsync("_LP2FAQ")
+</div>
+
+@await Html.PartialAsync("~/Views/Shared/_Footer.cshtml")

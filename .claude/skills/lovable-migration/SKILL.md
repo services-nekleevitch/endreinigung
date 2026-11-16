@@ -20,6 +20,37 @@ This project mirrors a Lovable-generated React site (`rich-lease-shine`) as an S
 
 > **Note**: There are two projects. `EndReinigung/` is the active one we migrate into. `EndreinigungZurich/` is an older shell project — leave it alone.
 
+## English version: Lovable is partly translated, this site is fully translated
+
+**Lovable** translates only a few parts: the home page sections, the footer, Airbnb, Polsterreinigung (as the separate page `/en/upholstery-cleaning-zurich`) and the Ratgeber. Every other Lovable page is German only. Lovable keeps the language in `localStorage` and has no `/en` home page.
+
+**Here, every page exists in German and in English.** The user decided this on 2026-11-16. The URL decides the language: `/en/...` is English, everything else is German.
+
+- **URL map:** [`Models/LocalizedRoutes.cs`](../../../EndReinigung/Models/LocalizedRoutes.cs) holds every German ↔ English URL pair.
+  - Exact pairs cover the normal pages.
+  - Prefix pairs cover the district pages: `/umzugsreinigung-bezirk-x` ↔ `/en/move-out-cleaning-district-x`, plus `/fruehlingsputz-bezirk-x` and `/baureinigung/x`.
+  - Ratgeber articles use their `enSlug` from the JSON.
+  - A middleware in `Program.cs` rewrites `/en/...` to the German route, so the same controller action runs with the English culture.
+- **Page views:** each page view `Foo.cshtml` has a **`Foo.en.cshtml`**. The view engine picks it for English requests (`AddViewLocalization(Suffix)`).
+- **Partials and shared files:** these are translated **in place**, using `isEn ? "…" : "…"` or `SharedLocalizer["key"]` (`Resources/SharedResource.en.resx`). One file serves both languages.
+- **District move-out pages:** the English texts are in `Models/UmzugsreinigungBezirkTexts.cs`. The German texts are still the ViewData in `HomeController.cs`.
+- **Links:** `Services/LocalizedLinkTagHelper.cs` rewrites `<a href="/german-path">` to the English URL on English pages, so `.en.cshtml` files keep German hrefs.
+  - A link that must keep its exact target gets the `data-keep-href` attribute. The language switcher's DE/EN links in `_Navigation` use it; without it, DE pointed back to the English page.
+  - Three cases are not covered by the rewrite:
+  - Links inside `Html.Raw` strings: wrap them in `LocalizedRoutes.LocalizeHtml(...)`, or write English URLs.
+  - URLs in JSON-LD: must be English URLs.
+  - URLs in JavaScript: must be English URLs.
+- **Canonical and hreflang** come from the map, set in `_Layout`. An English page always canonicalizes to its own `/en` URL.
+- **Sitemap:** every German URL has an English twin with `xhtml:link` alternates. Regenerate it with `node .claude/skills/lovable-migration/sitemap-en.mjs .`, run from the repo root. The script is idempotent.
+
+**What this means for every migration:**
+
+1. **German page changed → change its `.en.cshtml` the same way.** For most pages Lovable has no English text, so you translate the change yourself using the glossary in [`en-translation-brief.md`](en-translation-brief.md). A German-only change is unfinished work.
+2. **New Lovable page:** create the German view and its `.en.cshtml`. Add a URL pair in `LocalizedRoutes.cs` with an English slug such as `/en/xyz-cleaning-zurich`. Add a sitemap entry, then rerun `sitemap-en.mjs`.
+3. **Lovable has English for a section** (`t("key")`, `language === "en"`, `content_en` in the DB): prefer Lovable's wording. The exception is when Lovable's English is older than its German. On 2026-11-16, `endreinigung-kosten-zuerich` had 41 German blocks but only 3 English ones. In that case, translate the current German instead.
+4. **New Ratgeber article:** it needs an `enSlug`, `titleEn`, `introEn`, `blocksEn` (from `content_en`, otherwise translated), `metaTitleEn` and `metaDescriptionEn`.
+5. **Verify:** request the `/en/...` URL. Expect 200, `<html lang="en">` and the English canonical. Grep the HTML for German words (`und|mit|für|Ihre|Jetzt`).
+
 ## Workflow
 
 ### 1. Get the current Lovable version

@@ -60,28 +60,28 @@ document.addEventListener('DOMContentLoaded', function () {
             if (errorEl) errorEl.textContent = '';
 
             if (!roomSize && !zipCode) {
-                if (errorEl) errorEl.textContent = 'Bitte wählen Sie die Zimmeranzahl und die Postleitzahl aus.';
+                if (errorEl) errorEl.textContent = heroForm.dataset.errBoth || 'Bitte wählen Sie die Zimmeranzahl und die Postleitzahl aus.';
                 roomField.classList.add('border-booking-orange', 'border-[3px]');
                 zipField.classList.add('border-booking-orange');
                 return;
             }
             if (!roomSize) {
-                if (errorEl) errorEl.textContent = 'Bitte wählen Sie die Zimmeranzahl aus.';
+                if (errorEl) errorEl.textContent = heroForm.dataset.errRoom || 'Bitte wählen Sie die Zimmeranzahl aus.';
                 roomField.classList.add('border-booking-orange', 'border-[3px]');
                 return;
             }
             if (!zipCode) {
-                if (errorEl) errorEl.textContent = 'Bitte geben Sie Ihre Postleitzahl ein.';
+                if (errorEl) errorEl.textContent = heroForm.dataset.errPlz || 'Bitte geben Sie Ihre Postleitzahl ein.';
                 zipField.classList.add('border-booking-orange');
                 return;
             }
             if (!isValidZurichPlz(zipCode)) {
-                if (errorEl) errorEl.textContent = 'Diese Postleitzahl liegt nicht in unserem Servicegebiet (Kanton Zürich).';
+                if (errorEl) errorEl.textContent = heroForm.dataset.errArea || 'Diese Postleitzahl liegt nicht in unserem Servicegebiet (Kanton Zürich).';
                 zipField.classList.add('border-booking-orange');
                 return;
             }
 
-            window.location.href = '/calculator?zip=' + encodeURIComponent(zipCode) + '&room=' + encodeURIComponent(roomSize);
+            window.location.href = (heroForm.dataset.calcUrl || '/calculator') + '?zip=' + encodeURIComponent(zipCode) + '&room=' + encodeURIComponent(roomSize);
         });
 
         // Only allow digits in PLZ field

@@ -15,6 +15,7 @@
 
     var metaTitle = isEn && !string.IsNullOrEmpty(Model.MetaTitleEn) ? Model.MetaTitleEn
         : !isEn && !string.IsNullOrEmpty(Model.MetaTitleDe) ? Model.MetaTitleDe
+        : isEn ? $"{title} | Zürich Endreinigung Guide"
         : $"{title} | Ratgeber Zürich Endreinigung";
     var metaDescription = isEn && !string.IsNullOrEmpty(Model.MetaDescriptionEn) ? Model.MetaDescriptionEn
         : !isEn && !string.IsNullOrEmpty(Model.MetaDescriptionDe) ? Model.MetaDescriptionDe
@@ -59,7 +60,7 @@
     if (!string.IsNullOrEmpty(Model.DateModified) && DateTime.TryParse(Model.DateModified, out var dm))
     {
         var culture = isEn ? new System.Globalization.CultureInfo("en-GB") : new System.Globalization.CultureInfo("de-CH");
-        updatedDisplay = dm.ToString("d. MMMM yyyy", culture);
+        updatedDisplay = dm.ToString(isEn ? "d MMMM yyyy" : "d. MMMM yyyy", culture);
     }
 
     // Title split on em dash or pipe: first part normal, second part rendered as a muted sub-line
@@ -89,7 +90,7 @@
         bookingCardAfterHeadings.Add("Selber reinigen oder Profi beauftragen?");
         bookingCardAfterHeadings.Add("DIY or hire a professional?");
         bookingCardVariants["Checkliste Badezimmer"] = ("2–2.5 Zimmer", "CHF 600");
-        bookingCardVariants["Bathroom Checklist"] = ("2–2.5 Zimmer", "CHF 600");
+        bookingCardVariants["Bathroom Checklist"] = ("2–2.5 rooms", "CHF 600");
     }
 
     // Collect all FAQs across blocks for FAQ JSON-LD
@@ -129,7 +130,7 @@
             else if (m.Groups[2].Success && m.Groups[3].Success)
             {
                 var label = m.Groups[2].Value;
-                var href = m.Groups[3].Value;
+                var href = EndReinigung.Models.LocalizedRoutes.LocalizeHref(m.Groups[3].Value);
                 var isExternal = href.StartsWith("http");
                 var encodedHref = System.Net.WebUtility.HtmlEncode(href);
                 sb.Append("<a href=\"").Append(encodedHref).Append("\"");
@@ -210,8 +211,8 @@
         ["@type"] = "BreadcrumbList",
         ["itemListElement"] = new object[]
         {
-            new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = isEn ? "Home" : "Start", ["item"] = SITE_URL + "/" },
-            new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = isEn ? "Guide" : "Ratgeber", ["item"] = SITE_URL + "/ratgeber" },
+            new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = isEn ? "Home" : "Start", ["item"] = SITE_URL + (isEn ? "/en" : "/") },
+            new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = isEn ? "Guide" : "Ratgeber", ["item"] = SITE_URL + (isEn ? "/en/guide" : "/ratgeber") },
             new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 3, ["name"] = title, ["item"] = SITE_URL + canonicalPath }
         }
     };
@@ -572,7 +573,7 @@
                                     }
                                     else
                                     {
-                                        <a href="@l.Href" class="block rounded-lg border border-border bg-card hover:border-primary/50 hover:bg-primary/5 transition-colors p-4">
+                                        <a href="@EndReinigung.Models.LocalizedRoutes.LocalizeHref(l.Href)" class="block rounded-lg border border-border bg-card hover:border-primary/50 hover:bg-primary/5 transition-colors p-4">
                                             <span class="flex items-center justify-between gap-2 w-full">
                                                 <span class="text-base font-medium text-foreground leading-snug">@l.Label</span>
                                                 <span class="flex-shrink-0 text-primary">→</span>

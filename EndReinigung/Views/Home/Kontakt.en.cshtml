@@ -1,0 +1,39 @@
+@{
+    ViewData["Title"] = "Contact – Zürich Endreinigung";
+    ViewData["Description"] = "Contact Zürich Endreinigung: phone +41 76 501 77 38, info@zurich-endreinigung.ch. Quote within 24 hours for your cleaning in Zurich.";
+    ViewData["Keywords"] = "contact, Zürich Endreinigung, contact cleaning company Zurich";
+    ViewData["Canonical"] = "https://zurich-endreinigung.ch/en/contact";
+}
+
+@section Head {
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "BreadcrumbList",
+        "itemListElement": [
+            { "@@type": "ListItem", "position": 1, "name": "Home", "item": "https://zurich-endreinigung.ch/en" },
+            { "@@type": "ListItem", "position": 2, "name": "Contact", "item": "https://zurich-endreinigung.ch/en/contact" }
+        ]
+    }
+    </script>
+}
+
+<main class="min-h-screen pt-16 md:pt-[6.25rem]">
+
+    <section class="py-16 md:py-20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">
+                Contact
+            </h1>
+            <p class="text-lg text-muted-foreground max-w-2xl mx-auto">
+                Call us, email us or use the form below —
+                we will get back to you within 24 hours with a fixed-price quote.
+            </p>
+        </div>
+    </section>
+
+    @await Html.PartialAsync("_Contact")
+
+</main>
+
+@await Html.PartialAsync("~/Views/Shared/_Footer.cshtml")

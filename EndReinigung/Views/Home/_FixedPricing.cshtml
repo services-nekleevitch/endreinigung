@@ -16,13 +16,16 @@
         <!-- Pricing Grid -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             @{
+                var isEn = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en";
+                var roomsWord = isEn ? "rooms" : "Zimmer";
+                var dash = isEn ? "–" : "-";
                 var pricingOptions = new[] {
-                    new { Size = "1-1.5 Zimmer", Price = "550 CHF", Popular = false },
-                    new { Size = "2-2.5 Zimmer", Price = "650 CHF", Popular = false },
-                    new { Size = "3-3.5 Zimmer", Price = "850 CHF", Popular = true },
-                    new { Size = "4-4.5 Zimmer", Price = "970 CHF", Popular = false },
-                    new { Size = "5-5.5 Zimmer", Price = "1150 CHF", Popular = false },
-                    new { Size = "6-6.5 Zimmer", Price = "1350 CHF", Popular = false }
+                    new { Size = $"1{dash}1.5 {roomsWord}", Price = isEn ? "CHF 550" : "550 CHF", Popular = false },
+                    new { Size = $"2{dash}2.5 {roomsWord}", Price = isEn ? "CHF 650" : "650 CHF", Popular = false },
+                    new { Size = $"3{dash}3.5 {roomsWord}", Price = isEn ? "CHF 850" : "850 CHF", Popular = true },
+                    new { Size = $"4{dash}4.5 {roomsWord}", Price = isEn ? "CHF 970" : "970 CHF", Popular = false },
+                    new { Size = $"5{dash}5.5 {roomsWord}", Price = isEn ? "CHF 1150" : "1150 CHF", Popular = false },
+                    new { Size = $"6{dash}6.5 {roomsWord}", Price = isEn ? "CHF 1350" : "1350 CHF", Popular = false }
                 };
                 var features = new[] { "pricing.f_complete", "pricing.f_ready", "pricing.f_all_rooms", "pricing.f_windows", "pricing.f_blinds", "pricing.f_guarantee" };
                 var i = 0;

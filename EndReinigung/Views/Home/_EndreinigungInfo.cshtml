@@ -1,36 +1,37 @@
+@{ var isEn = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en"; }
 <!-- Endreinigung Info -->
 <div class="mb-6">
     <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-6 text-center">
-        Endreinigung in Zürich:<br/><span class="text-swiss-blue">Professionelle Wohnungsreinigung</span>
+        @(isEn ? "End-of-Lease Cleaning in Zurich:" : "Endreinigung in Zürich:")<br/><span class="text-swiss-blue">@(isEn ? "Professional Apartment Cleaning" : "Professionelle Wohnungsreinigung")</span>
     </h2>
 
     <p class="text-center text-muted-foreground text-base md:text-lg mb-10 max-w-4xl mx-auto">
-        Als Reinigungsfirma für Zürich und den Kanton Zürich reinigen wir Mietwohnungen nach dem Auszug übergabebereit und sind bei der Wohnungsabgabe persönlich dabei — bis das Protokoll unterschrieben ist. Mehr zur
-        <a href="/umzugsreinigung-stadt-zuerich" class="text-primary font-semibold underline underline-offset-2 hover:text-swiss-blue transition-colors">Umzugsreinigung</a>.
+        @(isEn ? "As a cleaning company for Zurich and the canton of Zurich, we clean rental apartments after move-out so they are ready for handover, and we attend the apartment handover in person — until the handover report is signed. More about" : "Als Reinigungsfirma für Zürich und den Kanton Zürich reinigen wir Mietwohnungen nach dem Auszug übergabebereit und sind bei der Wohnungsabgabe persönlich dabei — bis das Protokoll unterschrieben ist. Mehr zur")
+        <a href="/umzugsreinigung-stadt-zuerich" class="text-primary font-semibold underline underline-offset-2 hover:text-swiss-blue transition-colors">@(isEn ? "move-out cleaning" : "Umzugsreinigung")</a>.
     </p>
 
     <div class="space-y-5 mb-12 max-w-4xl mx-auto">
         <div class="flex items-start gap-4">
             <svg class="w-5 h-5 text-primary mt-1 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            <p class="text-muted-foreground text-base md:text-lg leading-relaxed">Unsere <span class="text-primary font-semibold">Endreinigung in Zürich</span> garantiert eine makellose Wohnungsreinigung und eine reibungslose Übergabe an Ihre Verwaltung.</p>
+            <p class="text-muted-foreground text-base md:text-lg leading-relaxed">@if (isEn) { <text>Our <span class="text-primary font-semibold">end-of-lease cleaning in Zurich</span> guarantees a spotless apartment and a smooth handover to your property management.</text> } else { <text>Unsere <span class="text-primary font-semibold">Endreinigung in Zürich</span> garantiert eine makellose Wohnungsreinigung und eine reibungslose Übergabe an Ihre Verwaltung.</text> }</p>
         </div>
         <div class="flex items-start gap-4">
             <svg class="w-5 h-5 text-primary mt-1 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            <p class="text-muted-foreground text-base md:text-lg leading-relaxed">Die Endreinigung erfolgt zum <span class="font-semibold">fairen Fixpreis</span> – so gibt es für Sie keine bösen Überraschungen bei den Kosten.</p>
+            <p class="text-muted-foreground text-base md:text-lg leading-relaxed">@if (isEn) { <text>The cleaning is done at a <span class="font-semibold">fair fixed price</span> – so there are no nasty surprises with the costs.</text> } else { <text>Die Endreinigung erfolgt zum <span class="font-semibold">fairen Fixpreis</span> – so gibt es für Sie keine bösen Überraschungen bei den Kosten.</text> }</p>
         </div>
         <div class="flex items-start gap-4">
             <svg class="w-5 h-5 text-primary mt-1 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            <p class="text-muted-foreground text-base md:text-lg leading-relaxed">Unsere Abnahmegarantie beinhaltet, dass unser Team bei der Übergabe <span class="font-semibold">persönlich vor Ort</span> ist und reinigungsbezogene Beanstandungen der Verwaltung sofort und <span class="font-semibold">kostenlos</span> behebt.</p>
+            <p class="text-muted-foreground text-base md:text-lg leading-relaxed">@if (isEn) { <text>Our handover guarantee means our team is <span class="font-semibold">on site in person</span> at the handover and fixes any cleaning-related complaints from the property management immediately and <span class="font-semibold">free of charge</span>.</text> } else { <text>Unsere Abnahmegarantie beinhaltet, dass unser Team bei der Übergabe <span class="font-semibold">persönlich vor Ort</span> ist und reinigungsbezogene Beanstandungen der Verwaltung sofort und <span class="font-semibold">kostenlos</span> behebt.</text> }</p>
         </div>
         <div class="flex items-start gap-4">
             <svg class="w-5 h-5 text-primary mt-1 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            <p class="text-muted-foreground text-base md:text-lg leading-relaxed">Als lokaler Spezialist für Zürich kennen wir die Anforderungen der Verwaltungen genau. <span class="font-semibold">Kurzfristige Termine nach Verfügbarkeit</span>.</p>
+            <p class="text-muted-foreground text-base md:text-lg leading-relaxed">@if (isEn) { <text>As a local specialist for Zurich, we know exactly what property managers expect. <span class="font-semibold">Short-notice appointments subject to availability</span>.</text> } else { <text>Als lokaler Spezialist für Zürich kennen wir die Anforderungen der Verwaltungen genau. <span class="font-semibold">Kurzfristige Termine nach Verfügbarkeit</span>.</text> }</p>
         </div>
     </div>
 
     <!-- Internal link bridge to Umzugsreinigung -->
     <p class="text-center text-muted-foreground text-base md:text-lg mb-12 max-w-4xl mx-auto">
-        Planen Sie einen Umzug? Besuchen Sie unsere Dienstleistung für
-        <a href="/umzugsreinigung-stadt-zuerich" class="text-primary font-semibold underline underline-offset-2 hover:text-swiss-blue transition-colors">Umzugsreinigung Zürich</a>.
+        @(isEn ? "Planning a move? Visit our service for" : "Planen Sie einen Umzug? Besuchen Sie unsere Dienstleistung für")
+        <a href="/umzugsreinigung-stadt-zuerich" class="text-primary font-semibold underline underline-offset-2 hover:text-swiss-blue transition-colors">@(isEn ? "move-out cleaning in Zurich" : "Umzugsreinigung Zürich")</a>.
     </p>
 </div>

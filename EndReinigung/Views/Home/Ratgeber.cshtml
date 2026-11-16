@@ -4,7 +4,7 @@
     var isEn = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en";
     ViewData["Title"] = SharedLocalizer["ratgeber.meta_title"].Value;
     ViewData["Description"] = SharedLocalizer["ratgeber.meta_description"].Value;
-    ViewData["Canonical"] = "https://zurich-endreinigung.ch/ratgeber";
+    ViewData["Canonical"] = isEn ? "https://zurich-endreinigung.ch/en/guide" : "https://zurich-endreinigung.ch/ratgeber";
     ViewData["Keywords"] = SharedLocalizer["ratgeber.meta_keywords"].Value;
 
     var articles = RatgeberArticleData.All;

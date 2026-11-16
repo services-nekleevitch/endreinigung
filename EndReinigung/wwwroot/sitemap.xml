@@ -6,6 +6,18 @@
     <lastmod>2026-11-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en</loc>
+    <lastmod>2026-11-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/" />
   </url>
 
   <!-- Pillar Hubs (Topic Cluster anchors) -->
@@ -14,48 +26,144 @@
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/spezialreinigung" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/specialist-cleaning-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/spezialreinigung" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/specialist-cleaning-zurich</loc>
+    <lastmod>2026-05-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/spezialreinigung" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/specialist-cleaning-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/spezialreinigung" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/gewerbereinigung</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/gewerbereinigung" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/commercial-cleaning-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/gewerbereinigung" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/commercial-cleaning-zurich</loc>
+    <lastmod>2026-05-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/gewerbereinigung" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/commercial-cleaning-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/gewerbereinigung" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/standorte</loc>
     <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/standorte" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/locations" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/standorte" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/locations</loc>
+    <lastmod>2026-11-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/standorte" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/locations" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/standorte" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/hochdruckreinigung-zuerich</loc>
     <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/hochdruckreinigung-zuerich" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/pressure-washing-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/hochdruckreinigung-zuerich" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/pressure-washing-zurich</loc>
+    <lastmod>2026-11-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/hochdruckreinigung-zuerich" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/pressure-washing-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/hochdruckreinigung-zuerich" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/calculator</loc>
     <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/calculator" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/calculator" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/calculator</loc>
+    <lastmod>2026-11-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/calculator" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/calculator" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/dienstleistungen</loc>
     <lastmod>2026-10-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/dienstleistungen" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/services" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/dienstleistungen" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/services</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/dienstleistungen" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/services" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/dienstleistungen" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/abnahmegarantie</loc>
     <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/abnahmegarantie" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/handover-guarantee" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/abnahmegarantie" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/handover-guarantee</loc>
+    <lastmod>2026-11-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/abnahmegarantie" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/handover-guarantee" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/abnahmegarantie" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/ratgeber</loc>
     <lastmod>2026-05-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/ratgeber" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/ratgeber" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/guide</loc>
+    <lastmod>2026-05-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/ratgeber" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/ratgeber" />
   </url>
 
   <!-- Ratgeber articles -->
@@ -72,7 +180,7 @@
     <loc>https://zurich-endreinigung.ch/en/guide/apartment-handover-checklist-zurich-2026</loc>
     <lastmod>2026-05-20</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/ratgeber/wohnungsuebergabe-checkliste-zuerich-2026" />
     <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/guide/apartment-handover-checklist-zurich-2026" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/ratgeber/wohnungsuebergabe-checkliste-zuerich-2026" />
@@ -82,90 +190,270 @@
     <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/ratgeber/endreinigung-kosten-zuerich" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/guide/end-of-lease-cleaning-cost-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/ratgeber/endreinigung-kosten-zuerich" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/guide/end-of-lease-cleaning-cost-zurich</loc>
+    <lastmod>2026-11-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/ratgeber/endreinigung-kosten-zuerich" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/guide/end-of-lease-cleaning-cost-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/ratgeber/endreinigung-kosten-zuerich" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/ratgeber/kaution-zurueckbekommen-abnahme</loc>
     <lastmod>2026-05-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/ratgeber/kaution-zurueckbekommen-abnahme" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/guide/get-your-rental-deposit-back" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/ratgeber/kaution-zurueckbekommen-abnahme" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/guide/get-your-rental-deposit-back</loc>
+    <lastmod>2026-05-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/ratgeber/kaution-zurueckbekommen-abnahme" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/guide/get-your-rental-deposit-back" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/ratgeber/kaution-zurueckbekommen-abnahme" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/ratgeber/endreinigung-selber-machen-oder-firma</loc>
     <lastmod>2026-05-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/ratgeber/endreinigung-selber-machen-oder-firma" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/guide/end-of-lease-cleaning-diy-or-professional" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/ratgeber/endreinigung-selber-machen-oder-firma" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/guide/end-of-lease-cleaning-diy-or-professional</loc>
+    <lastmod>2026-05-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/ratgeber/endreinigung-selber-machen-oder-firma" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/guide/end-of-lease-cleaning-diy-or-professional" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/ratgeber/endreinigung-selber-machen-oder-firma" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/ratgeber/hauswart-abnahme-pruefung</loc>
     <lastmod>2026-05-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/ratgeber/hauswart-abnahme-pruefung" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/guide/caretaker-handover-inspection-checklist" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/ratgeber/hauswart-abnahme-pruefung" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/guide/caretaker-handover-inspection-checklist</loc>
+    <lastmod>2026-05-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/ratgeber/hauswart-abnahme-pruefung" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/guide/caretaker-handover-inspection-checklist" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/ratgeber/hauswart-abnahme-pruefung" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/ratgeber/endreinigung-tipps-expats-zuerich</loc>
     <lastmod>2026-05-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/ratgeber/endreinigung-tipps-expats-zuerich" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/guide/end-of-lease-cleaning-tips-expats-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/ratgeber/endreinigung-tipps-expats-zuerich" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/guide/end-of-lease-cleaning-tips-expats-zurich</loc>
+    <lastmod>2026-05-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/ratgeber/endreinigung-tipps-expats-zuerich" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/guide/end-of-lease-cleaning-tips-expats-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/ratgeber/endreinigung-tipps-expats-zuerich" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/ratgeber/baureinigung-zuerich-kosten</loc>
     <lastmod>2026-05-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/ratgeber/baureinigung-zuerich-kosten" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/guide/construction-cleaning-cost-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/ratgeber/baureinigung-zuerich-kosten" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/guide/construction-cleaning-cost-zurich</loc>
+    <lastmod>2026-05-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/ratgeber/baureinigung-zuerich-kosten" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/guide/construction-cleaning-cost-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/ratgeber/baureinigung-zuerich-kosten" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/ratgeber/polsterreinigung-zuerich-preise-2026</loc>
     <lastmod>2026-05-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/ratgeber/polsterreinigung-zuerich-preise-2026" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/guide/upholstery-cleaning-prices-zurich-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/ratgeber/polsterreinigung-zuerich-preise-2026" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/guide/upholstery-cleaning-prices-zurich-2026</loc>
+    <lastmod>2026-05-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/ratgeber/polsterreinigung-zuerich-preise-2026" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/guide/upholstery-cleaning-prices-zurich-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/ratgeber/polsterreinigung-zuerich-preise-2026" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/ratgeber/fensterreinigung-zuerich-tipps-preise</loc>
     <lastmod>2026-05-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/ratgeber/fensterreinigung-zuerich-tipps-preise" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/guide/window-cleaning-zurich-tips-prices" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/ratgeber/fensterreinigung-zuerich-tipps-preise" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/guide/window-cleaning-zurich-tips-prices</loc>
+    <lastmod>2026-05-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/ratgeber/fensterreinigung-zuerich-tipps-preise" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/guide/window-cleaning-zurich-tips-prices" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/ratgeber/fensterreinigung-zuerich-tipps-preise" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/ratgeber/umzug-zuerich-checkliste-2026</loc>
     <lastmod>2026-05-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/ratgeber/umzug-zuerich-checkliste-2026" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/guide/moving-checklist-zurich-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/ratgeber/umzug-zuerich-checkliste-2026" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/guide/moving-checklist-zurich-2026</loc>
+    <lastmod>2026-05-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/ratgeber/umzug-zuerich-checkliste-2026" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/guide/moving-checklist-zurich-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/ratgeber/umzug-zuerich-checkliste-2026" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/ratgeber/abmeldung-gemeinde-umzug-schweiz</loc>
     <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/ratgeber/abmeldung-gemeinde-umzug-schweiz" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/guide/deregister-municipality-moving-switzerland" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/ratgeber/abmeldung-gemeinde-umzug-schweiz" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/guide/deregister-municipality-moving-switzerland</loc>
+    <lastmod>2026-11-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/ratgeber/abmeldung-gemeinde-umzug-schweiz" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/guide/deregister-municipality-moving-switzerland" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/ratgeber/abmeldung-gemeinde-umzug-schweiz" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/faq</loc>
     <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/faq" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/faq" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/faq" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/faq</loc>
+    <lastmod>2026-11-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/faq" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/faq" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/faq" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/referenzen</loc>
     <lastmod>2026-10-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/referenzen" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/references" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/referenzen" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/references</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/referenzen" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/references" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/referenzen" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/reinigungsfirma-zuerich</loc>
     <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/reinigungsfirma-zuerich" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/cleaning-company-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/reinigungsfirma-zuerich" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/cleaning-company-zurich</loc>
+    <lastmod>2026-11-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/reinigungsfirma-zuerich" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/cleaning-company-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/reinigungsfirma-zuerich" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/kontakt</loc>
     <lastmod>2026-09-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/kontakt" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/kontakt" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/contact</loc>
+    <lastmod>2026-09-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/kontakt" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/kontakt" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/gebaeudereinigung</loc>
     <lastmod>2026-09-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/gebaeudereinigung" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/building-cleaning-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/gebaeudereinigung" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/building-cleaning-zurich</loc>
+    <lastmod>2026-09-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/gebaeudereinigung" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/building-cleaning-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/gebaeudereinigung" />
   </url>
 
   <!-- Umzugsreinigung -->
@@ -174,6 +462,18 @@
     <lastmod>2026-11-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/umzugsreinigung-stadt-zuerich" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/move-out-cleaning-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/umzugsreinigung-stadt-zuerich" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/move-out-cleaning-zurich</loc>
+    <lastmod>2026-11-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/umzugsreinigung-stadt-zuerich" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/move-out-cleaning-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/umzugsreinigung-stadt-zuerich" />
   </url>
 
   <!-- Service pages -->
@@ -182,91 +482,331 @@
     <lastmod>2026-05-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/baureinigung" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/construction-cleaning-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/baureinigung" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/construction-cleaning-zurich</loc>
+    <lastmod>2026-05-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/baureinigung" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/construction-cleaning-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/baureinigung" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/baureinigung-calculator</loc>
     <lastmod>2026-05-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/baureinigung-calculator" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/construction-cleaning-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/baureinigung-calculator" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/construction-cleaning-calculator</loc>
+    <lastmod>2026-05-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/baureinigung-calculator" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/construction-cleaning-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/baureinigung-calculator" />
   </url>
   <!-- Baureinigung Bezirk landing pages -->
-  <url><loc>https://zurich-endreinigung.ch/baureinigung/affoltern</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://zurich-endreinigung.ch/baureinigung/andelfingen</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://zurich-endreinigung.ch/baureinigung/buelach</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://zurich-endreinigung.ch/baureinigung/dielsdorf</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://zurich-endreinigung.ch/baureinigung/dietikon</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://zurich-endreinigung.ch/baureinigung/hinwil</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://zurich-endreinigung.ch/baureinigung/horgen</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://zurich-endreinigung.ch/baureinigung/meilen</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://zurich-endreinigung.ch/baureinigung/pfaeffikon</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://zurich-endreinigung.ch/baureinigung/uster</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://zurich-endreinigung.ch/baureinigung/winterthur</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://zurich-endreinigung.ch/baureinigung/zuerich</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://zurich-endreinigung.ch/baureinigung/affoltern</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/baureinigung/affoltern" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/construction-cleaning-zurich/affoltern" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/baureinigung/affoltern" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/en/construction-cleaning-zurich/affoltern</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/baureinigung/affoltern" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/construction-cleaning-zurich/affoltern" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/baureinigung/affoltern" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/baureinigung/andelfingen</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/baureinigung/andelfingen" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/construction-cleaning-zurich/andelfingen" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/baureinigung/andelfingen" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/en/construction-cleaning-zurich/andelfingen</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/baureinigung/andelfingen" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/construction-cleaning-zurich/andelfingen" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/baureinigung/andelfingen" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/baureinigung/buelach</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/baureinigung/buelach" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/construction-cleaning-zurich/buelach" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/baureinigung/buelach" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/en/construction-cleaning-zurich/buelach</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/baureinigung/buelach" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/construction-cleaning-zurich/buelach" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/baureinigung/buelach" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/baureinigung/dielsdorf</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/baureinigung/dielsdorf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/construction-cleaning-zurich/dielsdorf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/baureinigung/dielsdorf" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/en/construction-cleaning-zurich/dielsdorf</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/baureinigung/dielsdorf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/construction-cleaning-zurich/dielsdorf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/baureinigung/dielsdorf" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/baureinigung/dietikon</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/baureinigung/dietikon" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/construction-cleaning-zurich/dietikon" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/baureinigung/dietikon" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/en/construction-cleaning-zurich/dietikon</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/baureinigung/dietikon" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/construction-cleaning-zurich/dietikon" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/baureinigung/dietikon" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/baureinigung/hinwil</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/baureinigung/hinwil" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/construction-cleaning-zurich/hinwil" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/baureinigung/hinwil" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/en/construction-cleaning-zurich/hinwil</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/baureinigung/hinwil" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/construction-cleaning-zurich/hinwil" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/baureinigung/hinwil" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/baureinigung/horgen</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/baureinigung/horgen" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/construction-cleaning-zurich/horgen" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/baureinigung/horgen" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/en/construction-cleaning-zurich/horgen</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/baureinigung/horgen" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/construction-cleaning-zurich/horgen" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/baureinigung/horgen" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/baureinigung/meilen</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/baureinigung/meilen" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/construction-cleaning-zurich/meilen" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/baureinigung/meilen" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/en/construction-cleaning-zurich/meilen</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/baureinigung/meilen" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/construction-cleaning-zurich/meilen" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/baureinigung/meilen" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/baureinigung/pfaeffikon</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/baureinigung/pfaeffikon" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/construction-cleaning-zurich/pfaeffikon" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/baureinigung/pfaeffikon" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/en/construction-cleaning-zurich/pfaeffikon</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/baureinigung/pfaeffikon" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/construction-cleaning-zurich/pfaeffikon" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/baureinigung/pfaeffikon" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/baureinigung/uster</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/baureinigung/uster" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/construction-cleaning-zurich/uster" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/baureinigung/uster" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/en/construction-cleaning-zurich/uster</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/baureinigung/uster" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/construction-cleaning-zurich/uster" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/baureinigung/uster" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/baureinigung/winterthur</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/baureinigung/winterthur" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/construction-cleaning-zurich/winterthur" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/baureinigung/winterthur" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/en/construction-cleaning-zurich/winterthur</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/baureinigung/winterthur" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/construction-cleaning-zurich/winterthur" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/baureinigung/winterthur" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/baureinigung/zuerich</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/baureinigung/zuerich" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/construction-cleaning-zurich/zuerich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/baureinigung/zuerich" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/en/construction-cleaning-zurich/zuerich</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/baureinigung/zuerich" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/construction-cleaning-zurich/zuerich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/baureinigung/zuerich" />
+</url>
   <url>
     <loc>https://zurich-endreinigung.ch/fensterreinigung</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/fensterreinigung" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/window-cleaning-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/fensterreinigung" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/window-cleaning-zurich</loc>
+    <lastmod>2026-05-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/fensterreinigung" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/window-cleaning-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/fensterreinigung" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/polsterreinigung</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/polsterreinigung" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/upholstery-cleaning-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/polsterreinigung" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/upholstery-cleaning-zurich</loc>
+    <lastmod>2026-05-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/polsterreinigung" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/upholstery-cleaning-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/polsterreinigung" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/teppichreinigung</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/teppichreinigung" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/carpet-cleaning-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/teppichreinigung" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/carpet-cleaning-zurich</loc>
+    <lastmod>2026-05-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/teppichreinigung" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/carpet-cleaning-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/teppichreinigung" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/matratzenreinigung</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/matratzenreinigung" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/mattress-cleaning-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/matratzenreinigung" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/mattress-cleaning-zurich</loc>
+    <lastmod>2026-05-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/matratzenreinigung" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/mattress-cleaning-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/matratzenreinigung" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/grundreinigung</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/grundreinigung" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/deep-cleaning-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/grundreinigung" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/deep-cleaning-zurich</loc>
+    <lastmod>2026-05-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/grundreinigung" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/deep-cleaning-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/grundreinigung" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/tapeten-entfernen</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/tapeten-entfernen" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/wallpaper-removal-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/tapeten-entfernen" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/wallpaper-removal-zurich</loc>
+    <lastmod>2026-05-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/tapeten-entfernen" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/wallpaper-removal-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/tapeten-entfernen" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/bueroreinigung</loc>
     <lastmod>2026-05-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/bueroreinigung" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/office-cleaning-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/bueroreinigung" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/office-cleaning-zurich</loc>
+    <lastmod>2026-05-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/bueroreinigung" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/office-cleaning-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/bueroreinigung" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/praxisreinigung-zuerich</loc>
     <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/praxisreinigung-zuerich" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/medical-practice-cleaning-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/praxisreinigung-zuerich" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/medical-practice-cleaning-zurich</loc>
+    <lastmod>2026-11-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/praxisreinigung-zuerich" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/medical-practice-cleaning-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/praxisreinigung-zuerich" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/airbnb-reinigung-zuerich</loc>
     <lastmod>2026-05-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/airbnb-reinigung-zuerich" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/airbnb-cleaning-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/airbnb-reinigung-zuerich" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/airbnb-cleaning-zurich</loc>
+    <lastmod>2026-05-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/airbnb-reinigung-zuerich" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/airbnb-cleaning-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/airbnb-reinigung-zuerich" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/event-reinigung</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/event-reinigung" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/event-cleaning-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/event-reinigung" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/event-cleaning-zurich</loc>
+    <lastmod>2026-05-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/event-reinigung" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/event-cleaning-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/event-reinigung" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/boot-reinigung</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/boot-reinigung" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/boat-cleaning-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/boot-reinigung" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/boat-cleaning-zurich</loc>
+    <lastmod>2026-05-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/boot-reinigung" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/boat-cleaning-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/boot-reinigung" />
   </url>
 
   <!-- Seasonal -->
@@ -275,34 +815,118 @@
     <lastmod>2026-05-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-  </url>
-  <!-- Frühlingsputz Bezirk landing pages -->
-  <url><loc>https://zurich-endreinigung.ch/fruehlingsputz-bezirk-affoltern</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://zurich-endreinigung.ch/fruehlingsputz-bezirk-andelfingen</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://zurich-endreinigung.ch/fruehlingsputz-bezirk-buelach</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://zurich-endreinigung.ch/fruehlingsputz-bezirk-dielsdorf</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://zurich-endreinigung.ch/fruehlingsputz-bezirk-dietikon</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://zurich-endreinigung.ch/fruehlingsputz-bezirk-hinwil</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://zurich-endreinigung.ch/fruehlingsputz-bezirk-horgen</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://zurich-endreinigung.ch/fruehlingsputz-bezirk-meilen</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://zurich-endreinigung.ch/fruehlingsputz-bezirk-pfaeffikon</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://zurich-endreinigung.ch/fruehlingsputz-bezirk-uster</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://zurich-endreinigung.ch/fruehlingsputz-bezirk-winterthur</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://zurich-endreinigung.ch/fruehlingsputz-bezirk-zuerich</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-
-  <!-- English pages -->
-  <url>
-    <loc>https://zurich-endreinigung.ch/en/airbnb-cleaning-zurich</loc>
-    <lastmod>2026-05-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/fruehlingsputz-zuerich" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/spring-cleaning-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/fruehlingsputz-zuerich" />
   </url>
   <url>
-    <loc>https://zurich-endreinigung.ch/en/upholstery-cleaning-zurich</loc>
+    <loc>https://zurich-endreinigung.ch/en/spring-cleaning-zurich</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/fruehlingsputz-zuerich" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/spring-cleaning-zurich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/fruehlingsputz-zuerich" />
   </url>
+  <!-- Frühlingsputz Bezirk landing pages -->
+  <url><loc>https://zurich-endreinigung.ch/fruehlingsputz-bezirk-affoltern</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-affoltern" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/spring-cleaning-district-affoltern" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-affoltern" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/en/spring-cleaning-district-affoltern</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-affoltern" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/spring-cleaning-district-affoltern" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-affoltern" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/fruehlingsputz-bezirk-andelfingen</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-andelfingen" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/spring-cleaning-district-andelfingen" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-andelfingen" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/en/spring-cleaning-district-andelfingen</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-andelfingen" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/spring-cleaning-district-andelfingen" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-andelfingen" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/fruehlingsputz-bezirk-buelach</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-buelach" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/spring-cleaning-district-buelach" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-buelach" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/en/spring-cleaning-district-buelach</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-buelach" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/spring-cleaning-district-buelach" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-buelach" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/fruehlingsputz-bezirk-dielsdorf</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-dielsdorf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/spring-cleaning-district-dielsdorf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-dielsdorf" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/en/spring-cleaning-district-dielsdorf</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-dielsdorf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/spring-cleaning-district-dielsdorf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-dielsdorf" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/fruehlingsputz-bezirk-dietikon</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-dietikon" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/spring-cleaning-district-dietikon" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-dietikon" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/en/spring-cleaning-district-dietikon</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-dietikon" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/spring-cleaning-district-dietikon" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-dietikon" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/fruehlingsputz-bezirk-hinwil</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-hinwil" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/spring-cleaning-district-hinwil" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-hinwil" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/en/spring-cleaning-district-hinwil</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-hinwil" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/spring-cleaning-district-hinwil" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-hinwil" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/fruehlingsputz-bezirk-horgen</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-horgen" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/spring-cleaning-district-horgen" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-horgen" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/en/spring-cleaning-district-horgen</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-horgen" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/spring-cleaning-district-horgen" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-horgen" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/fruehlingsputz-bezirk-meilen</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-meilen" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/spring-cleaning-district-meilen" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-meilen" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/en/spring-cleaning-district-meilen</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-meilen" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/spring-cleaning-district-meilen" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-meilen" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/fruehlingsputz-bezirk-pfaeffikon</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-pfaeffikon" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/spring-cleaning-district-pfaeffikon" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-pfaeffikon" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/en/spring-cleaning-district-pfaeffikon</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-pfaeffikon" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/spring-cleaning-district-pfaeffikon" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-pfaeffikon" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/fruehlingsputz-bezirk-uster</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-uster" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/spring-cleaning-district-uster" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-uster" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/en/spring-cleaning-district-uster</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-uster" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/spring-cleaning-district-uster" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-uster" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/fruehlingsputz-bezirk-winterthur</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-winterthur" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/spring-cleaning-district-winterthur" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-winterthur" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/en/spring-cleaning-district-winterthur</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-winterthur" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/spring-cleaning-district-winterthur" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-winterthur" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/fruehlingsputz-bezirk-zuerich</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-zuerich" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/spring-cleaning-district-zuerich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-zuerich" />
+</url>
+  <url><loc>https://zurich-endreinigung.ch/en/spring-cleaning-district-zuerich</loc><lastmod>2026-05-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-zuerich" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/spring-cleaning-district-zuerich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/fruehlingsputz-bezirk-zuerich" />
+</url>
+
+  <!-- English pages -->
 
   <!-- Bezirk landing pages -->
   <url>
@@ -310,66 +934,198 @@
     <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-horgen" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/move-out-cleaning-district-horgen" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-horgen" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/move-out-cleaning-district-horgen</loc>
+    <lastmod>2026-11-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-horgen" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/move-out-cleaning-district-horgen" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-horgen" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/umzugsreinigung-bezirk-affoltern</loc>
     <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-affoltern" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/move-out-cleaning-district-affoltern" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-affoltern" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/move-out-cleaning-district-affoltern</loc>
+    <lastmod>2026-11-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-affoltern" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/move-out-cleaning-district-affoltern" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-affoltern" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/umzugsreinigung-bezirk-andelfingen</loc>
     <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-andelfingen" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/move-out-cleaning-district-andelfingen" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-andelfingen" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/move-out-cleaning-district-andelfingen</loc>
+    <lastmod>2026-11-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-andelfingen" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/move-out-cleaning-district-andelfingen" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-andelfingen" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/umzugsreinigung-bezirk-buelach</loc>
     <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-buelach" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/move-out-cleaning-district-buelach" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-buelach" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/move-out-cleaning-district-buelach</loc>
+    <lastmod>2026-11-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-buelach" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/move-out-cleaning-district-buelach" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-buelach" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/umzugsreinigung-bezirk-dielsdorf</loc>
     <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-dielsdorf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/move-out-cleaning-district-dielsdorf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-dielsdorf" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/move-out-cleaning-district-dielsdorf</loc>
+    <lastmod>2026-11-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-dielsdorf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/move-out-cleaning-district-dielsdorf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-dielsdorf" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/umzugsreinigung-bezirk-dietikon</loc>
     <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-dietikon" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/move-out-cleaning-district-dietikon" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-dietikon" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/move-out-cleaning-district-dietikon</loc>
+    <lastmod>2026-11-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-dietikon" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/move-out-cleaning-district-dietikon" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-dietikon" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/umzugsreinigung-bezirk-hinwil</loc>
     <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-hinwil" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/move-out-cleaning-district-hinwil" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-hinwil" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/move-out-cleaning-district-hinwil</loc>
+    <lastmod>2026-11-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-hinwil" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/move-out-cleaning-district-hinwil" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-hinwil" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/umzugsreinigung-bezirk-meilen</loc>
     <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-meilen" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/move-out-cleaning-district-meilen" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-meilen" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/move-out-cleaning-district-meilen</loc>
+    <lastmod>2026-11-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-meilen" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/move-out-cleaning-district-meilen" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-meilen" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/umzugsreinigung-bezirk-pfaeffikon</loc>
     <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-pfaeffikon" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/move-out-cleaning-district-pfaeffikon" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-pfaeffikon" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/move-out-cleaning-district-pfaeffikon</loc>
+    <lastmod>2026-11-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-pfaeffikon" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/move-out-cleaning-district-pfaeffikon" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-pfaeffikon" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/umzugsreinigung-bezirk-uster</loc>
     <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-uster" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/move-out-cleaning-district-uster" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-uster" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/move-out-cleaning-district-uster</loc>
+    <lastmod>2026-11-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-uster" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/move-out-cleaning-district-uster" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-uster" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/umzugsreinigung-bezirk-winterthur</loc>
     <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-winterthur" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/move-out-cleaning-district-winterthur" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-winterthur" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/move-out-cleaning-district-winterthur</loc>
+    <lastmod>2026-11-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-winterthur" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/move-out-cleaning-district-winterthur" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/umzugsreinigung-bezirk-winterthur" />
   </url>
 
   <!-- Legal -->
@@ -378,17 +1134,53 @@
     <lastmod>2026-05-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/agb" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/agb" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/terms</loc>
+    <lastmod>2026-05-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/agb" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/agb" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/datenschutz</loc>
     <lastmod>2026-05-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/datenschutz" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/privacy-policy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/datenschutz" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/privacy-policy</loc>
+    <lastmod>2026-05-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/datenschutz" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/privacy-policy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/datenschutz" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/impressum</loc>
     <lastmod>2026-05-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/impressum" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/legal-notice" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/impressum" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/legal-notice</loc>
+    <lastmod>2026-05-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/impressum" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/legal-notice" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/impressum" />
   </url>
 </urlset>

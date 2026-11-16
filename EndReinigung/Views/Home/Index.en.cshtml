@@ -1,0 +1,89 @@
+@{
+    ViewData["Title"] = "End-of-Lease Cleaning Zurich from CHF 550 | Handover Guarantee";
+    ViewData["Description"] = "1–1.5 rooms: CHF 550, 2–2.5 rooms: CHF 650, 3–3.5 rooms: CHF 850. Transparent fixed prices and we attend your apartment handover in person.";
+    ViewData["Keywords"] = "end-of-lease cleaning Zurich, handover guarantee, apartment cleaning Zurich, move-out cleaning cost, apartment handover Zurich, expat cleaning Zurich";
+    ViewData["Canonical"] = "https://zurich-endreinigung.ch/en";
+    ViewData["HeroPreload"] = "/img/zurich-cityscape.webp";
+    ViewData["HeroPreloadMobile"] = "/img/zurich-cityscape-mobile.webp";
+}
+
+@section Head {
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "FAQPage",
+        "inLanguage": "en",
+        "mainEntity": [
+            {
+                "@@type": "Question",
+                "name": "How much does end-of-lease cleaning in Zurich cost?",
+                "acceptedAnswer": {
+                    "@@type": "Answer",
+                    "text": "Professional end-of-lease cleaning in Zurich costs CHF 550 for 1–1.5 rooms, CHF 650 for 2–2.5 rooms and CHF 850 for 3–3.5 rooms. The fixed price covers the agreed services including our 100% handover guarantee, and we attend the apartment handover in person."
+                }
+            },
+            {
+                "@@type": "Question",
+                "name": "Is the handover guarantee really reliable?",
+                "acceptedAnswer": {
+                    "@@type": "Answer",
+                    "text": "Our 100% handover guarantee applies to the cleaning work: we fix any cleaning-related complaints free of charge and, where possible, directly at the handover. The guarantee does not cover damage or other tenancy-law matters."
+                }
+            },
+            {
+                "@@type": "Question",
+                "name": "How short-notice can I book an appointment?",
+                "acceptedAnswer": {
+                    "@@type": "Answer",
+                    "text": "Short-notice appointments are possible depending on availability. For your preferred date we recommend booking as early as possible, especially at the end of the month."
+                }
+            }
+        ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "Service",
+        "name": "End-of-Lease Cleaning Zurich – Fixed Prices",
+        "inLanguage": "en",
+        "provider": { "@@id": "https://zurich-endreinigung.ch/#business" },
+        "areaServed": { "@@type": "AdministrativeArea", "name": "Canton of Zurich" },
+        "offers": [
+            { "@@type": "Offer", "name": "End-of-lease cleaning 1–1.5 rooms", "price": "550", "priceCurrency": "CHF", "description": "Fixed price incl. handover guarantee", "url": "https://zurich-endreinigung.ch/en/calculator" },
+            { "@@type": "Offer", "name": "End-of-lease cleaning 2–2.5 rooms", "price": "650", "priceCurrency": "CHF", "description": "Fixed price incl. handover guarantee", "url": "https://zurich-endreinigung.ch/en/calculator" },
+            { "@@type": "Offer", "name": "End-of-lease cleaning 3–3.5 rooms", "price": "850", "priceCurrency": "CHF", "description": "Fixed price incl. handover guarantee", "url": "https://zurich-endreinigung.ch/en/calculator" },
+            { "@@type": "Offer", "name": "End-of-lease cleaning 4–4.5 rooms", "price": "970", "priceCurrency": "CHF", "description": "Fixed price incl. handover guarantee", "url": "https://zurich-endreinigung.ch/en/calculator" },
+            { "@@type": "Offer", "name": "End-of-lease cleaning 5–5.5 rooms", "price": "1150", "priceCurrency": "CHF", "description": "Fixed price incl. handover guarantee", "url": "https://zurich-endreinigung.ch/en/calculator" },
+            { "@@type": "Offer", "name": "End-of-lease cleaning 6–6.5 rooms", "price": "1350", "priceCurrency": "CHF", "description": "Fixed price incl. handover guarantee", "url": "https://zurich-endreinigung.ch/en/calculator" }
+        ]
+    }
+    </script>
+}
+
+@await Html.PartialAsync("_HeroH1")
+@await Html.PartialAsync("_TrustBar")
+@await Html.PartialAsync("_FixedPricing")
+<section class="py-6 md:py-12 bg-muted/30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        @await Html.PartialAsync("~/Views/Shared/_GoogleReviewsCarousel.cshtml", null, new ViewDataDictionary(ViewData) { ["MaxWidth"] = "max-w-5xl" })
+    </div>
+</section>
+@await Html.PartialAsync("_VideoSection", null, new ViewDataDictionary(ViewData) { ["VideoPadding"] = "pt-3 pb-12 md:pt-6 md:pb-24" })
+@await Html.PartialAsync("_HowItWorks")
+@await Html.PartialAsync("_WhyChooseUs")
+<div id="galerie" class="scroll-mt-16 md:scroll-mt-[6.25rem]">
+    @await Html.PartialAsync("_LetzteEndreinigungen")
+</div>
+<section class="py-12 md:py-24" style="background: linear-gradient(180deg, hsl(210 10% 96%) 0%, hsl(210 10% 93%) 60%, hsl(0 0% 100%) 100%)">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        @await Html.PartialAsync("_EndreinigungInfo")
+    </div>
+</section>
+@await Html.PartialAsync("_PersonalPresenceBanner")
+@await Html.PartialAsync("_Var2Services")
+<div id="faq" class="scroll-mt-16 md:scroll-mt-[6.25rem]">
+    @await Html.PartialAsync("_LP2FAQ")
+</div>
+@await Html.PartialAsync("_Contact")
+@await Html.PartialAsync("~/Views/Shared/_Footer.cshtml")

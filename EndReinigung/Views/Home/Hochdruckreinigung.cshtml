@@ -1,29 +1,117 @@
+@functions {
+    public record HdExtra(string Key, string Label, int Price, bool Quantity = false);
+    public record HdPkg(string Category, string Objekt, string Name, string Limit, int? MaxArea, string[] Inkl, int Price, string Addon, HdExtra[] Extras);
+
+    static readonly System.Text.Json.JsonSerializerOptions JsonOpts = new()
+    {
+        PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase,
+        Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+    };
+    // Safe for inline <script>: never emits a literal "</".
+    static string ToJson(object o) => System.Text.Json.JsonSerializer.Serialize(o, JsonOpts).Replace("</", "<\\/");
+}
 @{
     ViewData["Title"] = "Hochdruckreinigung Zürich | Terrasse, Balkon, Einfahrt";
-    ViewData["Description"] = "Balkonreinigung ab CHF 150, Terrassenreinigung ab CHF 390. Professionelle Hochdruckreinigung in Zürich für Sitzplätze, Pflastersteine und Einfahrten. Foto-Offerte.";
+    ViewData["Description"] = "Balkonreinigung ab CHF 290, Terrassenreinigung ab CHF 300. Professionelle Hochdruckreinigung in Zürich für Sitzplätze, Pflastersteine und Einfahrten. Foto-Offerte.";
     ViewData["Keywords"] = "Hochdruckreinigung Zürich, Terrassenreinigung, Balkonreinigung, Pflastersteinreinigung, Grünbelag entfernen, Einfahrt reinigen, Profi-Hochdruck";
     ViewData["Canonical"] = "https://zurich-endreinigung.ch/hochdruckreinigung-zuerich";
+
+    // Single source of truth for prices: mirrors rich-lease-shine/src/lib/hochdruckPricing.ts.
+    // Used by the package cards, the form <option>s, the calculator script and the JSON-LD below.
+    var pakete = new List<HdPkg>
+    {
+        new("Balkon", "Balkon", "Balkon S", "Bis 8 m²", 8, new[]{"Boden","Geländer","Spritzschutz Nachbarn"}, 290, "+50 bei Imprägnierung", new[]{ new HdExtra("impraegnierung","Imprägnierung",50) }),
+        new("Balkon", "Balkon", "Balkon M", "Bis 15 m²", 15, new[]{"Boden","Geländer","Spritzschutz","Möbel zur Seite"}, 290, "+90 bei Imprägnierung", new[]{ new HdExtra("impraegnierung","Imprägnierung",90) }),
+        new("Terrasse", "Terrasse", "Terrasse S", "Bis 20 m²", 20, new[]{"Profi-Hochdruck","Pflanzen-Schutz","Endkontrolle"}, 300, "+120 bei Naturstein", Array.Empty<HdExtra>()),
+        new("Terrasse", "Terrasse", "Terrasse M", "Bis 40 m²", 40, new[]{"Profi-Hochdruck","Fugensand-Check","Endkontrolle"}, 600, "+220 bei Imprägnierung", new[]{ new HdExtra("impraegnierung","Imprägnierung",220) }),
+        new("Terrasse", "Terrasse", "Terrasse L", "Bis 70 m²", 70, new[]{"Profi-Hochdruck","Fugensand","Imprägnierung optional"}, 1050, "+380 bei Imprägnierung", new[]{ new HdExtra("impraegnierung","Imprägnierung",380) }),
+        new("Pflaster", "Sitzplatz/Pflaster", "Sitzplatz S", "Bis 25 m²", 25, new[]{"Pflaster","Fugen","Grünbelag entfernen"}, 375, "+120 bei Fugensand-Neu", new[]{ new HdExtra("fugensand","Fugensand-Neu",120) }),
+        new("Pflaster", "Sitzplatz/Pflaster", "Sitzplatz M", "Bis 50 m²", 50, new[]{"Pflaster","Fugen","Fugensand-Check"}, 750, "+180 bei Fugensand-Neu", new[]{ new HdExtra("fugensand","Fugensand-Neu",180) }),
+        new("Einfahrt", "Einfahrt", "Einfahrt S", "Bis 40 m²", 40, new[]{"Beton/Pflaster","Endkontrolle"}, 600, "+150 bei Ölflecken", new[]{ new HdExtra("oelfleck","Ölfleckenbehandlung",150) }),
+        new("Einfahrt", "Einfahrt", "Einfahrt M", "Bis 70 m²", 70, new[]{"Beton/Pflaster","Ölfleck-Check","Endkontrolle"}, 1050, "+180 bei Ölflecken", new[]{ new HdExtra("oelfleck","Ölfleckenbehandlung",180) }),
+        new("Hauseingang", "Hauseingang", "Hauseingang & Treppe", "Pauschal", null, new[]{"Eingang + 1 Treppe bis 8 Stufen"}, 290, "+60 pro zusätzl. Treppe", new[]{ new HdExtra("treppe","Zusätzliche Treppen (je bis 8 Stufen)",60,true) }),
+        new("Pool", "Pool", "Pool-Umrandung", "Bis 30 m²", 30, new[]{"Alge/Kalk entfernen","Saisonal"}, 720, "+150 bei Naturstein", Array.Empty<HdExtra>()),
+        new("Bundle", "Frühlingsputz XL", "Frühlingsputz XL", "Bundle", null, new[]{"Terrasse + Balkon + Hauseingang"}, 970, "Bundlepreis CHF 970; kein zusätzlicher automatischer Rabatt", Array.Empty<HdExtra>()),
+    };
+    var objekte = pakete.Select(p => p.Objekt).Distinct().Concat(new[] { "Gartenmauer", "Anderes Objekt" }).ToList();
+    var anfahrtOptionen = new[] {
+        new { Label = "0–10 km ab Zürich HB (CHF 0)",       Value = "0-10" },
+        new { Label = ">10–20 km ab Zürich HB (CHF 0)",     Value = "10-20" },
+        new { Label = ">20–30 km ab Zürich HB (CHF 60)",    Value = "20-30" },
+        new { Label = ">30 km — individuelle Offerte",      Value = "over-30" },
+    };
+
+    var faqs = new[] {
+        new { Q = "Wie lange dauert die Reinigung einer 30 m²-Terrasse?",
+              A = "Ca. 2 Stunden inkl. Vor- und Nachbereitung." },
+        new { Q = "Beschädigt der Hochdruck meine Holzterrasse?",
+              A = "Nein – wir arbeiten bei Holz mit reduziertem Druck und einem Flachstrahl-Aufsatz." },
+        new { Q = "Was passiert mit dem Fugensand?",
+              A = "Wir prüfen den Fugensand. Im Paket Terrasse L ist Fugensand enthalten; Fugensand-Neu kostet beim Sitzplatz S CHF 120 und beim Sitzplatz M CHF 180 zusätzlich. Weitere Arbeiten nach individueller Offerte." },
+        new { Q = "Muss ich zu Hause sein?",
+              A = "Nein, wir brauchen nur einen Wasseranschluss und eine Steckdose 230 V." },
+        new { Q = "Welche Zahlungsmittel akzeptieren Sie?",
+              A = "Rechnung 30 Tage, TWINT oder Bar am selben Tag." },
+        new { Q = "Welche Mindestpreise und Zuschläge gelten?",
+              A = "Der Mindest-Endpreis beträgt CHF 290 pro Auftrag, auch nach allfälligen bestätigten Rabatten; er wird nicht als Zuschlag addiert. Die zwölf Basispakete kosten CHF 290 bis CHF 1050. Normale Verschmutzung und Standardmaterial Stein/Beton sind enthalten. Nur passende Paket-Zusätze kommen hinzu. Sondergrössen, besondere Materialien und starke Verschmutzung benötigen eine individuelle Offerte. Es gibt keinen automatischen Frühlings- oder Bündelrabatt." },
+        new { Q = "Wie weit fahren Sie?",
+              A = "Bis 20 km ab Zürich HB ist die Anfahrt inklusive, auch bei 10–20 km (CHF 0). Über 20 bis 30 km kostet sie CHF 60. Über 30 km erstellen wir eine individuelle Offerte; es wird kein fester Gesamtpreis automatisch berechnet." },
+    };
+
+    const string pageUrl = "https://zurich-endreinigung.ch/hochdruckreinigung-zuerich";
+
+    // AggregateOffer with one Offer per package, referenced from the Service by @id.
+    var packageOfferSchema = new Dictionary<string, object>
+    {
+        ["@context"] = "https://schema.org",
+        ["@type"] = "AggregateOffer",
+        ["@id"] = pageUrl + "#packages",
+        ["name"] = "Hochdruckreinigung Zürich – Basispakete ohne optionale Zusätze",
+        ["description"] = "Nur Basispaket-Preise. Normale Verschmutzung und Stein/Beton inklusive; Anfahrt bis 20 km ab Zürich HB inklusive, über 20–30 km CHF 60. Extras und individuelle Offerten können höher ausfallen. Mindest-Endpreis CHF 290.",
+        ["priceCurrency"] = "CHF",
+        ["lowPrice"] = pakete.Min(p => p.Price),
+        ["highPrice"] = pakete.Max(p => p.Price),
+        ["offerCount"] = pakete.Count,
+        ["offers"] = pakete.Select(p => new Dictionary<string, object>
+        {
+            ["@type"] = "Offer",
+            ["name"] = $"{p.Name} ({p.Limit})",
+            ["price"] = p.Price,
+            ["priceCurrency"] = "CHF",
+            ["description"] = $"{string.Join(", ", p.Inkl)}. Normale Verschmutzung, Stein/Beton und Anfahrt bis 20 km ab Zürich HB inklusive. {p.Addon}. Sondergrössen und weitere Materialien: individuelle Offerte.",
+            ["url"] = pageUrl
+        }).ToList()
+    };
+    var serviceSchema = new Dictionary<string, object>
+    {
+        ["@context"] = "https://schema.org",
+        ["@type"] = "Service",
+        ["inLanguage"] = "de-CH",
+        ["name"] = "Hochdruckreinigung Zürich",
+        ["serviceType"] = "Hochdruckreinigung",
+        ["description"] = "Professionelle Hochdruckreinigung für Terrasse, Balkon, Sitzplatz, Einfahrt und Hauseingang im Kanton Zürich. Zwölf Basispakete CHF 290–1050; Extras und Sonderobjekte nach individueller Offerte. Anfahrt bis 20 km ab Zürich HB inklusive; über 20–30 km CHF 60, über 30 km individuelle Offerte. Mindest-Endpreis CHF 290.",
+        ["provider"] = new Dictionary<string, object> { ["@id"] = "https://zurich-endreinigung.ch/#business" },
+        ["areaServed"] = new Dictionary<string, object> { ["@type"] = "AdministrativeArea", ["name"] = "Kanton Zürich" },
+        ["url"] = pageUrl,
+        ["offers"] = new Dictionary<string, object> { ["@id"] = pageUrl + "#packages" }
+    };
+    var faqSchema = new Dictionary<string, object>
+    {
+        ["@context"] = "https://schema.org",
+        ["@type"] = "FAQPage",
+        ["inLanguage"] = "de-CH",
+        ["mainEntity"] = faqs.Select(f => new Dictionary<string, object>
+        {
+            ["@type"] = "Question",
+            ["name"] = f.Q,
+            ["acceptedAnswer"] = new Dictionary<string, object> { ["@type"] = "Answer", ["text"] = f.A }
+        }).ToList()
+    };
 }
 
 @section Head {
-<script type="application/ld+json">
-{
-    "@@context": "https://schema.org",
-    "@@type": "Service",
-    "inLanguage": "de-CH",
-    "name": "Hochdruckreinigung Zürich",
-    "description": "Professionelle Hochdruckreinigung für Terrasse, Balkon, Sitzplatz, Einfahrt und Hauseingang im Kanton Zürich. Festpreis ab CHF 320, Foto-Offerte innert 24 h.",
-    "provider": { "@@id": "https://zurich-endreinigung.ch/#business" },
-    "areaServed": { "@@type": "AdministrativeArea", "name": "Kanton Zürich" },
-    "url": "https://zurich-endreinigung.ch/hochdruckreinigung-zuerich",
-    "offers": {
-        "@@type": "AggregateOffer",
-        "priceCurrency": "CHF",
-        "lowPrice": "320",
-        "highPrice": "1180"
-    }
-}
-</script>
+<script type="application/ld+json">@Html.Raw(ToJson(serviceSchema))</script>
+<script type="application/ld+json">@Html.Raw(ToJson(packageOfferSchema))</script>
 <script type="application/ld+json">
 {
     "@@context": "https://schema.org",
@@ -35,45 +123,7 @@
     ]
 }
 </script>
-<script type="application/ld+json">
-{
-    "@@context": "https://schema.org",
-    "@@type": "FAQPage",
-    "inLanguage": "de-CH",
-    "mainEntity": [
-        {
-            "@@type": "Question",
-            "name": "Wie lange dauert die Reinigung einer 30 m²-Terrasse?",
-            "acceptedAnswer": { "@@type": "Answer", "text": "Ca. 2 Stunden inkl. Vor- und Nachbereitung." }
-        },
-        {
-            "@@type": "Question",
-            "name": "Beschädigt der Hochdruck meine Holzterrasse?",
-            "acceptedAnswer": { "@@type": "Answer", "text": "Nein – wir arbeiten bei Holz mit reduziertem Druck und einem Flachstrahl-Aufsatz." }
-        },
-        {
-            "@@type": "Question",
-            "name": "Was passiert mit dem Fugensand?",
-            "acceptedAnswer": { "@@type": "Answer", "text": "Wir prüfen nach der Reinigung und füllen bei Bedarf auf (Option im Paket Terrasse L und Sitzplatz M)." }
-        },
-        {
-            "@@type": "Question",
-            "name": "Muss ich zu Hause sein?",
-            "acceptedAnswer": { "@@type": "Answer", "text": "Nein, wir brauchen nur einen Wasseranschluss und eine Steckdose 230 V." }
-        },
-        {
-            "@@type": "Question",
-            "name": "Welche Zahlungsmittel akzeptieren Sie?",
-            "acceptedAnswer": { "@@type": "Answer", "text": "Rechnung 30 Tage, TWINT oder Bar am selben Tag." }
-        },
-        {
-            "@@type": "Question",
-            "name": "Wie weit fahren Sie?",
-            "acceptedAnswer": { "@@type": "Answer", "text": "20 km um Zürich HB gratis, danach Staffel (siehe Rechner)." }
-        }
-    ]
-}
-</script>
+<script type="application/ld+json">@Html.Raw(ToJson(faqSchema))</script>
 }
 
 <div class="min-h-screen bg-background">
@@ -107,7 +157,7 @@
                 Terrasse, Balkon, Sitzplatz, Einfahrt oder Hauseingang — wir reinigen mit professionellem Hochdruck und geben Ihnen den Festpreis innert 24 h per Foto-Offerte.
             </p>
             <div class="space-y-1.5 mb-5">
-                @foreach (var item in new[] { "&#9733;&#9733;&#9733;&#9733;&#9733; Google-Bewertungen", "Versichert mit voller Haftungsdeckung", "Festpreis-Garantie nach Foto-Offerte" })
+                @foreach (var item in new[] { "Versichert mit voller Haftungsdeckung", "Festpreis-Garantie nach Foto-Offerte" })
                 {
                     <div class="flex items-center gap-3">
                         <svg class="w-5 h-5 text-cleaning-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
@@ -115,6 +165,24 @@
                     </div>
                 }
             </div>
+            <a href="https://share.google/f60Gr7soQQux5lExT" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 mb-5 hover:opacity-80 transition-opacity">
+                <svg class="w-5 h-5 text-trust-gold" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+                <svg class="w-5 h-5 text-trust-gold" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+                <svg class="w-5 h-5 text-trust-gold" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+                <svg class="w-5 h-5 text-trust-gold" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+                <svg class="w-5 h-5 text-trust-gold" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+                <span class="text-white/80 text-sm ml-2 inline-flex items-center gap-1.5">@GoogleReviewData.Snapshot.Rating.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)/5 Bewertung auf <svg class="w-16 h-5 inline-block" viewBox="0 0 272 92" xmlns="http://www.w3.org/2000/svg"><path d="M115.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18C71.25 34.32 81.24 25 93.5 25s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44S80.99 39.2 80.99 47.18c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z" fill="#EA4335"/><path d="M163.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18c0-12.85 9.99-22.18 22.25-22.18s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44s-12.51 5.46-12.51 13.44c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z" fill="#FBBC05"/><path d="M209.75 26.34v39.82c0 16.38-9.66 23.07-21.08 23.07-10.75 0-17.22-7.19-19.66-13.07l8.48-3.53c1.51 3.61 5.21 7.87 11.17 7.87 7.31 0 11.84-4.51 11.84-13v-3.19h-.34c-2.18 2.69-6.38 5.04-11.68 5.04-11.09 0-21.25-9.66-21.25-22.09 0-12.52 10.16-22.26 21.25-22.26 5.29 0 9.49 2.35 11.68 4.96h.34v-3.61h9.25zm-8.56 20.92c0-7.81-5.21-13.52-11.84-13.52-6.72 0-12.35 5.71-12.35 13.52 0 7.73 5.63 13.36 12.35 13.36 6.63 0 11.84-5.63 11.84-13.36z" fill="#4285F4"/><path d="M225 3v65h-9.5V3h9.5z" fill="#34A853"/><path d="M262.02 54.48l7.56 5.04c-2.44 3.61-8.32 9.83-18.48 9.83-12.6 0-22.01-9.74-22.01-22.18 0-13.19 9.49-22.18 20.92-22.18 11.51 0 17.14 9.16 18.98 14.11l1.01 2.52-29.65 12.28c2.27 4.45 5.8 6.72 10.75 6.72 4.96 0 8.4-2.44 10.92-6.14zm-23.27-7.98l19.82-8.23c-1.09-2.77-4.37-4.7-8.23-4.7-4.95 0-11.84 4.37-11.59 12.93z" fill="#EA4335"/><path d="M35.29 41.19V32H67c.31 1.64.47 3.58.47 5.68 0 7.06-1.93 15.79-8.15 22.01-6.05 6.3-13.78 9.66-24.02 9.66C16.32 69.35.36 53.89.36 34.91.36 15.93 16.32.47 35.3.47c10.5 0 17.98 4.12 23.6 9.49l-6.64 6.64c-4.03-3.78-9.49-6.72-16.97-6.72-13.86 0-24.7 11.17-24.7 25.03 0 13.86 10.84 25.03 24.7 25.03 8.99 0 14.11-3.61 17.39-6.89 2.66-2.66 4.41-6.46 5.1-11.65l-22.49-.01z" fill="#4285F4"/></svg></span>
+            </a>
             <div class="flex flex-wrap gap-3">
                 <a href="#offerte" class="inline-flex items-center px-8 py-3 text-lg font-semibold bg-booking-orange hover:bg-booking-orange-dark text-white rounded-lg shadow-button transition-all">
                     <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -138,7 +206,7 @@
             </p>
             <ul class="space-y-1">
                 @foreach (var b in new[] {
-                    "Festpreise ab CHF 270 (Balkon) bis CHF 970 (Frühlingsputz Bundle)",
+                    "Zwölf Basispakete: CHF 290–1050; optionale Zusätze separat",
                     "Foto-Offerte innert 24 h, Festpreis-Garantie nach Bestätigung",
                     "Versichert mit 5 Mio. CHF Haftpflichtdeckung"
                 })
@@ -205,7 +273,7 @@
                     new { Title = "Hauseingang &amp; Treppe", Desc = "Erster Eindruck zählt, auch bei Mietobjekten" },
                     new { Title = "Pool-Umrandung", Desc = "Algen und Kalk vor der Badesaison entfernen" },
                     new { Title = "Gartenmauer", Desc = "Bis 3 m Höhe, Natur- oder Kunststein" },
-                    new { Title = "Frühlingsputz XL", Desc = "Ganzes Aussen-Set in einem Termin, mit Rabatt" },
+                    new { Title = "Frühlingsputz XL", Desc = "Ganzes Aussen-Set in einem Termin, zum Bundlepreis" },
                 };
             }
             @foreach (var card in objektCards)
@@ -254,26 +322,10 @@
         <div class="text-center mb-8">
             <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-4">Unsere Pauschal-Pakete</h2>
             <p class="text-base text-muted-foreground max-w-3xl mx-auto">
-                Alle Preise inkl. Anreise im 20 km-Umkreis Zürich HB, Maschine, Personal, Pflanzenschutz und Endkontrolle. Gültig bei normaler Verschmutzung und Standardmaterial (Stein/Beton).
+                Fixpreis inkl. Anfahrt, Material: bis 20 km ab Zürich HB (auch 10–20 km CHF 0), Maschine, Personal, Pflanzenschutz und Endkontrolle. Normale Verschmutzung und Stein/Beton inklusive. Über 20–30 km: CHF 60; über 30 km: individuelle Offerte. Mindest-Endpreis CHF 290, auch nach bestätigten Rabatten. Passende Extras separat; Sondergrössen und Materialien nach Offerte.
             </p>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 pt-4">
-            @{
-                var pakete = new[] {
-                    new { Category = "Balkon",     Name = "Balkon S",              Limit = "Bis 8 m²",   Price = "270",  Inkl = new[]{"Boden","Geländer","Spritzschutz Nachbarn"},               Addon = "+50 bei Imprägnierung" },
-                    new { Category = "Balkon",     Name = "Balkon M",              Limit = "Bis 15 m²",  Price = "350",  Inkl = new[]{"Boden","Geländer","Spritzschutz","Möbel zur Seite"},       Addon = "+90 bei Imprägnierung" },
-                    new { Category = "Terrasse",   Name = "Terrasse S",            Limit = "Bis 20 m²",  Price = "390",  Inkl = new[]{"Profi-Hochdruck","Pflanzen-Schutz","Endkontrolle"},        Addon = "+120 bei Naturstein" },
-                    new { Category = "Terrasse",   Name = "Terrasse M",            Limit = "Bis 40 m²",  Price = "560",  Inkl = new[]{"Profi-Hochdruck","Fugensand-Check","Endkontrolle"},        Addon = "+220 bei Imprägnierung" },
-                    new { Category = "Terrasse",   Name = "Terrasse L",            Limit = "Bis 70 m²",  Price = "790",  Inkl = new[]{"Profi-Hochdruck","Fugensand","Imprägnierung optional"},    Addon = "+380 bei Imprägnierung" },
-                    new { Category = "Pflaster",   Name = "Sitzplatz S",           Limit = "Bis 25 m²",  Price = "350",  Inkl = new[]{"Pflaster","Fugen","Grünbelag entfernen"},                  Addon = "+120 bei Fugensand-Neu" },
-                    new { Category = "Pflaster",   Name = "Sitzplatz M",           Limit = "Bis 50 m²",  Price = "560",  Inkl = new[]{"Pflaster","Fugen","Fugensand-Check"},                      Addon = "+180 bei Fugensand-Neu" },
-                    new { Category = "Einfahrt",   Name = "Einfahrt S",            Limit = "Bis 40 m²",  Price = "430",  Inkl = new[]{"Beton/Pflaster","Endkontrolle"},                           Addon = "+150 bei Ölflecken" },
-                    new { Category = "Einfahrt",   Name = "Einfahrt M",            Limit = "Bis 70 m²",  Price = "670",  Inkl = new[]{"Beton/Pflaster","Ölfleck-Check","Endkontrolle"},           Addon = "+180 bei Ölflecken" },
-                    new { Category = "Hauseingang",Name = "Hauseingang &amp; Treppe",Limit = "Pauschal", Price = "240",  Inkl = new[]{"Eingang + 1 Treppe bis 8 Stufen"},                         Addon = "+60 pro zusätzl. Treppe" },
-                    new { Category = "Pool",       Name = "Pool-Umrandung",        Limit = "Bis 30 m²",  Price = "720",  Inkl = new[]{"Alge/Kalk entfernen","Saisonal"},                          Addon = "+150 bei Naturstein" },
-                    new { Category = "Bundle",     Name = "Frühlingsputz XL",      Limit = "Bundle",     Price = "970",  Inkl = new[]{"Terrasse + Balkon + Hauseingang"},                         Addon = "−10 % Frühlingsrabatt inkl." },
-                };
-            }
             @foreach (var p in pakete)
             {
                 bool isBundle = p.Category == "Bundle";
@@ -288,10 +340,10 @@
                         <span class="@(isBundle ? "bg-cleaning-green" : "bg-trust-gold") text-foreground text-xs font-bold px-3 py-1 rounded-full">Fixpreis</span>
                     </div>
                     <div class="text-center mb-4 mt-2">
-                        <h3 class="text-xl font-bold text-foreground mb-1 leading-tight">@Html.Raw(p.Name)</h3>
+                        <h3 class="text-xl font-bold text-foreground mb-1 leading-tight">@p.Name</h3>
                         <p class="text-xs text-muted-foreground mb-2">@p.Limit</p>
                         <div class="text-3xl font-bold text-primary mb-1">@p.Price CHF</div>
-                        <p class="text-xs text-muted-foreground">alles inkl.</p>
+                        <p class="text-xs text-muted-foreground">Fixpreis inkl. Anfahrt, Material</p>
                     </div>
                     <ul class="space-y-2 mb-4 flex-1">
                         @foreach (var item in p.Inkl)
@@ -316,7 +368,7 @@
             <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
                 <div>
                     <h3 class="text-xl font-bold mb-1">Ihr Objekt passt in kein Paket?</h3>
-                    <p class="text-sm opacity-90">Wir rechnen individuell — in 30 Sekunden mit dem Preis-Rechner.</p>
+                    <p class="text-sm opacity-90">Sonderobjekte, Materialien und Grössen: individuelle Foto-Offerte.</p>
                 </div>
                 <a href="#rechner" class="inline-flex items-center px-6 py-3 bg-booking-orange hover:bg-booking-orange-dark text-white font-semibold rounded-lg transition-all">
                     <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
@@ -332,7 +384,7 @@
     <div class="max-w-5xl mx-auto">
         <div class="text-center mb-8">
             <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-4">Transparenter Preis-Rechner</h2>
-            <p class="text-base text-muted-foreground max-w-2xl mx-auto">Schätzen Sie Ihren Richtpreis in 30 Sekunden. Mindestauftrag CHF 290.–.</p>
+            <p class="text-base text-muted-foreground max-w-2xl mx-auto">Passendes Basispaket plus bestätigte Paket-Zusätze und Anfahrt. Mindest-Endpreis CHF 290; Sonderfälle erhalten eine individuelle Offerte.</p>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-6">
             <!-- Inputs -->
@@ -340,156 +392,79 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="text-sm font-semibold text-foreground mb-1.5 block" for="calc-objekt">Objekt-Typ</label>
-                        <select id="calc-objekt" onchange="calcUpdate()" class="w-full h-12 rounded-xl bg-muted/50 border-0 px-3 text-sm text-foreground">
-                            <option value="Terrasse">Terrasse</option>
-                            <option value="Sitzplatz/Pflaster">Sitzplatz/Pflaster</option>
-                            <option value="Balkon">Balkon</option>
-                            <option value="Einfahrt">Einfahrt</option>
-                            <option value="Hauseingang">Hauseingang</option>
-                            <option value="Pool">Pool</option>
-                            <option value="Gartenmauer">Gartenmauer</option>
+                        <select id="calc-objekt" class="w-full h-12 rounded-xl bg-muted/50 border-0 px-3 text-sm text-foreground">
+                            @foreach (var o in objekte)
+                            {
+                                <option value="@o" selected="@(o == "Terrasse")">@o</option>
+                            }
                         </select>
                     </div>
                     <div>
-                        <label class="text-sm font-semibold text-foreground mb-1.5 block" for="calc-flaeche">Fläche (m²)</label>
-                        <input id="calc-flaeche" type="number" min="0" value="30" onchange="calcUpdate()" oninput="calcUpdate()"
+                        <label id="calc-flaeche-label" class="text-sm font-semibold text-foreground mb-1.5 block" for="calc-flaeche">Fläche (m²)</label>
+                        <input id="calc-flaeche" type="number" inputmode="numeric" min="1" value="30"
                                class="w-full h-12 rounded-xl bg-muted/50 border-0 px-3 text-sm text-foreground" />
                     </div>
                     <div>
                         <label class="text-sm font-semibold text-foreground mb-1.5 block" for="calc-verschmutzung">Verschmutzung</label>
-                        <select id="calc-verschmutzung" onchange="calcUpdate()" class="w-full h-12 rounded-xl bg-muted/50 border-0 px-3 text-sm text-foreground">
-                            <option value="0">Leicht</option>
-                            <option value="0.15" selected>Normal +15 %</option>
-                            <option value="0.35">Stark +35 %</option>
+                        <select id="calc-verschmutzung" class="w-full h-12 rounded-xl bg-muted/50 border-0 px-3 text-sm text-foreground">
+                            <option value="leicht">Leicht (inkl.)</option>
+                            <option value="normal" selected>Normal (inkl.)</option>
+                            <option value="stark">Stark — individuelle Offerte</option>
                         </select>
                     </div>
                     <div>
                         <label class="text-sm font-semibold text-foreground mb-1.5 block" for="calc-material">Material</label>
-                        <select id="calc-material" onchange="calcUpdate()" class="w-full h-12 rounded-xl bg-muted/50 border-0 px-3 text-sm text-foreground">
-                            <option value="0">Standard</option>
-                            <option value="0.20">Holz / WPC +20 %</option>
-                            <option value="0.20b">Naturstein +20 %</option>
-                            <option value="0.30">Travertin +30 %</option>
+                        <select id="calc-material" class="w-full h-12 rounded-xl bg-muted/50 border-0 px-3 text-sm text-foreground">
+                            <option value="standard" selected>Standard Stein / Beton (inkl.)</option>
+                            <option value="holz">Holz / WPC — individuelle Offerte</option>
+                            <option value="naturstein">Naturstein (paketabhängig)</option>
+                            <option value="travertin">Travertin — individuelle Offerte</option>
                         </select>
                     </div>
                     <div class="sm:col-span-2">
                         <label class="text-sm font-semibold text-foreground mb-1.5 block" for="calc-anfahrt">Anfahrt</label>
-                        <select id="calc-anfahrt" onchange="calcUpdate()" class="w-full h-12 rounded-xl bg-muted/50 border-0 px-3 text-sm text-foreground">
-                            <option value="0">0–10 km (CHF 0)</option>
-                            <option value="30">10–20 km (CHF 30)</option>
-                            <option value="60">20–30 km (CHF 60)</option>
-                            <option value="anfragen">30+ km — bitte anfragen</option>
+                        <select id="calc-anfahrt" class="w-full h-12 rounded-xl bg-muted/50 border-0 px-3 text-sm text-foreground">
+                            @foreach (var a in anfahrtOptionen)
+                            {
+                                <option value="@a.Value" selected="@(a.Value == "0-10")">@a.Label</option>
+                            }
                         </select>
                     </div>
                 </div>
                 <div class="mt-5">
                     <p class="text-sm font-semibold text-foreground mb-2">Zusatzleistungen</p>
-                    <div class="space-y-2.5">
-                        <label class="flex items-center gap-3 cursor-pointer min-h-[44px]">
-                            <input id="calc-impraegnierung" type="checkbox" onchange="calcUpdate()" class="w-4 h-4 rounded" />
-                            <span class="text-sm text-foreground">Imprägnierung (CHF 7/m²)</span>
-                        </label>
-                        <label class="flex items-center gap-3 cursor-pointer min-h-[44px]">
-                            <input id="calc-fugensand" type="checkbox" onchange="calcUpdate()" class="w-4 h-4 rounded" />
-                            <span class="text-sm text-foreground">Fugensand-Neu (CHF 5/m²)</span>
-                        </label>
-                        <label class="flex items-center gap-3 cursor-pointer min-h-[44px]">
-                            <input id="calc-oelfleck" type="checkbox" onchange="calcUpdate()" class="w-4 h-4 rounded" />
-                            <span class="text-sm text-foreground">Ölfleck-Pauschal (CHF 100.–)</span>
-                        </label>
-                    </div>
+                    <div id="calc-extras" class="space-y-2.5"></div>
                 </div>
                 <div class="mt-5 pt-5 border-t border-border">
                     <p class="text-sm font-semibold text-foreground mb-2">Rabatte</p>
-                    <div class="space-y-2.5">
-                        <label class="flex items-center gap-3 cursor-pointer min-h-[44px]">
-                            <input id="calc-fruehling" type="checkbox" onchange="calcUpdate()" class="w-4 h-4 rounded" />
-                            <span class="text-sm text-foreground">Frühlingsrabatt −10 % (nur März/April)</span>
-                        </label>
-                        <label class="flex items-center gap-3 cursor-pointer min-h-[44px]">
-                            <input id="calc-buendel" type="checkbox" onchange="calcUpdate()" class="w-4 h-4 rounded" />
-                            <span class="text-sm text-foreground">Bündel-Rabatt −5 % (ab 2 Objekten)</span>
-                        </label>
-                    </div>
+                    <p class="text-sm text-muted-foreground">Keine automatischen Saison- oder Bündelrabatte. Frühlingsputz XL: Bundlepreis CHF 970, Grössen nach Foto-Offerte. Mindest-Endpreis auch nach bestätigten Rabatten CHF 290.</p>
                 </div>
                 <details class="mt-5">
                     <summary class="text-sm text-primary font-semibold cursor-pointer hover:underline">Wie rechnen wir?</summary>
                     <div class="mt-3 p-4 bg-muted/50 rounded-xl text-xs text-muted-foreground leading-relaxed">
-                        <p class="font-mono mb-2">ENDPREIS = MAX(290, (G + V + M) + Z + A + R)</p>
+                        <p class="font-mono mb-2">ENDPREIS = MAX(290, Basispaket + passende Paket-Zusätze + Anfahrt)</p>
                         <ul class="space-y-1">
-                            <li><strong>G</strong> = m² × Objekt-Satz (Terrasse 12, Sitzplatz/Pflaster 10, Balkon 18, Einfahrt 9, Hauseingang 15, Pool 15, Gartenmauer 13)</li>
-                            <li><strong>V</strong> = G × Verschmutzungs-%, <strong>M</strong> = G × Material-%</li>
-                            <li><strong>Z</strong> = Imprägnierung 7/m² + Fugensand 5/m² + Ölfleck 100.–</li>
-                            <li><strong>A</strong> = Anfahrt-Staffel, <strong>R</strong> = −10 % Frühling, −5 % Bündel (auf G)</li>
-                            <li>Mindestauftrag: CHF 290.–</li>
+                            <li>Das kleinste passende der zwölf Pakete bestimmt den Basispreis, nicht ein unabhängiger m²-Satz.</li>
+                            <li>Normale Verschmutzung und Stein/Beton sind inklusive.</li>
+                            <li>Naturstein: Terrasse S +CHF 120, Pool-Umrandung +CHF 150; andere Materialien nach individueller Offerte.</li>
+                            <li>Anfahrt ab Zürich HB: bis 20 km CHF 0; über 20–30 km CHF 60; über 30 km individuelle Offerte.</li>
+                            <li>Unpassende Grössen, besondere Verschmutzung und unbestätigte Bundle-Grössen: individuelle Offerte ohne festen Gesamtpreis.</li>
+                            <li>Allfällige Rabatte nur nach Bestätigung; Mindest-Endpreis danach CHF 290.</li>
                         </ul>
                     </div>
                 </details>
             </div>
             <!-- Result -->
             <div class="rounded-2xl bg-card shadow-lg p-6 flex flex-col justify-center">
-                <p class="text-sm font-semibold text-muted-foreground mb-2">Ihr Richtpreis</p>
-                <p id="calc-result" class="text-4xl md:text-5xl font-bold text-primary mb-3">CHF 459.–</p>
-                <p class="text-sm text-muted-foreground mb-6">Richtpreis – definitive Offerte nach 2–4 Fotos oder Vor-Ort-Termin.</p>
-                <a href="#offerte" id="calc-cta" class="w-full text-center py-3 bg-booking-orange hover:bg-booking-orange-dark text-white font-semibold rounded-xl text-base transition-all">
+                <p class="text-sm font-semibold text-muted-foreground mb-2">Ihre Paketberechnung</p>
+                <p id="calc-result" class="text-4xl md:text-5xl font-bold text-primary mb-3">CHF 600.–</p>
+                <p id="calc-detail" class="text-sm text-muted-foreground mb-6"></p>
+                <div id="calc-hint" class="hidden mb-4 p-3 rounded-xl bg-trust-gold/10 border border-trust-gold/30 text-xs text-foreground leading-relaxed">
+                    Schauen Sie unsere <a href="#pakete" class="font-semibold text-primary hover:underline">Pauschal-Pakete</a> an — dieselben Basispakete gelten auch im Rechner.
+                </div>
+                <button type="button" id="calc-cta" onclick="hochdruckUseCalc()" class="w-full text-center py-3 bg-booking-orange hover:bg-booking-orange-dark text-white font-semibold rounded-xl text-base transition-all">
                     Jetzt als Offerte anfragen
-                </a>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ═══ VERGLEICH ═══ -->
-<section class="py-16 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-5xl mx-auto">
-        <div class="text-center mb-12">
-            <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-4">Wir vs. Heimwerker-Miete</h2>
-            <p class="text-base text-muted-foreground max-w-2xl mx-auto">Warum sich der Profi-Einsatz fast immer rechnet — auch finanziell.</p>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div class="rounded-lg bg-card shadow-lg p-8 border-l-4 border-l-cleaning-green">
-                <div class="flex items-center gap-3 mb-6">
-                    <svg class="w-7 h-7 text-cleaning-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-                    <h3 class="text-xl font-bold text-foreground">Profi-Service (wir)</h3>
-                </div>
-                <ul class="space-y-3">
-                    @foreach (var item in new[] {
-                        "Profi-Hochdruckgeräte mit passendem Druck pro Material",
-                        "Grünbelag in 1 Durchgang weg",
-                        "Fugen geschont und nachgefüllt",
-                        "Zeit für 40 m² Terrasse: ca. 2 h",
-                        "Versichert — wir haften",
-                        "Kosten inkl. Anfahrt & Material: ab CHF 390.–"
-                    })
-                    {
-                        <li class="flex items-start gap-3">
-                            <svg class="w-5 h-5 text-cleaning-green flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                            <span class="text-foreground text-sm">@item</span>
-                        </li>
-                    }
-                </ul>
-            </div>
-            <div class="rounded-lg bg-card shadow-lg p-8 border-l-4 border-l-destructive">
-                <div class="flex items-center gap-3 mb-6">
-                    <svg class="w-7 h-7 text-destructive" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                    <h3 class="text-xl font-bold text-foreground">Miet-Hochdruck aus dem Baumarkt</h3>
-                </div>
-                <ul class="space-y-3">
-                    @foreach (var item in new[] {
-                        "Druck: 100–150 bar Kaltwasser",
-                        "Grünbelag: mehrere Durchgänge, oft unvollständig",
-                        "Fugen werden häufig ausgespült",
-                        "Zeit für 40 m² Terrasse: 4–6 h",
-                        "Sie haften für Schäden",
-                        "Kosten: CHF 120.– Miete + Zeit + Risiko"
-                    })
-                    {
-                        <li class="flex items-start gap-3">
-                            <svg class="w-5 h-5 text-destructive flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                            <span class="text-foreground text-sm">@item</span>
-                        </li>
-                    }
-                </ul>
+                </button>
             </div>
         </div>
     </div>
@@ -570,6 +545,7 @@
             <!-- TODO: wire up to controller POST action for server-side send; currently uses mailto fallback -->
             <div class="rounded-2xl bg-card shadow-lg p-6">
                 <h3 class="text-lg font-bold text-foreground mb-4">Unverbindliche Offerte anfordern</h3>
+                <p id="calc-request-summary" class="hidden text-sm text-muted-foreground mb-4 whitespace-pre-line break-words"></p>
                 <form id="hochdruck-form" onsubmit="hochdruckSubmit(event)" class="space-y-3">
                     <input name="name" placeholder="Name *" required maxlength="100"
                            class="w-full h-12 rounded-xl bg-muted/50 border-0 px-4 text-sm text-foreground placeholder:text-muted-foreground" />
@@ -577,35 +553,24 @@
                            class="w-full h-12 rounded-xl bg-muted/50 border-0 px-4 text-sm text-foreground placeholder:text-muted-foreground" />
                     <input type="tel" name="phone" placeholder="Telefonnummer" maxlength="30"
                            class="w-full h-12 rounded-xl bg-muted/50 border-0 px-4 text-sm text-foreground placeholder:text-muted-foreground" />
-                    <select name="objektTyp" required
+                    <select name="objektTyp" required onchange="hochdruckFormChanged('objekt')"
                             class="w-full h-12 rounded-xl bg-muted/50 border-0 px-4 text-sm text-foreground">
                         <option value="">Objekt-Typ *</option>
-                        <option>Terrasse</option>
-                        <option>Balkon</option>
-                        <option>Sitzplatz/Pflaster</option>
-                        <option>Einfahrt</option>
-                        <option>Hauseingang</option>
-                        <option>Pool</option>
-                        <option>Andere</option>
+                        @foreach (var o in objekte)
+                        {
+                            <option value="@o">@o</option>
+                        }
                     </select>
-                    <input type="number" name="flaeche" placeholder="Fläche (m²) *" required
+                    <input type="number" inputmode="numeric" name="flaeche" placeholder="Fläche (m²) *" required min="1" oninput="hochdruckFormChanged('flaeche')"
                            class="w-full h-12 rounded-xl bg-muted/50 border-0 px-4 text-sm text-foreground placeholder:text-muted-foreground" />
-                    <select name="paket" id="form-paket" required
+                    <select name="paket" id="form-paket" required onchange="hochdruckFormChanged('paket')"
                             class="w-full h-12 rounded-xl bg-muted/50 border-0 px-4 text-sm text-foreground">
                         <option value="">Gewünschtes Paket *</option>
-                        <option>Balkon S — CHF 270.–</option>
-                        <option>Balkon M — CHF 350.–</option>
-                        <option>Terrasse S — CHF 390.–</option>
-                        <option>Terrasse M — CHF 560.–</option>
-                        <option>Terrasse L — CHF 790.–</option>
-                        <option>Sitzplatz S — CHF 350.–</option>
-                        <option>Sitzplatz M — CHF 560.–</option>
-                        <option>Einfahrt S — CHF 430.–</option>
-                        <option>Einfahrt M — CHF 670.–</option>
-                        <option>Hauseingang &amp; Treppe — CHF 240.–</option>
-                        <option>Pool-Umrandung — CHF 720.–</option>
-                        <option>Frühlingsputz XL — CHF 970.–</option>
-                        <option>Individuelle Offerte (Rechner-Ergebnis)</option>
+                        @foreach (var p in pakete)
+                        {
+                            <option value="@p.Name">@p.Name — CHF @p.Price</option>
+                        }
+                        <option value="Individuelle Offerte (Rechner-Ergebnis)">Individuelle Offerte (Rechner-Ergebnis)</option>
                     </select>
                     <input type="number" name="plz" placeholder="PLZ (Kanton Zürich) *" required maxlength="4" pattern="[0-9]{4}"
                            class="w-full h-12 rounded-xl bg-muted/50 border-0 px-4 text-sm text-foreground placeholder:text-muted-foreground" />
@@ -630,22 +595,6 @@
             <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-4">Häufige Fragen zur Hochdruckreinigung</h2>
         </div>
         <div class="rounded-lg bg-card shadow-lg overflow-hidden">
-            @{
-                var faqs = new[] {
-                    new { Q = "Wie lange dauert die Reinigung einer 30 m²-Terrasse?",
-                          A = "Ca. 2 Stunden inkl. Vor- und Nachbereitung." },
-                    new { Q = "Beschädigt der Hochdruck meine Holzterrasse?",
-                          A = "Nein – wir arbeiten bei Holz mit reduziertem Druck und einem Flachstrahl-Aufsatz." },
-                    new { Q = "Was passiert mit dem Fugensand?",
-                          A = "Wir prüfen nach der Reinigung und füllen bei Bedarf auf (Option im Paket Terrasse L und Sitzplatz M)." },
-                    new { Q = "Muss ich zu Hause sein?",
-                          A = "Nein, wir brauchen nur einen Wasseranschluss und eine Steckdose 230 V." },
-                    new { Q = "Welche Zahlungsmittel akzeptieren Sie?",
-                          A = "Rechnung 30 Tage, TWINT oder Bar am selben Tag." },
-                    new { Q = "Wie weit fahren Sie?",
-                          A = "20 km um Zürich HB gratis, danach Staffel (siehe Rechner)." },
-                };
-            }
             @for (int fi = 0; fi < faqs.Length; fi++)
             {
                 bool last = fi == faqs.Length - 1;
@@ -680,51 +629,205 @@
 
 <script>
 (function () {
-    var rates = { Terrasse: 12, "Sitzplatz/Pflaster": 10, Balkon: 18, Einfahrt: 9, Hauseingang: 15, Pool: 15, Gartenmauer: 13 };
+    // Package data comes from the C# list at the top of this view (single source of truth).
+    var PKGS = @Html.Raw(ToJson(pakete));
+    var TRAVEL = @Html.Raw(ToJson(anfahrtOptionen));
+    var DEFAULT_NOTE = 'Paketwahl ist eine unverbindliche Anfrage; Fläche, Material, Extras und Anfahrt werden per Foto-Offerte bestätigt. Mindest-Endpreis CHF 290. Anfahrt bis 20 km ab Zürich HB inklusive, über 20–30 km CHF 60, über 30 km individuelle Offerte.';
+    var CALC_PAKET = 'Individuelle Offerte (Rechner-Ergebnis)';
 
-    function calcUpdate() {
-        var m2 = Math.max(0, parseFloat(document.getElementById('calc-flaeche').value) || 0);
-        var objekt = document.getElementById('calc-objekt').value;
-        var rate = rates[objekt] || 14;
-        var G = m2 * rate;
-        var V = G * (parseFloat(document.getElementById('calc-verschmutzung').value) || 0);
-        var matVal = document.getElementById('calc-material').value;
-        var matPct = matVal === '0.20b' ? 0.20 : parseFloat(matVal) || 0;
-        var M = G * matPct;
-        var m2f = m2;
-        var Z = 0;
-        if (document.getElementById('calc-impraegnierung').checked) Z += m2f * 7;
-        if (document.getElementById('calc-fugensand').checked) Z += m2f * 5;
-        if (document.getElementById('calc-oelfleck').checked) Z += 100;
-        var anfahrtVal = document.getElementById('calc-anfahrt').value;
-        var anfrage = anfahrtVal === 'anfragen';
-        var A = anfrage ? 0 : (parseFloat(anfahrtVal) || 0);
-        var RFruehling = document.getElementById('calc-fruehling').checked ? -G * 0.1 : 0;
-        var RBuendel = document.getElementById('calc-buendel').checked ? -G * 0.05 : 0;
-        var sum = G + V + M + Z + A + RFruehling + RBuendel;
-        var final = Math.max(290, sum);
-        var el = document.getElementById('calc-result');
-        if (anfrage) {
-            el.textContent = 'Bitte anfragen';
+    function $(id) { return document.getElementById(id); }
+
+    // Port of calculateHochdruck() / hochdruckQuoteSummary() from rich-lease-shine/src/lib/hochdruckPricing.ts
+    function calculateHochdruck(input) {
+        var area = Number(input.flaeche);
+        var candidates = PKGS.filter(function (p) { return p.objekt === input.objekt; });
+        var pkg = candidates.find(function (p) { return p.maxArea != null && Number.isFinite(area) && area > 0 && area <= p.maxArea; })
+            || candidates.find(function (p) { return p.maxArea == null; });
+        var reasons = [];
+        if (!pkg) reasons.push('Objekt oder Fläche ohne passendes Standardpaket');
+        if (!Number.isFinite(area) || area <= 0) reasons.push('Bitte gültige Fläche bzw. Stufenzahl angeben');
+        if (input.objekt === 'Hauseingang' && (!Number.isInteger(area) || area > 8)) reasons.push('Treppe ausserhalb des Pakets (bis 8 Stufen)');
+        if (input.objekt === 'Frühlingsputz XL') reasons.push('Grössen der drei Bundle-Objekte werden per Foto-Offerte bestätigt');
+        if (['leicht', 'normal'].indexOf(input.verschmutzung) < 0) reasons.push('Starke oder besondere Verschmutzung wird individuell geprüft');
+        var materialExtra = 0;
+        if (input.material === 'naturstein' && pkg && pkg.name === 'Terrasse S') materialExtra = 120;
+        else if (input.material === 'naturstein' && pkg && pkg.name === 'Pool-Umrandung') materialExtra = 150;
+        else if (input.material !== 'standard') reasons.push('Material ohne bestätigten Paket-Zuschlag');
+        var travel = input.anfahrt === '20-30' ? 60 : 0;
+        if (['0-10', '10-20', '20-30'].indexOf(input.anfahrt) < 0) reasons.push('Anfahrt über 30 km oder ungeklärt: individuelle Offerte');
+        var extrasTotal = 0;
+        Object.keys(input.extras).forEach(function (key) {
+            var qty = input.extras[key];
+            if (qty === 0) return;
+            var extra = pkg ? pkg.extras.find(function (e) { return e.key === key; }) : undefined;
+            if (!extra || !Number.isInteger(qty) || qty < 0 || (!extra.quantity && qty !== 1)) {
+                reasons.push('Zusatzleistung ausserhalb des gewählten Pakets');
+            } else {
+                extrasTotal += extra.price * qty;
+            }
+        });
+        var final = (reasons.length || !pkg) ? null : Math.max(290, pkg.price + materialExtra + extrasTotal + travel);
+        return { pkg: pkg, final: final, reasons: reasons, travel: travel, extrasTotal: extrasTotal, materialExtra: materialExtra, anfrage: final === null };
+    }
+
+    function quoteSummary(input) {
+        var r = calculateHochdruck(input);
+        var zusaetze = Object.keys(input.extras).filter(function (k) { return input.extras[k] > 0; })
+            .map(function (k) { return k + ' × ' + input.extras[k]; }).join(', ') || 'keine';
+        var t = TRAVEL.find(function (o) { return o.value === input.anfahrt; });
+        return [
+            r.final === null ? 'Individuelle Offerte: ' + r.reasons.join('; ') : 'Paketberechnung: CHF ' + r.final + '; verbindlich erst nach Foto-Offerte',
+            'Basispaket: ' + (r.pkg ? r.pkg.name : 'kein Standardpaket') + (r.pkg ? ' (CHF ' + r.pkg.price + ')' : ''),
+            'Objekt: ' + input.objekt + '; Fläche/Stufen: ' + input.flaeche + '; Material: ' + input.material + '; Verschmutzung: ' + input.verschmutzung,
+            'Zusätze: ' + zusaetze,
+            'Anfahrt: ' + (t ? t.label : 'ungeklärt — individuelle Offerte')
+        ].join('\n');
+    }
+
+    function formatChf(n) {
+        return 'CHF ' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "'") + '.–';
+    }
+
+    // ── Calculator UI ──
+    var state = { objekt: 'Terrasse', flaeche: '30', verschmutzung: 'normal', material: 'standard', extras: {}, anfahrt: '0-10' };
+    var calcRequest = null;
+
+    function renderExtras() {
+        var wrap = $('calc-extras');
+        var pkg = calculateHochdruck(state).pkg;
+        var extras = pkg ? pkg.extras : [];
+        wrap.innerHTML = '';
+        if (!extras.length) {
+            var p = document.createElement('p');
+            p.className = 'text-sm text-muted-foreground';
+            p.textContent = 'Weitere Zusätze nach individueller Offerte.';
+            wrap.appendChild(p);
+            return;
+        }
+        extras.forEach(function (extra) {
+            var label = document.createElement('label');
+            label.className = 'flex items-center gap-3 cursor-pointer min-h-[44px]';
+            var input = document.createElement('input');
+            if (extra.quantity) {
+                input.type = 'number';
+                input.min = '0';
+                input.step = '1';
+                input.value = String(state.extras[extra.key] || 0);
+                input.className = 'w-20 h-10 rounded-lg bg-muted/50 border-0 px-3 text-sm text-foreground';
+                input.addEventListener('input', function () { state.extras[extra.key] = Number(input.value); renderResult(); });
+            } else {
+                input.type = 'checkbox';
+                input.className = 'w-4 h-4 rounded';
+                input.checked = (state.extras[extra.key] || 0) === 1;
+                input.addEventListener('change', function () { state.extras[extra.key] = input.checked ? 1 : 0; renderResult(); });
+            }
+            input.setAttribute('aria-label', extra.label);
+            var span = document.createElement('span');
+            span.className = 'text-sm text-foreground';
+            span.textContent = extra.label + ' (+CHF ' + extra.price + (extra.quantity ? ' pro Treppe' : '') + ')';
+            label.appendChild(input);
+            label.appendChild(span);
+            wrap.appendChild(label);
+        });
+    }
+
+    function renderResult() {
+        var r = calculateHochdruck(state);
+        var el = $('calc-result');
+        if (r.anfrage) {
+            el.className = 'text-3xl font-bold text-primary mb-3';
+            el.textContent = 'Individuelle Offerte';
+            $('calc-detail').textContent = r.reasons.join('. ') + '. Kein fester Gesamtpreis.';
         } else {
-            el.textContent = 'CHF ' + Math.round(final).toLocaleString('de-CH').replace(/ /g, "'") + '.–';
+            el.className = 'text-4xl md:text-5xl font-bold text-primary mb-3';
+            el.textContent = formatChf(r.final === null ? 290 : r.final);
+            $('calc-detail').textContent = r.pkg.name + ': Basis CHF ' + r.pkg.price + '; Zusätze CHF ' + (r.extrasTotal + r.materialExtra) +
+                '; Anfahrt CHF ' + r.travel + '. Verbindlich nach Bestätigung der Foto-Offerte.';
+        }
+        $('calc-hint').classList.toggle('hidden', !(r.final !== null && r.final < 350));
+        $('calc-flaeche-label').textContent = state.objekt === 'Hauseingang' ? 'Stufen der ersten Treppe (bis 8)' : 'Fläche (m²)';
+    }
+
+    $('calc-objekt').addEventListener('change', function (e) { state.objekt = e.target.value; state.extras = {}; renderExtras(); renderResult(); });
+    $('calc-flaeche').addEventListener('input', function (e) { state.flaeche = e.target.value; state.extras = {}; renderExtras(); renderResult(); });
+    $('calc-verschmutzung').addEventListener('change', function (e) { state.verschmutzung = e.target.value; renderResult(); });
+    $('calc-material').addEventListener('change', function (e) { state.material = e.target.value; renderResult(); });
+    $('calc-anfahrt').addEventListener('change', function (e) { state.anfahrt = e.target.value; renderResult(); });
+    renderExtras();
+    renderResult();
+
+    // ── Offer form ──
+    function formEl() { return $('hochdruck-form'); }
+
+    function updateSummary() {
+        var el = $('calc-request-summary');
+        var f = formEl();
+        if (calcRequest) {
+            var req = {};
+            Object.keys(calcRequest).forEach(function (k) { req[k] = calcRequest[k]; });
+            req.objekt = f.objektTyp.value;
+            req.flaeche = f.flaeche.value;
+            el.textContent = quoteSummary(req);
+            el.classList.remove('hidden');
+        } else {
+            el.textContent = '';
+            el.classList.add('hidden');
         }
     }
-    window.calcUpdate = calcUpdate;
-    calcUpdate();
+
+    window.hochdruckFormChanged = function (field) {
+        var f = formEl();
+        if (field === 'paket') calcRequest = null;
+        if (field === 'objekt') f.flaeche.placeholder = f.objektTyp.value === 'Hauseingang' ? 'Stufen der ersten Treppe *' : 'Fläche (m²) *';
+        updateSummary();
+    };
+
+    window.hochdruckUseCalc = function () {
+        var f = formEl();
+        calcRequest = {
+            objekt: state.objekt, flaeche: state.flaeche, verschmutzung: state.verschmutzung,
+            material: state.material, anfahrt: state.anfahrt, extras: JSON.parse(JSON.stringify(state.extras))
+        };
+        f.objektTyp.value = state.objekt;
+        f.flaeche.value = state.flaeche;
+        f.paket.value = CALC_PAKET;
+        f.message.value = '';
+        f.flaeche.placeholder = state.objekt === 'Hauseingang' ? 'Stufen der ersten Treppe *' : 'Fläche (m²) *';
+        updateSummary();
+        var target = $('offerte');
+        if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth' });
+    };
 
     window.hochdruckSubmit = function (e) {
         e.preventDefault();
         var f = e.target;
+        var area = Number(f.flaeche.value);
+        if (!Number.isFinite(area) || area <= 0) {
+            alert('Bitte gültige Fläche oder Stufenzahl eingeben.');
+            return;
+        }
+        var isStufen = f.objektTyp.value === 'Hauseingang';
+        var detail;
+        if (calcRequest) {
+            var req = {};
+            Object.keys(calcRequest).forEach(function (k) { req[k] = calcRequest[k]; });
+            req.objekt = f.objektTyp.value;
+            req.flaeche = f.flaeche.value;
+            detail = quoteSummary(req);
+        } else {
+            detail = DEFAULT_NOTE;
+        }
         var subject = encodeURIComponent('[Hochdruckreinigung] Offerte von ' + f.name.value);
         var body = encodeURIComponent(
             'Name: ' + f.name.value + '\n' +
             'E-Mail: ' + f.email.value + '\n' +
             'Telefon: ' + (f.phone.value || '—') + '\n' +
             'Objekt-Typ: ' + f.objektTyp.value + '\n' +
-            'Fläche: ' + f.flaeche.value + ' m²\n' +
+            'Fläche/Stufen: ' + f.flaeche.value + ' ' + (isStufen ? 'Stufen' : 'm²') + '\n' +
             'Paket: ' + f.paket.value + '\n' +
             'PLZ: ' + f.plz.value + '\n' +
+            '---\n' +
+            detail + '\n' +
             'Nachricht: ' + (f.message.value || '—')
         );
         window.location.href = 'mailto:info@zurich-endreinigung.ch?subject=' + subject + '&body=' + body;

@@ -1,0 +1,68 @@
+@{
+    ViewData["Title"] = "Building Cleaning Zurich – Property Maintenance Cleaning";
+    ViewData["Description"] = "Building cleaning in Zurich: stairwells, entrances, shared areas and outdoor spaces. Reliable upkeep for property managers and owners.";
+    ViewData["Keywords"] = "building cleaning Zurich, regular maintenance cleaning, property cleaning, stairwell cleaning";
+    ViewData["Canonical"] = "https://zurich-endreinigung.ch/en/building-cleaning-zurich";
+}
+
+@section Head {
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "BreadcrumbList",
+        "itemListElement": [
+            { "@@type": "ListItem", "position": 1, "name": "Home", "item": "https://zurich-endreinigung.ch/en" },
+            { "@@type": "ListItem", "position": 2, "name": "Services", "item": "https://zurich-endreinigung.ch/en/services" },
+            { "@@type": "ListItem", "position": 3, "name": "Building Cleaning", "item": "https://zurich-endreinigung.ch/en/building-cleaning-zurich" }
+        ]
+    }
+    </script>
+}
+
+<main class="min-h-screen pt-16 md:pt-[6.25rem]">
+
+    <section class="py-16 md:py-24">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-6">
+                Building Cleaning Zurich
+            </h1>
+            <p class="text-lg text-muted-foreground leading-relaxed mb-6">
+                As your cleaning company for building cleaning in Zurich, we take care of the regular
+                maintenance cleaning of stairwells, entrance areas, laundry rooms, basement corridors and
+                outdoor areas — reliably, documented and on clear terms.
+            </p>
+            <p class="text-lg text-muted-foreground leading-relaxed mb-10">
+                Property managers and owners value our dedicated contact person, the
+                transparent service billing and the full Swiss liability insurance
+                of CHF 5 million.
+            </p>
+
+            <div class="grid sm:grid-cols-2 gap-4 mb-10">
+                <a href="/bueroreinigung" class="border border-border rounded-lg p-5 hover:border-swiss-blue transition-colors">
+                    <div class="font-semibold text-foreground">Office cleaning</div>
+                    <p class="text-sm text-muted-foreground mt-1">Regular cleaning for your office.</p>
+                </a>
+                <a href="/baureinigung" class="border border-border rounded-lg p-5 hover:border-swiss-blue transition-colors">
+                    <div class="font-semibold text-foreground">Construction cleaning</div>
+                    <p class="text-sm text-muted-foreground mt-1">Rough and fine cleaning after construction.</p>
+                </a>
+                <a href="/fensterreinigung" class="border border-border rounded-lg p-5 hover:border-swiss-blue transition-colors">
+                    <div class="font-semibold text-foreground">Window cleaning</div>
+                    <p class="text-sm text-muted-foreground mt-1">Streak-free windows in your property.</p>
+                </a>
+                <a href="/grundreinigung" class="border border-border rounded-lg p-5 hover:border-swiss-blue transition-colors">
+                    <div class="font-semibold text-foreground">Deep cleaning</div>
+                    <p class="text-sm text-muted-foreground mt-1">Intensive deep cleaning of your rooms.</p>
+                </a>
+            </div>
+
+            <a href="/kontakt"
+               class="inline-flex items-center bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition-opacity">
+                Request a quote
+            </a>
+        </div>
+    </section>
+
+</main>
+
+@await Html.PartialAsync("~/Views/Shared/_Footer.cshtml")

@@ -5,7 +5,7 @@
         <!-- Header -->
         <div class="text-center mb-8 md:mb-16">
             <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-[1.5] mb-4 md:mb-6">
-                @SharedLocalizer["why.title"]<span class="text-trust-gold">Ihr Spezialist für Umzugsreinigung in Zürich und im ganzen Kanton</span>
+                @SharedLocalizer["why.title"]<span class="text-trust-gold">@(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en" ? "Your move-out cleaning specialist in Zurich and across the whole canton" : "Ihr Spezialist für Umzugsreinigung in Zürich und im ganzen Kanton")</span>
             </h2>
             <p class="text-base md:text-xl text-white/80 max-w-3xl mx-auto">
                 @SharedLocalizer["why.subtitle"]

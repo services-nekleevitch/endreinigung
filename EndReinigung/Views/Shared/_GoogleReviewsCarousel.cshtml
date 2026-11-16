@@ -37,10 +37,10 @@
         </div>
         @if (GoogleReviewData.Reviews.Count > 1)
         {
-            <button type="button" aria-label="Vorherige Bewertung" class="carousel-prev absolute top-1/2 -translate-y-1/2 -left-4 md:-left-12 w-8 h-8 rounded-full bg-white border border-border shadow-sm flex items-center justify-center hover:bg-muted transition-colors">
+            <button type="button" aria-label="@(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en" ? "Previous review" : "Vorherige Bewertung")" class="carousel-prev absolute top-1/2 -translate-y-1/2 -left-4 md:-left-12 w-8 h-8 rounded-full bg-white border border-border shadow-sm flex items-center justify-center hover:bg-muted transition-colors">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
             </button>
-            <button type="button" aria-label="Nächste Bewertung" class="carousel-next absolute top-1/2 -translate-y-1/2 -right-4 md:-right-12 w-8 h-8 rounded-full bg-white border border-border shadow-sm flex items-center justify-center hover:bg-muted transition-colors">
+            <button type="button" aria-label="@(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en" ? "Next review" : "Nächste Bewertung")" class="carousel-next absolute top-1/2 -translate-y-1/2 -right-4 md:-right-12 w-8 h-8 rounded-full bg-white border border-border shadow-sm flex items-center justify-center hover:bg-muted transition-colors">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
         }

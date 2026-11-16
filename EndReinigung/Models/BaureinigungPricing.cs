@@ -2,9 +2,16 @@ using System.Globalization;
 
 namespace EndReinigung.Models
 {
-    public sealed record BauPrice(string Size, int Standard, string Area, bool Popular = false);
+    public sealed record BauPrice(string Size, int Standard, string Area, bool Popular = false)
+    {
+        public string SizeEn => Size.Replace(" Zimmer", " rooms");
+        public string AreaEn => Area.Replace("Bis ca. ", "Up to approx. ");
+    }
 
-    public sealed record BauRoomSize(string Value, string Label, int Price);
+    public sealed record BauRoomSize(string Value, string Label, int Price)
+    {
+        public string LabelEn => Value == "1" ? "1 room" : $"{Value} rooms";
+    }
 
     public static class BaureinigungPricing
     {
@@ -65,6 +72,17 @@ namespace EndReinigung.Models
             "Sanitäranlagen reinigen",
             "Feinreinigung aller Oberflächen",
             "Küchengeräte reinigen",
+        };
+
+        public static readonly IReadOnlyList<string> IncludedServicesEn = new[]
+        {
+            "Complete removal of construction dust",
+            "Removal of heavy dirt and construction debris",
+            "Windows cleaned inside & outside",
+            "Floors sanded and mopped",
+            "Sanitary facilities cleaned",
+            "Fine cleaning of all surfaces",
+            "Kitchen appliances cleaned",
         };
 
         public static int WohnungStartingPrice => Wohnung[0].Standard;

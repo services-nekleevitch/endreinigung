@@ -1,0 +1,257 @@
+@model EndReinigung.Models.Bezirk
+@{
+    var bezirkShort = Model.Name.Replace("Bezirk ", "");
+    var bezirkName = bezirkShort + " district";
+    var bezirkTitle = bezirkShort + " District";
+    var slug = Model.Slug;
+    var pageUrl = $"https://zurich-endreinigung.ch/en/spring-cleaning-district-{slug}";
+    var gemeindenNames = string.Join(", ", Model.Gemeinden.Select(g => g.Name));
+
+    ViewData["Title"] = $"Spring Cleaning {bezirkTitle} — from CHF 390 | Zürich Endreinigung";
+    ViewData["Description"] = $"Professional spring cleaning in the {bezirkName} at a fixed price. From CHF 390, incl. kitchen, bathroom & windows. Book now!";
+    ViewData["Canonical"] = pageUrl;
+    ViewData["Keywords"] = $"spring cleaning {bezirkShort}, spring cleaning {Model.Hauptort}, cleaner {bezirkShort}, cleaning company Zurich";
+}
+
+@section Head {
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "Service",
+        "@@id": "@(pageUrl)#service",
+        "inLanguage": "en",
+        "serviceType": "Spring cleaning",
+        "name": "Zürich Endreinigung - Spring Cleaning @bezirkTitle",
+        "description": "Professional spring cleaning in the @bezirkName at a fixed price. From CHF 390.",
+        "provider": { "@@id": "https://zurich-endreinigung.ch/#business" },
+        "areaServed": {
+            "@@type": "AdministrativeArea",
+            "name": "@bezirkTitle"
+        },
+        "url": "@pageUrl"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "BreadcrumbList",
+        "itemListElement": [
+            { "@@type": "ListItem", "position": 1, "name": "Home", "item": "https://zurich-endreinigung.ch/en" },
+            { "@@type": "ListItem", "position": 2, "name": "Spring Cleaning", "item": "https://zurich-endreinigung.ch/en/spring-cleaning-zurich" },
+            { "@@type": "ListItem", "position": 3, "name": "@bezirkTitle", "item": "@pageUrl" }
+        ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "FAQPage",
+        "inLanguage": "en",
+        "mainEntity": [
+            {
+                "@@type": "Question",
+                "name": "How much does spring cleaning cost in the @bezirkName?",
+                "acceptedAnswer": {
+                    "@@type": "Answer",
+                    "text": "In the @bezirkName our fixed prices for spring cleaning start at CHF 390 for a 1–1.5-room apartment. Larger apartments and detached houses go up to CHF 1'190. Travel as well as ECO or Standard cleaning products are included in the price."
+                }
+            },
+            {
+                "@@type": "Question",
+                "name": "What does professional spring cleaning in the @bezirkName include?",
+                "acceptedAnswer": {
+                    "@@type": "Answer",
+                    "text": "We clean floors, windows (inside and outside), blinds, the kitchen including oven and fridge, the bathroom and sanitary fittings, and all surfaces. On request we descale taps and clean upholstered furniture. Spring cleaning in the @bezirkName takes 3–8 hours depending on the size of the apartment."
+                }
+            },
+            {
+                "@@type": "Question",
+                "name": "When is the best time for spring cleaning in the @bezirkName?",
+                "acceptedAnswer": {
+                    "@@type": "Answer",
+                    "text": "Spring cleaning in the @bezirkName is traditionally booked between March and May. During this time we recommend reserving early — short-notice appointments are only available to a limited extent in season. Outside the season we are often with you within 48 hours."
+                }
+            },
+            {
+                "@@type": "Question",
+                "name": "Do you offer ECO cleaning in the @bezirkName?",
+                "acceptedAnswer": {
+                    "@@type": "Answer",
+                    "text": "Yes. On request we use only biodegradable ECO cleaning products without harsh chemicals in the @bezirkName. This is especially popular with households with small children, allergy sufferers and pets — for a small surcharge."
+                }
+            }
+        ]
+    }
+    </script>
+}
+
+<div class="min-h-screen flex flex-col">
+
+    <!-- ═══ HERO ═══ -->
+    <section class="relative pt-24 md:pt-32 pb-16 md:pb-24 bg-gradient-hero overflow-hidden">
+        <div class="absolute inset-0 bg-swiss-blue-dark/30"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl">
+                <div class="flex flex-wrap gap-3 mb-3 sm:mb-6">
+                    <div class="inline-flex items-center px-4 py-2 bg-primary-foreground/10 backdrop-blur-sm rounded-full border border-primary-foreground/20">
+                        <span class="text-primary-foreground/90 text-sm font-medium">🌍 Expat Friendly</span>
+                    </div>
+                    <div class="inline-flex items-center px-4 py-2 bg-cleaning-green rounded-full border border-cleaning-green shadow-lg">
+                        <span class="text-primary-foreground text-sm font-bold">💰 Fixed price</span>
+                    </div>
+                    <div class="inline-flex items-center px-4 py-2 bg-booking-orange rounded-full">
+                        <svg class="w-4 h-4 text-primary-foreground mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span class="text-primary-foreground text-sm font-bold">@bezirkName</span>
+                    </div>
+                </div>
+
+                <h1 class="text-3xl md:text-5xl font-bold text-primary-foreground mb-2 md:mb-6 leading-tight font-heading">
+                    Spring Cleaning @bezirkTitle
+                    <br />
+                    <span class="bg-gradient-accent bg-clip-text text-transparent">Professional spring cleaning at a fixed price</span>
+                </h1>
+
+                <p class="text-lg md:text-xl text-primary-foreground/90 mb-6 md:mb-8">
+                    Your professional spring clean in the @bezirkName and surrounding area. Thorough cleaning at a fixed price — from your local team in Zurich.
+                </p>
+
+                <ul class="space-y-1.5 sm:space-y-3 mb-8 md:mb-10">
+                    <li class="flex items-center text-primary-foreground/90 text-base md:text-xl">
+                        <span class="mr-3 text-lg">✅</span>
+                        <span class="font-medium">Thorough spring clean — kitchen, bathroom &amp; all rooms</span>
+                    </li>
+                    <li class="flex items-center text-primary-foreground/90 text-base md:text-xl">
+                        <span class="mr-3 text-lg">✅</span>
+                        <span class="font-medium">Fair fixed prices from CHF 390 — no hidden costs</span>
+                    </li>
+                    <li class="flex items-center text-primary-foreground/90 text-base md:text-xl">
+                        <span class="mr-3 text-lg">✅</span>
+                        <span class="font-medium">Professional team in the @bezirkName &amp; surrounding area</span>
+                    </li>
+                </ul>
+
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="/calculator" class="inline-flex items-center justify-center text-base px-8 py-6 rounded-xl bg-booking-orange hover:bg-booking-orange-dark text-white font-bold transition-colors">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        Calculate fixed price
+                    </a>
+                    <a href="tel:+41765017738" class="inline-flex items-center justify-center gap-2 h-12 px-8 rounded-xl border-2 border-primary-foreground/30 text-primary-foreground font-bold hover:bg-primary-foreground/10 transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.37 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.33 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+                        Call now
+                    </a>
+                </div>
+
+                <div class="mt-4 sm:mt-8 pt-4 sm:pt-8 border-t border-primary-foreground/20">
+                    <a href="https://share.google/f60Gr7soQQux5lExT" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1 hover:opacity-80 transition-opacity">
+                        @for (var i = 0; i < 5; i++)
+                        {
+                            <svg class="w-5 h-5 text-trust-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        }
+                        <span class="text-primary-foreground/80 text-sm ml-2">5/5 on Google</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    @await Html.PartialAsync("_TrustBar")
+
+    <!-- ═══ LOCAL CONTENT ═══ -->
+    <section class="py-16 md:py-20 bg-background">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6 font-heading">Your Spring Cleaning in the @bezirkName</h2>
+            <div class="prose prose-lg max-w-none text-muted-foreground space-y-4">
+                <p>We are your local partner for professional spring cleaning in the @bezirkName. Our experienced team regularly works in @gemeindenNames and throughout the region.</p>
+                <p>As a cleaning company based in Zurich, we know the needs of our customers in the @bezirkName well. Whether apartment, house or office — we make your space shine. At a fair fixed price, with no hidden costs.</p>
+            </div>
+
+            <h3 class="text-xl md:text-2xl font-bold text-foreground mt-10 mb-6 font-heading">Spring cleaning in the following municipalities</h3>
+            <div class="flex flex-wrap gap-2">
+                @foreach (var g in Model.Gemeinden)
+                {
+                    <span class="inline-flex items-center text-sm px-4 py-2 rounded-full bg-secondary text-secondary-foreground">@g.Name</span>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ PRICING ═══ -->
+    <section class="py-16 md:py-20 bg-muted/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-3 font-heading text-center">Our Spring Cleaning Packages</h2>
+            <p class="text-center text-muted-foreground mb-10 max-w-xl mx-auto">Fair fixed prices for your spring clean in the @bezirkName</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                <!-- Basic package -->
+                <div class="bg-card border border-border rounded-2xl p-6 md:p-8 hover:shadow-lg transition-shadow">
+                    <h3 class="text-lg font-bold text-foreground mb-2">Basic Package</h3>
+                    <p class="text-muted-foreground text-sm mb-4">For apartments up to 2.5 rooms</p>
+                    <div class="text-3xl font-bold text-foreground mb-1">CHF 390</div>
+                    <p class="text-xs text-muted-foreground mb-6">Fixed price, no hidden costs</p>
+                    <ul class="space-y-2 mb-8 text-sm text-muted-foreground">
+                        <li class="flex items-start gap-2"><span class="text-cleaning-green mt-0.5">✓</span> Kitchen &amp; bathroom, thoroughly</li>
+                        <li class="flex items-start gap-2"><span class="text-cleaning-green mt-0.5">✓</span> All floors &amp; surfaces</li>
+                        <li class="flex items-start gap-2"><span class="text-cleaning-green mt-0.5">✓</span> Windows inside</li>
+                        <li class="flex items-start gap-2"><span class="text-cleaning-green mt-0.5">✓</span> Vacuuming &amp; mopping</li>
+                    </ul>
+                    <a href="/calculator" class="flex items-center justify-center w-full px-4 py-3 bg-booking-orange hover:bg-booking-orange-dark text-white font-bold rounded-xl transition-colors">Book now</a>
+                </div>
+
+                <!-- Comfort package -->
+                <div class="bg-card border-2 border-primary rounded-2xl p-6 md:p-8 hover:shadow-lg transition-shadow relative">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2">
+                        <span class="inline-flex items-center bg-primary text-primary-foreground px-4 py-1 rounded-full text-xs font-semibold">Popular</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-foreground mb-2">Comfort Package</h3>
+                    <p class="text-muted-foreground text-sm mb-4">For apartments up to 4.5 rooms</p>
+                    <div class="text-3xl font-bold text-foreground mb-1">CHF 590</div>
+                    <p class="text-xs text-muted-foreground mb-6">Fixed price, no hidden costs</p>
+                    <ul class="space-y-2 mb-8 text-sm text-muted-foreground">
+                        <li class="flex items-start gap-2"><span class="text-cleaning-green mt-0.5">✓</span> Everything in the Basic Package</li>
+                        <li class="flex items-start gap-2"><span class="text-cleaning-green mt-0.5">✓</span> Windows inside &amp; outside</li>
+                        <li class="flex items-start gap-2"><span class="text-cleaning-green mt-0.5">✓</span> Oven &amp; fridge</li>
+                        <li class="flex items-start gap-2"><span class="text-cleaning-green mt-0.5">✓</span> Balcony / terrace</li>
+                    </ul>
+                    <a href="/calculator" class="flex items-center justify-center w-full px-4 py-3 bg-booking-orange hover:bg-booking-orange-dark text-white font-bold rounded-xl transition-colors">Book now</a>
+                </div>
+
+                <!-- Premium package -->
+                <div class="bg-card border border-border rounded-2xl p-6 md:p-8 hover:shadow-lg transition-shadow">
+                    <h3 class="text-lg font-bold text-foreground mb-2">Premium Package</h3>
+                    <p class="text-muted-foreground text-sm mb-4">For houses &amp; large apartments</p>
+                    <div class="text-3xl font-bold text-foreground mb-1">CHF 890</div>
+                    <p class="text-xs text-muted-foreground mb-6">Fixed price, no hidden costs</p>
+                    <ul class="space-y-2 mb-8 text-sm text-muted-foreground">
+                        <li class="flex items-start gap-2"><span class="text-cleaning-green mt-0.5">✓</span> Everything in the Comfort Package</li>
+                        <li class="flex items-start gap-2"><span class="text-cleaning-green mt-0.5">✓</span> Cellar &amp; garage</li>
+                        <li class="flex items-start gap-2"><span class="text-cleaning-green mt-0.5">✓</span> Blinds &amp; roller shutters</li>
+                        <li class="flex items-start gap-2"><span class="text-cleaning-green mt-0.5">✓</span> Garden terrace</li>
+                    </ul>
+                    <a href="/calculator" class="flex items-center justify-center w-full px-4 py-3 bg-booking-orange hover:bg-booking-orange-dark text-white font-bold rounded-xl transition-colors">Book now</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ FINAL CTA ═══ -->
+    <section class="py-16 md:py-20 bg-gradient-hero">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-2xl md:text-4xl font-bold text-primary-foreground mb-4 font-heading">Ready for Your Spring Clean?</h2>
+            <p class="text-primary-foreground/80 text-lg mb-8">Calculate your fixed price now or call us directly — we are happy to advise you.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="/calculator" class="inline-flex items-center justify-center text-base px-8 py-6 rounded-xl bg-booking-orange hover:bg-booking-orange-dark text-white font-bold transition-colors">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    Calculate fixed price
+                </a>
+                <a href="tel:+41765017738" class="inline-flex items-center justify-center gap-2 h-12 px-8 rounded-xl border-2 border-primary-foreground/30 text-primary-foreground font-bold hover:bg-primary-foreground/10 transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.37 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.33 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+                    +41 76 501 77 38
+                </a>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+@await Html.PartialAsync("~/Views/Shared/_Footer.cshtml")

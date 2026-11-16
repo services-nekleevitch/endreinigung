@@ -146,18 +146,17 @@ namespace EndReinigung
                 SupportedCultures = supportedCultures,
                 SupportedUICultures = supportedCultures
             };
-            locOptions.RequestCultureProviders.Insert(0, new CustomRequestCultureProvider(context =>
+            // The URL alone decides the language: /en/... is English, everything else German.
+            // No cookie / Accept-Language providers — otherwise a German URL could render English,
+            // which breaks hreflang/canonical and shows crawlers something different than users.
+            locOptions.RequestCultureProviders = new List<IRequestCultureProvider>
             {
-                var path = context.Request.Path.Value ?? string.Empty;
-                if (path.Equals("/en", StringComparison.OrdinalIgnoreCase) ||
-                    path.StartsWith("/en/", StringComparison.OrdinalIgnoreCase))
-                {
-                    return Task.FromResult<ProviderCultureResult?>(new ProviderCultureResult("en", "en"));
-                }
-
-                return Task.FromResult<ProviderCultureResult?>(null);
-            }));
-            locOptions.RequestCultureProviders.Insert(1, new CookieRequestCultureProvider());
+                new CustomRequestCultureProvider(context =>
+                    Task.FromResult<ProviderCultureResult?>(
+                        EndReinigung.Models.LocalizedRoutes.IsEnglishPath(context.Request.Path.Value)
+                            ? new ProviderCultureResult("en", "en")
+                            : null))
+            };
             app.UseRequestLocalization(locOptions);
 
             // Configure the HTTP request pipeline.
@@ -255,6 +254,24 @@ namespace EndReinigung
                         headers.CacheControl = "public, max-age=2592000";
                     }
                 }
+            });
+
+            // English URLs: serve /en/<english-slug> from the German route it maps to (LocalizedRoutes).
+            // The culture is already English (decided above from the original path), so the view
+            // engine renders <View>.en.cshtml. Must run before UseRouting.
+            app.Use(async (context, next) =>
+            {
+                var path = context.Request.Path.Value;
+                if (EndReinigung.Models.LocalizedRoutes.IsEnglishPath(path))
+                {
+                    var target = EndReinigung.Models.LocalizedRoutes.RewriteTarget(path!);
+                    if (target != null)
+                    {
+                        context.Items[EndReinigung.Models.LocalizedRoutes.OriginalPathKey] = path;
+                        context.Request.Path = target;
+                    }
+                }
+                await next();
             });
 
             app.UseRouting();

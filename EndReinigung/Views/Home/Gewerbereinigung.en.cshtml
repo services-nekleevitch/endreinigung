@@ -1,0 +1,414 @@
+@{
+    ViewData["Title"] = "Commercial Cleaning Zurich ✓ Office, Practice, Site, Airbnb";
+    ViewData["Description"] = "Professional commercial cleaning in the canton of Zurich: office cleaning from CHF 50/hr, practice cleaning, construction cleaning from CHF 435, Airbnb turnover. Invoice without VAT.";
+    ViewData["Keywords"] = "commercial cleaning Zurich, office cleaning, medical practice cleaning, construction cleaning, Airbnb cleaning";
+    ViewData["Canonical"] = "https://zurich-endreinigung.ch/en/commercial-cleaning-zurich";
+}
+
+@section Head {
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://zurich-endreinigung.ch/en"
+            },
+            {
+                "@@type": "ListItem",
+                "position": 2,
+                "name": "Commercial Cleaning",
+                "item": "https://zurich-endreinigung.ch/en/commercial-cleaning-zurich"
+            }
+        ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "Service",
+        "inLanguage": "en",
+        "name": "Commercial Cleaning Zurich – Prices per Service",
+        "description": "Commercial cleaning services for offices, medical practices, construction sites and short-term rentals — with flexible contracts and invoices without VAT.",
+        "provider": { "@@id": "https://zurich-endreinigung.ch/#business" },
+        "areaServed": {
+            "@@type": "AdministrativeArea",
+            "name": "Canton of Zurich"
+        },
+        "hasOfferCatalog": {
+            "@@type": "OfferCatalog",
+            "name": "Commercial cleaning services",
+            "itemListElement": [
+                {
+                    "@@type": "Offer",
+                    "itemOffered": {
+                        "@@type": "Service",
+                        "name": "Office cleaning (per hour)",
+                        "url": "https://zurich-endreinigung.ch/en/office-cleaning-zurich"
+                    },
+                    "price": "50",
+                    "priceCurrency": "CHF"
+                },
+                {
+                    "@@type": "Offer",
+                    "itemOffered": {
+                        "@@type": "Service",
+                        "name": "Airbnb turnover from",
+                        "url": "https://zurich-endreinigung.ch/en/airbnb-cleaning-zurich"
+                    },
+                    "price": "89",
+                    "priceCurrency": "CHF"
+                },
+                {
+                    "@@type": "Offer",
+                    "itemOffered": {
+                        "@@type": "Service",
+                        "name": "Construction cleaning from",
+                        "url": "https://zurich-endreinigung.ch/en/construction-cleaning-zurich"
+                    },
+                    "price": "435",
+                    "priceCurrency": "CHF"
+                }
+            ]
+        }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "FAQPage",
+        "inLanguage": "en",
+        "mainEntity": [
+            {
+                "@@type": "Question",
+                "name": "Do you issue invoices with VAT?",
+                "acceptedAnswer": {
+                    "@@type": "Answer",
+                    "text": "We are a small business under the Swiss VAT Act and invoice without VAT. That saves you 8.1% compared with VAT-registered providers. The invoice is still fully deductible as a business expense."
+                }
+            },
+            {
+                "@@type": "Question",
+                "name": "How long does a maintenance contract run?",
+                "acceptedAnswer": {
+                    "@@type": "Answer",
+                    "text": "We work with short notice periods (1 month). There is no long-term commitment — you can pause or adjust the service at any time if your needs change."
+                }
+            },
+            {
+                "@@type": "Question",
+                "name": "How do you handle key handover?",
+                "acceptedAnswer": {
+                    "@@type": "Answer",
+                    "text": "We use a documented key log. Keys are handed over in person, stored in a safe and only given to the responsible cleaning team. On request we also work with key safes or access codes."
+                }
+            },
+            {
+                "@@type": "Question",
+                "name": "Are commercial cleaning jobs insured?",
+                "acceptedAnswer": {
+                    "@@type": "Answer",
+                    "text": "Yes. All commercial cleaning jobs are covered by our business liability insurance of CHF 5 million. This includes damage to furniture, IT equipment, sanitary facilities and all fixtures and fittings."
+                }
+            }
+        ]
+    }
+    </script>
+}
+
+<div class="min-h-screen bg-background">
+
+    <!-- ═══ HERO ═══ -->
+    <section class="bg-gradient-to-b from-primary/5 to-background pt-20 md:pt-28 py-12 md:py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <nav aria-label="Breadcrumb" class="text-sm text-muted-foreground mb-4">
+                <a href="/" class="hover:text-primary">Home</a>
+                <span class="mx-2">/</span>
+                <span class="text-foreground">Commercial Cleaning</span>
+            </nav>
+
+            <h1 class="text-3xl md:text-5xl font-bold text-foreground mb-4 leading-tight">
+                Commercial Cleaning in Zurich — Office, Practice, Construction &amp; Airbnb
+            </h1>
+            <p class="text-lg md:text-xl text-muted-foreground max-w-3xl mb-8">
+                From a single office to a building site: four specialised B2B cleaning services with
+                Swiss quality, transparent invoicing and CHF 5 million insurance.
+            </p>
+
+            <!-- TLDR box -->
+            <div class="rounded-xl border border-border bg-card shadow-sm p-5 md:p-6 max-w-3xl">
+                <p class="text-sm md:text-base text-foreground/90 mb-4">
+                    <strong>Commercial cleaning in Zurich</strong> for offices, medical practices, construction sites and Airbnb apartments.
+                    We invoice without VAT (you save 8.1%), work with flexible contracts and take care of key management.
+                    First quote within 24 hours.
+                </p>
+                <ul class="space-y-1.5">
+                    <li class="flex items-center gap-2 text-sm text-foreground/80">
+                        <svg class="w-4 h-4 text-primary flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        Invoice in your company name — without VAT (small business)
+                    </li>
+                    <li class="flex items-center gap-2 text-sm text-foreground/80">
+                        <svg class="w-4 h-4 text-primary flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        Short notice periods, no long-term commitment
+                    </li>
+                    <li class="flex items-center gap-2 text-sm text-foreground/80">
+                        <svg class="w-4 h-4 text-primary flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        Documented key log &amp; access management
+                    </li>
+                    <li class="flex items-center gap-2 text-sm text-foreground/80">
+                        <svg class="w-4 h-4 text-primary flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        CHF 5 million business liability insurance
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ SERVICE GRID ═══ -->
+    <section class="py-12 md:py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-8">
+                Which Commercial Cleaning Suits You?
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- Office cleaning -->
+                <a href="/bueroreinigung" class="group rounded-lg border border-border bg-card shadow-sm h-full transition-all hover:shadow-lg hover:border-primary/40 overflow-hidden flex flex-col">
+                    <div class="aspect-video overflow-hidden">
+                        <img src="/img/services/bueroreinigung-zuerich.webp"
+                             alt="Office cleaning Zurich"
+                             class="w-full h-full object-cover transition-transform group-hover:scale-105"
+                             width="600" height="338" loading="lazy" />
+                    </div>
+                    <div class="p-6 md:p-7 flex flex-col flex-1">
+                        <div class="flex items-start gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                                <!-- Building2 -->
+                                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-xl font-semibold text-foreground group-hover:text-primary transition-colors">Office cleaning</h3>
+                                <span class="text-sm font-semibold text-primary">from CHF 50/hr</span>
+                            </div>
+                        </div>
+                        <p class="text-sm text-muted-foreground mb-4 leading-relaxed">
+                            Regular cleaning for offices of all sizes — weekly, daily or tailor-made.
+                        </p>
+                        <ul class="space-y-1.5 mb-4">
+                            <li class="flex gap-2 text-sm text-foreground/80">
+                                <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary shrink-0"></span>
+                                Flexible intervals
+                            </li>
+                            <li class="flex gap-2 text-sm text-foreground/80">
+                                <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary shrink-0"></span>
+                                Key management
+                            </li>
+                            <li class="flex gap-2 text-sm text-foreground/80">
+                                <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary shrink-0"></span>
+                                Cleaning schedule included
+                            </li>
+                        </ul>
+                        <div class="flex items-center text-sm font-medium text-primary pt-3 border-t border-border mt-auto">
+                            Learn more
+                            <!-- ArrowRight -->
+                            <svg class="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Medical practice cleaning -->
+                <a href="/praxisreinigung-zuerich" class="group rounded-lg border border-border bg-card shadow-sm h-full transition-all hover:shadow-lg hover:border-primary/40 overflow-hidden flex flex-col">
+                    <div class="aspect-video overflow-hidden">
+                        <img src="/img/services/praxisreinigung-zuerich.webp"
+                             alt="Medical practice cleaning Zurich"
+                             class="w-full h-full object-cover transition-transform group-hover:scale-105"
+                             width="600" height="338" loading="lazy" />
+                    </div>
+                    <div class="p-6 md:p-7 flex flex-col flex-1">
+                        <div class="flex items-start gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                                <!-- Stethoscope -->
+                                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-xl font-semibold text-foreground group-hover:text-primary transition-colors">Medical practice cleaning</h3>
+                                <span class="text-sm font-semibold text-primary">On request</span>
+                            </div>
+                        </div>
+                        <p class="text-sm text-muted-foreground mb-4 leading-relaxed">
+                            Hygienic cleaning for GP, dental and therapy practices to SUVA standards.
+                        </p>
+                        <ul class="space-y-1.5 mb-4">
+                            <li class="flex gap-2 text-sm text-foreground/80">
+                                <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary shrink-0"></span>
+                                Disinfection
+                            </li>
+                            <li class="flex gap-2 text-sm text-foreground/80">
+                                <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary shrink-0"></span>
+                                Discretion
+                            </li>
+                            <li class="flex gap-2 text-sm text-foreground/80">
+                                <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary shrink-0"></span>
+                                Outside consultation hours
+                            </li>
+                        </ul>
+                        <div class="flex items-center text-sm font-medium text-primary pt-3 border-t border-border mt-auto">
+                            Learn more
+                            <svg class="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Construction cleaning -->
+                <a href="/baureinigung" class="group rounded-lg border border-border bg-card shadow-sm h-full transition-all hover:shadow-lg hover:border-primary/40 overflow-hidden flex flex-col">
+                    <div class="aspect-video overflow-hidden">
+                        <img src="/img/services/baureinigung.webp"
+                             alt="Construction cleaning Zurich"
+                             class="w-full h-full object-cover transition-transform group-hover:scale-105"
+                             width="600" height="338" loading="lazy" />
+                    </div>
+                    <div class="p-6 md:p-7 flex flex-col flex-1">
+                        <div class="flex items-start gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                                <!-- HardHat -->
+                                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v2z"/><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/><path d="M4 15V9a8 8 0 0 1 16 0v6"/></svg>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-xl font-semibold text-foreground group-hover:text-primary transition-colors">Construction cleaning</h3>
+                                <span class="text-sm font-semibold text-primary">from CHF 435</span>
+                            </div>
+                        </div>
+                        <p class="text-sm text-muted-foreground mb-4 leading-relaxed">
+                            Final and post-construction cleaning for new builds, refurbishments &amp; conversions.
+                        </p>
+                        <ul class="space-y-1.5 mb-4">
+                            <li class="flex gap-2 text-sm text-foreground/80">
+                                <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary shrink-0"></span>
+                                Rough cleaning
+                            </li>
+                            <li class="flex gap-2 text-sm text-foreground/80">
+                                <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary shrink-0"></span>
+                                Final construction cleaning
+                            </li>
+                            <li class="flex gap-2 text-sm text-foreground/80">
+                                <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary shrink-0"></span>
+                                Post-construction final cleaning
+                            </li>
+                        </ul>
+                        <div class="flex items-center text-sm font-medium text-primary pt-3 border-t border-border mt-auto">
+                            Learn more
+                            <svg class="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Airbnb cleaning -->
+                <a href="/airbnb-reinigung-zuerich" class="group rounded-lg border border-border bg-card shadow-sm h-full transition-all hover:shadow-lg hover:border-primary/40 overflow-hidden flex flex-col">
+                    <div class="aspect-video overflow-hidden">
+                        <img src="/img/services/airbnb-reinigung.avif"
+                             alt="Airbnb cleaning Zurich"
+                             class="w-full h-full object-cover transition-transform group-hover:scale-105"
+                             width="600" height="338" loading="lazy" />
+                    </div>
+                    <div class="p-6 md:p-7 flex flex-col flex-1">
+                        <div class="flex items-start gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                                <!-- Home -->
+                                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-xl font-semibold text-foreground group-hover:text-primary transition-colors">Airbnb cleaning</h3>
+                                <span class="text-sm font-semibold text-primary">from CHF 89</span>
+                            </div>
+                        </div>
+                        <p class="text-sm text-muted-foreground mb-4 leading-relaxed">
+                            Turnover cleaning for short-term rentals — linen change &amp; restocking included.
+                        </p>
+                        <ul class="space-y-1.5 mb-4">
+                            <li class="flex gap-2 text-sm text-foreground/80">
+                                <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary shrink-0"></span>
+                                Same-day service
+                            </li>
+                            <li class="flex gap-2 text-sm text-foreground/80">
+                                <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary shrink-0"></span>
+                                Linen change
+                            </li>
+                            <li class="flex gap-2 text-sm text-foreground/80">
+                                <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary shrink-0"></span>
+                                Photo reporting
+                            </li>
+                        </ul>
+                        <div class="flex items-center text-sm font-medium text-primary pt-3 border-t border-border mt-auto">
+                            Learn more
+                            <svg class="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ FAQ ═══ -->
+    <section class="py-12 md:py-16 bg-muted/30">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-8">
+                Frequently Asked Questions About Commercial Cleaning
+            </h2>
+
+            <div class="rounded-lg bg-card shadow-lg overflow-hidden">
+                <details class="group border-b border-border">
+                    <summary class="cursor-pointer list-none flex justify-between items-center px-6 py-4 font-medium text-foreground hover:bg-secondary/50">
+                        <span>Do you issue invoices with VAT?</span>
+                        <svg class="w-5 h-5 flex-shrink-0 ml-2 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </summary>
+                    <div class="px-6 pb-4 text-muted-foreground leading-relaxed">
+                        We are a small business under the Swiss VAT Act and invoice without VAT. That saves you 8.1% compared with VAT-registered providers. The invoice is still fully deductible as a business expense.
+                    </div>
+                </details>
+                <details class="group border-b border-border">
+                    <summary class="cursor-pointer list-none flex justify-between items-center px-6 py-4 font-medium text-foreground hover:bg-secondary/50">
+                        <span>How long does a maintenance contract run?</span>
+                        <svg class="w-5 h-5 flex-shrink-0 ml-2 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </summary>
+                    <div class="px-6 pb-4 text-muted-foreground leading-relaxed">
+                        We work with short notice periods (1 month). There is no long-term commitment — you can pause or adjust the service at any time if your needs change.
+                    </div>
+                </details>
+                <details class="group border-b border-border">
+                    <summary class="cursor-pointer list-none flex justify-between items-center px-6 py-4 font-medium text-foreground hover:bg-secondary/50">
+                        <span>How do you handle key handover?</span>
+                        <svg class="w-5 h-5 flex-shrink-0 ml-2 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </summary>
+                    <div class="px-6 pb-4 text-muted-foreground leading-relaxed">
+                        We use a documented key log. Keys are handed over in person, stored in a safe and only given to the responsible cleaning team. On request we also work with key safes or access codes.
+                    </div>
+                </details>
+                <details class="group">
+                    <summary class="cursor-pointer list-none flex justify-between items-center px-6 py-4 font-medium text-foreground hover:bg-secondary/50">
+                        <span>Are commercial cleaning jobs insured?</span>
+                        <svg class="w-5 h-5 flex-shrink-0 ml-2 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </summary>
+                    <div class="px-6 pb-4 text-muted-foreground leading-relaxed">
+                        Yes. All commercial cleaning jobs are covered by our business liability insurance of CHF 5 million. This includes damage to furniture, IT equipment, sanitary facilities and all fixtures and fittings.
+                    </div>
+                </details>
+            </div>
+
+            <!-- Contact CTA -->
+            <div class="mt-10 text-center">
+                <a href="/#contact"
+                   class="inline-flex items-center justify-center px-8 py-3 text-lg bg-booking-orange hover:bg-booking-orange-dark text-white font-semibold rounded-lg shadow-button transition-colors">
+                    Request a quote for your business
+                </a>
+            </div>
+        </div>
+    </section>
+
+    @await Html.PartialAsync("_Contact")
+    @await Html.PartialAsync("~/Views/Shared/_Footer.cshtml")
+
+</div>

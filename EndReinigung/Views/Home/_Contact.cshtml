@@ -1,4 +1,6 @@
 @{
+    var isEn = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en";
+    var returnPath = Context.Items[EndReinigung.Models.LocalizedRoutes.OriginalPathKey] as string ?? Context.Request.Path.Value;
     var contactStatus = TempData["Contact.Status"] as string;
     var contactTitle = ViewData["Contact.Title"] as string;
     var contactSubtitle1 = ViewData["Contact.Subtitle1"] as string;
@@ -31,27 +33,27 @@
                 @if (contactStatus == "success")
                 {
                     <div role="alert" class="mb-6 p-4 rounded-lg bg-green-50 border border-green-300 text-green-900">
-                        <div class="font-semibold">Vielen Dank für Ihre Anfrage!</div>
-                        <div class="text-sm">Wir melden uns innerhalb von 24 Stunden bei Ihnen.</div>
+                        <div class="font-semibold">@(isEn ? "Thank you for your enquiry!" : "Vielen Dank für Ihre Anfrage!")</div>
+                        <div class="text-sm">@(isEn ? "We will get back to you within 24 hours." : "Wir melden uns innerhalb von 24 Stunden bei Ihnen.")</div>
                     </div>
                 }
                 else if (contactStatus == "error")
                 {
                     <div role="alert" class="mb-6 p-4 rounded-lg bg-red-50 border border-red-300 text-red-900">
-                        <div class="font-semibold">Anfrage konnte nicht gesendet werden.</div>
-                        <div class="text-sm">Bitte versuchen Sie es erneut oder schreiben Sie uns direkt an <a class="underline" href="mailto:info@zurich-endreinigung.ch">info@zurich-endreinigung.ch</a>.</div>
+                        <div class="font-semibold">@(isEn ? "Your enquiry could not be sent." : "Anfrage konnte nicht gesendet werden.")</div>
+                        <div class="text-sm">@(isEn ? "Please try again or email us directly at" : "Bitte versuchen Sie es erneut oder schreiben Sie uns direkt an") <a class="underline" href="mailto:info@zurich-endreinigung.ch">info@zurich-endreinigung.ch</a>.</div>
                     </div>
                 }
                 else if (contactStatus == "invalid")
                 {
                     <div role="alert" class="mb-6 p-4 rounded-lg bg-amber-50 border border-amber-300 text-amber-900">
-                        <div class="font-semibold">Bitte prüfen Sie Ihre Angaben.</div>
-                        <div class="text-sm">Einige Pflichtfelder fehlen oder sind ungültig.</div>
+                        <div class="font-semibold">@(isEn ? "Please check your details." : "Bitte prüfen Sie Ihre Angaben.")</div>
+                        <div class="text-sm">@(isEn ? "Some required fields are missing or invalid." : "Einige Pflichtfelder fehlen oder sind ungültig.")</div>
                     </div>
                 }
 
                 <form asp-controller="Contact" asp-action="Send" method="post" class="space-y-6">
-                    <input type="hidden" name="ReturnUrl" value="@Context.Request.Path" />
+                    <input type="hidden" name="ReturnUrl" value="@returnPath" />
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
                             <label for="firstName" class="block text-sm font-medium text-foreground mb-2">@SharedLocalizer["contact.first_name"] *</label>
@@ -107,11 +109,11 @@
                             <select id="stockwerk" name="Stockwerk" class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-swiss-blue focus:border-transparent transition-colors" required>
                                 <option value="">@SharedLocalizer["contact.select_please"]</option>
                                 <option value="eg">@SharedLocalizer["contact.ground"]</option>
-                                <option value="1">1. OG</option>
-                                <option value="2">2. OG</option>
-                                <option value="3">3. OG</option>
-                                <option value="4">4. OG</option>
-                                <option value="5">5. OG+</option>
+                                <option value="1">@(isEn ? "1st floor" : "1. OG")</option>
+                                <option value="2">@(isEn ? "2nd floor" : "2. OG")</option>
+                                <option value="3">@(isEn ? "3rd floor" : "3. OG")</option>
+                                <option value="4">@(isEn ? "4th floor" : "4. OG")</option>
+                                <option value="5">@(isEn ? "5th floor+" : "5. OG+")</option>
                                 <option value="dg">@SharedLocalizer["contact.attic"]</option>
                                 <option value="ug">@SharedLocalizer["contact.basement"]</option>
                             </select>

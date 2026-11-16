@@ -69,6 +69,8 @@ namespace EndReinigung.Controllers
             return View(article);
         }
 
+        // English URLs are mapped in Models/LocalizedRoutes.cs and rewritten to the German routes
+        // below (Program.cs). Only English pages with their own view/logic have a route here.
         [Route("en/guide/{enSlug}")]
         public IActionResult RatgeberArticleEn(string enSlug)
         {
@@ -277,6 +279,7 @@ namespace EndReinigung.Controllers
             };
             ViewData["GemeindenSubtitle"] = "Wir reinigen in allen 14 Gemeinden im Knonaueramt";
             ViewData["Gemeinden"] = "Aeugst am Albis:8914,Affoltern am Albis:8910,Bonstetten:8906,Hausen am Albis:8915,Hedingen:8908,Kappel am Albis:8926,Knonau:8934,Maschwanden:8933,Mettmenstetten:8932,Obfelden:8912,Ottenbach:8913,Rifferswil:8911,Stallikon:8143,Wettswil am Albis:8907";
+            Models.UmzugsreinigungBezirkTexts.ApplyEnglishIfNeeded(ViewData, "affoltern");
             return View("UmzugsreinigungBezirk");
         }
 
@@ -301,6 +304,7 @@ namespace EndReinigung.Controllers
             ViewData["RegionalAvailability"] = "In der gesamten Region Andelfingen bieten wir neben der Umzugsreinigung auch <strong>Fensterreinigung, Reinigung von Wintergärten und Terrassen sowie Grundreinigungen nach Renovationen</strong> an. Auch Reinigungs-Abos für Ferienwohnungen und Bed & Breakfast-Betriebe im Weinland gehören dazu.";
             ViewData["GemeindenSubtitle"] = "Wir reinigen in allen Gemeinden des Zürcher Weinlands";
             ViewData["Gemeinden"] = "Adlikon:8106,Andelfingen:8450,Benken:8463,Berg am Irchel:8415,Buch am Irchel:8414,Dachsen:8447,Dorf:8458,Feuerthalen:8245,Flaach:8416,Flurlingen:8247,Henggart:8444,Humlikon:8457,Kleinandelfingen:8451,Laufen-Uhwiesen:8248,Marthalen:8460,Oberstammheim:8477,Ossingen:8475,Rheinau:8462,Thalheim an der Thur:8478,Trüllikon:8466,Truttikon:8467,Unterstammheim:8476,Volken:8459";
+            Models.UmzugsreinigungBezirkTexts.ApplyEnglishIfNeeded(ViewData, "andelfingen");
             return View("UmzugsreinigungBezirk");
         }
 
@@ -325,6 +329,7 @@ namespace EndReinigung.Controllers
             ViewData["RegionalAvailability"] = "In der ganzen Flughafenregion bieten wir neben der Umzugsreinigung auch <strong>Büro- und Praxisreinigungen, Hochdruckreinigung, Fenster- und Storenreinigung sowie Abo-Reinigungen</strong> für Privat- und Geschäftskunden an. Besonders gefragt bei den vielen internationalen Mietern in Kloten und Opfikon.";
             ViewData["GemeindenSubtitle"] = "Wir reinigen in allen Gemeinden des Zürcher Unterlands";
             ViewData["Gemeinden"] = "Bachenbülach:8184,Bassersdorf:8303,Bülach:8180,Dietlikon:8305,Eglisau:8193,Embrach:8424,Freienstein-Teufen:8427,Glattfelden:8192,Hochfelden:8182,Höri:8181,Hüntwangen:8194,Kloten:8302,Lufingen:8426,Nürensdorf:8309,Oberembrach:8425,Opfikon:8152,Rafz:8197,Rorbas:8427,Wallisellen:8304,Wasterkingen:8195,Wil:8196,Winkel:8185";
+            Models.UmzugsreinigungBezirkTexts.ApplyEnglishIfNeeded(ViewData, "buelach");
             return View("UmzugsreinigungBezirk");
         }
 
@@ -349,6 +354,7 @@ namespace EndReinigung.Controllers
             ViewData["RegionalAvailability"] = "In der gesamten Region Dielsdorf bieten wir neben der Umzugsreinigung auch <strong>Fensterreinigung, Treppenhaus-Abos für Mehrfamilienhäuser und Bauschlussreinigung</strong> für die vielen Neubauprojekte im Furttal an.";
             ViewData["GemeindenSubtitle"] = "Wir reinigen in allen Gemeinden im Furttal und Wehntal";
             ViewData["Gemeinden"] = "Bachs:8164,Boppelsen:8113,Buchs:8107,Dällikon:8108,Dänikon:8114,Dielsdorf:8157,Hüttikon:8115,Neerach:8173,Niederglatt:8172,Niederhasli:8155,Niederweningen:8166,Oberglatt:8154,Oberweningen:8165,Otelfingen:8112,Regensberg:8158,Regensdorf:8105,Rümlang:8153,Schleinikon:8165,Schöfflisdorf:8165,Stadel:8174,Steinmaur:8162,Weiach:8187";
+            Models.UmzugsreinigungBezirkTexts.ApplyEnglishIfNeeded(ViewData, "dielsdorf");
             return View("UmzugsreinigungBezirk");
         }
 
@@ -373,6 +379,7 @@ namespace EndReinigung.Controllers
             ViewData["RegionalAvailability"] = "Im gesamten Limmattal bieten wir neben der Umzugsreinigung auch <strong>Büroreinigungen für die vielen Gewerbegebiete in Schlieren und Dietikon, Bauschlussreinigung, Fensterreinigung sowie Abo-Reinigungen für Treppenhäuser und Geschäftsräume</strong> an.";
             ViewData["GemeindenSubtitle"] = "Wir reinigen in allen Gemeinden im Limmattal";
             ViewData["Gemeinden"] = "Aesch:8904,Birmensdorf:8903,Dietikon:8953,Geroldswil:8954,Oberengstringen:8102,Oetwil an der Limmat:8955,Schlieren:8952,Uitikon:8142,Unterengstringen:8103,Urdorf:8902,Weiningen:8104";
+            Models.UmzugsreinigungBezirkTexts.ApplyEnglishIfNeeded(ViewData, "dietikon");
             return View("UmzugsreinigungBezirk");
         }
 
@@ -397,6 +404,7 @@ namespace EndReinigung.Controllers
             ViewData["RegionalAvailability"] = "In der ganzen Region Oberland bieten wir neben der Umzugsreinigung auch <strong>Fenster- und Storenreinigung, Hochdruckreinigung von Terrassen und Carports, Spezialreinigungen sowie Abo-Reinigungen für Mehrfamilienhäuser und Praxen</strong> an.";
             ViewData["GemeindenSubtitle"] = "Wir reinigen in allen Gemeinden des Zürcher Oberlands";
             ViewData["Gemeinden"] = "Bäretswil:8344,Bubikon:8608,Dürnten:8635,Fischenthal:8497,Gossau:8625,Grüningen:8627,Hinwil:8340,Rüti:8630,Seegräben:8607,Wald:8636,Wetzikon:8620";
+            Models.UmzugsreinigungBezirkTexts.ApplyEnglishIfNeeded(ViewData, "hinwil");
             return View("UmzugsreinigungBezirk");
         }
 
@@ -421,6 +429,7 @@ namespace EndReinigung.Controllers
             ViewData["RegionalAvailability"] = "An der ganzen Goldküste bieten wir neben der Umzugsreinigung auch <strong>Premium-Fensterreinigung mit Aussicht-Garantie für bodentiefe Seesicht-Fenster, Spezialreinigung für Marmor und Naturstein, Polster- und Teppichreinigung sowie Abo-Reinigung für Villen und Apartments</strong> an.";
             ViewData["GemeindenSubtitle"] = "Wir reinigen in allen 11 Gemeinden an der Goldküste";
             ViewData["Gemeinden"] = "Erlenbach:8703,Herrliberg:8704,Hombrechtikon:8634,Küsnacht:8700,Männedorf:8708,Meilen:8706,Oetwil am See:8618,Stäfa:8712,Uetikon am See:8707,Zollikon:8702,Zumikon:8126";
+            Models.UmzugsreinigungBezirkTexts.ApplyEnglishIfNeeded(ViewData, "meilen");
             return View("UmzugsreinigungBezirk");
         }
 
@@ -445,6 +454,7 @@ namespace EndReinigung.Controllers
             ViewData["RegionalAvailability"] = "In der ganzen Region Pfäffikon bieten wir neben der Umzugsreinigung auch <strong>Fensterreinigung, Storenreinigung, Bauschlussreinigung sowie Abo-Reinigungen für Treppenhäuser und gewerbliche Liegenschaften</strong> an.";
             ViewData["GemeindenSubtitle"] = "Wir reinigen in allen Gemeinden im Bezirk Pfäffikon";
             ViewData["Gemeinden"] = "Bauma:8494,Fehraltorf:8320,Hittnau:8335,Illnau-Effretikon:8307,Kyburg:8314,Lindau:8315,Pfäffikon:8330,Russikon:8332,Sternenberg:8499,Weisslingen:8484,Wila:8492,Wildberg:8489";
+            Models.UmzugsreinigungBezirkTexts.ApplyEnglishIfNeeded(ViewData, "pfaeffikon");
             return View("UmzugsreinigungBezirk");
         }
 
@@ -469,6 +479,7 @@ namespace EndReinigung.Controllers
             ViewData["RegionalAvailability"] = "In der ganzen Region Uster bieten wir neben der Umzugsreinigung auch <strong>Büroreinigungen für die zahlreichen Gewerbegebiete in Dübendorf und Volketswil, Fensterreinigung mit Seeblick-Garantie, Hochdruckreinigung sowie Abo-Reinigungen</strong> an.";
             ViewData["GemeindenSubtitle"] = "Wir reinigen in allen Gemeinden im Bezirk Uster";
             ViewData["Gemeinden"] = "Dübendorf:8600,Egg:8132,Fällanden:8117,Greifensee:8606,Maur:8124,Mönchaltorf:8617,Schwerzenbach:8603,Uster:8610,Volketswil:8604,Wangen-Brüttisellen:8306";
+            Models.UmzugsreinigungBezirkTexts.ApplyEnglishIfNeeded(ViewData, "uster");
             return View("UmzugsreinigungBezirk");
         }
 
@@ -493,6 +504,7 @@ namespace EndReinigung.Controllers
             ViewData["RegionalAvailability"] = "In der gesamten Region Winterthur bieten wir neben der Umzugsreinigung auch <strong>Fenster- und Abo-Reinigungen, Büroreinigungen für die vielen Gewerbeflächen in Neuhegi und Grüze, Bauschlussreinigung sowie Spezialreinigungen für die zahlreichen Loft-Wohnungen in umgebauten Industriegebäuden</strong> an.";
             ViewData["GemeindenSubtitle"] = "Wir reinigen in Winterthur und allen umliegenden Gemeinden";
             ViewData["Gemeinden"] = "Brütten:8311,Dättlikon:8421,Dinhard:8474,Elgg:8353,Elsau:8352,Hagenbuch:8523,Hettlingen:8442,Neftenbach:8413,Pfungen:8422,Rickenbach:8545,Schlatt:8418,Seuzach:8472,Turbenthal:8488,Wiesendangen:8542,Winterthur:8400,Zell:8486";
+            Models.UmzugsreinigungBezirkTexts.ApplyEnglishIfNeeded(ViewData, "winterthur");
             return View("UmzugsreinigungBezirk");
         }
 
