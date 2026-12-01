@@ -2,6 +2,7 @@
     ViewData["Title"] = "Construction Cleaning Zurich ✓ Fixed Price, Move-In Ready";
     ViewData["Description"] = "Professional construction cleaning in Zurich after renovation or building work. Dust-free, move-in ready, fixed price. Request a quote.";
     ViewData["Canonical"] = "https://zurich-endreinigung.ch/en/construction-cleaning-zurich";
+    ViewData["Contact.Title"] = "Get a free quote for your construction cleaning in Zurich and the surrounding area";
     ViewData["Keywords"] = "construction cleaning Zurich, construction cleaning cost, post-renovation cleaning, post-construction final cleaning, builders clean Zurich";
 
     var wohnungPrices = new (string Size, int Price, string Area, bool Popular)[] {
@@ -32,20 +33,6 @@
         ("Should I do construction cleaning myself or hire professionals?", "Cleaning after a renovation or new build requires special equipment and expertise. Construction dust settles in joints and crevices, and cement residue on glass and parquet must be removed correctly — the wrong cleaning products can damage expensive surfaces. Professional construction cleaning saves time, avoids damage and guarantees a move-in ready result. You are also covered by our liability insurance with CHF 5 million cover."),
         ("What is the difference between rough cleaning and final construction cleaning?", "Rough construction cleaning takes place during the building phase — heavy dirt, debris and waste are removed on an ongoing basis. Final construction cleaning (also called fine cleaning) takes place after all building work is finished and covers a thorough fine clean of the whole property: dust, residue, stains — everything is removed until the property is move-in ready. We offer both services."),
         ("When should I schedule construction cleaning?", "Ideally, contact us during the building phase so we can align the date with your construction schedule. Short-notice jobs are also possible — we are usually available within 48 hours. After your enquiry you will receive a quote within 24 hours, or you can calculate your fixed price online right away."),
-    };
-    var bezirke = new (string Slug, string Name, string Hauptort)[] {
-        ("affoltern", "Affoltern district", "Affoltern am Albis"),
-        ("andelfingen", "Andelfingen district", "Andelfingen"),
-        ("buelach", "Bülach district", "Bülach"),
-        ("dielsdorf", "Dielsdorf district", "Dielsdorf"),
-        ("dietikon", "Dietikon district", "Dietikon"),
-        ("hinwil", "Hinwil district", "Hinwil"),
-        ("horgen", "Horgen district", "Horgen"),
-        ("meilen", "Meilen district", "Meilen"),
-        ("pfaeffikon", "Pfäffikon district", "Pfäffikon ZH"),
-        ("uster", "Uster district", "Uster"),
-        ("winterthur", "Winterthur district", "Winterthur"),
-        ("zuerich", "Zurich district", "Zürich"),
     };
 }
 
@@ -268,7 +255,7 @@
                             </div>
                             <h3 class="text-xl font-bold text-foreground mb-1">@size</h3>
                             <p class="text-xs text-muted-foreground mb-2">Construction cleaning in Zurich and the canton</p>
-                            <div class="text-3xl font-bold text-swiss-blue mb-1">from @price.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("de-CH")).Replace("'", "'") CHF</div>
+                            <div class="text-3xl font-bold text-swiss-blue mb-1">from @EndReinigung.Models.BaureinigungPricing.FormatChf(price) CHF</div>
                             <p class="text-xs text-muted-foreground">Fixed price incl. travel and materials</p>
                         </div>
                         <div class="space-y-2 mb-6">
@@ -286,6 +273,34 @@
                         </a>
                     </div>
                 }
+                <div class="relative p-4 sm:p-6 bg-white rounded-xl border-2 border-border hover:shadow-xl transition-all duration-300 hover:border-swiss-blue">
+                    <div class="absolute top-4 right-4">
+                        <div class="bg-muted-foreground text-white text-xs font-bold px-3 py-1 rounded-full">Individual</div>
+                    </div>
+                    <div class="text-center mb-6">
+                        <div class="flex items-center justify-center mb-4">
+                            <svg class="w-8 h-8 text-swiss-blue" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-foreground mb-2 leading-tight">Commercial / large project</h3>
+                        <div class="text-2xl font-bold text-swiss-blue mb-1">on request</div>
+                        <p class="text-xs text-muted-foreground mb-1">Individual construction cleaning in Zurich and the canton</p>
+                        <p class="text-xs text-muted-foreground">Offices, medical practices, commercial premises, new builds</p>
+                    </div>
+                    <div class="space-y-2 mb-6">
+                        @foreach (var feature in includedItems)
+                        {
+                            <div class="flex items-start">
+                                <svg class="w-4 h-4 text-cleaning-green mr-2 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                <span class="text-xs text-foreground">@feature</span>
+                            </div>
+                        }
+                    </div>
+                    <a href="#contact-form" class="block w-full text-center bg-swiss-blue hover:bg-swiss-blue/90 text-white text-sm font-medium px-4 py-2.5 rounded-lg transition-colors">
+                        <svg class="w-4 h-4 mr-2 inline" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                        Request a quote
+                    </a>
+                    <p class="text-center text-[10px] text-muted-foreground mt-2">We will get back to you within 24h</p>
+                </div>
             </div>
 
             <!-- Haus cards -->
@@ -302,7 +317,7 @@
                             </div>
                             <h3 class="text-xl font-bold text-foreground mb-1">@size</h3>
                             <p class="text-xs text-muted-foreground mb-2">Construction cleaning in Zurich and the canton</p>
-                            <div class="text-3xl font-bold text-swiss-blue mb-1">from @price.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("de-CH")).Replace("'", "'") CHF</div>
+                            <div class="text-3xl font-bold text-swiss-blue mb-1">from @EndReinigung.Models.BaureinigungPricing.FormatChf(price) CHF</div>
                             <p class="text-xs text-muted-foreground">Fixed price incl. travel and materials</p>
                         </div>
                         <div class="space-y-2 mb-6">
@@ -320,17 +335,15 @@
                         </a>
                     </div>
                 }
-            </div>
-
-            <!-- Gewerbe panel -->
-            <div data-bau-panel="gewerbe" class="hidden">
-                <div class="max-w-md mx-auto p-6 bg-white rounded-xl border-2 border-border hover:shadow-xl transition-all duration-300">
-                    <div class="absolute top-4 right-4"></div>
+                <div class="relative p-4 sm:p-6 bg-white rounded-xl border-2 border-border hover:shadow-xl transition-all duration-300 hover:border-swiss-blue">
+                    <div class="absolute top-4 right-4">
+                        <div class="bg-muted-foreground text-white text-xs font-bold px-3 py-1 rounded-full">Individual</div>
+                    </div>
                     <div class="text-center mb-6">
                         <div class="flex items-center justify-center mb-4">
-                            <svg class="w-8 h-8 text-swiss-blue" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/></svg>
+                            <svg class="w-8 h-8 text-swiss-blue" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
                         </div>
-                        <h3 class="text-lg font-bold text-foreground mb-2">Commercial / large project</h3>
+                        <h3 class="text-lg font-bold text-foreground mb-2 leading-tight">Commercial / large project</h3>
                         <div class="text-2xl font-bold text-swiss-blue mb-1">on request</div>
                         <p class="text-xs text-muted-foreground mb-1">Individual construction cleaning in Zurich and the canton</p>
                         <p class="text-xs text-muted-foreground">Offices, medical practices, commercial premises, new builds</p>
@@ -534,9 +547,11 @@
                 </p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                @foreach (var (slug, name, hauptort) in bezirke)
+                @foreach (var b in EndReinigung.Models.BezirkData.All)
                 {
-                    <a href="/baureinigung/@slug" class="flex items-center justify-between p-5 rounded-xl border border-border bg-card hover:shadow-lg hover:border-primary/30 transition-all group">
+                    var hauptort = b.Gemeinden.Count > 0 ? b.Gemeinden[0].Name : b.Name;
+                    var name = b.Slug == "zuerich" ? "Stadt Zürich" : b.Name;
+                    <a href="/baureinigung/@b.Slug" class="flex items-center justify-between p-5 rounded-xl border border-border bg-card hover:shadow-lg hover:border-primary/30 transition-all group">
                         <div>
                             <span class="font-semibold text-foreground group-hover:text-primary transition-colors">@hauptort</span>
                             <span class="block text-sm text-muted-foreground mt-0.5">@name</span>
@@ -548,7 +563,9 @@
         </div>
     </section>
 
-    @await Html.PartialAsync("_Contact")
+    <div id="bau-contact">
+        @await Html.PartialAsync("_Contact")
+    </div>
 </main>
 
 @await Html.PartialAsync("~/Views/Shared/_Footer.cshtml")
@@ -583,7 +600,17 @@
                 });
             }
 
-            buttons.forEach(b => b.addEventListener('click', () => setType(b.getAttribute('data-bau-type'))));
+            function showGewerbe() {
+                setType('wohnung');
+                const target = document.getElementById('bau-contact');
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            }
+
+            buttons.forEach(b => b.addEventListener('click', () => {
+                const type = b.getAttribute('data-bau-type');
+                if (type === 'gewerbe') { showGewerbe(); return; }
+                setType(type);
+            }));
         })();
     </script>
 }

@@ -78,7 +78,7 @@
 
 <main class="min-h-screen pt-16 md:pt-[6.25rem] bg-background">
 
-    <h1 class="sr-only">Endreinigung Kostenrechner Zürich</h1>
+    <h1 class="sr-only">Endreinigung Kostenrechner</h1>
 
     <!-- Calculator Wizard -->
     <section id="calculator" class="py-10 md:py-16 bg-secondary">
@@ -183,8 +183,8 @@
                     </div>
 
                     <button type="button" data-action="next-1"
-                            class="w-full h-14 text-lg font-semibold bg-booking-orange hover:bg-booking-orange-dark text-white rounded-lg transition-colors">
-                        Weiter zu Extras →
+                            class="w-full h-14 inline-flex items-center justify-center text-lg font-semibold bg-booking-orange hover:bg-booking-orange-dark text-white rounded-lg transition-colors">
+                        Weiter zu Extras<svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                     </button>
                 </section>
 
@@ -192,7 +192,7 @@
                 <section data-step="2" class="space-y-6 hidden">
                     <div class="text-center mb-2">
                         <div class="inline-flex items-center justify-center w-12 h-12 bg-primary/10 rounded-full mb-3">
-                            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
                         </div>
                         <h2 class="text-2xl font-bold text-foreground">Extras wählen</h2>
                         <div class="mt-3 inline-flex items-center gap-3 bg-cleaning-green/10 text-cleaning-green rounded-2xl px-6 py-3 text-lg font-bold border border-cleaning-green/30">
@@ -203,59 +203,55 @@
                         <p class="text-sm text-muted-foreground mt-1" data-summary-incl>—</p>
                     </div>
 
-                    <!-- Zürich-Garantie card -->
                     <div class="bg-secondary rounded-xl p-5 border border-border">
                         <div class="flex items-center gap-2 mb-1">
-                            <svg class="w-5 h-5 text-booking-orange" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            <svg class="w-5 h-5 text-booking-orange" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
                             <h3 class="font-semibold text-foreground">Unsere Zürich-Garantie</h3>
                         </div>
                         <p class="text-amber-500 font-bold text-sm mb-4">100% Abnahme-Garantie inklusive</p>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-foreground/80">
                             <ul class="space-y-2.5">
-                                @foreach (var item in new[] { "Grundreinigung aller Räume", "Küche & Bad reinigen", "Böden saugen & wischen", "Oberflächen abstauben", "Fensterrahmen & Fensterbänke", "Storen / Jalousien" })
-                                {
-                                    <li class="flex items-start gap-2">
-                                        <svg class="w-4 h-4 text-cleaning-green mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                                        <span>@item</span>
-                                    </li>
-                                }
+                                <li class="flex items-start gap-2"><svg class="w-4 h-4 text-cleaning-green mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg><span>Grundreinigung aller Räume</span></li>
+                                <li class="flex items-start gap-2"><svg class="w-4 h-4 text-cleaning-green mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg><span>Küche &amp; Bad reinigen</span></li>
+                                <li class="flex items-start gap-2"><svg class="w-4 h-4 text-cleaning-green mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg><span>Böden saugen &amp; wischen</span></li>
+                                <li class="flex items-start gap-2"><svg class="w-4 h-4 text-cleaning-green mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg><span>Oberflächen abstauben</span></li>
+                                <li class="flex items-start gap-2"><svg class="w-4 h-4 text-cleaning-green mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg><span>Fensterrahmen &amp; Fensterbänke</span></li>
+                                <li class="flex items-start gap-2"><svg class="w-4 h-4 text-cleaning-green mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg><span>Storen / Jalousien</span></li>
                             </ul>
                             <ul class="space-y-2.5">
-                                <li class="flex items-start gap-2"><svg class="w-4 h-4 text-cleaning-green mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                                    <span>Backofen &amp; Kühlschrank<br><span class="text-muted-foreground">innen &amp; aussen</span></span>
-                                </li>
-                                @foreach (var item in new[] { "Briefkasten innen & aussen", "1× Balkon / Terrasse", "Anwesenheit bei Übergabe", "Nachbesserung bei Beanstandung" })
-                                {
-                                    <li class="flex items-start gap-2">
-                                        <svg class="w-4 h-4 text-cleaning-green mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                                        <span>@item</span>
-                                    </li>
-                                }
+                                <li class="flex items-start gap-2"><svg class="w-4 h-4 text-cleaning-green mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg><span>Backofen &amp; Kühlschrank<br><span class="text-muted-foreground">innen &amp; aussen</span></span></li>
+                                <li class="flex items-start gap-2"><svg class="w-4 h-4 text-cleaning-green mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg><span>Briefkasten innen &amp; aussen</span></li>
+                                <li class="flex items-start gap-2"><svg class="w-4 h-4 text-cleaning-green mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg><span>1× Balkon / Terrasse</span></li>
+                                <li class="flex items-start gap-2"><svg class="w-4 h-4 text-cleaning-green mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg><span>Anwesenheit bei Übergabe</span></li>
+                                <li class="flex items-start gap-2"><svg class="w-4 h-4 text-cleaning-green mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg><span>Nachbesserung bei Beanstandung</span></li>
                             </ul>
                         </div>
                         <div class="flex items-start gap-2 pt-3 mt-3 border-t border-border">
-                            <svg class="w-4 h-4 text-swiss-blue mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
-                            <span class="text-sm font-semibold text-foreground">Persönliche Anwesenheit bei der Übergabe</span>
+                            <svg class="w-4 h-4 text-swiss-blue mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>
+                            <span class="text-sm font-semibold text-foreground">Persönliche Anwesenheit bei der Abnahme</span>
                         </div>
                     </div>
 
-                    <!-- Optional extras -->
                     <div>
                         <label class="text-base font-medium text-foreground mb-3 block">Optionale Zusatzleistungen</label>
                         <div class="grid gap-3" data-extras-container>
-                            <!-- Toggle add-on: Estrich -->
-                            <div data-extra-toggle="basement" data-extra-price="50"
-                                 class="flex items-center justify-between p-4 rounded-xl border-2 border-border bg-card cursor-pointer transition-all hover:border-booking-orange/50">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-4 h-4 rounded border-2 border-slate-300 flex items-center justify-center shrink-0" data-check></div>
-                                    <span class="font-medium text-foreground">Estrich</span>
+                            @{ var toggles = new (string Key, string Label, int Price)[] { ("basement", "Estrich", 50) }; }
+                            @foreach (var (key, label, price) in toggles)
+                            {
+                                <div data-extra-toggle="@key" data-extra-price="@price"
+                                     class="flex items-center justify-between p-4 rounded-xl border-2 border-border bg-card cursor-pointer transition-all hover:border-booking-orange/50">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-4 h-4 rounded border-2 border-slate-300 flex items-center justify-center shrink-0" data-check></div>
+                                        <span class="font-medium text-foreground">@label</span>
+                                    </div>
+                                    <span class="text-orange-600 font-semibold">+CHF @price</span>
                                 </div>
-                                <span class="text-orange-600 font-semibold">+CHF 50</span>
-                            </div>
+                            }
 
                             @{
                                 var countables = new (string Key, string Label, int Price, string? Unit)[] {
                                     ("balcony", "+ Extra Balkon / Terrasse", 45, null),
+                                    ("utility_balcony", "+ Extra Reduit-Balkon", 35, null),
                                     ("bath", "Anzahl Badezimmer", 65, null),
                                     ("wc", "Separates WC", 40, null),
                                     ("carpet", "Teppich Shampoo-Reinigung", 120, "Zimmer"),
@@ -294,78 +290,93 @@
                     </div>
 
                     <div class="flex gap-3">
-                        <button type="button" data-action="back-2" class="h-14 px-6 rounded-lg border-2 border-border bg-card text-foreground font-medium hover:bg-muted transition-colors">← Zurück</button>
-                        <button type="button" data-action="next-2" class="flex-1 h-14 text-lg font-semibold bg-booking-orange hover:bg-booking-orange-dark text-white rounded-lg transition-colors">Weiter zum Preis →</button>
+                        <button type="button" data-action="back-2" class="h-14 px-6 inline-flex items-center justify-center rounded-lg border-2 border-border bg-card text-foreground font-medium hover:bg-muted transition-colors"><svg class="mr-2 w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Zurück</button>
+                        <button type="button" data-action="next-2" class="flex-1 h-14 inline-flex items-center justify-center text-lg font-semibold bg-booking-orange hover:bg-booking-orange-dark text-white rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Weiter zu Festpreis<svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
                     </div>
                 </section>
 
-                <!-- STEP 3 — Price & Dates -->
+                <!-- STEP 3 — Price &amp; Dates -->
                 <section data-step="3" class="space-y-6 hidden">
                     <div class="text-center mb-2">
                         <div class="inline-flex items-center justify-center w-12 h-12 bg-cleaning-green/15 rounded-full mb-3">
-                            <svg class="w-6 h-6 text-cleaning-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            <svg class="w-6 h-6 text-cleaning-green" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
                         </div>
-                        <h2 class="text-2xl font-bold text-foreground">Ihr Fixpreis</h2>
-                        <p class="text-muted-foreground mt-1">Keine versteckten Kosten. Alles inklusive.</p>
+                        <h2 class="text-2xl font-bold text-foreground">Ihr Festpreis</h2>
+                        <p class="text-muted-foreground mt-2">Keine versteckten Kosten • Alles inklusive</p>
                     </div>
 
                     <div class="bg-gradient-to-br from-cleaning-green/15 to-cleaning-green/5 rounded-2xl p-8 text-center text-foreground">
                         <div class="text-5xl font-bold mb-2">CHF <span data-price-total>0</span></div>
-                        <p class="text-cleaning-green font-medium">Fixpreis inkl. MwSt. &amp; Abnahmegarantie</p>
+                        <p class="text-cleaning-green font-medium">Fixpreis inkl. Anfahrt, Material</p>
                         <div class="mt-6 pt-6 border-t border-cleaning-green/20 grid grid-cols-3 gap-4 text-sm">
                             <div>
-                                <svg class="w-5 h-5 mx-auto mb-1 text-cleaning-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                                <span class="text-muted-foreground">Haftpflicht­versichert</span>
+                                <svg class="w-5 h-5 mx-auto mb-1 text-cleaning-green" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+                                <span class="text-muted-foreground">Versichert</span>
                             </div>
                             <div>
-                                <svg class="w-5 h-5 mx-auto mb-1 text-cleaning-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3l2 7h7l-5.5 4 2 7L12 17l-5.5 4 2-7L3 10h7z"/></svg>
-                                <span class="text-muted-foreground">Abnahme­garantiert</span>
+                                <svg class="w-5 h-5 mx-auto mb-1 text-cleaning-green" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>
+                                <span class="text-muted-foreground">Garantiert</span>
                             </div>
                             <div>
-                                <svg class="w-5 h-5 mx-auto mb-1 text-cleaning-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                <svg class="w-5 h-5 mx-auto mb-1 text-cleaning-green" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                                 <span class="text-muted-foreground">Pünktlich</span>
                             </div>
                         </div>
                     </div>
 
-                    <div class="p-5 bg-secondary border-0 rounded-xl">
-                        <h3 class="font-semibold text-foreground mb-3">Zusammenfassung</h3>
-                        <div class="space-y-2 text-sm" data-summary-list>
+                    <div class="p-6 bg-secondary border-0 rounded-xl">
+                        <h4 class="font-semibold text-foreground mb-4">Zusammenfassung</h4>
+                        <div class="space-y-3 text-sm" data-summary-list>
                             <!-- populated by JS -->
                         </div>
                     </div>
 
                     <div>
-                        <label class="text-base font-bold text-primary mb-2 block">Wunschtermin Reinigung *</label>
+                        <label class="text-base font-bold text-primary mb-3 block">Wunschtermin Reinigung</label>
                         <input type="date" id="calc-cleaning-date" class="w-full h-14 px-4 text-base rounded-xl border-2 border-border focus:border-primary outline-none transition-colors" />
-                        <p data-cleaning-date-error class="text-sm text-red-600 mt-1 hidden"></p>
+                        <p data-cleaning-date-error class="text-sm text-destructive mt-1 hidden"></p>
                     </div>
 
                     <div>
-                        <label class="text-base font-bold text-primary mb-2 block">Wunschtermin Übergabe</label>
+                        <label class="text-base font-bold text-primary mb-3 block">Wunschtermin Übergabe</label>
                         <div class="flex gap-3">
                             <input type="date" id="calc-handover-date" class="flex-1 h-14 px-4 text-base rounded-xl border-2 border-border focus:border-primary outline-none transition-colors" />
                             <select id="calc-handover-time" class="w-[140px] h-14 px-3 text-base rounded-xl border-2 border-border focus:border-primary outline-none transition-colors">
-                                <option value="">Zeit</option>
+                                <option value="">Uhrzeit</option>
                                 @for (var h = 8; h <= 17; h++)
                                 {
                                     <option value="@($"{h:D2}:00")">@($"{h:D2}:00")</option>
-                                    <option value="@($"{h:D2}:30")">@($"{h:D2}:30")</option>
+                                    if (h < 17)
+                                    {
+                                        <option value="@($"{h:D2}:30")">@($"{h:D2}:30")</option>
+                                    }
                                 }
                             </select>
                         </div>
-                        <p data-handover-date-error class="text-sm text-red-600 mt-1 hidden"></p>
+                        <p data-handover-date-error class="text-sm text-destructive mt-1 hidden"></p>
                         <label class="flex items-center gap-2 mt-3 cursor-pointer select-none">
                             <input type="checkbox" id="calc-handover-not-fixed" class="w-4 h-4 rounded border-border accent-primary" />
-                            <span class="text-sm text-muted-foreground">Übergabedatum noch nicht fix</span>
+                            <span class="text-sm text-muted-foreground">Datum und Zeit noch nicht fixiert.</span>
                         </label>
+                        <div data-notfixed-popup class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm">
+                            <div class="bg-background rounded-2xl p-6 sm:p-8 max-w-lg mx-4 relative shadow-xl">
+                                <button type="button" data-popup-close aria-label="Verstanden" class="absolute top-4 right-4 text-muted-foreground hover:text-foreground transition-colors"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+                                <h3 class="text-lg font-semibold text-foreground mb-4">Datum noch nicht fixiert?</h3>
+                                <div class="space-y-3 text-sm text-muted-foreground leading-relaxed">
+                                    <p>Kein Problem! Falls Sie Ihren Termin noch nicht genau wissen, können Sie diesen bequem zu einem späteren Zeitpunkt nachreichen – jedoch spätestens bis 14 Tage vor dem geplanten Reinigungstermin.</p>
+                                    <p>So funktioniert es: Nach Abschluss der Buchung erhalten Sie von uns eine Bestätigungsemail mit einem persönlichen Link. Über diesen Link können Sie Ihr Übergabedatum und die Uhrzeit jederzeit bis zwei Wochen vor dem Reinigungstermin eintragen oder ändern.</p>
+                                    <p>Alternativ können Sie uns die Details auch ganz einfach per E-Mail senden oder uns kurz anrufen, um den Termin persönlich mit uns zu fixieren.</p>
+                                </div>
+                                <button type="button" data-popup-close class="mt-6 w-full h-12 rounded-lg bg-primary text-primary-foreground font-medium">Verstanden</button>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="flex gap-3">
-                        <button type="button" data-action="back-3" class="h-14 px-6 rounded-lg border-2 border-border bg-card text-foreground font-medium hover:bg-muted transition-colors">← Zurück</button>
-                        <button type="button" data-action="next-3" class="flex-1 h-14 text-lg font-semibold bg-booking-orange hover:bg-booking-orange-dark text-white rounded-lg transition-colors">Weiter zur Buchung →</button>
+                        <button type="button" data-action="back-3" class="h-14 px-6 inline-flex items-center justify-center rounded-lg border-2 border-border bg-card text-foreground font-medium hover:bg-muted transition-colors"><svg class="mr-2 w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Zurück</button>
+                        <button type="button" data-action="next-3" disabled class="flex-1 h-14 inline-flex items-center justify-center text-lg font-semibold bg-booking-orange hover:bg-booking-orange-dark text-white rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Weiter zu Buchung<svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
                     </div>
-                    <p class="text-center text-xs text-muted-foreground">Kostenlose Stornierung bis 48 h vor dem Termin.</p>
+                    <p class="text-center text-sm text-muted-foreground">Kostenlose Stornierung bis 48h vor dem Termin</p>
                 </section>
 
                 <!-- STEP 4 — Booking -->
@@ -391,19 +402,21 @@
                         <input type="hidden" name="PaymentMethod" data-hidden="PaymentMethod" />
                         <input type="hidden" name="SameAsCustomer" data-hidden="SameAsCustomer" value="false" />
 
-                        <!-- Compact summary -->
-                        <div class="p-4 bg-secondary border-0 rounded-xl text-sm space-y-1.5">
-                            <div class="flex justify-between"><span class="text-muted-foreground">Objekt</span><span class="font-medium" data-booking-room>—</span></div>
-                            <div class="flex justify-between"><span class="text-muted-foreground">Termin</span><span class="font-medium" data-booking-date>—</span></div>
-                            <div class="flex justify-between"><span class="text-muted-foreground">PLZ</span><span class="font-medium" data-booking-zip>—</span></div>
-                            <div class="pt-2 border-t border-border flex justify-between font-semibold text-base">
-                                <span>Total</span><span class="text-cleaning-green">CHF <span data-booking-total>0</span></span>
+                        <div class="p-4 bg-secondary border-0 rounded-xl">
+                            <h4 class="font-semibold text-foreground mb-3 text-sm">Ihre Buchung</h4>
+                            <div class="space-y-1.5 text-sm">
+                                <div class="flex justify-between"><span class="text-muted-foreground">Wohnung</span><span class="font-medium" data-booking-room>—</span></div>
+                                <div class="flex justify-between"><span class="text-muted-foreground">Termin</span><span class="font-medium" data-booking-date>—</span></div>
+                                <div class="flex justify-between"><span class="text-muted-foreground">PLZ</span><span class="font-medium" data-booking-zip>—</span></div>
+                                <div data-booking-extras class="hidden pt-2 border-t border-border"></div>
+                                <div class="pt-2 border-t border-border flex justify-between font-semibold text-base">
+                                    <span>Total</span><span class="text-cleaning-green">CHF <span data-booking-total>0</span></span>
+                                </div>
                             </div>
                         </div>
 
-                        <!-- Personal data -->
                         <div>
-                            <h3 class="text-xl font-bold text-foreground mb-4">Ihre Kontaktdaten</h3>
+                            <h3 class="text-xl font-bold text-foreground mb-4">Ihre Daten</h3>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
                                     <label for="bk-firstname" class="block text-sm font-medium text-foreground mb-1.5">Vorname *</label>
@@ -421,16 +434,15 @@
                                            class="w-full h-12 px-4 rounded-lg border-2 border-input focus:border-primary outline-none transition-colors" />
                                 </div>
                                 <div>
-                                    <label for="bk-phone" class="block text-sm font-medium text-foreground mb-1.5">Telefon *</label>
+                                    <label for="bk-phone" class="block text-sm font-medium text-foreground mb-1.5">Telefonnummer *</label>
                                     <input type="tel" id="bk-phone" name="Phone" required placeholder="+41 79 123 45 67"
                                            class="w-full h-12 px-4 rounded-lg border-2 border-input focus:border-primary outline-none transition-colors" />
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Customer address -->
                         <div>
-                            <h3 class="text-lg font-bold text-foreground mb-4">Rechnungsadresse</h3>
+                            <h3 class="text-lg font-bold text-foreground mb-4">Kundenadresse</h3>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div class="sm:col-span-2">
                                     <label for="bk-cstreet" class="block text-sm font-medium text-foreground mb-1.5">Strasse &amp; Nr. *</label>
@@ -450,15 +462,13 @@
                             </div>
                         </div>
 
-                        <!-- Same address toggle -->
-                        <label class="flex items-center gap-3 py-3 px-4 bg-secondary rounded-xl border border-border cursor-pointer">
+                        <label class="flex items-center gap-3 py-2 px-4 bg-secondary rounded-xl border border-border cursor-pointer">
                             <input type="checkbox" id="bk-same-address" class="w-4 h-4 rounded border-border accent-primary" />
-                            <span class="text-sm">Objektadresse entspricht der Rechnungsadresse</span>
+                            <span class="text-sm">Objektadresse ist gleich wie Kundenadresse</span>
                         </label>
 
-                        <!-- Object address -->
                         <div data-object-address>
-                            <h3 class="text-lg font-bold text-foreground mb-4">Objektadresse (zu reinigendes Objekt)</h3>
+                            <h3 class="text-lg font-bold text-foreground mb-4">Objektadresse</h3>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div class="sm:col-span-2">
                                     <label for="bk-ostreet" class="block text-sm font-medium text-foreground mb-1.5">Strasse &amp; Nr. *</label>
@@ -478,69 +488,96 @@
                             </div>
                         </div>
 
-                        <!-- Notes -->
                         <div>
-                            <label for="bk-notes" class="block text-sm font-medium text-foreground mb-1.5">Anmerkungen</label>
-                            <textarea id="bk-notes" name="Notes" rows="3" placeholder="z.B. Schlüsselübergabe, Parkplatz, Haustiere …"
+                            <label for="bk-notes" class="block text-sm font-medium text-foreground mb-1.5">Zusätzliche Informationen</label>
+                            <textarea id="bk-notes" name="Notes" rows="3" placeholder="Besondere Wünsche, Zugangsinformationen, etc."
                                       class="w-full px-4 py-3 rounded-lg border-2 border-input focus:border-primary outline-none transition-colors resize-none"></textarea>
                         </div>
 
-                        <!-- Payment method -->
                         <div>
-                            <label class="text-base font-medium text-foreground mb-3 block">Zahlungsart *</label>
+                            <label class="text-base font-medium text-foreground mb-3 block">Zahlungsmethode *</label>
                             <div class="grid grid-cols-3 gap-3">
                                 <button type="button" data-payment="twint" class="p-3 sm:p-4 rounded-xl border-2 border-border bg-card transition-all text-center hover:border-booking-orange/50">
-                                    <svg class="w-5 h-5 sm:w-6 sm:h-6 mx-auto mb-1.5 text-foreground/70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                                    <svg class="w-5 h-5 sm:w-6 sm:h-6 mx-auto mb-1.5 text-foreground/70" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
                                     <div class="font-medium text-[11px] sm:text-sm text-foreground">TWINT</div>
                                 </button>
                                 <button type="button" data-payment="bank" class="p-3 sm:p-4 rounded-xl border-2 border-border bg-card transition-all text-center hover:border-booking-orange/50">
-                                    <svg class="w-5 h-5 sm:w-6 sm:h-6 mx-auto mb-1.5 text-foreground/70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                                    <svg class="w-5 h-5 sm:w-6 sm:h-6 mx-auto mb-1.5 text-foreground/70" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
                                     <div class="font-medium text-[11px] sm:text-sm text-foreground">Vorzahlung</div>
                                 </button>
                                 <button type="button" data-payment="cash" class="p-3 sm:p-4 rounded-xl border-2 border-border bg-card transition-all text-center hover:border-booking-orange/50">
-                                    <svg class="w-5 h-5 sm:w-6 sm:h-6 mx-auto mb-1.5 text-foreground/70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+                                    <svg class="w-5 h-5 sm:w-6 sm:h-6 mx-auto mb-1.5 text-foreground/70" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
                                     <div class="font-medium text-[11px] sm:text-sm text-foreground">Barzahlung</div>
                                 </button>
                             </div>
-                            <p data-payment-error class="text-sm text-red-600 mt-2 hidden">Bitte wählen Sie eine Zahlungsart.</p>
-                            <p class="text-sm text-muted-foreground mt-3 italic">Die Zahlung erfolgt nach erfolgreicher Übergabe — unabhängig von der gewählten Zahlungsart.</p>
+                            <p class="text-sm text-muted-foreground mt-3 italic">Für Neukunden: Zahlung erfolgt bei der Übergabe per TWINT oder Bar.</p>
                         </div>
 
-                        <!-- Terms -->
                         <label class="flex items-start gap-3 cursor-pointer">
                             <input type="checkbox" id="bk-terms" name="TermsAccepted" value="true" required class="mt-1 w-4 h-4 rounded border-border accent-primary" />
                             <span class="text-sm leading-relaxed">
-                                Ich akzeptiere die <a href="/agb" target="_blank" rel="noopener" class="text-primary underline">Allgemeinen Geschäftsbedingungen</a> und die <a href="/datenschutz" target="_blank" rel="noopener" class="text-primary underline">Datenschutzerklärung</a>.
+                                Ich habe die <a href="/agb" target="_blank" rel="noopener noreferrer" class="text-primary underline">Nutzungsbedingungen</a> gelesen und akzeptiere diese.
                             </span>
                         </label>
 
-                        <!-- Submission status banner -->
                         <div data-submit-error class="hidden p-3 rounded-lg bg-red-50 border border-red-300 text-red-900 text-sm"></div>
 
                         <div class="flex gap-3">
-                            <button type="button" data-action="back-4" class="h-14 px-6 rounded-lg border-2 border-border bg-card text-foreground font-medium hover:bg-muted transition-colors">← Zurück</button>
-                            <button type="submit" data-action="submit" class="flex-1 h-14 text-lg font-semibold bg-booking-orange hover:bg-booking-orange-dark text-white rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
-                                Buchung bestätigen ✓
+                            <button type="button" data-action="back-4" class="h-14 px-6 inline-flex items-center justify-center rounded-lg border-2 border-border bg-card text-foreground font-medium hover:bg-muted transition-colors"><svg class="mr-2 w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Zurück</button>
+                            <button type="submit" data-action="submit" disabled class="flex-1 h-14 inline-flex items-center justify-center text-lg font-semibold bg-booking-orange hover:bg-booking-orange-dark text-white rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                                Buchung bestätigen<svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
                             </button>
                         </div>
                     </form>
                 </section>
 
                 <!-- STEP 5 — Success -->
-                <section data-step="5" class="space-y-6 hidden text-center py-8">
-                    <div class="inline-flex items-center justify-center w-20 h-20 bg-cleaning-green/15 rounded-full mb-2">
-                        <svg class="w-10 h-10 text-cleaning-green" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <section data-step="5" class="space-y-6 hidden">
+                    <div class="text-center">
+                        <div class="inline-flex items-center justify-center w-14 h-14 bg-cleaning-green/15 rounded-full mb-4">
+                            <svg class="w-7 h-7 text-cleaning-green" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-foreground">Buchungsanfrage erhalten</h3>
+                        <p class="text-muted-foreground mt-1 text-base">Wir prüfen die Verfügbarkeit unseres Teams.</p>
                     </div>
-                    <h2 class="text-3xl font-bold text-foreground">Vielen Dank für Ihre Buchung!</h2>
-                    <p class="text-muted-foreground max-w-lg mx-auto">
-                        Ihre Anfrage ist bei uns eingegangen. Wir melden uns innerhalb von 24 Stunden mit der Terminbestätigung.
-                    </p>
-                    <div class="max-w-md mx-auto p-5 bg-secondary rounded-xl text-left text-sm space-y-2">
-                        <div class="flex justify-between"><span class="text-muted-foreground">Buchungsnummer</span><span class="font-semibold" data-success-id>—</span></div>
-                        <div class="flex justify-between"><span class="text-muted-foreground">Reinigungstermin</span><span class="font-semibold" data-success-date>—</span></div>
-                        <div class="flex justify-between"><span class="text-muted-foreground">Total</span><span class="font-semibold text-cleaning-green">CHF <span data-success-total>0</span></span></div>
+
+                    <div class="bg-cleaning-green/5 border border-cleaning-green/20 rounded-xl p-5 text-sm leading-relaxed text-foreground/90">
+                        <p>Vielen Dank für Ihr Vertrauen! Wir prüfen derzeit die Verfügbarkeit für Ihren Termin am <span class="font-semibold" data-success-date></span>. Sie erhalten die definitive Bestätigung in Kürze per E-Mail.</p>
                     </div>
-                    <a href="/" class="inline-flex items-center gap-2 mt-4 text-primary font-medium hover:underline">← Zurück zur Startseite</a>
+
+                    <div class="p-5 bg-secondary border-0 rounded-xl">
+                        <h4 class="font-semibold text-foreground mb-3 text-sm">Zusammenfassung</h4>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between"><span class="text-muted-foreground">Service</span><span class="font-medium">Endreinigung (Umzugsreinigung)</span></div>
+                            <div class="flex justify-between"><span class="text-muted-foreground">Objekt</span><span class="font-medium" data-success-room></span></div>
+                            <div class="flex justify-between"><span class="text-muted-foreground">Adresse</span><span class="font-medium text-right" data-success-address></span></div>
+                            <div class="flex justify-between"><span class="text-muted-foreground">Termin</span><span class="font-medium" data-success-date></span></div>
+                            <div class="flex justify-between pt-2 border-t border-border"><span class="text-muted-foreground">Festpreis</span><span class="font-bold text-cleaning-green">CHF <span data-success-total>0</span></span></div>
+                            <div class="flex justify-between items-center"><span class="text-muted-foreground">Status</span><span class="text-booking-orange font-medium italic text-xs">Anfrage wird bearbeitet</span></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-primary/5 border border-primary/15 rounded-xl p-5">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-primary mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+                            <div>
+                                <h4 class="font-bold text-foreground text-base">100% Abnahmegarantie</h4>
+                                <p class="text-sm text-foreground/80 mt-1 leading-relaxed">Lehnen Sie sich zurück – unser Team ist bei der Übergabe dabei. Falls die Verwaltung nicht zu 100% zufrieden ist, beheben wir Mängel sofort und kostenlos vor Ort.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-secondary rounded-xl p-5 border border-border">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-muted-foreground mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                            <div>
+                                <h4 class="font-semibold text-foreground text-sm mb-1">Nächste Schritte</h4>
+                                <p class="text-sm text-muted-foreground leading-relaxed">Zusammen mit der Bestätigung senden wir Ihnen per E-Mail die Checkliste zur Vorbereitung (z.B. Kühlschrank abtauen, Strom/Wasser sicherstellen) sowie die Details zu Ihrem Reinigungsteam zu.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="/" class="w-full inline-flex items-center justify-center h-10 px-4 rounded-md border border-input bg-background text-sm font-medium hover:bg-accent hover:text-accent-foreground transition-colors">Zurück zur Startseite</a>
                 </section>
 
             </div>

@@ -1,0 +1,110 @@
+@model string
+@using EndReinigung.Models
+@{
+    // Spring-cleaning booking dialog (Lovable DistrictSpringBooking). Lovable writes the request to Supabase;
+    // here it opens a pre-filled e-mail to info@zurich-endreinigung.ch. Bilingual in place.
+    var isEn = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en";
+    var district = Model;
+    var packages = DistrictPageContent.SpringPackages;
+    string T(string de, string en) => isEn ? en : de;
+    var labelClass = "block text-sm font-medium text-foreground mb-1";
+    var inputClass = "w-full h-10 rounded-md border border-input bg-background px-3 text-foreground";
+}
+<dialog id="spring-booking" class="w-[calc(100%-2rem)] max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl p-0 backdrop:bg-black/50">
+    <form id="spring-booking-form" class="space-y-4 p-6">
+        <div class="flex items-start justify-between gap-4">
+            <h2 class="text-xl font-bold text-foreground">@T("Frühlingsputz", "Spring cleaning") @district — @T("Anfrage", "enquiry")</h2>
+            <button type="button" id="spring-booking-close" aria-label="@T("Schliessen", "Close")" class="text-2xl leading-none text-muted-foreground hover:text-foreground">&times;</button>
+        </div>
+        <div>
+            <label for="spring-package" class="@labelClass">@T("Paket", "Package")</label>
+            <select id="spring-package" class="@inputClass">
+                @foreach (var p in packages)
+                {
+                    <option value="@p.Id">@T(p.Name, p.NameEn) — CHF @p.Price</option>
+                }
+            </select>
+        </div>
+        <div>
+            <label for="spring-name" class="@labelClass">Name *</label>
+            <input id="spring-name" type="text" required maxlength="100" class="@inputClass" />
+        </div>
+        <div>
+            <label for="spring-phone" class="@labelClass">@T("Telefon", "Phone") *</label>
+            <input id="spring-phone" type="tel" required maxlength="30" class="@inputClass" />
+        </div>
+        <div>
+            <label for="spring-email" class="@labelClass">@T("E-Mail", "Email") *</label>
+            <input id="spring-email" type="email" required maxlength="255" class="@inputClass" />
+        </div>
+        <div>
+            <label for="spring-area" class="@labelClass">@T("Objektgrösse (m²)", "Property size (m²)") *</label>
+            <input id="spring-area" type="number" required min="10" max="500" class="@inputClass" />
+        </div>
+        <div>
+            <label for="spring-address" class="@labelClass">@T("Objektadresse", "Property address") *</label>
+            <input id="spring-address" type="text" required maxlength="300" class="@inputClass" />
+        </div>
+        <div>
+            <label for="spring-message" class="@labelClass">@T("Nachricht (optional)", "Message (optional)")</label>
+            <textarea id="spring-message" maxlength="400" rows="3" class="w-full rounded-md border border-input bg-background px-3 py-2 text-foreground"></textarea>
+        </div>
+        <p id="spring-booking-status" role="status" class="hidden text-sm text-foreground"></p>
+        <button type="submit" class="w-full rounded-xl bg-booking-orange px-4 py-3 font-bold text-white transition-colors hover:bg-booking-orange-dark">@T("Anfrage senden", "Send enquiry")</button>
+    </form>
+</dialog>
+
+<script>
+    (function () {
+        var dlg = document.getElementById('spring-booking');
+        if (!dlg || typeof dlg.showModal !== 'function') return;
+        var packages = {
+            @Html.Raw(string.Join(",\n            ", packages.Select(p => $"{p.Id}: {{ name: '{T(p.Name, p.NameEn)}', price: {p.Price} }}")))
+        };
+        var district = '@Html.Raw(district.Replace("'", "\\'"))';
+        var isEn = @(isEn ? "true" : "false");
+        var form = document.getElementById('spring-booking-form');
+        var sel = document.getElementById('spring-package');
+        var address = document.getElementById('spring-address');
+        var status = document.getElementById('spring-booking-status');
+
+        function openDialog(id, zip) {
+            if (!packages[id]) id = 'basis';
+            sel.value = id;
+            if (zip) address.value = zip;
+            status.classList.add('hidden');
+            if (!dlg.open) dlg.showModal();
+        }
+
+        document.querySelectorAll('[data-spring-package]').forEach(function (el) {
+            el.addEventListener('click', function (e) {
+                e.preventDefault();
+                openDialog(el.getAttribute('data-spring-package'), el.getAttribute('data-spring-zip') || '');
+            });
+        });
+        document.getElementById('spring-booking-close').addEventListener('click', function () { dlg.close(); });
+        dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var pkg = packages[sel.value];
+            var v = function (id) { return document.getElementById(id).value.trim(); };
+            var lines = isEn ? [
+                '[Spring cleaning ' + district + '] Enquiry: ' + pkg.name + ' | Package price CHF ' + pkg.price + ' | Property size ' + v('spring-area') + ' m²',
+                '', 'Name: ' + v('spring-name'), 'Phone: ' + v('spring-phone'), 'Email: ' + v('spring-email'), 'Address: ' + v('spring-address'), '', v('spring-message')
+            ] : [
+                '[Frühlingsputz ' + district + '] Anfrage: ' + pkg.name + ' | Paketpreis CHF ' + pkg.price + ' | Objektgrösse ' + v('spring-area') + ' m²',
+                '', 'Name: ' + v('spring-name'), 'Telefon: ' + v('spring-phone'), 'E-Mail: ' + v('spring-email'), 'Adresse: ' + v('spring-address'), '', v('spring-message')
+            ];
+            var subject = (isEn ? 'Spring cleaning ' : 'Frühlingsputz ') + district + ' – ' + pkg.name;
+            window.location.href = 'mailto:info@zurich-endreinigung.ch?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n').trim());
+            status.textContent = isEn
+                ? 'Your email app has opened with your enquiry. Please send the prepared message, or call us on +41 76 501 77 38.'
+                : 'Ihr E-Mail-Programm wurde mit Ihrer Anfrage geöffnet. Bitte senden Sie die vorbereitete Nachricht ab oder rufen Sie uns an: +41 76 501 77 38.';
+            status.classList.remove('hidden');
+        });
+
+        var params = new URLSearchParams(window.location.search);
+        if (packages[params.get('package')]) openDialog(params.get('package'), params.get('zip') || '');
+    })();
+</script>

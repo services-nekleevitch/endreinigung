@@ -135,259 +135,77 @@
                 Specialist Cleaning in Zurich — All Services from One Provider
             </h1>
 
-            <p class="text-lg md:text-xl text-muted-foreground max-w-3xl mb-8">
-                From window cleaning to boat cleaning: 10 specialist cleaning services
-                with transparent fixed prices, reliable Swiss quality and CHF 5 million insurance.
+            <p class="text-lg md:text-xl text-muted-foreground max-w-3xl">
+                From window cleaning to boat cleaning: 10 specialist cleaning services with transparent fixed prices, reliable Swiss quality and CHF 5 million liability insurance.
             </p>
 
-            <!-- TLDR box -->
-            <div class="rounded-xl border border-border bg-card p-6 max-w-3xl">
-                <ul class="space-y-2 mb-4">
-                    <li class="flex items-start gap-2 text-sm text-foreground">
-                        <svg class="w-4 h-4 text-primary flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                        10 specialist cleaning services — book individually or combined
-                    </li>
-                    <li class="flex items-start gap-2 text-sm text-foreground">
-                        <svg class="w-4 h-4 text-primary flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                        Fixed prices or a photo quote within 24 hours
-                    </li>
-                    <li class="flex items-start gap-2 text-sm text-foreground">
-                        <svg class="w-4 h-4 text-primary flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                        CHF 5 million business liability insurance
-                    </li>
-                    <li class="flex items-start gap-2 text-sm text-foreground">
-                        <svg class="w-4 h-4 text-primary flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                        Volume discount on combined bookings
-                    </li>
+            <aside aria-label="In brief" class="max-w-5xl mx-auto border-t border-border/60 pt-5 mt-3 md:mt-4 mb-8 md:mb-10">
+                <div class="flex items-center gap-2 mb-3">
+                    <svg class="h-3.5 w-3.5 text-swiss-blue" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg>
+                    <span class="text-[11px] font-medium uppercase tracking-[0.12em] text-swiss-blue">In brief</span>
+                </div>
+                <div class="text-sm md:text-base leading-relaxed text-swiss-blue-dark font-light">
+                    <strong>Specialist cleaning in Zurich</strong> covers all non-routine cleaning — from windows and upholstery to pressure washing and boats. Book individually at a fixed price or combine several services for a volume discount. Personal team, fully insured.
+                </div>
+                <ul class="mt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-2 text-sm text-swiss-blue-dark/85 font-light list-none">
+                    <li class="flex gap-2"><span class="mt-2 h-1 w-1 rounded-full bg-swiss-blue/60 shrink-0" aria-hidden="true"></span><span>10 specialist cleaning services — book individually or combined</span></li>
+                    <li class="flex gap-2"><span class="mt-2 h-1 w-1 rounded-full bg-swiss-blue/60 shrink-0" aria-hidden="true"></span><span>Fixed prices or a photo quote within 24 hours</span></li>
+                    <li class="flex gap-2"><span class="mt-2 h-1 w-1 rounded-full bg-swiss-blue/60 shrink-0" aria-hidden="true"></span><span>CHF 5 million business liability insurance</span></li>
+                    <li class="flex gap-2"><span class="mt-2 h-1 w-1 rounded-full bg-swiss-blue/60 shrink-0" aria-hidden="true"></span><span>Volume discount on combined bookings</span></li>
                 </ul>
-                <p class="text-sm text-muted-foreground leading-relaxed">
-                    <strong class="text-foreground">Specialist cleaning in Zurich</strong> covers all non-routine
-                    cleaning — from windows and upholstery to pressure washing and boats. Book individually at a
-                    fixed price or combine several services for a volume discount. Personal team,
-                    fully insured.
-                </p>
-            </div>
+            </aside>
         </div>
     </section>
 
     <!-- ═══ SERVICE GRID ═══ -->
+    @{
+        var services = new string[][] {
+            new[] { "/fensterreinigung", "Window Cleaning", "Inside, outside, frames & blinds — streak-free.", "CHF 249",
+                "<path d=\"M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2\"/>" },
+            new[] { "/polsterreinigung", "Upholstery Cleaning", "Sofas, armchairs & chairs — deep cleaning with spray extraction.", "CHF 55/seat",
+                "<path d=\"M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3\"/><path d=\"M2 11v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0Z\"/><path d=\"M4 18v2\"/><path d=\"M20 18v2\"/><path d=\"M12 4v9\"/>" },
+            new[] { "/teppichreinigung", "Carpet Cleaning", "Deep cleaning with spray extraction — stain-free & disinfected.", "CHF 8/m²",
+                "<polygon points=\"12 2 2 7 12 12 22 7 12 2\"/><polyline points=\"2 17 12 22 22 17\"/><polyline points=\"2 12 12 17 22 12\"/>" },
+            new[] { "/matratzenreinigung", "Mattress Cleaning", "Dust mite, stain and odour removal with professional equipment.", "CHF 95",
+                "<path d=\"M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8\"/><path d=\"M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4\"/><path d=\"M12 10v10\"/><path d=\"M2 16h20\"/>" },
+            new[] { "/grundreinigung", "Deep Cleaning", "Complete deep cleaning for homes & businesses.", "CHF 45/hr",
+                "<path d=\"m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z\"/><path d=\"M5 3v4\"/><path d=\"M19 17v4\"/><path d=\"M3 5h4\"/><path d=\"M17 19h4\"/>" },
+            new[] { "/tapeten-entfernen", "Wallpaper Removal", "Fixed price per m² — disposal included.", "CHF 12/m²",
+                "<circle cx=\"8\" cy=\"9\" r=\"2\"/><path d=\"m9 17 6.1-6.1a2 2 0 0 1 2.81.01L22 15V5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2\"/><path d=\"M8 21h8\"/><path d=\"M12 17v4\"/>" },
+            new[] { "/hochdruckreinigung-zuerich", "Pressure Washing", "Terraces, balconies, facades, driveways — photo quote in 24h.", "CHF 270",
+                "<path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z\"/><path d=\"M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\"/>" },
+            new[] { "/fruehlingsputz-zuerich", "Spring Cleaning Zurich", "Seasonal full clean including windows, upholstery & floors.", "CHF 350",
+                "<path d=\"M12 7.5a4.5 4.5 0 1 1 4.5 4.5M12 7.5A4.5 4.5 0 1 0 7.5 12M12 7.5V13m-4.5-1a4.5 4.5 0 1 0 4.5 4.5M7.5 12H13m4.5 0a4.5 4.5 0 1 1-4.5 4.5M17.5 12H12m0 4.5V21\"/>" },
+            new[] { "/event-reinigung", "Event Cleaning", "Pre- and post-event cleaning for parties, weddings & corporate events.", "CHF 45/hr",
+                "<path d=\"M5.8 11.3 2 22l10.7-3.79\"/><path d=\"M4 3h.01\"/><path d=\"M22 8h.01\"/><path d=\"M15 2h.01\"/><path d=\"M22 20h.01\"/><path d=\"m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12v0c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10\"/><path d=\"m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11v0c-.1.6-.53 1.1-1.12 1.3L17 15.6\"/><path d=\"m11 2 .33.82c.34.86-.2 1.82-1.11 1.98v0C9.61 4.9 9.1 5.34 8.9 5.93L8.4 7\"/><path d=\"M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z\"/>" },
+            new[] { "/boot-reinigung", "Boat Cleaning", "Interior and exterior cleaning for yachts and motorboats.", "CHF 280",
+                "<circle cx=\"12\" cy=\"5\" r=\"3\"/><line x1=\"12\" y1=\"22\" x2=\"12\" y2=\"8\"/><path d=\"M5 12H2a10 10 0 0 0 20 0h-3\"/>" },
+        };
+    }
     <section class="py-12 md:py-16">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-8">
                 Which specialist cleaning do you need?
             </h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-
-                <!-- Fensterreinigung -->
-                <a href="/fensterreinigung" class="group">
-                    <div class="rounded-lg border bg-card shadow-sm h-full transition-all hover:shadow-lg hover:border-primary/40">
-                        <div class="aspect-[16/10] overflow-hidden rounded-t-lg">
-                            <img src="/img/services/fensterreinigung.jpg" alt="Window cleaning Zurich" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
-                        </div>
-                        <div class="p-6">
-                            <div class="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                                <!-- Wind icon -->
-                                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
-                            </div>
-                            <h3 class="text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">Window Cleaning</h3>
-                            <p class="text-sm text-muted-foreground mb-4 leading-relaxed">Inside, outside, frames &amp; blinds — streak-free.</p>
-                            <div class="flex items-center justify-between pt-3 border-t border-border">
-                                <span class="text-sm font-semibold text-primary">from CHF 249</span>
-                                <svg class="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                @foreach (var s in services)
+                {
+                    <a href="@s[0]" class="group">
+                        <div class="rounded-lg border bg-card shadow-sm h-full transition-all hover:shadow-lg hover:border-primary/40">
+                            <div class="p-6">
+                                <div class="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                                    <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">@Html.Raw(s[4])</svg>
+                                </div>
+                                <h3 class="text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">@s[1]</h3>
+                                <p class="text-sm text-muted-foreground mb-4 leading-relaxed">@s[2]</p>
+                                <div class="flex items-center justify-between pt-3 border-t border-border">
+                                    <span class="text-sm font-semibold text-primary">from @s[3]</span>
+                                    <svg class="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                </a>
-
-                <!-- Polsterreinigung -->
-                <a href="/polsterreinigung" class="group">
-                    <div class="rounded-lg border bg-card shadow-sm h-full transition-all hover:shadow-lg hover:border-primary/40">
-                        <div class="aspect-[16/10] overflow-hidden rounded-t-lg">
-                            <img src="/img/services/polsterreinigung.jpg" alt="Upholstery cleaning Zurich" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
-                        </div>
-                        <div class="p-6">
-                            <div class="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                                <!-- Sofa icon -->
-                                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 11v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0Z"/><path d="M4 18v2"/><path d="M20 18v2"/><path d="M12 4v9"/></svg>
-                            </div>
-                            <h3 class="text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">Upholstery Cleaning</h3>
-                            <p class="text-sm text-muted-foreground mb-4 leading-relaxed">Sofas, armchairs &amp; chairs — deep cleaning with spray extraction.</p>
-                            <div class="flex items-center justify-between pt-3 border-t border-border">
-                                <span class="text-sm font-semibold text-primary">from CHF 55/seat</span>
-                                <svg class="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- Teppichreinigung -->
-                <a href="/teppichreinigung" class="group">
-                    <div class="rounded-lg border bg-card shadow-sm h-full transition-all hover:shadow-lg hover:border-primary/40">
-                        <div class="aspect-[16/10] overflow-hidden rounded-t-lg">
-                            <img src="/img/services/teppichreinigung.jpg" alt="Carpet cleaning Zurich" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
-                        </div>
-                        <div class="p-6">
-                            <div class="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                                <!-- Layers icon -->
-                                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-                            </div>
-                            <h3 class="text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">Carpet Cleaning</h3>
-                            <p class="text-sm text-muted-foreground mb-4 leading-relaxed">Deep cleaning with spray extraction — stain-free &amp; disinfected.</p>
-                            <div class="flex items-center justify-between pt-3 border-t border-border">
-                                <span class="text-sm font-semibold text-primary">from CHF 8/m²</span>
-                                <svg class="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- Matratzenreinigung -->
-                <a href="/matratzenreinigung" class="group">
-                    <div class="rounded-lg border bg-card shadow-sm h-full transition-all hover:shadow-lg hover:border-primary/40">
-                        <div class="aspect-[16/10] overflow-hidden rounded-t-lg">
-                            <img src="/img/services/matratzenreinigung.jpg" alt="Mattress cleaning Zurich" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
-                        </div>
-                        <div class="p-6">
-                            <div class="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                                <!-- BedDouble icon -->
-                                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 10v10"/><path d="M2 16h20"/></svg>
-                            </div>
-                            <h3 class="text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">Mattress Cleaning</h3>
-                            <p class="text-sm text-muted-foreground mb-4 leading-relaxed">Dust mite, stain and odour removal with professional equipment.</p>
-                            <div class="flex items-center justify-between pt-3 border-t border-border">
-                                <span class="text-sm font-semibold text-primary">from CHF 95</span>
-                                <svg class="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- Grundreinigung -->
-                <a href="/grundreinigung" class="group">
-                    <div class="rounded-lg border bg-card shadow-sm h-full transition-all hover:shadow-lg hover:border-primary/40">
-                        <div class="aspect-[16/10] overflow-hidden rounded-t-lg">
-                            <img src="/img/services/grundreinigung.jpg" alt="Deep cleaning Zurich" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
-                        </div>
-                        <div class="p-6">
-                            <div class="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                                <!-- Sparkles icon -->
-                                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg>
-                            </div>
-                            <h3 class="text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">Deep Cleaning</h3>
-                            <p class="text-sm text-muted-foreground mb-4 leading-relaxed">Complete deep cleaning for homes &amp; businesses.</p>
-                            <div class="flex items-center justify-between pt-3 border-t border-border">
-                                <span class="text-sm font-semibold text-primary">from CHF 45/hr</span>
-                                <svg class="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- Tapeten entfernen -->
-                <a href="/tapeten-entfernen" class="group">
-                    <div class="rounded-lg border bg-card shadow-sm h-full transition-all hover:shadow-lg hover:border-primary/40">
-                        <div class="aspect-[16/10] overflow-hidden rounded-t-lg">
-                            <img src="/img/services/tapeten-entfernen.jpg" alt="Wallpaper removal Zurich" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
-                        </div>
-                        <div class="p-6">
-                            <div class="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                                <!-- Wallpaper icon -->
-                                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="8" cy="9" r="2"/><path d="m9 17 6.1-6.1a2 2 0 0 1 2.81.01L22 15V5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
-                            </div>
-                            <h3 class="text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">Wallpaper Removal</h3>
-                            <p class="text-sm text-muted-foreground mb-4 leading-relaxed">Fixed price per m² — disposal included.</p>
-                            <div class="flex items-center justify-between pt-3 border-t border-border">
-                                <span class="text-sm font-semibold text-primary">from CHF 12/m²</span>
-                                <svg class="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- Hochdruckreinigung -->
-                <a href="/hochdruckreinigung-zuerich" class="group">
-                    <div class="rounded-lg border bg-card shadow-sm h-full transition-all hover:shadow-lg hover:border-primary/40">
-                        <div class="aspect-[16/10] overflow-hidden rounded-t-lg">
-                            <img src="/img/services/hochdruckreinigung-zuerich.webp" alt="Pressure washing Zurich" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
-                        </div>
-                        <div class="p-6">
-                            <div class="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                                <!-- Droplets icon -->
-                                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></svg>
-                            </div>
-                            <h3 class="text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">Pressure Washing</h3>
-                            <p class="text-sm text-muted-foreground mb-4 leading-relaxed">Terraces, balconies, facades, driveways — photo quote in 24h.</p>
-                            <div class="flex items-center justify-between pt-3 border-t border-border">
-                                <span class="text-sm font-semibold text-primary">from CHF 270</span>
-                                <svg class="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- Frühlingsputz -->
-                <a href="/fruehlingsputz-zuerich" class="group">
-                    <div class="rounded-lg border bg-card shadow-sm h-full transition-all hover:shadow-lg hover:border-primary/40">
-                        <div class="aspect-[16/10] overflow-hidden rounded-t-lg">
-                            <img src="/img/fruehlingsreinigung.jpg" alt="Spring cleaning Zurich" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
-                        </div>
-                        <div class="p-6">
-                            <div class="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                                <!-- Flower2 icon -->
-                                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 7.5a4.5 4.5 0 1 1 4.5 4.5M12 7.5A4.5 4.5 0 1 0 7.5 12M12 7.5V13m-4.5-1a4.5 4.5 0 1 0 4.5 4.5M7.5 12H13m4.5 0a4.5 4.5 0 1 1-4.5 4.5M17.5 12H12m0 4.5V21"/></svg>
-                            </div>
-                            <h3 class="text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">Spring Cleaning Zurich</h3>
-                            <p class="text-sm text-muted-foreground mb-4 leading-relaxed">Seasonal full clean including windows, upholstery &amp; floors.</p>
-                            <div class="flex items-center justify-between pt-3 border-t border-border">
-                                <span class="text-sm font-semibold text-primary">from CHF 350</span>
-                                <svg class="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- Event-Reinigung -->
-                <a href="/event-reinigung" class="group">
-                    <div class="rounded-lg border bg-card shadow-sm h-full transition-all hover:shadow-lg hover:border-primary/40">
-                        <div class="aspect-[16/10] overflow-hidden rounded-t-lg">
-                            <img src="/img/services/event-reinigung.jpg" alt="Event cleaning Zurich" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
-                        </div>
-                        <div class="p-6">
-                            <div class="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                                <!-- PartyPopper icon -->
-                                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5.8 11.3 2 22l10.7-3.79"/><path d="M4 3h.01"/><path d="M22 8h.01"/><path d="M15 2h.01"/><path d="M22 20h.01"/><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12v0c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/><path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11v0c-.1.6-.53 1.1-1.12 1.3L17 15.6"/><path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98v0C9.61 4.9 9.1 5.34 8.9 5.93L8.4 7"/><path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"/></svg>
-                            </div>
-                            <h3 class="text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">Event Cleaning</h3>
-                            <p class="text-sm text-muted-foreground mb-4 leading-relaxed">Pre- and post-event cleaning for parties, weddings &amp; corporate events.</p>
-                            <div class="flex items-center justify-between pt-3 border-t border-border">
-                                <span class="text-sm font-semibold text-primary">from CHF 45/hr</span>
-                                <svg class="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- Boot-Reinigung -->
-                <a href="/boot-reinigung" class="group">
-                    <div class="rounded-lg border bg-card shadow-sm h-full transition-all hover:shadow-lg hover:border-primary/40">
-                        <div class="aspect-[16/10] overflow-hidden rounded-t-lg">
-                            <img src="/img/services/boot-reinigung.jpg" alt="Boat cleaning Zurich" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
-                        </div>
-                        <div class="p-6">
-                            <div class="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                                <!-- Anchor icon -->
-                                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg>
-                            </div>
-                            <h3 class="text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">Boat Cleaning</h3>
-                            <p class="text-sm text-muted-foreground mb-4 leading-relaxed">Interior and exterior cleaning for yachts and motorboats.</p>
-                            <div class="flex items-center justify-between pt-3 border-t border-border">
-                                <span class="text-sm font-semibold text-primary">from CHF 280</span>
-                                <svg class="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-
+                    </a>
+                }
             </div>
         </div>
     </section>
@@ -398,44 +216,23 @@
             <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-8">
                 Frequently Asked Questions about Specialist Cleaning
             </h2>
-
-            <div class="rounded-lg bg-card shadow-lg overflow-hidden">
-                <details class="group border-b border-border">
-                    <summary class="cursor-pointer list-none flex justify-between items-center px-6 py-4 font-medium text-foreground hover:bg-secondary/50">
-                        <span>What counts as specialist cleaning?</span>
-                        <svg class="w-5 h-5 flex-shrink-0 ml-2 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-                    </summary>
-                    <div class="px-6 pb-4 text-muted-foreground leading-relaxed">
-                        Specialist cleaning covers all non-routine cleaning: windows, upholstery, carpets, mattresses, pressure washing, wallpaper removal, spring cleaning, event and boat cleaning. Unlike end-of-lease cleaning, these services can be booked individually.
-                    </div>
-                </details>
-                <details class="group border-b border-border">
-                    <summary class="cursor-pointer list-none flex justify-between items-center px-6 py-4 font-medium text-foreground hover:bg-secondary/50">
-                        <span>Do I get a fixed price for specialist cleaning too?</span>
-                        <svg class="w-5 h-5 flex-shrink-0 ml-2 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-                    </summary>
-                    <div class="px-6 pb-4 text-muted-foreground leading-relaxed">
-                        Yes. Most specialist cleaning services come with transparent fixed prices or a photo quote within 24 hours — no on-site visit and no hidden costs.
-                    </div>
-                </details>
-                <details class="group border-b border-border">
-                    <summary class="cursor-pointer list-none flex justify-between items-center px-6 py-4 font-medium text-foreground hover:bg-secondary/50">
-                        <span>Is specialist cleaning insured?</span>
-                        <svg class="w-5 h-5 flex-shrink-0 ml-2 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-                    </summary>
-                    <div class="px-6 pb-4 text-muted-foreground leading-relaxed">
-                        All specialist cleaning is covered by our CHF 5 million business liability insurance. Damage to furniture, floors or inventory is fully insured.
-                    </div>
-                </details>
-                <details class="group">
-                    <summary class="cursor-pointer list-none flex justify-between items-center px-6 py-4 font-medium text-foreground hover:bg-secondary/50">
-                        <span>Can I combine several specialist cleaning services?</span>
-                        <svg class="w-5 h-5 flex-shrink-0 ml-2 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-                    </summary>
-                    <div class="px-6 pb-4 text-muted-foreground leading-relaxed">
-                        Yes, and it pays off. For combinations (e.g. windows + upholstery + carpet, or our spring cleaning bundle) we give a volume discount. Simply send us an enquiry listing all the services you need.
-                    </div>
-                </details>
+            <div class="space-y-6">
+                <div class="bg-background rounded-xl p-6 border border-border">
+                    <h3 class="text-lg font-semibold text-foreground mb-2">What counts as specialist cleaning?</h3>
+                    <p class="text-muted-foreground leading-relaxed">Specialist cleaning covers all non-routine cleaning: windows, upholstery, carpets, mattresses, pressure washing, wallpaper removal, spring cleaning, event and boat cleaning. Unlike end-of-lease cleaning, these services can be booked individually.</p>
+                </div>
+                <div class="bg-background rounded-xl p-6 border border-border">
+                    <h3 class="text-lg font-semibold text-foreground mb-2">Do I get a fixed price for specialist cleaning too?</h3>
+                    <p class="text-muted-foreground leading-relaxed">Yes. Most specialist cleaning services come with transparent fixed prices or a photo quote within 24 hours — no on-site visit and no hidden costs.</p>
+                </div>
+                <div class="bg-background rounded-xl p-6 border border-border">
+                    <h3 class="text-lg font-semibold text-foreground mb-2">Is specialist cleaning insured?</h3>
+                    <p class="text-muted-foreground leading-relaxed">All specialist cleaning is covered by our CHF 5 million business liability insurance. Damage to furniture, floors or inventory is fully insured.</p>
+                </div>
+                <div class="bg-background rounded-xl p-6 border border-border">
+                    <h3 class="text-lg font-semibold text-foreground mb-2">Can I combine several specialist cleaning services?</h3>
+                    <p class="text-muted-foreground leading-relaxed">Yes, and it pays off. For combinations (e.g. windows + upholstery + carpet, or our spring cleaning bundle) we give a volume discount. Simply send us an enquiry listing all the services you need.</p>
+                </div>
             </div>
 
             <div class="mt-10 text-center">
@@ -447,23 +244,8 @@
         </div>
     </section>
 
-    <!-- ═══ CONTACT CTA ═══ -->
-    <section class="py-12 md:py-16 bg-background">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-4">
-                Ready for your specialist cleaning?
-            </h2>
-            <p class="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
-                Get in touch — fixed price or photo quote within 24 hours, no on-site visit needed.
-            </p>
-            <a href="/#contact"
-               class="inline-flex items-center justify-center px-8 h-12 rounded-lg bg-booking-orange hover:bg-booking-orange-dark text-white font-semibold text-lg transition-colors shadow-button">
-                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                Send enquiry now
-            </a>
-        </div>
-    </section>
-
+    @await Html.PartialAsync("_Contact")
     @await Html.PartialAsync("~/Views/Shared/_Footer.cshtml")
 
 </main>
+ 

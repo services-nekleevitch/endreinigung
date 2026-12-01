@@ -1,8 +1,16 @@
 {
   "placeId": "ChIJC48RWyzclEsRsHndo70t9eU",
   "rating": 5,
-  "snapshotDate": "2026-11-14",
+  "snapshotDate": "2026-11-23",
   "reviews": [
+    {
+      "id": "7b616673-422b-4a11-9aae-21154108c15c",
+      "authorName": "Rico S.",
+      "rating": 5,
+      "text": "Vom Erstkontakt zur Offertstellung bis zur Wohnungsübergabe nach der Reinigung war alles zur besten Zufriedenheit. Sehr zuverlässiger Service. Vielen Dank",
+      "reviewTime": 1795315129,
+      "profilePhotoUrl": "https://lh3.googleusercontent.com/a/ACg8ocJirZz0kAV5CntZb0oIPjeJYwG_6lAIY4oZZERJZaXLfDcatg=s120-c-rp-mo-ba12-br100"
+    },
     {
       "id": "fc387d70-7c89-4e16-87d3-1e2b856bae2e",
       "authorName": "Pavel Kondov",

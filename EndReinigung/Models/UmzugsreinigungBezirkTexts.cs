@@ -71,19 +71,6 @@ namespace EndReinigung.Models
                     },
                     GemeindenSubtitle: "We clean in all 14 municipalities in the Knonaueramt"),
 
-                ["andelfingen"] = new(
-                    Name: "Andelfingen district",
-                    H1: "Move-Out Cleaning Andelfingen District — End-of-Lease Cleaning with Handover Guarantee in the Weinland",
-                    H2: "Cleaning company in the Zurich Weinland — from half-timbered houses to farmhouses",
-                    HyperLocalH2: "Your cleaning partner in every municipality of the Andelfingen district",
-                    LocalValueProp: "Move-out cleaning Andelfingen district – across the whole Zurich Weinland",
-                    Title: "Move-Out Cleaning Andelfingen | 100% Guarantee from CHF 550",
-                    Description: Desc("Andelfingen"),
-                    HeroIntroLine: "<strong>Move-out cleaning in the Andelfingen district</strong> covers the entire Zurich Weinland (wine country) — <strong>from Adlikon to Volken, from Rheinau to Stammheim</strong>. We know every municipality between the Thur and the Rhine.",
-                    LogisticsParagraph: "In the Weinland we often deal with smaller, personal <strong>property managers and private landlords</strong> who still hand over their properties themselves. That means the apartment handover is checked thoroughly, sometimes meticulously — especially in old half-timbered houses in Flaach or farmhouses in Kleinandelfingen. Logistically the journeys are longer, but parking is relaxed: in most villages we can stop right in front of the house and need no permits for parking spaces or delivery zones.",
-                    RegionalAvailability: "Across the whole Andelfingen region we offer, besides move-out cleaning, <strong>window cleaning, cleaning of conservatories and terraces and deep cleaning after renovations</strong>. Cleaning subscriptions for holiday apartments and bed &amp; breakfasts in the Weinland are part of our service too.",
-                    GemeindenSubtitle: "We clean in all municipalities of the Zurich Weinland"),
-
                 ["buelach"] = new(
                     Name: "Bülach district",
                     H1: "Move-Out Cleaning Bülach District — End-of-Lease Cleaning with Handover Guarantee in the Unterland",
@@ -95,6 +82,11 @@ namespace EndReinigung.Models
                     HeroIntroLine: "<strong>Move-out cleaning in the Bülach district</strong> covers the entire Zurich Unterland (the northern lowlands) — <strong>from Bachenbülach to Wil, from Rafz to Wallisellen</strong>. We clean in the airport region and in every Unterland municipality.",
                     LogisticsParagraph: "In the Bülach district we know the large property managers around the <strong>airport region</strong> — Kloten, Opfikon, Glattpark — and the expat-oriented landlords who often hand over apartments at short notice. Logistically the high-rise developments in Glattpark and The Circle are demanding: we need registrations for underground car parks, lift bookings and have to carry cleaning equipment up to the 12th floor in one trip. In more rural municipalities such as Hüntwangen, Rafz and Eglisau, access is straightforward.",
                     RegionalAvailability: "Throughout the airport region we offer, besides move-out cleaning, <strong>office and medical practice cleaning, pressure washing, window and blind cleaning and subscription cleaning</strong> for private and business customers. Particularly popular with the many international tenants in Kloten and Opfikon.",
+                    Paragraphs: new[] {
+                        "The <strong>Bülach district</strong> is the most dynamic region of the canton. With Zurich Airport in <strong>Kloten</strong> and the business centre <strong>Opfikon-Glattpark</strong>, tenant turnover here is very high — many expats and professionals move on every few years. The property managers are set up accordingly professionally and often work with standardised handover reports that we know inside out. For <strong>move-out cleaning in the Bülach district</strong> we bring exactly this routine.",
+                        "We clean both the compact apartments in the high-rise developments around Glattpark and the spacious detached houses in <strong>Embrach, Höri, Bachenbülach</strong> and <strong>Winkel</strong>. Our <strong>end-of-lease cleaning with handover guarantee</strong> covers all rooms, the insides of cupboards, the oven including a pyrolysis check, extractor-hood filters, blinds, radiators and the often forgotten ventilation slots in new builds. We attend the apartment handover in person.",
+                        "As a <strong>cleaning company in the Bülach district</strong> we are active throughout the Unterland: <strong>Bülach, Kloten, Opfikon, Wallisellen, Bassersdorf, Dietlikon, Eglisau, Embrach, Glattfelden, Rafz</strong> — the same fixed price everywhere. Appointments at short notice within 48 hours are also possible, which is often decisive for short-notice handover dates in the airport region."
+                    },
                     GemeindenSubtitle: "We clean in all municipalities of the Zurich Unterland"),
 
                 ["dielsdorf"] = new(
@@ -108,6 +100,11 @@ namespace EndReinigung.Models
                     HeroIntroLine: "<strong>Move-out cleaning in the Dielsdorf district</strong> stretches <strong>from Otelfingen in the Furttal valley to Weiach on the Rhine</strong>. We know every municipality between the Lägern ridge and the Wehntal valley.",
                     LogisticsParagraph: "In the Dielsdorf district we find an interesting mix: <strong>larger institutional property managers in Regensdorf and Rümlang</strong>, plus many smaller local managers in the Wehntal villages who hand over their properties in person. Logistically, Regensdorf-Watt with its large housing estates is well connected — but resident parking permits, lift bookings and access to waste containers must be clarified in advance. In Boppelsen, Bachs and Steinmaur we can stop right at the entrance instead.",
                     RegionalAvailability: "Across the whole Dielsdorf region we offer, besides move-out cleaning, <strong>window cleaning, stairwell subscriptions for apartment buildings and post-construction final cleaning</strong> for the many new-build projects in the Furttal.",
+                    Paragraphs: new[] {
+                        "The <strong>Dielsdorf district</strong> is a bridge between urban Zurich and the rural Unterland. In the Furttal — <strong>Regensdorf, Buchs, Dällikon, Otelfingen</strong> — larger rental apartments and cooperative housing estates dominate. In the Wehntal — <strong>Niederweningen, Oberweningen, Schöfflisdorf, Schleinikon</strong> — we often find detached houses and rural properties. For <strong>move-out cleaning in the Dielsdorf district</strong> we adapt to both worlds.",
+                        "An <strong>end-of-lease cleaning with handover guarantee</strong> is particularly important in the Dielsdorf district because the property managers — whether institutional in Regensdorf or private in Bachs — look very closely at the handover. We clean the oven, dishwasher seals, extractor-hood filters, limescale in bathroom and kitchen, blinds, slats, the insides of cupboards and the outsides of the letterboxes — points that regularly appear in handover reports.",
+                        "As a <strong>cleaning company in the Dielsdorf district</strong> we serve all municipalities in the Furttal and Wehntal — and also the outlying municipalities such as <strong>Stadel, Neerach, Niederhasli and Niederglatt</strong> towards Bülach. Fixed prices are the same everywhere, with no call-out fee for the more rural municipalities."
+                    },
                     GemeindenSubtitle: "We clean in all municipalities in the Furttal and Wehntal"),
 
                 ["dietikon"] = new(
@@ -121,46 +118,12 @@ namespace EndReinigung.Models
                     HeroIntroLine: "<strong>Move-out cleaning in the Dietikon district</strong> covers the entire Limmattal (Limmat valley) — <strong>from Aesch and Birmensdorf to Weiningen on the Limmat</strong>. We work in every municipality on a regular basis.",
                     LogisticsParagraph: "The Limmattal is one of the most densely populated regions of the canton — and we notice that in the logistics. <strong>Resident parking permits in Dietikon and Schlieren</strong>, scarce delivery zones in front of high-rise developments and lift bookings for the large housing estates are standard. We know property managers such as <strong>Allreal, Mobimo, Pensimo</strong> and the regional cooperatives, and we know which handover standards they apply. In the hillside municipalities such as Uitikon and Birmensdorf access is often narrower — we come with smaller service vehicles when needed.",
                     RegionalAvailability: "Throughout the Limmattal we offer, besides move-out cleaning, <strong>office cleaning for the many business parks in Schlieren and Dietikon, post-construction final cleaning, window cleaning and subscription cleaning for stairwells and business premises</strong>.",
+                    Paragraphs: new[] {
+                        "The <strong>Limmattal</strong> has a very high tenant turnover: <strong>Dietikon (8953), Schlieren (8952) and Geroldswil</strong> are classic commuter municipalities with many rental apartments that change tenants every few years. The property managers are accordingly routine and often hand over apartments in batches — which means that <strong>move-out cleaning in the Dietikon district</strong> has to be spot on.",
+                        "We clean all common apartment types in the Limmattal: high-rise developments around Dietikon station, cooperative apartments in Schlieren, family apartments in <strong>Urdorf, Geroldswil and Oetwil an der Limmat</strong>, as well as detached houses in <strong>Birmensdorf and Uitikon</strong>. Our <strong>end-of-lease cleaning with handover guarantee</strong> covers all rooms according to the handover report — oven, extractor hood, dishwasher, bathroom with limescale removal, blinds and outdoor areas such as balconies and terraces.",
+                        "As a <strong>cleaning company in the Dietikon district</strong>, thanks to our location in Affoltern am Albis we are quickly on site in the Limmattal — usually within 30 minutes. We attend the apartment handover in person and fix complaints immediately. Fixed prices for all municipalities in the Dietikon district — no surprises on the invoice."
+                    },
                     GemeindenSubtitle: "We clean in all municipalities in the Limmattal"),
-
-                ["hinwil"] = new(
-                    Name: "Hinwil district",
-                    H1: "Move-Out Cleaning Hinwil District — End-of-Lease Cleaning with Handover Guarantee in the Oberland",
-                    H2: "Cleaning company in the Zurich Oberland — from the Bachtel to Lake Greifensee",
-                    HyperLocalH2: "Your cleaning partner in every municipality of the Hinwil district",
-                    LocalValueProp: "Move-out cleaning Hinwil district – across the whole Zurich Oberland",
-                    Title: "Move-Out Cleaning Hinwil | 100% Guarantee from CHF 550",
-                    Description: Desc("Hinwil"),
-                    HeroIntroLine: "<strong>Move-out cleaning in the Hinwil district</strong> stretches <strong>from Lake Greifensee to the Schnebelhorn</strong>, the highest point in the canton. We clean in every municipality of the Zurich Oberland.",
-                    LogisticsParagraph: "In the Hinwil district we look after properties of <strong>regional property managers in Wetzikon and Rüti</strong> as well as many privately run houses in the more rural municipalities of Bauma, Wald and Fischenthal. Logistically the journeys into the Töss valley are longer, but parking is simple: in the centre of Wetzikon we need resident permits for the blue zone, in most other municipalities we can stop right in front of the house. For detached houses with garages and carports we plan the cleaning route so that outdoor areas such as the terrace and fireplace cover are included efficiently.",
-                    RegionalAvailability: "Across the whole Oberland region we offer, besides move-out cleaning, <strong>window and blind cleaning, pressure washing of terraces and carports, specialist cleaning and subscription cleaning for apartment buildings and medical practices</strong>.",
-                    GemeindenSubtitle: "We clean in all municipalities of the Zurich Oberland"),
-
-                ["meilen"] = new(
-                    Name: "Meilen district",
-                    H1: "Move-Out Cleaning Meilen District — End-of-Lease Cleaning with Handover Guarantee on the Gold Coast",
-                    H2: "Cleaning company on the Gold Coast (Goldküste) — premium cleaning for premium locations",
-                    HyperLocalH2: "Your cleaning partner in every municipality of the Meilen district",
-                    LocalValueProp: "Move-out cleaning Meilen district – along the whole Gold Coast (Goldküste)",
-                    Title: "Move-Out Cleaning Meilen | 100% Guarantee from CHF 550",
-                    Description: Desc("Meilen"),
-                    HeroIntroLine: "<strong>Move-out cleaning in the Meilen district</strong> covers the entire Gold Coast (Goldküste) — <strong>from Zollikon to Stäfa, along the right shore of Lake Zurich</strong>. We are the cleaning company for demanding handovers.",
-                    LogisticsParagraph: "On the Gold Coast we deal with <strong>premium property managers such as Wincasa, Livit, Privera</strong> and specialised letting agents who look after high-quality properties to high standards. Logistically many properties sit on hillsides — narrow private driveways in Küsnacht-Itschnach, Zumikon and Erlenbach, underground car parks with height limits and some paths that we can only partly drive on with cleaning trolleys. We plan the equipment accordingly and bring light, manoeuvrable devices.",
-                    RegionalAvailability: "Along the whole Gold Coast we offer, besides move-out cleaning, <strong>premium window cleaning with a view guarantee for floor-to-ceiling lake-view windows, specialist cleaning for marble and natural stone, upholstery and carpet cleaning and subscription cleaning for villas and apartments</strong>.",
-                    GemeindenSubtitle: "We clean in all 11 municipalities on the Gold Coast"),
-
-                ["pfaeffikon"] = new(
-                    Name: "Pfäffikon district",
-                    H1: "Move-Out Cleaning Pfäffikon District — End-of-Lease Cleaning with Handover Guarantee",
-                    H2: "Cleaning company in the Pfäffikon district — from Illnau-Effretikon to Fehraltorf",
-                    HyperLocalH2: "Your cleaning partner in every municipality of the Pfäffikon district",
-                    LocalValueProp: "Move-out cleaning Pfäffikon district – at Lake Pfäffikon and in the Töss valley",
-                    Title: "Move-Out Cleaning Pfäffikon ZH | 100% Guarantee from CHF 550",
-                    Description: Desc("Pfäffikon ZH"),
-                    HeroIntroLine: "<strong>Move-out cleaning in the Pfäffikon district</strong> covers the whole region — <strong>from Illnau-Effretikon to Sternenberg in the Töss valley</strong>. We work in each of the twelve municipalities on a regular basis.",
-                    LogisticsParagraph: "In the Pfäffikon district we work with <strong>regional property managers in Pfäffikon and Illnau-Effretikon</strong> as well as many smaller private landlords in the Töss valley municipalities of Bauma, Wila and Sternenberg. Logistically Illnau-Effretikon, with its housing estates around the station, is well connected; there we coordinate resident permits and lift bookings. In the Töss valley villages access is often narrow, but parking is relaxed — we can usually stop right at the entrance.",
-                    RegionalAvailability: "Across the whole Pfäffikon region we offer, besides move-out cleaning, <strong>window cleaning, blind cleaning, post-construction final cleaning and subscription cleaning for stairwells and commercial properties</strong>.",
-                    GemeindenSubtitle: "We clean in all municipalities in the Pfäffikon district"),
 
                 ["uster"] = new(
                     Name: "Uster district",
@@ -173,6 +136,11 @@ namespace EndReinigung.Models
                     HeroIntroLine: "<strong>Move-out cleaning in the Uster district</strong> covers the entire Greifensee region — <strong>from Dübendorf on the Glatt to Mönchaltorf on Lake Greifensee</strong>.",
                     LogisticsParagraph: "The Uster district is one of the most populous in the canton — and the property managers are set up accordingly professionally. <strong>Mobimo, Allreal, Pensimo</strong> and large regional managers look after the housing developments around Dübendorf, Volketswil and Uster. Logistically, resident parking permits and lift bookings are standard in the high-rise developments. In the lakeside municipalities of Greifensee, Maur and Egg access is often narrower, but parking is more relaxed — usually right at the entrance.",
                     RegionalAvailability: "Across the whole Uster region we offer, besides move-out cleaning, <strong>office cleaning for the numerous business areas in Dübendorf and Volketswil, window cleaning with a lake-view guarantee, pressure washing and subscription cleaning</strong>.",
+                    Paragraphs: new[] {
+                        "The <strong>Uster district</strong> is dynamic and urban, yet close to nature at Lake Greifensee. <strong>Dübendorf (8600)</strong>, <strong>Uster (8610)</strong> and <strong>Volketswil (8604)</strong> are classic commuter municipalities with high tenant turnover and correspondingly routine property managers. For <strong>move-out cleaning in the Uster district</strong> we often work on larger housing developments with standardised handover reports.",
+                        "On Lake Greifensee and Lake Pfäffikon we find attractive residential areas close to the water — <strong>Greifensee, Maur, Mönchaltorf and Schwerzenbach</strong>. Floor-to-ceiling windows with lake views, balconies and terraces must be streak-free. In the more urban municipalities such as <strong>Dübendorf and Wangen-Brüttisellen</strong> we clean more compact apartments in apartment buildings. Our <strong>end-of-lease cleaning with handover guarantee</strong> covers all apartment types to the same standard.",
+                        "As a <strong>cleaning company in the Uster district</strong> we work in all 10 municipalities: <strong>Dübendorf, Egg, Fällanden, Greifensee, Maur, Mönchaltorf, Schwerzenbach, Uster, Volketswil and Wangen-Brüttisellen</strong>. Personal attendance at the apartment handover is included — no extra charge."
+                    },
                     GemeindenSubtitle: "We clean in all municipalities in the Uster district"),
 
                 ["winterthur"] = new(
@@ -186,6 +154,11 @@ namespace EndReinigung.Models
                     HeroIntroLine: "<strong>Move-out cleaning in the Winterthur district</strong> covers every municipality of the region — <strong>from Altikon to Wiesendangen, from Brütten to Turbenthal</strong>. We work regularly in the Winterthur old town as well as in the Töss valley.",
                     LogisticsParagraph: "In the city of Winterthur we know the large property managers — <strong>Allreal, Mobimo, Wincasa</strong> as well as the regional managers based in Winterthur — and their handover standards. Logistically the old town, with its pedestrian zone and narrow lanes, is demanding: we need day permits for deliveries in the blue zone, plan loading windows early in the morning and use smaller service vehicles for city-centre jobs. In the outer districts of Seen, Wülflingen and Veltheim and in the surrounding municipalities of Brütten, Pfungen and Neftenbach, parking is uncomplicated.",
                     RegionalAvailability: "Across the whole Winterthur region we offer, besides move-out cleaning, <strong>window and subscription cleaning, office cleaning for the many commercial spaces in Neuhegi and Grüze, post-construction final cleaning and specialist cleaning for the numerous loft apartments in converted industrial buildings</strong>.",
+                    Paragraphs: new[] {
+                        "<strong>Winterthur</strong> is the sixth-largest city in Switzerland — and <strong>move-out cleaning in the Winterthur district</strong> is correspondingly varied. Renovated old buildings in the historic <strong>old town (8400)</strong>, workers' housing in <strong>Töss</strong>, modern new-build projects in <strong>Neuhegi and Grüze</strong>, plus loft apartments in converted Sulzer halls. Every neighbourhood has its own property managers with their own handover standards — and we know them all.",
+                        "In the Winterthur district we particularly often encounter larger apartments with an industrial heritage: high ceilings, exposed concrete, industrial windows, original wooden floors. These properties need cleaning suited to the materials — no aggressive chemicals on concrete, no overly wet mopping on old parquet. Our <strong>end-of-lease cleaning with handover guarantee</strong> covers all rooms according to the handover report, including window frames, blinds, ventilation, oven, extractor hood and the insides of all cupboards.",
+                        "As a <strong>cleaning company in the Winterthur district</strong> we serve the city and all surrounding municipalities: <strong>Brütten, Dättlikon, Dinhard, Elgg, Elsau, Hagenbuch, Hettlingen, Neftenbach, Pfungen, Rickenbach, Schlatt, Seuzach, Turbenthal, Wiesendangen, Winterthur and Zell</strong>. Fixed prices are the same everywhere — no surcharges for the Töss valley municipalities."
+                    },
                     GemeindenSubtitle: "We clean in Winterthur and all surrounding municipalities"),
             };
     }

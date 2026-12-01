@@ -1,0 +1,70 @@
+@using System.Globalization
+@{
+    // Port of Lovable components/airbnb/AirbnbRequestForm.tsx (Lovable writes to Supabase; we e-mail the request via AirbnbRequestController)
+    var de = !(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en"
+        || Context.Request.Path.Value?.StartsWith("/en", StringComparison.OrdinalIgnoreCase) == true);
+    string T(string deText, string enText) => de ? deText : enText;
+    var returnPath = Context.Items[EndReinigung.Models.LocalizedRoutes.OriginalPathKey] as string ?? Context.Request.Path.Value;
+    var status = TempData["Airbnb.Status"] as string;
+    const string inputCls = "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base md:text-sm";
+}
+<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl md:text-4xl font-bold text-center text-foreground mb-3">@T("Unverbindliche Anfrage", "Request a Quote")</h2>
+    <p class="text-center text-muted-foreground mb-10">@T("Füllen Sie das Formular aus und wir erstellen Ihnen ein massgeschneidertes Angebot.", "Fill out the form and we'll create a tailored offer for you.")</p>
+
+    <div class="rounded-lg border text-card-foreground bg-card border-border shadow-lg">
+        <div class="flex flex-col space-y-1.5 p-6">
+            <h3 class="text-xl font-semibold leading-none tracking-tight">@T("Ihre Angaben", "Your Details")</h3>
+        </div>
+        <div class="p-6 pt-0">
+            @if (status == "success")
+            {
+                <div role="alert" class="mb-6 p-4 rounded-lg bg-green-50 border border-green-300 text-green-900">@T("Vielen Dank! Wir melden uns in Kürze bei Ihnen.", "Thank you! We'll get back to you shortly.")</div>
+            }
+            else if (status == "invalid")
+            {
+                <div role="alert" class="mb-6 p-4 rounded-lg bg-amber-50 border border-amber-300 text-amber-900">@T("Bitte füllen Sie alle Pflichtfelder korrekt aus.", "Please fill in all required fields correctly.")</div>
+            }
+            else if (status == "error")
+            {
+                <div role="alert" class="mb-6 p-4 rounded-lg bg-red-50 border border-red-300 text-red-900">@T("Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.", "Something went wrong. Please try again.")</div>
+            }
+            <form id="airbnb-anfrage-form" asp-controller="AirbnbRequest" asp-action="Send" method="post" class="space-y-5">
+                <input type="hidden" name="ReturnUrl" value="@returnPath" />
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="space-y-2">
+                        <label for="airbnb-name" class="text-sm font-medium leading-none">Name *</label>
+                        <input id="airbnb-name" name="Name" required maxlength="100" placeholder="@T("Ihr Name", "Your name")" class="@inputCls" />
+                    </div>
+                    <div class="space-y-2">
+                        <label for="airbnb-email" class="text-sm font-medium leading-none">@T("E-Mail", "Email") *</label>
+                        <input id="airbnb-email" name="Email" type="email" required maxlength="255" placeholder="@T("Ihre E-Mail-Adresse", "Your email address")" class="@inputCls" />
+                    </div>
+                    <div class="space-y-2">
+                        <label for="airbnb-phone" class="text-sm font-medium leading-none">@T("Telefonnummer", "Phone Number")</label>
+                        <input id="airbnb-phone" name="Phone" type="tel" maxlength="30" placeholder="@T("Ihre Telefonnummer", "Your phone number")" class="@inputCls" />
+                    </div>
+                    <div class="space-y-2">
+                        <label for="airbnb-address" class="text-sm font-medium leading-none">@T("Adresse der Liegenschaft", "Property Address")</label>
+                        <input id="airbnb-address" name="Address" maxlength="300" placeholder="@T("Strasse, PLZ, Ort", "Street, ZIP, City")" class="@inputCls" />
+                    </div>
+                </div>
+                <div class="space-y-2">
+                    <label for="airbnb-message" class="text-sm font-medium leading-none">@T("Nachricht", "Message")</label>
+                    <textarea id="airbnb-message" name="Message" rows="4" maxlength="400" placeholder="@T("Ihre Nachricht oder besondere Wünsche…", "Your message or special requests…")" class="flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-base md:text-sm"></textarea>
+                    <p id="airbnb-message-count" class="text-xs text-muted-foreground text-right">0/400</p>
+                </div>
+                <button type="submit" class="inline-flex items-center justify-center w-full mt-4 h-12 rounded-lg px-8 bg-booking-orange text-white font-semibold hover:bg-booking-orange-dark transition-colors shadow-button">
+                    <svg class="mr-2 h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg>
+                    @T("Anfrage senden", "Send Request")
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+<script>
+(function () {
+  var m = document.getElementById("airbnb-message"), c = document.getElementById("airbnb-message-count");
+  if (m && c) m.addEventListener("input", function () { c.textContent = m.value.length + "/400"; });
+})();
+</script>

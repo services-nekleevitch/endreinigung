@@ -1,0 +1,364 @@
+@using System.Globalization
+@model string
+@{
+    // Port of Lovable components/airbnb/AirbnbPricingCards.tsx + AirbnbCalculator.tsx + AirbnbPriceTableDialog.tsx
+    var de = !(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en"
+        || Context.Request.Path.Value?.StartsWith("/en", StringComparison.OrdinalIgnoreCase) == true);
+    string T(string deText, string enText) => de ? deText : enText;
+
+    var sizes = de
+        ? new[] { "Studio / 1 Zimmer", "2 Zimmer", "3 Zimmer", "4 Zimmer", "5+ Zimmer" }
+        : new[] { "Studio / 1 Bedroom", "2 Bedrooms", "3 Bedrooms", "4 Bedrooms", "5+ Bedrooms" };
+    var quote = T("Offerte", "Quote");
+
+    var basePrices = new Dictionary<string, int[]>
+    {
+        ["express"] = new[] { 89, 119, 149, 189, 0 },
+        ["turnover"] = new[] { 129, 159, 199, 249, 0 },
+        ["fullservice"] = new[] { 199, 249, 319, 389, 0 }
+    };
+
+    var cards = new[]
+    {
+        new {
+            Key = "express", BadgeLabel = T("Basis", "Basic"), BadgeClass = "border border-border text-muted-foreground",
+            Title = "Express", Subtitle = T("Hotel-Standard Reinigung", "Hotel-Standard Cleaning"), Popular = false, Filled = false,
+            Features = de
+                ? new[] { "Alle Böden saugen & wischen", "Küche: Oberflächen, Herd, Spülbecken", "Bad/WC: Gründliche Reinigung & Armaturen", "Bettwäsche wechseln & frisch beziehen", "Handtücher wechseln & falten", "Müll entsorgen & neue Beutel", "Alle Oberflächen & Spiegel", "Check-in ready" }
+                : new[] { "All floors vacuumed & mopped", "Kitchen: surfaces, stove, sink", "Bathroom: thorough cleaning", "Fresh bed linen", "Fresh towels, neatly folded", "Trash removal & new bags", "All surfaces & mirrors", "Check-in ready" }
+        },
+        new {
+            Key = "turnover", BadgeLabel = T("Am beliebtesten", "Most popular"), BadgeClass = "bg-booking-orange text-white",
+            Title = "Turnover", Subtitle = T("Komplett-Service zwischen Gästen", "Complete Guest-to-Guest Service"), Popular = true, Filled = true,
+            Features = de
+                ? new[] { "Alles aus \"Express\" inklusive", "Bettwäsche & Handtücher waschen & trocknen", "Kühlschrank kontrollieren", "Verbrauchsmaterial auffüllen", "Geschirr einräumen / Spüler leeren", "Schadenskontrolle mit Meldung an Host" }
+                : new[] { "Everything in Express", "Linen & towels washed & dried", "Fridge check", "Restock consumables", "Dishwasher emptied", "Damage check with report to host" }
+        },
+        new {
+            Key = "fullservice", BadgeLabel = "Premium", BadgeClass = "bg-swiss-blue text-white",
+            Title = "Full Service", Subtitle = T("Reinigung + Gästebetreuung — Rundum-Sorglos", "Cleaning + Guest Management — All-Inclusive"), Popular = false, Filled = false,
+            Features = de
+                ? new[] { "__group__Reinigung", "Alles aus \"Turnover\" inklusive", "Fenster innen reinigen", "Backofen & Mikrowelle", "Fotodokumentation per WhatsApp", "Welcome-Setup platzieren", "Schlüssel- / Lockbox-Management", "__divider__", "__group__Gästebetreuung", "Gäste-Telefonsupport während Geschäftszeiten", "Gästekommunikation (Check-in / Check-out)", "Problemlösung (Beschwerden, defekte Geräte)", "Handwerker-Koordination bei Bedarf", "Notfallkontakt auf Airbnb hinterlegt" }
+                : new[] { "__group__Cleaning", "Everything in Turnover", "Interior window cleaning", "Oven & microwave", "Photo documentation via WhatsApp", "Welcome setup placement", "Key / lockbox management", "__divider__", "__group__Guest Management", "Guest phone support during business hours", "Guest communication (check-in/check-out)", "Problem resolution (complaints, broken appliances)", "Tradesperson coordination if needed", "Emergency contact listed on Airbnb" }
+        }
+    };
+
+    const string checkSvg = "<svg class=\"w-4 h-4 mr-2.5 flex-shrink-0 mt-0.5 text-cleaning-green\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\"><polyline points=\"20 6 9 17 4 12\"></polyline></svg>";
+    var pkgLabels = new Dictionary<string, string> { ["express"] = "Express", ["turnover"] = "Turnover", ["fullservice"] = "Full Service" };
+    var freqLabels = de
+        ? new[] { "Auf Abruf", "4× pro Monat (−10%)", "8+ pro Monat (−15%)" }
+        : new[] { "On Demand", "4× / month (−10%)", "8+ / month (−15%)" };
+    var tableSizes = de
+        ? new[] { "Studio / 1 Zi", "2 Zimmer", "3 Zimmer", "4 Zimmer", "5+ Zimmer" }
+        : new[] { "Studio / 1 Bed", "2 Bedrooms", "3 Bedrooms", "4 Bedrooms", "5+ Bedrooms" };
+    var tableFreq = de ? new[] { "Auf Abruf", "4×/Mo", "8+/Mo" } : new[] { "On Demand", "4×/mo", "8+/mo" };
+    var discountPcts = new[] { 0, 10, 15 };
+}
+
+@if (Model == "cards")
+{
+<div id="airbnb-cards" class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+    @foreach (var card in cards)
+    {
+        <div data-airbnb-card="@card.Key" data-prices="@string.Join(",", basePrices[card.Key])" class="rounded-lg border text-card-foreground shadow-sm relative p-6 sm:p-8 bg-white transition-all duration-300 flex flex-col cursor-pointer hover:shadow-xl @(card.Popular ? "order-first md:order-none border-2 border-booking-orange shadow-xl md:scale-[1.03]" : "border-border")">
+            <div class="absolute -top-3 left-1/2 -translate-x-1/2 text-xs font-bold px-4 py-1 rounded-full @card.BadgeClass">@card.BadgeLabel</div>
+            <div class="absolute -top-2 right-3 text-[10px] font-bold px-2 py-0.5 rounded-full @(card.Popular ? "bg-cleaning-green text-white" : "bg-booking-orange text-white")">@T("Fixpreis", "Fixed price")</div>
+
+            <div class="text-center pt-4 mb-4">
+                <h3 class="text-xl font-bold text-foreground">@card.Title</h3>
+                <p class="text-sm text-muted-foreground">@card.Subtitle</p>
+            </div>
+
+            <select data-airbnb-size class="w-full mb-4 h-10 rounded-md border border-input bg-background px-3 py-2 text-sm cursor-pointer" aria-label="@T("Grösse", "Size")">
+                @for (var i = 0; i < sizes.Length; i++)
+                {
+                    <option value="@i">@sizes[i]</option>
+                }
+            </select>
+
+            <div class="text-center mb-1">
+                <span data-airbnb-price class="text-4xl font-bold text-foreground">@(basePrices[card.Key][0]) CHF</span>
+            </div>
+            <p class="text-sm text-muted-foreground text-center mb-6">@T("pro Reinigung", "per cleaning")</p>
+
+            <ul class="space-y-3 mb-8 flex-grow">
+                @foreach (var f in card.Features)
+                {
+                    if (f.StartsWith("__divider__"))
+                    {
+                        <li><hr class="border-border/50 my-2" /></li>
+                    }
+                    else if (f.StartsWith("__group__"))
+                    {
+                        <li class="text-xs font-semibold uppercase tracking-wide text-muted-foreground pt-1">@f.Replace("__group__", "")</li>
+                    }
+                    else
+                    {
+                        <li class="flex items-start text-sm text-foreground/80">@Html.Raw(checkSvg)@f</li>
+                    }
+                }
+            </ul>
+
+            <button type="button" data-airbnb-choose="@card.Key" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium h-10 px-4 py-2 w-full transition-colors @(card.Filled ? "bg-swiss-blue hover:bg-swiss-blue-light text-primary-foreground" : "border-2 border-swiss-blue text-swiss-blue bg-transparent hover:bg-swiss-blue hover:text-white")">
+                @T("Paket wählen", "Choose package")
+            </button>
+        </div>
+    }
+</div>
+
+}
+else
+{
+<!-- Airbnb Calculator -->
+<section id="airbnb-calculator" class="py-16 md:py-20" style="background: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(210 10% 96%) 50%, hsl(0 0% 100%) 100%)">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+            <div class="inline-flex items-center px-4 py-2 bg-swiss-blue/10 rounded-full mb-4">
+                <svg class="w-5 h-5 text-swiss-blue mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="16" y1="14" x2="16" y2="18"></line><path d="M16 10h.01"></path><path d="M12 10h.01"></path><path d="M8 10h.01"></path><path d="M12 14h.01"></path><path d="M8 14h.01"></path><path d="M12 18h.01"></path><path d="M8 18h.01"></path></svg>
+                <span class="text-swiss-blue font-medium text-sm">@T("Preisrechner", "Price Calculator")</span>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-3">@T("Preis berechnen", "Calculate Your Price")</h2>
+            <p class="text-muted-foreground max-w-xl mx-auto">@T("Wählen Sie Paket, Grösse und Häufigkeit — Ihr Preis wird sofort berechnet.", "Select package, size, and frequency — your price is calculated instantly.")</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
+            <div class="lg:col-span-3 rounded-lg border text-card-foreground p-6 sm:p-8 bg-white shadow-card">
+                <div class="space-y-6">
+                    <div>
+                        <label class="text-base font-bold text-foreground mb-3 block">@T("Paket wählen", "Select Package")</label>
+                        <div class="grid grid-cols-3 gap-3">
+                            @foreach (var pkg in new[] { "express", "turnover", "fullservice" })
+                            {
+                                <button type="button" data-calc-pkg="@pkg" class="p-3 rounded-xl border-2 text-center transition-all duration-200 border-border bg-white text-muted-foreground hover:border-primary/50">
+                                    <span class="text-sm font-medium">@pkgLabels[pkg]</span>
+                                </button>
+                            }
+                        </div>
+                    </div>
+                    <div>
+                        <label class="text-base font-bold text-foreground mb-3 block" for="airbnb-calc-rooms">@T("Anzahl Zimmer", "Number of Rooms")</label>
+                        <select id="airbnb-calc-rooms" class="w-full h-10 rounded-xl border border-input bg-background px-3 py-2 text-sm cursor-pointer">
+                            @for (var i = 0; i < sizes.Length; i++)
+                            {
+                                <option value="@i">@sizes[i]</option>
+                            }
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-base font-bold text-foreground mb-3 block" for="airbnb-calc-plz">@T("Postleitzahl (PLZ)", "Postal Code (ZIP)")</label>
+                        <input id="airbnb-calc-plz" type="text" inputmode="numeric" maxlength="4" placeholder="@T("z.B. 8910", "e.g. 8910")" class="flex h-10 w-full rounded-xl border border-input bg-background px-3 py-2 text-base md:text-sm" />
+                        <p id="airbnb-calc-plz-error" class="text-destructive text-xs mt-1 hidden">@T("Bitte geben Sie Ihre Postleitzahl ein.", "Please enter your postal code.")</p>
+                    </div>
+                    <div>
+                        <label class="text-base font-bold text-foreground mb-3 block">@T("Häufigkeit", "Frequency")</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            @{ var freqKeys = new[] { "abruf", "4pro", "8pro" }; }
+                            @for (var i = 0; i < freqKeys.Length; i++)
+                            {
+                                <button type="button" data-calc-freq="@freqKeys[i]" class="p-3 rounded-xl border-2 text-center transition-all duration-200 border-border bg-white text-muted-foreground hover:border-primary/50">
+                                    <span class="text-xs sm:text-sm font-medium">@freqLabels[i]</span>
+                                </button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-2 space-y-4">
+                <div class="rounded-lg border text-card-foreground p-6 sm:p-8 text-center" style="background: linear-gradient(135deg, hsl(210 100% 20%) 0%, hsl(210 95% 30%) 100%)">
+                    <p class="text-white/80 text-sm mb-1">@T("Ihr Preis pro Reinigung", "Your price per cleaning")</p>
+                    <div id="airbnb-calc-quote" class="text-3xl font-bold text-white mb-1 hidden">@quote</div>
+                    <div id="airbnb-calc-old" class="text-white/50 line-through text-lg mb-0 hidden"></div>
+                    <div id="airbnb-calc-final" class="text-5xl font-bold text-white mb-1">CHF @(basePrices["turnover"][0])</div>
+                    <p class="text-white/70 text-xs mb-1">@T("pro Reinigung", "per cleaning")</p>
+                    <span id="airbnb-calc-discount" class="hidden inline-block bg-cleaning-green text-white text-xs font-bold px-3 py-1 rounded-full mt-2"></span>
+                </div>
+
+                <div class="rounded-lg border text-card-foreground p-6 sm:p-8 bg-foreground/20 shadow-card">
+                    <label class="text-base font-bold text-white mb-3 block">@T("Ihre Kontaktdaten", "Your Contact Details")</label>
+                    <div class="space-y-4">
+                        <div>
+                            <input id="airbnb-calc-name" type="text" placeholder="Name *" maxlength="100" class="flex h-10 w-full rounded-xl border border-input bg-background px-3 py-2 text-base md:text-sm" />
+                            <p id="airbnb-calc-name-error" class="text-destructive text-xs mt-1 hidden">@T("Bitte geben Sie Ihren Namen ein.", "Please enter your name.")</p>
+                        </div>
+                        <div>
+                            <input id="airbnb-calc-email" type="email" placeholder="@T("E-Mail *", "Email *")" maxlength="255" class="flex h-10 w-full rounded-xl border border-input bg-background px-3 py-2 text-base md:text-sm" />
+                            <p id="airbnb-calc-email-error" class="text-destructive text-xs mt-1 hidden">@T("Bitte geben Sie eine gültige E-Mail ein.", "Please enter a valid email.")</p>
+                        </div>
+                        <input id="airbnb-calc-phone" type="tel" placeholder="@T("Telefonnummer", "Phone Number")" maxlength="30" class="flex h-10 w-full rounded-xl border border-input bg-background px-3 py-2 text-base md:text-sm" />
+                    </div>
+                </div>
+
+                <button id="airbnb-calc-send" type="button" class="inline-flex items-center justify-center w-full bg-booking-orange hover:bg-booking-orange/90 text-white font-bold text-base py-6 rounded-xl shadow-lg">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg>
+                    @T("Anfrage senden", "Send Request")
+                </button>
+                <p class="text-center text-xs text-muted-foreground">@T("Unverbindlich • Wir melden uns innerhalb von 24h", "No obligation • We will contact you within 24h")</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Outside Service Area Popup -->
+<div id="airbnb-outside-popup" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm">
+    <div class="relative bg-background rounded-2xl shadow-2xl p-6 sm:p-8 max-w-md mx-4">
+        <button type="button" data-airbnb-popup-close class="absolute top-3 right-3 p-1 rounded-full hover:bg-muted transition-colors" aria-label="@T("Schliessen", "Close")">
+            <svg class="w-5 h-5 text-muted-foreground" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+        <div class="text-center">
+            <div class="w-12 h-12 rounded-full bg-destructive/10 flex items-center justify-center mx-auto mb-4">
+                <svg class="w-6 h-6 text-destructive" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            </div>
+            <h3 class="text-lg font-bold text-foreground mb-2">@T("Ausserhalb unseres Servicegebiets", "Outside Our Service Area")</h3>
+            <p class="text-muted-foreground text-sm leading-relaxed">@T("Diese Postleitzahl liegt nicht in unserem Servicegebiet. Bitte prüfen Sie unsere Einsatzgebiete auf der Karte unten.", "This postal code is not in our service area. Please check our service zones on the map below.")</p>
+            <button type="button" data-airbnb-popup-close class="mt-6 w-full rounded-xl inline-flex items-center justify-center h-10 px-4 py-2 text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90">@T("Verstanden", "Understood")</button>
+        </div>
+    </div>
+</div>
+
+<!-- Price table dialog -->
+<div id="airbnb-pricetable" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80" role="dialog" aria-modal="true">
+    <div class="relative bg-background max-w-4xl w-full max-h-[90vh] overflow-auto mx-4 p-6 border shadow-lg sm:rounded-lg">
+        <button type="button" data-airbnb-table-close class="absolute right-4 top-4 rounded-sm opacity-70 hover:opacity-100" aria-label="@T("Schliessen", "Close")">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+        <h2 class="text-xl font-bold text-foreground leading-none tracking-tight">@T("Komplette Preisübersicht", "Complete Price Overview")</h2>
+        <div class="space-y-6 mt-2">
+            @foreach (var pkg in new[] { "express", "turnover", "fullservice" })
+            {
+                <div>
+                    <h3 class="text-base font-bold text-foreground mb-2">@pkgLabels[pkg]</h3>
+                    <div class="overflow-x-auto rounded-lg border border-border">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="bg-muted/50">
+                                    <th class="text-left px-3 py-2 font-semibold text-muted-foreground">@T("Grösse", "Size")</th>
+                                    @for (var fi = 0; fi < tableFreq.Length; fi++)
+                                    {
+                                        <th data-tier="@fi" class="text-center px-3 py-2 font-semibold whitespace-nowrap text-muted-foreground">@tableFreq[fi]</th>
+                                    }
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (var si = 0; si < tableSizes.Length; si++)
+                                {
+                                    <tr class="@(si % 2 == 0 ? "bg-background" : "bg-muted/20")">
+                                        <td class="px-3 py-2 font-medium text-foreground whitespace-nowrap">@tableSizes[si]</td>
+                                        @for (var di = 0; di < discountPcts.Length; di++)
+                                        {
+                                            var b = basePrices[pkg][si];
+                                            <td data-tier="@di" class="text-center px-3 py-2 text-foreground">@(b == 0 ? quote : Math.Round(b * (1 - discountPcts[di] / 100.0), MidpointRounding.AwayFromZero).ToString(CultureInfo.InvariantCulture) + " CHF")</td>
+                                        }
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            }
+            <p class="text-xs text-muted-foreground text-center">@T("Alle Preise in CHF, inkl. MwSt. • Fixpreise pro Reinigung", "All prices in CHF, incl. VAT • Fixed prices per cleaning")</p>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+  var de = @(de ? "true" : "false");
+  var base = { express: [89,119,149,189,0], turnover: [129,159,199,249,0], fullservice: [199,249,319,389,0] };
+  var disc = { abruf: 0, "4pro": 10, "8pro": 15 };
+  var plzSet = {};
+  ["8910","8911","8912","8913","8914","8915","8916","8917","8918","8919","8906","8907","8908","8909","8934","8932","8933",
+   "8903","8142","8143","8902","8952","8953","8954","8955","8956","8104","8105","8951","8957","8108","8106",
+   "8134","8135","8800","8803","8804","8805","8810","8815","8820","8942","8136","8802","8806","8807","8808",
+   "8002","8003","8004","8005","8006","8008","8012","8041","8045","8047","8048","8049","8050","8055","8037","8038","8001",
+   "6340","6341","6330","6300","6301","6302","6303","6304","6312",
+   "5620","5610","5630","5612","8965","8964","8916","8905","8966","8967"].forEach(function (p) { plzSet[p] = true; });
+  var roomLabels = de ? ["Studio / 1 Zimmer","2 Zimmer","3 Zimmer","4 Zimmer","5+ Zimmer"] : ["Studio / 1 Bedroom","2 Bedrooms","3 Bedrooms","4 Bedrooms","5+ Bedrooms"];
+  var pkgLabels = { express: "Express", turnover: "Turnover", fullservice: "Full Service" };
+  var freqLabels = de ? { abruf: "Auf Abruf", "4pro": "4× pro Monat (−10%)", "8pro": "8+ pro Monat (−15%)" } : { abruf: "On Demand", "4pro": "4× / month (−10%)", "8pro": "8+ / month (−15%)" };
+  var quoteLabel = de ? "Offerte" : "Quote";
+  var state = { pkg: "turnover", freq: "abruf" };
+  var $ = function (id) { return document.getElementById(id); };
+  var on = "border-primary bg-secondary text-foreground font-bold shadow-sm";
+  var off = "border-border bg-white text-muted-foreground hover:border-primary/50";
+  function setClasses(el, active) {
+    on.split(" ").concat(off.split(" ")).forEach(function (c) { el.classList.remove(c); });
+    (active ? on : off).split(" ").forEach(function (c) { el.classList.add(c); });
+  }
+  function render() {
+    document.querySelectorAll("[data-calc-pkg]").forEach(function (b) { setClasses(b, b.getAttribute("data-calc-pkg") === state.pkg); });
+    document.querySelectorAll("[data-calc-freq]").forEach(function (b) { setClasses(b, b.getAttribute("data-calc-freq") === state.freq); });
+    var idx = Number($("airbnb-calc-rooms").value);
+    var b = base[state.pkg][idx], isQuote = b === 0, d = disc[state.freq];
+    var fin = isQuote ? 0 : Math.round(b * (1 - d / 100));
+    $("airbnb-calc-quote").classList.toggle("hidden", !isQuote);
+    $("airbnb-calc-final").classList.toggle("hidden", isQuote);
+    $("airbnb-calc-old").classList.toggle("hidden", isQuote || d <= 0);
+    $("airbnb-calc-final").textContent = "CHF " + fin;
+    $("airbnb-calc-old").textContent = "CHF " + b;
+    var dc = $("airbnb-calc-discount");
+    dc.classList.toggle("hidden", isQuote || d <= 0);
+    dc.textContent = "−" + d + "% " + (de ? "Rabatt" : "Discount");
+  }
+  function choose(key) {
+    state.pkg = key; render();
+    setTimeout(function () { var el = $("airbnb-calculator"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 100);
+  }
+  // Pricing cards
+  document.querySelectorAll("[data-airbnb-card]").forEach(function (card) {
+    var prices = card.getAttribute("data-prices").split(",").map(Number);
+    var sel = card.querySelector("[data-airbnb-size]"), out = card.querySelector("[data-airbnb-price]");
+    sel.addEventListener("click", function (e) { e.stopPropagation(); });
+    sel.addEventListener("change", function () { var p = prices[Number(sel.value)]; out.textContent = p === 0 ? quoteLabel : p + " CHF"; });
+    card.addEventListener("click", function () { choose(card.getAttribute("data-airbnb-card")); });
+    card.querySelector("[data-airbnb-choose]").addEventListener("click", function (e) { e.stopPropagation(); choose(card.getAttribute("data-airbnb-card")); });
+  });
+  document.querySelectorAll("[data-calc-pkg]").forEach(function (b) { b.addEventListener("click", function () { state.pkg = b.getAttribute("data-calc-pkg"); render(); }); });
+  document.querySelectorAll("[data-calc-freq]").forEach(function (b) { b.addEventListener("click", function () { state.freq = b.getAttribute("data-calc-freq"); render(); }); });
+  $("airbnb-calc-rooms").addEventListener("change", render);
+  // Popup
+  function popup(show) { $("airbnb-outside-popup").classList.toggle("hidden", !show); }
+  document.querySelectorAll("[data-airbnb-popup-close]").forEach(function (b) { b.addEventListener("click", function () { popup(false); }); });
+  var plzEl = $("airbnb-calc-plz");
+  function plzMark(err) { plzEl.classList.toggle("border-[3px]", err); plzEl.classList.toggle("border-booking-orange", err); $("airbnb-calc-plz-error").classList.toggle("hidden", !err); }
+  plzEl.addEventListener("input", function () { plzEl.value = plzEl.value.replace(/\D/g, "").slice(0, 4); plzMark(false); });
+  plzEl.addEventListener("blur", function () { if (plzEl.value.length === 4 && !plzSet[plzEl.value.trim()]) popup(true); });
+  function fieldMark(id, err) { var el = $(id); el.classList.toggle("border-[3px]", err); el.classList.toggle("border-booking-orange", err); $(id + "-error").classList.toggle("hidden", !err); }
+  $("airbnb-calc-name").addEventListener("input", function () { fieldMark("airbnb-calc-name", false); });
+  $("airbnb-calc-email").addEventListener("input", function () { fieldMark("airbnb-calc-email", false); });
+  $("airbnb-calc-send").addEventListener("click", function () {
+    var name = $("airbnb-calc-name").value, email = $("airbnb-calc-email").value, phone = $("airbnb-calc-phone").value, plz = plzEl.value;
+    var err = false;
+    var nameErr = !name.trim(); fieldMark("airbnb-calc-name", nameErr); err = err || nameErr;
+    var emailErr = !email.trim() || !/^[^\s\x40]+\x40[^\s\x40]+\.[^\s\x40]+$/.test(email); fieldMark("airbnb-calc-email", emailErr); err = err || emailErr;
+    var plzErr = !plz || plz.length < 4; plzMark(plzErr); err = err || plzErr;
+    if (err) return;
+    if (!plzSet[plz.trim()]) { popup(true); return; }
+    var idx = Number($("airbnb-calc-rooms").value), b = base[state.pkg][idx], isQuote = b === 0;
+    var fin = isQuote ? 0 : Math.round(b * (1 - disc[state.freq] / 100));
+    var size = roomLabels[idx], pkg = pkgLabels[state.pkg], freq = freqLabels[state.freq];
+    var msg = de
+      ? "Hallo, ich möchte eine Airbnb Reinigung anfragen:\n\n👤 Name: " + name + "\n📧 E-Mail: " + email + (phone ? "\n📞 Telefon: " + phone : "") + "\n📦 Paket: " + pkg + "\n🏠 Grösse: " + size + "\n📍 PLZ: " + plz + "\n🔄 Häufigkeit: " + freq + "\n💰 Preis: " + (isQuote ? "Offerte gewünscht" : "CHF " + fin) + "\n\nKönnen Sie mir ein Angebot machen?"
+      : "Hi, I'd like to request an Airbnb cleaning:\n\n👤 Name: " + name + "\n📧 Email: " + email + (phone ? "\n📞 Phone: " + phone : "") + "\n📦 Package: " + pkg + "\n🏠 Size: " + size + "\n📍 ZIP: " + plz + "\n🔄 Frequency: " + freq + "\n💰 Price: " + (isQuote ? "Quote requested" : "CHF " + fin) + "\n\nCan you provide me with an offer?";
+    window.open("https://wa.me/41765017738?text=" + encodeURIComponent(msg), "_blank");
+  });
+  // Price table dialog (opened from the discount cards)
+  var table = $("airbnb-pricetable");
+  function openTable(tier) {
+    table.querySelectorAll("[data-tier]").forEach(function (c) {
+      var hit = Number(c.getAttribute("data-tier")) === tier, th = c.tagName === "TH";
+      ["text-swiss-blue", "bg-swiss-blue/10", "font-bold", "bg-swiss-blue/5"].forEach(function (k) { c.classList.remove(k); });
+      c.classList.remove(th ? "text-muted-foreground" : "text-foreground");
+      if (hit) { c.classList.add("text-swiss-blue"); c.classList.add(th ? "bg-swiss-blue/10" : "bg-swiss-blue/5"); if (!th) c.classList.add("font-bold"); }
+      else c.classList.add(th ? "text-muted-foreground" : "text-foreground");
+    });
+    table.classList.remove("hidden");
+  }
+  document.querySelectorAll("[data-airbnb-pricetable]").forEach(function (el) { el.addEventListener("click", function () { openTable(Number(el.getAttribute("data-airbnb-pricetable"))); }); });
+  table.querySelector("[data-airbnb-table-close]").addEventListener("click", function () { table.classList.add("hidden"); });
+  table.addEventListener("click", function (e) { if (e.target === table) table.classList.add("hidden"); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { table.classList.add("hidden"); popup(false); } });
+  render();
+})();
+</script>
+}

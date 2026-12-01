@@ -219,27 +219,40 @@
                 <p class="text-[13px] text-navy-muted leading-relaxed mb-6 max-w-[580px]">
                     @SharedLocalizer["footer.service_intro"]
                 </p>
+                @{
+                    // Same order and columns as Lovable's Footer.tsx (bezirkeData.ts, 3 per column). The link
+                    // target follows the page type: Baureinigung pages link to /baureinigung/{slug},
+                    // Frühlingsputz pages to /fruehlingsputz-bezirk-{slug}, everything else to the move-out pages.
+                    // footerPath is the German path (English URLs are rewritten before rendering).
+                    var footerDistricts = new (string Slug, string De, string En)[]
+                    {
+                        ("zuerich", "Stadt Zürich", "City of Zurich"),
+                        ("winterthur", "Bezirk Winterthur", "Winterthur district"),
+                        ("uster", "Bezirk Uster", "Uster district"),
+                        ("horgen", "Bezirk Horgen", "Horgen district"),
+                        ("buelach", "Bezirk Bülach", "Bülach district"),
+                        ("dietikon", "Bezirk Dietikon", "Dietikon district"),
+                        ("dielsdorf", "Bezirk Dielsdorf", "Dielsdorf district"),
+                        ("affoltern", "Bezirk Affoltern", "Affoltern district"),
+                    };
+                    var onBaureinigung = footerPath.StartsWith("/baureinigung", StringComparison.OrdinalIgnoreCase);
+                    var onFruehlingsputz = footerPath.StartsWith("/fruehlingsputz", StringComparison.OrdinalIgnoreCase);
+                    string DistrictHref(string slug) =>
+                        onBaureinigung ? $"/baureinigung/{slug}"
+                        : onFruehlingsputz ? $"/fruehlingsputz-bezirk-{slug}"
+                        : slug == "zuerich" ? "/umzugsreinigung-stadt-zuerich"
+                        : $"/umzugsreinigung-bezirk-{slug}";
+                }
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <div class="flex flex-col gap-5">
-                        <a href="/umzugsreinigung-stadt-zuerich" class="text-sm text-navy-muted hover:text-navy-light transition-colors">@T("Stadt Zürich", "City of Zurich")</a>
-                        <a href="/umzugsreinigung-bezirk-winterthur" class="text-sm text-navy-muted hover:text-navy-light transition-colors">@T("Bezirk Winterthur", "Winterthur district")</a>
-                        <a href="/umzugsreinigung-bezirk-uster" class="text-sm text-navy-muted hover:text-navy-light transition-colors">@T("Bezirk Uster", "Uster district")</a>
-                    </div>
-                    <div class="flex flex-col gap-5">
-                        <a href="/umzugsreinigung-bezirk-horgen" class="text-sm text-navy-muted hover:text-navy-light transition-colors">@T("Bezirk Horgen", "Horgen district")</a>
-                        <a href="/umzugsreinigung-bezirk-meilen" class="text-sm text-navy-muted hover:text-navy-light transition-colors">@T("Bezirk Meilen", "Meilen district")</a>
-                        <a href="/umzugsreinigung-bezirk-buelach" class="text-sm text-navy-muted hover:text-navy-light transition-colors">@T("Bezirk Bülach", "Bülach district")</a>
-                    </div>
-                    <div class="flex flex-col gap-5">
-                        <a href="/umzugsreinigung-bezirk-dietikon" class="text-sm text-navy-muted hover:text-navy-light transition-colors">@T("Bezirk Dietikon", "Dietikon district")</a>
-                        <a href="/umzugsreinigung-bezirk-hinwil" class="text-sm text-navy-muted hover:text-navy-light transition-colors">@T("Bezirk Hinwil", "Hinwil district")</a>
-                        <a href="/umzugsreinigung-bezirk-pfaeffikon" class="text-sm text-navy-muted hover:text-navy-light transition-colors">@T("Bezirk Pfäffikon", "Pfäffikon district")</a>
-                    </div>
-                    <div class="flex flex-col gap-5">
-                        <a href="/umzugsreinigung-bezirk-andelfingen" class="text-sm text-navy-muted hover:text-navy-light transition-colors">@T("Bezirk Andelfingen", "Andelfingen district")</a>
-                        <a href="/umzugsreinigung-bezirk-dielsdorf" class="text-sm text-navy-muted hover:text-navy-light transition-colors">@T("Bezirk Dielsdorf", "Dielsdorf district")</a>
-                        <a href="/umzugsreinigung-bezirk-affoltern" class="text-sm text-navy-muted hover:text-navy-light transition-colors">@T("Bezirk Affoltern", "Affoltern district")</a>
-                    </div>
+                    @for (var col = 0; col < 4; col++)
+                    {
+                        <div class="flex flex-col gap-5">
+                            @foreach (var d in footerDistricts.Skip(col * 3).Take(3))
+                            {
+                                <a href="@DistrictHref(d.Slug)" class="text-sm text-navy-muted hover:text-navy-light transition-colors">@T(d.De, d.En)</a>
+                            }
+                        </div>
+                    }
                 </div>
             </div>
 

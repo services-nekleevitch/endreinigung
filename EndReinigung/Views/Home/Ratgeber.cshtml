@@ -8,13 +8,15 @@
     ViewData["Keywords"] = SharedLocalizer["ratgeber.meta_keywords"].Value;
 
     var articles = RatgeberArticleData.All;
-    var categories = articles
-        .Select(a => new { a.CategorySlug, NameDe = a.CategoryName, NameEn = a.CategoryNameEn })
-        .GroupBy(c => c.CategorySlug)
-        .Select(g => g.First())
-        .Select(c => new { c.CategorySlug, Name = isEn && !string.IsNullOrEmpty(c.NameEn) ? c.NameEn : c.NameDe })
-        .OrderBy(c => c.Name)
-        .ToList();
+    // Mirrors Lovable's ratgeber_categories table (all active categories, in sort_order),
+    // including "Umzugsreinigung" which has no article yet.
+    var categories = new[]
+    {
+        new { CategorySlug = "umzugsreinigung", Name = isEn ? "Move-out Cleaning" : "Umzugsreinigung" },
+        new { CategorySlug = "tipps-tricks", Name = isEn ? "Tips & Tricks" : "Tipps & Tricks" },
+        new { CategorySlug = "checklisten", Name = isEn ? "Checklists" : "Checklisten" },
+        new { CategorySlug = "wissen", Name = isEn ? "Knowledge" : "Wissen" },
+    };
 
     int ReadingTime(RatgeberArticle a)
     {
@@ -111,6 +113,8 @@
             }
         </div>
 
+        <p id="ratgeber-empty" class="hidden text-center text-muted-foreground py-12">@(isEn ? "No articles found." : "Keine Artikel gefunden.")</p>
+
         <!-- CTA -->
         <div class="mt-10 md:mt-14 bg-primary/5 border border-primary/20 rounded-xl p-6 md:p-8 text-center">
             <h2 class="text-lg sm:text-xl font-bold text-foreground mb-2">
@@ -145,20 +149,35 @@
             chip.setAttribute('aria-pressed', 'true');
         }
 
+        var grid = document.getElementById('ratgeber-grid');
+        var empty = document.getElementById('ratgeber-empty');
+        var current = '';
+
         function applyFilter(slug) {
+            var shown = 0;
             cards.forEach(function (card) {
                 var cat = card.getAttribute('data-cat');
                 if (!slug || cat === slug) {
                     card.style.display = '';
+                    shown++;
                 } else {
                     card.style.display = 'none';
                 }
             });
+            // Like Lovable: an empty category shows the "no articles" message instead of the grid.
+            grid.classList.toggle('hidden', shown === 0);
+            empty.classList.toggle('hidden', shown !== 0);
         }
 
         chips.forEach(function (chip) {
             chip.addEventListener('click', function () {
                 var slug = chip.getAttribute('data-cat') || '';
+                // Like Lovable: clicking the active category again goes back to "All".
+                if (slug && slug === current) {
+                    slug = '';
+                    chip = chips[0];
+                }
+                current = slug;
                 setActive(chip);
                 applyFilter(slug);
             });

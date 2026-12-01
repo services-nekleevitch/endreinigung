@@ -8,6 +8,13 @@
     var startingPriceLabel = $"CHF {BaureinigungPricing.FormatChf(startingPrice)}";
     var pageUrl = $"https://zurich-endreinigung.ch/en/construction-cleaning-zurich/{slug}";
     var gemeindenNames = string.Join(", ", Model.Gemeinden.Select(g => g.Name));
+    var districtFaqs = DistrictPageContent.Faqs("bau", bezirkName, Model.Gemeinden.Select(g => (g.Name, g.Plz)), true);
+    var faqSection = new DistrictFaqSection(districtFaqs, DistrictPageContent.NeighbourLinks("bau", slug, true));
+    var hausCards = BaureinigungPricing.Haus.Select((h, i) => (SizeEn: $"House up to {DistrictPageContent.HausAreas[i]} m²", Standard: h.Standard, AreaEn: h.AreaEn)).ToList();
+    var offersJson = string.Join(",\n            ",
+        BaureinigungPricing.Wohnung.Select(o => (Name: $"Apartment {o.SizeEn}", Price: o.Standard))
+            .Concat(hausCards.Select(h => (Name: h.SizeEn, Price: h.Standard)))
+            .Select(o => "{ \"@type\": \"Offer\", \"name\": \"" + o.Name + "\", \"price\": " + o.Price + ", \"priceCurrency\": \"CHF\", \"url\": \"https://zurich-endreinigung.ch/en/construction-cleaning-calculator\" }"));
 
     if (slug == "zuerich")
     {
@@ -39,7 +46,10 @@
             "@@type": "AdministrativeArea",
             "name": "@bezirkName"
         },
-        "url": "@pageUrl"
+        "url": "@pageUrl",
+        "offers": [
+            @Html.Raw(offersJson)
+        ]
     }
     </script>
     <script type="application/ld+json">
@@ -59,38 +69,7 @@
         "@@type": "FAQPage",
         "inLanguage": "en",
         "mainEntity": [
-            {
-                "@@type": "Question",
-                "name": "How much does construction cleaning cost in @bezirkName?",
-                "acceptedAnswer": {
-                    "@@type": "Answer",
-                    "text": "In @bezirkName our fixed prices start at @startingPriceLabel for a 1–1.5-room apartment. Larger properties and detached houses go up to CHF 1'989. Travel as well as removal of construction debris and fine dust are included in the price."
-                }
-            },
-            {
-                "@@type": "Question",
-                "name": "What does professional construction cleaning in @bezirkName include?",
-                "acceptedAnswer": {
-                    "@@type": "Answer",
-                    "text": "We remove construction dust and cement, mortar and plaster residue from all surfaces, and clean windows inside and outside, floors (parquet, tiles, laminate), the kitchen and sanitary facilities. The goal is a move-in ready handover, so the client in @bezirkName does not have to do any follow-up work."
-                }
-            },
-            {
-                "@@type": "Question",
-                "name": "When should construction cleaning in @bezirkName be scheduled?",
-                "acceptedAnswer": {
-                    "@@type": "Answer",
-                    "text": "Ideally we agree the cleaning date in @bezirkName directly with your site management, so the final construction clean takes place right after the last trades have finished. Short-notice jobs are usually possible within 48 hours."
-                }
-            },
-            {
-                "@@type": "Question",
-                "name": "Do you attend the handover after construction cleaning in @bezirkName?",
-                "acceptedAnswer": {
-                    "@@type": "Answer",
-                    "text": "Yes. On request, our site manager attends the handover inspection in @bezirkName in person. If the client or the architect finds any defects, we fix them free of charge with a follow-up clean — usually the same day."
-                }
-            }
+            @Html.Raw(DistrictPageContent.FaqJsonItems(districtFaqs))
         ]
     }
     </script>
@@ -143,7 +122,7 @@
                 </ul>
 
                 <div class="flex flex-col sm:flex-row gap-4">
-                    <a href="/calculator" class="inline-flex items-center justify-center text-base px-8 py-6 rounded-xl bg-booking-orange hover:bg-booking-orange-dark text-white font-bold transition-colors">
+                    <a href="/baureinigung-calculator" class="inline-flex items-center justify-center text-base px-8 py-6 rounded-xl bg-booking-orange hover:bg-booking-orange-dark text-white font-bold transition-colors">
                         <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                         Calculate your fixed price
                     </a>
@@ -174,7 +153,7 @@
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6 font-heading">Your Construction Cleaning in @bezirkName</h2>
             <div class="prose prose-lg max-w-none text-muted-foreground space-y-4">
-                <p>We are your local partner for professional construction cleaning in @bezirkName. Our experienced team regularly works in @gemeindenNames and throughout the region.</p>
+                <p>We are your partner for construction cleaning in @bezirkName. We serve @gemeindenNames and the whole region.</p>
                 <p>After conversions, renovations or new builds we remove construction dust, cement residue, paint residue and protective films — thoroughly and reliably. At a fair fixed price, with no hidden costs.</p>
             </div>
 
@@ -182,7 +161,7 @@
             <div class="flex flex-wrap gap-2">
                 @foreach (var g in Model.Gemeinden)
                 {
-                    <span class="inline-flex items-center text-sm px-4 py-2 rounded-full bg-secondary text-secondary-foreground">@g.Name</span>
+                    <span class="inline-flex items-center text-sm px-4 py-2 rounded-full bg-secondary text-secondary-foreground"><a href="/baureinigung-calculator?zip=@g.Plz">@g.Name (@g.Plz)</a></span>
                 }
             </div>
         </div>
@@ -217,7 +196,7 @@
                 @foreach (var option in BaureinigungPricing.Wohnung)
                 {
                     <div class="relative p-4 sm:p-6 bg-white rounded-lg border-2 hover:shadow-xl transition-all duration-300 cursor-pointer @(option.Popular ? "border-swiss-blue shadow-lg" : "border-border")"
-                         onclick="window.location.href='/en/calculator'">
+                         onclick="window.location.href='/en/construction-cleaning-calculator'">
                         @if (option.Popular)
                         {
                             <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
@@ -246,7 +225,7 @@
                                 </div>
                             }
                         </div>
-                        <a href="/calculator" class="flex items-center justify-center w-full bg-swiss-blue hover:bg-swiss-blue/90 text-white text-sm font-medium px-4 py-2 rounded-md transition-colors">
+                        <a href="/baureinigung-calculator" class="flex items-center justify-center w-full bg-swiss-blue hover:bg-swiss-blue/90 text-white text-sm font-medium px-4 py-2 rounded-md transition-colors">
                             <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                             Calculate your fixed price
                         </a>
@@ -255,10 +234,10 @@
             </div>
 
             <div data-bezirk-pricing="haus" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-                @foreach (var option in BaureinigungPricing.Haus)
+                @foreach (var option in hausCards)
                 {
                     <div class="relative p-4 sm:p-6 bg-white rounded-lg border-2 border-border hover:shadow-xl transition-all duration-300 cursor-pointer"
-                         onclick="window.location.href='/en/calculator'">
+                         onclick="window.location.href='/en/construction-cleaning-calculator'">
                         <div class="absolute top-4 right-4">
                             <div class="bg-trust-gold text-foreground text-xs font-bold px-3 py-1 rounded-full">Fixed price</div>
                         </div>
@@ -281,7 +260,7 @@
                                 </div>
                             }
                         </div>
-                        <a href="/calculator" class="flex items-center justify-center w-full bg-swiss-blue hover:bg-swiss-blue/90 text-white text-sm font-medium px-4 py-2 rounded-md transition-colors">
+                        <a href="/baureinigung-calculator" class="flex items-center justify-center w-full bg-swiss-blue hover:bg-swiss-blue/90 text-white text-sm font-medium px-4 py-2 rounded-md transition-colors">
                             <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                             Calculate your fixed price
                         </a>
@@ -323,13 +302,15 @@
         </div>
     </section>
 
+    @await Html.PartialAsync("_DistrictFaq", faqSection)
+
     <!-- ═══ FINAL CTA ═══ -->
     <section class="py-16 md:py-20 bg-gradient-hero">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h2 class="text-2xl md:text-4xl font-bold text-primary-foreground mb-4 font-heading">Ready for your construction cleaning?</h2>
             <p class="text-primary-foreground/80 text-lg mb-8">Calculate your fixed price now or call us directly — we are happy to advise you.</p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="/calculator" class="inline-flex items-center justify-center text-base px-8 py-6 rounded-xl bg-booking-orange hover:bg-booking-orange-dark text-white font-bold transition-colors">
+                <a href="/baureinigung-calculator" class="inline-flex items-center justify-center text-base px-8 py-6 rounded-xl bg-booking-orange hover:bg-booking-orange-dark text-white font-bold transition-colors">
                     <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                     Calculate fixed price
                 </a>

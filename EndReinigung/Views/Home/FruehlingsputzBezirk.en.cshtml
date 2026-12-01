@@ -1,4 +1,5 @@
 @model EndReinigung.Models.Bezirk
+@using EndReinigung.Models
 @{
     var bezirkShort = Model.Name.Replace("Bezirk ", "");
     var bezirkName = bezirkShort + " district";
@@ -6,6 +7,10 @@
     var slug = Model.Slug;
     var pageUrl = $"https://zurich-endreinigung.ch/en/spring-cleaning-district-{slug}";
     var gemeindenNames = string.Join(", ", Model.Gemeinden.Select(g => g.Name));
+    var districtFaqs = DistrictPageContent.Faqs("spring", bezirkName, Model.Gemeinden.Select(g => (g.Name, g.Plz)), true);
+    var faqSection = new DistrictFaqSection(districtFaqs, DistrictPageContent.NeighbourLinks("spring", slug, true));
+    var offersJson = string.Join(",\n            ", DistrictPageContent.SpringPackages.Select(p =>
+        "{ \"@type\": \"Offer\", \"name\": \"" + p.NameEn + "\", \"price\": " + p.Price + ", \"priceCurrency\": \"CHF\", \"url\": \"" + pageUrl + "?package=" + p.Id + "#booking\" }"));
 
     ViewData["Title"] = $"Spring Cleaning {bezirkTitle} — from CHF 390 | Zürich Endreinigung";
     ViewData["Description"] = $"Professional spring cleaning in the {bezirkName} at a fixed price. From CHF 390, incl. kitchen, bathroom & windows. Book now!";
@@ -28,7 +33,10 @@
             "@@type": "AdministrativeArea",
             "name": "@bezirkTitle"
         },
-        "url": "@pageUrl"
+        "url": "@pageUrl",
+        "offers": [
+            @Html.Raw(offersJson)
+        ]
     }
     </script>
     <script type="application/ld+json">
@@ -48,38 +56,7 @@
         "@@type": "FAQPage",
         "inLanguage": "en",
         "mainEntity": [
-            {
-                "@@type": "Question",
-                "name": "How much does spring cleaning cost in the @bezirkName?",
-                "acceptedAnswer": {
-                    "@@type": "Answer",
-                    "text": "In the @bezirkName our fixed prices for spring cleaning start at CHF 390 for a 1–1.5-room apartment. Larger apartments and detached houses go up to CHF 1'190. Travel as well as ECO or Standard cleaning products are included in the price."
-                }
-            },
-            {
-                "@@type": "Question",
-                "name": "What does professional spring cleaning in the @bezirkName include?",
-                "acceptedAnswer": {
-                    "@@type": "Answer",
-                    "text": "We clean floors, windows (inside and outside), blinds, the kitchen including oven and fridge, the bathroom and sanitary fittings, and all surfaces. On request we descale taps and clean upholstered furniture. Spring cleaning in the @bezirkName takes 3–8 hours depending on the size of the apartment."
-                }
-            },
-            {
-                "@@type": "Question",
-                "name": "When is the best time for spring cleaning in the @bezirkName?",
-                "acceptedAnswer": {
-                    "@@type": "Answer",
-                    "text": "Spring cleaning in the @bezirkName is traditionally booked between March and May. During this time we recommend reserving early — short-notice appointments are only available to a limited extent in season. Outside the season we are often with you within 48 hours."
-                }
-            },
-            {
-                "@@type": "Question",
-                "name": "Do you offer ECO cleaning in the @bezirkName?",
-                "acceptedAnswer": {
-                    "@@type": "Answer",
-                    "text": "Yes. On request we use only biodegradable ECO cleaning products without harsh chemicals in the @bezirkName. This is especially popular with households with small children, allergy sufferers and pets — for a small surcharge."
-                }
-            }
+            @Html.Raw(DistrictPageContent.FaqJsonItems(districtFaqs))
         ]
     }
     </script>
@@ -131,10 +108,10 @@
                 </ul>
 
                 <div class="flex flex-col sm:flex-row gap-4">
-                    <a href="/calculator" class="inline-flex items-center justify-center text-base px-8 py-6 rounded-xl bg-booking-orange hover:bg-booking-orange-dark text-white font-bold transition-colors">
+                    <button type="button" data-spring-package="basis" class="inline-flex items-center justify-center text-base px-8 py-6 rounded-xl bg-booking-orange hover:bg-booking-orange-dark text-white font-bold transition-colors">
                         <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                         Calculate fixed price
-                    </a>
+                    </button>
                     <a href="tel:+41765017738" class="inline-flex items-center justify-center gap-2 h-12 px-8 rounded-xl border-2 border-primary-foreground/30 text-primary-foreground font-bold hover:bg-primary-foreground/10 transition-all">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.37 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.33 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
                         Call now
@@ -161,15 +138,15 @@
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6 font-heading">Your Spring Cleaning in the @bezirkName</h2>
             <div class="prose prose-lg max-w-none text-muted-foreground space-y-4">
-                <p>We are your local partner for professional spring cleaning in the @bezirkName. Our experienced team regularly works in @gemeindenNames and throughout the region.</p>
-                <p>As a cleaning company based in Zurich, we know the needs of our customers in the @bezirkName well. Whether apartment, house or office — we make your space shine. At a fair fixed price, with no hidden costs.</p>
+                <p>We are your partner for spring cleaning in the @bezirkName. We serve @gemeindenNames and the whole region.</p>
+                <p>Whether apartment or house — we clean your rooms according to the package you choose. At a fair fixed price, with no hidden costs.</p>
             </div>
 
             <h3 class="text-xl md:text-2xl font-bold text-foreground mt-10 mb-6 font-heading">Spring cleaning in the following municipalities</h3>
             <div class="flex flex-wrap gap-2">
                 @foreach (var g in Model.Gemeinden)
                 {
-                    <span class="inline-flex items-center text-sm px-4 py-2 rounded-full bg-secondary text-secondary-foreground">@g.Name</span>
+                    <span class="inline-flex items-center text-sm px-4 py-2 rounded-full bg-secondary text-secondary-foreground"><a href="/fruehlingsputz-bezirk-@(slug)?package=basis&amp;zip=@g.Plz#booking" data-spring-package="basis" data-spring-zip="@g.Plz">@g.Name (@g.Plz)</a></span>
                 }
             </div>
         </div>
@@ -194,7 +171,7 @@
                         <li class="flex items-start gap-2"><span class="text-cleaning-green mt-0.5">✓</span> Windows inside</li>
                         <li class="flex items-start gap-2"><span class="text-cleaning-green mt-0.5">✓</span> Vacuuming &amp; mopping</li>
                     </ul>
-                    <a href="/calculator" class="flex items-center justify-center w-full px-4 py-3 bg-booking-orange hover:bg-booking-orange-dark text-white font-bold rounded-xl transition-colors">Book now</a>
+                    <button type="button" data-spring-package="basis" class="flex items-center justify-center w-full px-4 py-3 bg-booking-orange hover:bg-booking-orange-dark text-white font-bold rounded-xl transition-colors">Book now</button>
                 </div>
 
                 <!-- Comfort package -->
@@ -212,7 +189,7 @@
                         <li class="flex items-start gap-2"><span class="text-cleaning-green mt-0.5">✓</span> Oven &amp; fridge</li>
                         <li class="flex items-start gap-2"><span class="text-cleaning-green mt-0.5">✓</span> Balcony / terrace</li>
                     </ul>
-                    <a href="/calculator" class="flex items-center justify-center w-full px-4 py-3 bg-booking-orange hover:bg-booking-orange-dark text-white font-bold rounded-xl transition-colors">Book now</a>
+                    <button type="button" data-spring-package="komfort" class="flex items-center justify-center w-full px-4 py-3 bg-booking-orange hover:bg-booking-orange-dark text-white font-bold rounded-xl transition-colors">Book now</button>
                 </div>
 
                 <!-- Premium package -->
@@ -227,12 +204,14 @@
                         <li class="flex items-start gap-2"><span class="text-cleaning-green mt-0.5">✓</span> Blinds &amp; roller shutters</li>
                         <li class="flex items-start gap-2"><span class="text-cleaning-green mt-0.5">✓</span> Garden terrace</li>
                     </ul>
-                    <a href="/calculator" class="flex items-center justify-center w-full px-4 py-3 bg-booking-orange hover:bg-booking-orange-dark text-white font-bold rounded-xl transition-colors">Book now</a>
+                    <button type="button" data-spring-package="premium" class="flex items-center justify-center w-full px-4 py-3 bg-booking-orange hover:bg-booking-orange-dark text-white font-bold rounded-xl transition-colors">Book now</button>
                 </div>
 
             </div>
         </div>
     </section>
+
+    @await Html.PartialAsync("_DistrictFaq", faqSection)
 
     <!-- ═══ FINAL CTA ═══ -->
     <section class="py-16 md:py-20 bg-gradient-hero">
@@ -240,10 +219,10 @@
             <h2 class="text-2xl md:text-4xl font-bold text-primary-foreground mb-4 font-heading">Ready for Your Spring Clean?</h2>
             <p class="text-primary-foreground/80 text-lg mb-8">Calculate your fixed price now or call us directly — we are happy to advise you.</p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="/calculator" class="inline-flex items-center justify-center text-base px-8 py-6 rounded-xl bg-booking-orange hover:bg-booking-orange-dark text-white font-bold transition-colors">
+                <button type="button" data-spring-package="basis" class="inline-flex items-center justify-center text-base px-8 py-6 rounded-xl bg-booking-orange hover:bg-booking-orange-dark text-white font-bold transition-colors">
                     <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                     Calculate fixed price
-                </a>
+                </button>
                 <a href="tel:+41765017738" class="inline-flex items-center justify-center gap-2 h-12 px-8 rounded-xl border-2 border-primary-foreground/30 text-primary-foreground font-bold hover:bg-primary-foreground/10 transition-all">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.37 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.33 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
                     +41 76 501 77 38
@@ -253,5 +232,7 @@
     </section>
 
 </div>
+
+@await Html.PartialAsync("_SpringBooking", bezirkTitle)
 
 @await Html.PartialAsync("~/Views/Shared/_Footer.cshtml")

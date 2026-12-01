@@ -2,11 +2,12 @@
 # After each migration, update the commit hash from the Lovable GitHub repo.
 # Next time, diff only what changed: git diff <hash>..lovable/main -- src/
 
-last_migrated_date=2026-11-14
-last_migrated_commit=c81b5529283e231fcc6713d0773440eb6ba249b7
+last_migrated_date=2026-11-23
+last_migrated_commit=6eaab40df05f17d6bcdb3cb08c740e40b5f6b149
 lovable_repo=https://github.com/services-nekleevitch/rich-lease-shine.git
 
 # Previous baselines:
+# 2026-11-14 / c81b5529283e231fcc6713d0773440eb6ba249b7 (24 commits — Hochdruck fixed packages)
 # 2026-10-02 / 33b568c4bbb03b3ff369c88210de40f317ede104 (530 commits)
 # 2026-09-16 / b2b7d003839ed38cb28f987f0c11a6a93cf43638 (241 commits — URL moves /umzugsreinigung-zuerich→/umzugsreinigung-stadt-zuerich and /extra-services→/dienstleistungen, new /referenzen, nav rework, 20 FAQ answers rewritten for legal accuracy, site JSON-LD @graph)
 # 2026-05-23 / 51912b49aa84e645a870479ead9c930072e33679 (289 commits → Ver3 nav + mega-dropdown, footer rework, 3-card services, Abnahmegarantie rebuild, new pages Kontakt/Dienstleistungen/Gebaeudereinigung/Reinigungsfirma, Ratgeber block types + BookingCard + Wohnungsübergabe/Kaution article content, Sa 09:00)
@@ -16,5 +17,5 @@ lovable_repo=https://github.com/services-nekleevitch/rich-lease-shine.git
 # 2026-04-15 / 4214ee6bc501971c8b914bd396138730d0df0d58
 # 2026-04-13 / 3ce27095decbab1a2bcf225ed24e8bd89be23151 (rich-lease-shine-main (4).zip)
 #
-# Next time: cd rich-lease-shine && git pull && git diff c81b552..HEAD --stat -- src/ public/ supabase/migrations/
+# Next time: cd rich-lease-shine && git pull && git diff 6eaab40..HEAD --stat -- src/ public/ supabase/migrations/
 # Note: Ratgeber article CONTENT lives in supabase/migrations/*.sql (not src/) — replay them against App_Data/ratgeber-articles.json.

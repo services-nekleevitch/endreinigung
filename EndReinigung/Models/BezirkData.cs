@@ -25,28 +25,6 @@ namespace EndReinigung.Models
                 new Gemeinde("Stallikon", "8143"),
                 new Gemeinde("Wettswil am Albis", "8907"),
             }),
-            new Bezirk("andelfingen", "Bezirk Andelfingen", "Andelfingen", new[]
-            {
-                new Gemeinde("Adlikon", "8452"),
-                new Gemeinde("Andelfingen", "8450"),
-                new Gemeinde("Benken", "8463"),
-                new Gemeinde("Berg am Irchel", "8415"),
-                new Gemeinde("Dachsen", "8447"),
-                new Gemeinde("Feuerthalen", "8245"),
-                new Gemeinde("Flaach", "8416"),
-                new Gemeinde("Flurlingen", "8247"),
-                new Gemeinde("Henggart", "8444"),
-                new Gemeinde("Humlikon", "8457"),
-                new Gemeinde("Kleinandelfingen", "8451"),
-                new Gemeinde("Laufen-Uhwiesen", "8248"),
-                new Gemeinde("Marthalen", "8460"),
-                new Gemeinde("Ossingen", "8475"),
-                new Gemeinde("Rheinau", "8462"),
-                new Gemeinde("Thalheim an der Thur", "8478"),
-                new Gemeinde("Trüllikon", "8466"),
-                new Gemeinde("Truttikon", "8467"),
-                new Gemeinde("Volken", "8459"),
-            }),
             new Bezirk("buelach", "Bezirk Bülach", "Bülach", new[]
             {
                 new Gemeinde("Bülach", "8180"),
@@ -103,18 +81,6 @@ namespace EndReinigung.Models
                 new Gemeinde("Urdorf", "8902"),
                 new Gemeinde("Weiningen", "8104"),
             }),
-            new Bezirk("hinwil", "Bezirk Hinwil", "Hinwil", new[]
-            {
-                new Gemeinde("Bäretswil", "8344"),
-                new Gemeinde("Bubikon", "8608"),
-                new Gemeinde("Dürnten", "8635"),
-                new Gemeinde("Gossau", "8625"),
-                new Gemeinde("Grüningen", "8627"),
-                new Gemeinde("Hinwil", "8340"),
-                new Gemeinde("Rüti", "8630"),
-                new Gemeinde("Seegräben", "8607"),
-                new Gemeinde("Wetzikon", "8620"),
-            }),
             new Bezirk("horgen", "Bezirk Horgen", "Horgen", new[]
             {
                 new Gemeinde("Adliswil", "8134"),
@@ -128,34 +94,6 @@ namespace EndReinigung.Models
                 new Gemeinde("Rüschlikon", "8803"),
                 new Gemeinde("Thalwil", "8800"),
                 new Gemeinde("Wädenswil", "8820"),
-            }),
-            new Bezirk("meilen", "Bezirk Meilen", "Meilen", new[]
-            {
-                new Gemeinde("Erlenbach", "8703"),
-                new Gemeinde("Herrliberg", "8704"),
-                new Gemeinde("Hombrechtikon", "8634"),
-                new Gemeinde("Küsnacht", "8700"),
-                new Gemeinde("Männedorf", "8708"),
-                new Gemeinde("Meilen", "8706"),
-                new Gemeinde("Oetwil am See", "8618"),
-                new Gemeinde("Stäfa", "8712"),
-                new Gemeinde("Uetikon am See", "8707"),
-                new Gemeinde("Zollikon", "8702"),
-                new Gemeinde("Zumikon", "8126"),
-            }),
-            new Bezirk("pfaeffikon", "Bezirk Pfäffikon", "Pfäffikon ZH", new[]
-            {
-                new Gemeinde("Bauma", "8494"),
-                new Gemeinde("Fehraltorf", "8320"),
-                new Gemeinde("Hittnau", "8335"),
-                new Gemeinde("Illnau-Effretikon", "8307"),
-                new Gemeinde("Kyburg", "8314"),
-                new Gemeinde("Lindau", "8315"),
-                new Gemeinde("Pfäffikon", "8330"),
-                new Gemeinde("Russikon", "8332"),
-                new Gemeinde("Weisslingen", "8484"),
-                new Gemeinde("Wila", "8492"),
-                new Gemeinde("Wildberg", "8489"),
             }),
             new Bezirk("uster", "Bezirk Uster", "Uster", new[]
             {
@@ -188,6 +126,12 @@ namespace EndReinigung.Models
                 new Gemeinde("Zürich", "8000"),
             }),
         };
+
+        // Districts Lovable removed on 2026-11-13. Their pages answer 410 Gone (HomeController).
+        public static readonly IReadOnlySet<string> RemovedSlugs =
+            new HashSet<string>(new[] { "andelfingen", "hinwil", "meilen", "pfaeffikon" }, StringComparer.OrdinalIgnoreCase);
+
+        public static bool IsRemoved(string slug) => RemovedSlugs.Contains(slug);
 
         public static Bezirk? FindBySlug(string slug) =>
             All.FirstOrDefault(b => b.Slug == slug);

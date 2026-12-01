@@ -30,8 +30,8 @@ namespace EndReinigung.Controllers
             var returnUrl = SafeReturnUrl(model.ReturnUrl);
 
             _logger.LogInformation(
-                "Contact form submission: {FirstName} {LastName} <{Email}> phone={Phone} obj={Objektart} rooms={Rooms} address={Address}",
-                model.FirstName, model.LastName, model.Email, model.Phone, model.Objektart, model.Rooms, model.Address);
+                "Contact form submission: {Name} <{Email}> phone={Phone} sqm={Sqm} address={Address}",
+                model.Name, model.Email, model.Phone, model.Sqm, model.Address);
 
             if (!ModelState.IsValid)
             {
@@ -54,7 +54,7 @@ namespace EndReinigung.Controllers
                 return Redirect(returnUrl + "#contact-form");
             }
 
-            var subject = $"Neue Anfrage von {model.FirstName} {model.LastName}";
+            var subject = $"Neue Anfrage von {model.Name}";
             var body = BuildEmailBody(model);
 
             try
@@ -86,15 +86,11 @@ namespace EndReinigung.Controllers
             var sb = new StringBuilder();
             sb.Append("<h2 style=\"font-family:sans-serif;\">Neue Anfrage von der Website</h2>");
             sb.Append("<table style=\"border-collapse:collapse;font-family:sans-serif;font-size:14px;\">");
-            Row(sb, "Name", Enc(m.FirstName + " " + m.LastName));
+            Row(sb, "Name", Enc(m.Name));
+            Row(sb, "Telefon", Enc(m.Phone));
             Row(sb, "E-Mail", Enc(m.Email));
-            Row(sb, "Telefon", Enc(m.Phone ?? "-"));
-            Row(sb, "Adresse", Enc(m.Address));
-            Row(sb, "Zimmer", Enc(m.Rooms ?? "-"));
-            Row(sb, "Auszugsdatum", m.MoveOut.HasValue ? m.MoveOut.Value.ToString("yyyy-MM-dd") : "-");
-            Row(sb, "Objektart", Enc(m.Objektart));
-            Row(sb, "Stockwerk", Enc(m.Stockwerk));
-            Row(sb, "Möblierung", Enc(m.Moebelierung));
+            Row(sb, "Objektgrösse (m²)", m.Sqm?.ToString() ?? "-");
+            Row(sb, "Objektadresse", Enc(m.Address));
             Row(sb, "Nachricht", Enc(m.Message ?? "-").Replace("\n", "<br>"));
             sb.Append("</table>");
             return sb.ToString();

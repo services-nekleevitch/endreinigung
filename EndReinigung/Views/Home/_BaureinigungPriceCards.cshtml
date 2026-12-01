@@ -1,0 +1,132 @@
+@using EndReinigung.Models
+@using System.Globalization
+@{
+    // Mirrors rich-lease-shine/src/components/BaureinigungPriceCards.tsx (used inside the Ratgeber article
+    // "baureinigung-zuerich-kosten"): Wohnung / Einfamilienhaus toggle, price cards, Gewerbe card.
+    var isEn = string.Equals(ViewData["Lang"] as string, "en", StringComparison.OrdinalIgnoreCase);
+    var services = isEn ? BaureinigungPricing.IncludedServicesEn : BaureinigungPricing.IncludedServices;
+    string Chf(int n) => n.ToString("N0", CultureInfo.GetCultureInfo("de-CH")).Replace("’", "'");
+    string calcHref = isEn ? "/en/construction-cleaning-calculator" : "/baureinigung-calculator";
+    string hubHref = (isEn ? "/en/construction-cleaning-zurich" : "/baureinigung") + "#contact-form";
+    var check = "<svg class=\"w-4 h-4 text-cleaning-green mr-2 flex-shrink-0 mt-0.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" viewBox=\"0 0 24 24\"><path d=\"M22 11.08V12a10 10 0 1 1-5.93-9.14\"/><polyline points=\"22 4 12 14.01 9 11.01\"/></svg>";
+}
+<section class="py-10" id="bau-article-prices">
+    <div class="text-center mb-6">
+        <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-2">@(isEn ? "Fixed prices for construction cleaning" : "Fixpreise Baureinigung")</h2>
+        <p class="text-muted-foreground">@(isEn ? "Transparent fixed prices — everything included." : "Transparente Festpreise — alles inklusive.")</p>
+    </div>
+
+    <div class="flex justify-center gap-3 mb-6">
+        <button type="button" data-bpc-type="wohnung" class="bpc-btn inline-flex items-center px-4 py-2 rounded-md text-sm font-medium transition-colors bg-primary text-primary-foreground">
+            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>@(isEn ? "Apartment" : "Wohnung")
+        </button>
+        <button type="button" data-bpc-type="haus" class="bpc-btn inline-flex items-center px-4 py-2 rounded-md text-sm font-medium transition-colors border border-input bg-background text-foreground">
+            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>@(isEn ? "Single-family house" : "Einfamilienhaus")
+        </button>
+    </div>
+
+    @foreach (var panel in new[] { "wohnung", "haus" })
+    {
+        var list = panel == "wohnung" ? BaureinigungPricing.Wohnung : BaureinigungPricing.Haus;
+        <div data-bpc-panel="@panel" class="@(panel == "wohnung" ? "grid" : "hidden") grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            @foreach (var o in list)
+            {
+                <div data-href="@calcHref" class="bpc-card relative p-4 sm:p-6 bg-white rounded-lg border-2 @(o.Popular ? "border-swiss-blue shadow-lg" : "border-border") hover:shadow-xl transition-all duration-300 cursor-pointer">
+                    @if (o.Popular)
+                    {
+                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                            <div class="bg-swiss-blue text-white text-xs font-bold px-4 py-1.5 rounded-full">@(isEn ? "Popular" : "Beliebt")</div>
+                        </div>
+                    }
+                    <div class="absolute top-3 right-3">
+                        <div class="text-white text-xs font-bold px-3 py-1 rounded-full @(o.Popular ? "bg-cleaning-green" : "bg-trust-gold")">@(isEn ? "Fixed price" : "Fixpreis")</div>
+                    </div>
+                    <div class="text-center mb-6">
+                        <div class="flex items-center justify-center mb-4">
+                            @if (panel == "wohnung")
+                            {
+                                <svg class="w-8 h-8 text-swiss-blue" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
+                            }
+                            else
+                            {
+                                <svg class="w-8 h-8 text-booking-orange" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                            }
+                        </div>
+                        <h3 class="text-xl font-bold text-foreground mb-1">@(isEn ? o.SizeEn : o.Size)</h3>
+                        <p class="text-xs text-muted-foreground mb-2">@(isEn ? "Construction cleaning in Zurich and canton" : "Baureinigung in Zürich und Kanton")</p>
+                        <div class="text-3xl font-bold text-swiss-blue mb-0.5">@(isEn ? "from CHF " + Chf(o.Standard) : "ab " + Chf(o.Standard) + " CHF")</div>
+                        <p class="text-xs font-medium text-muted-foreground/90 mb-1">@(isEn ? o.AreaEn : o.Area)</p>
+                        <p class="text-xs text-muted-foreground">@(isEn ? "Fixed price incl. travel, materials" : "Fixpreis inkl. Anfahrt, Material")</p>
+                    </div>
+                    <div class="space-y-2 mb-6">
+                        @foreach (var s in services)
+                        {
+                            <div class="flex items-start">@Html.Raw(check)<span class="text-xs text-foreground">@s</span></div>
+                        }
+                    </div>
+                    <a href="@calcHref" class="flex w-full items-center justify-center bg-swiss-blue hover:bg-swiss-blue/90 text-white text-sm font-medium px-4 py-2 rounded-md transition-colors">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>@(isEn ? "Calculate fixed price now" : "Jetzt Fixpreis berechnen")
+                    </a>
+                </div>
+            }
+
+            <!-- Gewerbe card -->
+            <div data-href="@hubHref" class="bpc-card relative p-4 sm:p-6 bg-white rounded-lg border-2 border-border hover:shadow-xl hover:border-swiss-blue transition-all duration-300 cursor-pointer">
+                <div class="absolute top-3 right-3">
+                    <div class="bg-muted-foreground text-white text-xs font-bold px-3 py-1 rounded-full">@(isEn ? "Individual" : "Individuell")</div>
+                </div>
+                <div class="text-center mb-4">
+                    <div class="flex items-center justify-center mb-3">
+                        <svg class="w-7 h-7 text-swiss-blue" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-foreground mb-1">@(isEn ? "Commercial / large project" : "Gewerbe / Grossprojekt")</h3>
+                    <div class="text-2xl font-bold text-swiss-blue mb-1">@(isEn ? "on request" : "auf Anfrage")</div>
+                    <p class="text-xs text-muted-foreground">@(isEn ? "Offices, practices, commercial premises" : "Büros, Praxen, Gewerberäume")</p>
+                </div>
+                <div class="space-y-1.5 mb-4">
+                    @foreach (var s in services)
+                    {
+                        <div class="flex items-start">@Html.Raw(check)<span class="text-xs text-foreground">@s</span></div>
+                    }
+                </div>
+                <a href="@hubHref" class="flex w-full items-center justify-center bg-swiss-blue hover:bg-swiss-blue/90 text-white text-sm font-medium px-4 py-2 rounded-md transition-colors">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>@(isEn ? "Request a quote" : "Offerte anfordern")
+                </a>
+            </div>
+        </div>
+    }
+</section>
+<script>
+    (function () {
+        var root = document.getElementById('bau-article-prices');
+        if (!root) return;
+        var btns = root.querySelectorAll('[data-bpc-type]');
+        var panels = root.querySelectorAll('[data-bpc-panel]');
+        btns.forEach(function (b) {
+            b.addEventListener('click', function () {
+                var t = b.getAttribute('data-bpc-type');
+                btns.forEach(function (x) {
+                    var on = x === b;
+                    x.classList.remove('bg-primary', 'text-primary-foreground', 'bg-booking-orange', 'text-white', 'border', 'border-input', 'bg-background', 'text-foreground');
+                    if (on) {
+                        if (t === 'wohnung') x.classList.add('bg-primary', 'text-primary-foreground');
+                        else x.classList.add('bg-booking-orange', 'text-white');
+                    } else {
+                        x.classList.add('border', 'border-input', 'bg-background', 'text-foreground');
+                    }
+                });
+                panels.forEach(function (p) {
+                    var m = p.getAttribute('data-bpc-panel') === t;
+                    p.classList.toggle('hidden', !m);
+                    p.classList.toggle('grid', m);
+                });
+            });
+        });
+        root.querySelectorAll('.bpc-card').forEach(function (c) {
+            c.addEventListener('click', function (e) {
+                if (e.target.closest('a')) return;
+                window.location.href = c.getAttribute('data-href');
+            });
+        });
+    })();
+</script>

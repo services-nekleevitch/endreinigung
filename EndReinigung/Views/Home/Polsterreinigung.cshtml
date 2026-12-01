@@ -102,23 +102,14 @@
 
         <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 w-full">
             <div class="max-w-3xl">
-                <!-- Breadcrumb -->
-                <nav class="mb-4 text-xs text-white/70 flex items-center gap-1.5">
-                    <a href="/" class="hover:text-white transition-colors">Start</a>
-                    <span>/</span>
-                    <a href="/dienstleistungen" class="hover:text-white transition-colors">Extra Services</a>
-                    <span>/</span>
-                    <span class="text-white">Polsterreinigung</span>
-                </nav>
-
                 <!-- Badges -->
                 <div class="flex flex-wrap gap-2 mb-3">
                     <span class="inline-block text-white font-semibold text-sm px-4 py-1.5 rounded-full bg-primary">🛋️ Tiefenreinigung</span>
                     <span class="inline-block border-2 border-white text-white font-semibold text-sm px-4 py-1.5 rounded-full">🛡️ 5 Mio. CHF Versichert</span>
-                    <span class="inline-block bg-cleaning-green text-foreground font-semibold text-sm px-4 py-1.5 rounded-full">🌿 ECO-Option verfügbar</span>
+                    <span class="inline-block bg-cleaning-green text-white font-semibold text-sm px-4 py-1.5 rounded-full">🌿 ECO-Option verfügbar</span>
                 </div>
 
-                <h1 class="text-2xl md:text-4xl font-bold text-white mb-3 leading-tight drop-shadow-lg">
+                <h1 class="text-2xl md:text-4xl font-extrabold text-white mb-3 leading-tight drop-shadow-lg">
                     Polsterreinigung Zürich — Tiefenreinigung für Sofas, Sessel &amp; Polstermöbel
                 </h1>
 
@@ -174,28 +165,22 @@
     </section>
 
     <!-- ═══ TLDR ═══ -->
-    <section class="pt-4 pb-2 bg-gray-50">
+    <section class="pt-2 bg-gray-50">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="rounded-xl bg-white border border-border shadow-sm p-5 md:p-6">
-                <h2 class="text-base font-bold text-foreground mb-2">Kurz erklärt</h2>
-                <p class="text-sm text-muted-foreground mb-3 leading-relaxed">
+            <aside aria-label="Kurz erklärt" class="max-w-5xl mx-auto border-t border-border/60 pt-5 mt-3 md:mt-4 mb-8 md:mb-10">
+                <div class="flex items-center gap-2 mb-3">
+                    <svg class="h-3.5 w-3.5 text-swiss-blue" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg>
+                    <span class="text-[11px] font-medium uppercase tracking-[0.12em] text-swiss-blue">Kurz erklärt</span>
+                </div>
+                <div class="text-sm md:text-base leading-relaxed text-swiss-blue-dark font-light">
                     <strong>Polsterreinigung in Zürich</strong> — Tiefenreinigung für Sofas, Sessel, Esszimmerstühle und Hocker. Fleckenentfernung, Geruchsneutralisierung und materialschonende Behandlung mit optionaler ECO-Variante und Imprägnierung.
-                </p>
-                <ul class="space-y-1">
-                    <li class="flex items-center gap-2 text-sm text-foreground">
-                        <svg class="w-4 h-4 text-cleaning-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                        Fixpreise ab CHF 55 (Esszimmerstuhl) bis CHF 420 (U-Form Sofa)
-                    </li>
-                    <li class="flex items-center gap-2 text-sm text-foreground">
-                        <svg class="w-4 h-4 text-cleaning-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                        Mengenrabatt: 10 % bei 2, 20 % ab 3 Möbelstücken
-                    </li>
-                    <li class="flex items-center gap-2 text-sm text-foreground">
-                        <svg class="w-4 h-4 text-cleaning-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                        Versichert mit 5 Mio. CHF Haftpflichtdeckung
-                    </li>
+                </div>
+                <ul class="mt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-2 text-sm text-swiss-blue-dark/85 font-light list-none">
+                    <li class="flex gap-2"><span class="mt-2 h-1 w-1 rounded-full bg-swiss-blue/60 shrink-0" aria-hidden="true"></span><span>Fixpreise ab CHF 55 (Esszimmerstuhl) bis CHF 420 (U-Form Sofa)</span></li>
+                    <li class="flex gap-2"><span class="mt-2 h-1 w-1 rounded-full bg-swiss-blue/60 shrink-0" aria-hidden="true"></span><span>Mengenrabatt: 10 % bei 2, 20 % ab 3 Möbelstücken</span></li>
+                    <li class="flex gap-2"><span class="mt-2 h-1 w-1 rounded-full bg-swiss-blue/60 shrink-0" aria-hidden="true"></span><span>Versichert mit 5 Mio. CHF Haftpflichtdeckung</span></li>
                 </ul>
-            </div>
+            </aside>
         </div>
     </section>
 
@@ -447,8 +432,8 @@
                                     <svg viewBox="0 0 64 64" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-12 h-12 mb-1.5 piece-icon text-foreground/70">
                                         <rect x="4" y="28" width="8" height="20" rx="2"/><rect x="52" y="28" width="8" height="20" rx="2"/><rect x="10" y="20" width="44" height="18" rx="3"/><rect x="12" y="34" width="19" height="14" rx="2" fill="none" stroke-width="2"/><rect x="33" y="34" width="19" height="14" rx="2" fill="none" stroke-width="2"/><rect x="6" y="48" width="3" height="6"/><rect x="55" y="48" width="3" height="6"/>
                                     </svg>
-                                    <div class="text-sm font-semibold leading-tight text-foreground">2-Sitzer</div>
-                                    <div class="text-[11px] text-muted-foreground mb-2">CHF 180 / Stk.</div>
+                                    <div class="piece-name text-sm font-semibold leading-tight text-foreground">2-Sitzer</div>
+                                    <div class="piece-price text-[11px] text-muted-foreground mb-2">CHF 180 / Stk.</div>
                                     <div class="flex items-center gap-1.5">
                                         <button type="button" aria-label="−" class="decrement w-8 h-8 rounded-full border border-border bg-white hover:bg-gray-50 flex items-center justify-center opacity-40 pointer-events-none" disabled>
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -464,8 +449,8 @@
                                     <svg viewBox="0 0 64 64" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-12 h-12 mb-1.5 piece-icon text-foreground/70">
                                         <rect x="2" y="28" width="7" height="20" rx="2"/><rect x="55" y="28" width="7" height="20" rx="2"/><rect x="7" y="18" width="50" height="18" rx="3"/><rect x="9" y="32" width="14" height="14" rx="2" fill="none" stroke-width="2"/><rect x="25" y="32" width="14" height="14" rx="2" fill="none" stroke-width="2"/><rect x="41" y="32" width="14" height="14" rx="2" fill="none" stroke-width="2"/><rect x="4" y="48" width="3" height="6"/><rect x="57" y="48" width="3" height="6"/>
                                     </svg>
-                                    <div class="text-sm font-semibold leading-tight text-foreground">3-Sitzer</div>
-                                    <div class="text-[11px] text-muted-foreground mb-2">CHF 240 / Stk.</div>
+                                    <div class="piece-name text-sm font-semibold leading-tight text-foreground">3-Sitzer</div>
+                                    <div class="piece-price text-[11px] text-muted-foreground mb-2">CHF 240 / Stk.</div>
                                     <div class="flex items-center gap-1.5">
                                         <button type="button" aria-label="−" class="decrement w-8 h-8 rounded-full border border-border bg-white hover:bg-gray-50 flex items-center justify-center opacity-40 pointer-events-none" disabled>
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -481,8 +466,8 @@
                                     <svg viewBox="0 0 64 64" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-12 h-12 mb-1.5 piece-icon text-foreground/70">
                                         <rect x="4" y="22" width="7" height="22" rx="2"/><rect x="9" y="14" width="32" height="18" rx="3"/><rect x="41" y="28" width="20" height="16" rx="3"/><rect x="9" y="30" width="32" height="14" rx="2" fill="none" stroke-width="2"/><rect x="6" y="44" width="3" height="6"/><rect x="38" y="44" width="3" height="6"/><rect x="58" y="44" width="3" height="6"/>
                                     </svg>
-                                    <div class="text-sm font-semibold leading-tight text-foreground">Eck-Couch klein</div>
-                                    <div class="text-[11px] text-muted-foreground mb-2">CHF 330 / Stk.</div>
+                                    <div class="piece-name text-sm font-semibold leading-tight text-foreground">Eck-Couch klein</div>
+                                    <div class="piece-price text-[11px] text-muted-foreground mb-2">CHF 330 / Stk.</div>
                                     <div class="flex items-center gap-1.5">
                                         <button type="button" aria-label="−" class="decrement w-8 h-8 rounded-full border border-border bg-white hover:bg-gray-50 flex items-center justify-center opacity-40 pointer-events-none" disabled>
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -498,8 +483,8 @@
                                     <svg viewBox="0 0 64 64" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-12 h-12 mb-1.5 piece-icon text-foreground/70">
                                         <rect x="4" y="14" width="16" height="32" rx="3"/><rect x="44" y="14" width="16" height="32" rx="3"/><rect x="18" y="30" width="28" height="16" rx="3"/><line x1="6" y1="30" x2="18" y2="30" stroke-width="2"/><line x1="46" y1="30" x2="58" y2="30" stroke-width="2"/><rect x="5" y="46" width="3" height="6"/><rect x="30" y="46" width="3" height="6"/><rect x="56" y="46" width="3" height="6"/>
                                     </svg>
-                                    <div class="text-sm font-semibold leading-tight text-foreground">Eck-Couch gross</div>
-                                    <div class="text-[11px] text-muted-foreground mb-2">CHF 420 / Stk.</div>
+                                    <div class="piece-name text-sm font-semibold leading-tight text-foreground">Eck-Couch gross</div>
+                                    <div class="piece-price text-[11px] text-muted-foreground mb-2">CHF 420 / Stk.</div>
                                     <div class="flex items-center gap-1.5">
                                         <button type="button" aria-label="−" class="decrement w-8 h-8 rounded-full border border-border bg-white hover:bg-gray-50 flex items-center justify-center opacity-40 pointer-events-none" disabled>
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -515,8 +500,8 @@
                                     <svg viewBox="0 0 64 64" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-12 h-12 mb-1.5 piece-icon text-foreground/70">
                                         <rect x="14" y="6" width="36" height="32" rx="4"/><rect x="6" y="26" width="10" height="22" rx="2"/><rect x="48" y="26" width="10" height="22" rx="2"/><rect x="14" y="34" width="36" height="14" rx="2" fill="none" stroke-width="2"/><rect x="9" y="48" width="3" height="6"/><rect x="52" y="48" width="3" height="6"/>
                                     </svg>
-                                    <div class="text-sm font-semibold leading-tight text-foreground">Sessel</div>
-                                    <div class="text-[11px] text-muted-foreground mb-2">CHF 110 / Stk.</div>
+                                    <div class="piece-name text-sm font-semibold leading-tight text-foreground">Sessel</div>
+                                    <div class="piece-price text-[11px] text-muted-foreground mb-2">CHF 110 / Stk.</div>
                                     <div class="flex items-center gap-1.5">
                                         <button type="button" aria-label="−" class="decrement w-8 h-8 rounded-full border border-border bg-white hover:bg-gray-50 flex items-center justify-center opacity-40 pointer-events-none" disabled>
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -532,8 +517,8 @@
                                     <svg viewBox="0 0 64 64" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-12 h-12 mb-1.5 piece-icon text-foreground/70">
                                         <rect x="6" y="24" width="52" height="20" rx="4"/><line x1="10" y1="30" x2="54" y2="30" stroke-width="2"/><rect x="10" y="44" width="3" height="10"/><rect x="51" y="44" width="3" height="10"/>
                                     </svg>
-                                    <div class="text-sm font-semibold leading-tight text-foreground">Hocker</div>
-                                    <div class="text-[11px] text-muted-foreground mb-2">CHF 70 / Stk.</div>
+                                    <div class="piece-name text-sm font-semibold leading-tight text-foreground">Hocker</div>
+                                    <div class="piece-price text-[11px] text-muted-foreground mb-2">CHF 70 / Stk.</div>
                                     <div class="flex items-center gap-1.5">
                                         <button type="button" aria-label="−" class="decrement w-8 h-8 rounded-full border border-border bg-white hover:bg-gray-50 flex items-center justify-center opacity-40 pointer-events-none" disabled>
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -549,8 +534,8 @@
                                     <svg viewBox="0 0 64 64" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-12 h-12 mb-1.5 piece-icon text-foreground/70">
                                         <rect x="20" y="4" width="24" height="32" rx="2"/><line x1="22" y1="12" x2="42" y2="12" stroke-width="1.5" stroke="white"/><line x1="22" y1="20" x2="42" y2="20" stroke-width="1.5" stroke="white"/><line x1="22" y1="28" x2="42" y2="28" stroke-width="1.5" stroke="white"/><rect x="14" y="34" width="36" height="10" rx="2"/><rect x="17" y="44" width="3" height="14"/><rect x="44" y="44" width="3" height="14"/>
                                     </svg>
-                                    <div class="text-sm font-semibold leading-tight text-foreground">Stuhl mit Lehne</div>
-                                    <div class="text-[11px] text-muted-foreground mb-2">CHF 55 / Stk.</div>
+                                    <div class="piece-name text-sm font-semibold leading-tight text-foreground">Stuhl mit Lehne</div>
+                                    <div class="piece-price text-[11px] text-muted-foreground mb-2">CHF 55 / Stk.</div>
                                     <div class="flex items-center gap-1.5">
                                         <button type="button" aria-label="−" class="decrement w-8 h-8 rounded-full border border-border bg-white hover:bg-gray-50 flex items-center justify-center opacity-40 pointer-events-none" disabled>
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -566,8 +551,8 @@
                                     <svg viewBox="0 0 64 64" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-12 h-12 mb-1.5 piece-icon text-foreground/70">
                                         <rect x="10" y="20" width="44" height="14" rx="3"/><line x1="14" y1="27" x2="50" y2="27" stroke-width="1.5" stroke="white"/><line x1="16" y1="34" x2="12" y2="56" stroke-width="3"/><line x1="48" y1="34" x2="52" y2="56" stroke-width="3"/><line x1="24" y1="34" x2="22" y2="56" stroke-width="3"/><line x1="40" y1="34" x2="42" y2="56" stroke-width="3"/>
                                     </svg>
-                                    <div class="text-sm font-semibold leading-tight text-foreground">Stuhl ohne Lehne</div>
-                                    <div class="text-[11px] text-muted-foreground mb-2">CHF 50 / Stk.</div>
+                                    <div class="piece-name text-sm font-semibold leading-tight text-foreground">Stuhl ohne Lehne</div>
+                                    <div class="piece-price text-[11px] text-muted-foreground mb-2">CHF 50 / Stk.</div>
                                     <div class="flex items-center gap-1.5">
                                         <button type="button" aria-label="−" class="decrement w-8 h-8 rounded-full border border-border bg-white hover:bg-gray-50 flex items-center justify-center opacity-40 pointer-events-none" disabled>
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -583,8 +568,8 @@
                                     <svg viewBox="0 0 64 64" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-12 h-12 mb-1.5 piece-icon text-foreground/70">
                                         <rect x="18" y="4" width="28" height="26" rx="4"/><rect x="12" y="30" width="40" height="8" rx="2"/><rect x="30" y="38" width="4" height="10"/><path d="M10 50 L54 50 L48 54 L16 54 Z"/><circle cx="14" cy="56" r="3" fill="none" stroke-width="2"/><circle cx="32" cy="56" r="3" fill="none" stroke-width="2"/><circle cx="50" cy="56" r="3" fill="none" stroke-width="2"/>
                                     </svg>
-                                    <div class="text-sm font-semibold leading-tight text-foreground">Bürostuhl</div>
-                                    <div class="text-[11px] text-muted-foreground mb-2">CHF 75 / Stk.</div>
+                                    <div class="piece-name text-sm font-semibold leading-tight text-foreground">Bürostuhl</div>
+                                    <div class="piece-price text-[11px] text-muted-foreground mb-2">CHF 75 / Stk.</div>
                                     <div class="flex items-center gap-1.5">
                                         <button type="button" aria-label="−" class="decrement w-8 h-8 rounded-full border border-border bg-white hover:bg-gray-50 flex items-center justify-center opacity-40 pointer-events-none" disabled>
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -600,8 +585,8 @@
                                     <svg viewBox="0 0 64 64" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-12 h-12 mb-1.5 piece-icon text-foreground/70">
                                         <rect x="4" y="18" width="56" height="28" rx="4"/><circle cx="14" cy="26" r="1.5" fill="white"/><circle cx="26" cy="26" r="1.5" fill="white"/><circle cx="38" cy="26" r="1.5" fill="white"/><circle cx="50" cy="26" r="1.5" fill="white"/><circle cx="14" cy="38" r="1.5" fill="white"/><circle cx="26" cy="38" r="1.5" fill="white"/><circle cx="38" cy="38" r="1.5" fill="white"/><circle cx="50" cy="38" r="1.5" fill="white"/><line x1="4" y1="32" x2="60" y2="32" stroke-width="1" stroke="white"/><rect x="6" y="46" width="3" height="6"/><rect x="55" y="46" width="3" height="6"/>
                                     </svg>
-                                    <div class="text-sm font-semibold leading-tight text-foreground">Matratze</div>
-                                    <div class="text-[11px] text-muted-foreground mb-2">CHF 120 / Stk.</div>
+                                    <div class="piece-name text-sm font-semibold leading-tight text-foreground">Matratze</div>
+                                    <div class="piece-price text-[11px] text-muted-foreground mb-2">CHF 120 / Stk.</div>
                                     <div class="flex items-center gap-1.5">
                                         <button type="button" aria-label="−" class="decrement w-8 h-8 rounded-full border border-border bg-white hover:bg-gray-50 flex items-center justify-center opacity-40 pointer-events-none" disabled>
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -617,8 +602,8 @@
                                     <svg viewBox="0 0 64 64" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-12 h-12 mb-1.5 piece-icon text-foreground/70">
                                         <rect x="4" y="30" width="6" height="16" rx="2"/><rect x="40" y="30" width="6" height="16" rx="2"/><rect x="8" y="22" width="36" height="16" rx="3"/><rect x="10" y="34" width="32" height="12" rx="2" fill="none" stroke-width="2"/><rect x="6" y="46" width="3" height="6"/><rect x="42" y="46" width="3" height="6"/><path d="M52 8 L54 14 L60 16 L54 18 L52 24 L50 18 L44 16 L50 14 Z"/><path d="M56 28 L57 31 L60 32 L57 33 L56 36 L55 33 L52 32 L55 31 Z"/>
                                     </svg>
-                                    <div class="text-sm font-semibold leading-tight text-foreground">Couch individuell</div>
-                                    <div class="text-[11px] text-muted-foreground mb-2">Auf Anfrage</div>
+                                    <div class="piece-name text-sm font-semibold leading-tight text-foreground">Couch individuell</div>
+                                    <div class="piece-price text-[11px] text-muted-foreground mb-2">Auf Anfrage</div>
                                     <div class="flex items-center gap-1.5">
                                         <button type="button" aria-label="−" class="decrement w-8 h-8 rounded-full border border-border bg-white hover:bg-gray-50 flex items-center justify-center opacity-40 pointer-events-none" disabled>
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -633,46 +618,160 @@
                             </div>
                         </div><!-- /step1 -->
 
-                        <!-- Step 2: Options -->
+                        <!-- Step 2: Soiling level -->
                         <div>
-                            <h3 class="text-sm font-bold uppercase tracking-wider text-muted-foreground mb-3">2. Optionen</h3>
-                            <div class="space-y-2.5">
+                            <h3 class="text-sm font-bold uppercase tracking-wider text-muted-foreground mb-3">2. Grad der Verschmutzung <span class="text-destructive">*</span></h3>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                <button type="button" data-soiling="leicht" class="calc-soiling rounded-xl border p-4 flex flex-col items-center justify-center gap-2 transition-all border-border bg-white hover:border-swiss-blue/40">
+                                    <svg class="w-7 h-7 text-foreground/70" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>
+                                    <span class="text-sm font-semibold text-foreground">Leicht</span>
+                                </button>
+                                <button type="button" data-soiling="normal" class="calc-soiling rounded-xl border p-4 flex flex-col items-center justify-center gap-2 transition-all border-border bg-white hover:border-swiss-blue/40">
+                                    <svg class="w-7 h-7 text-foreground/70" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></svg>
+                                    <span class="text-sm font-semibold text-foreground">Normal</span>
+                                </button>
+                                <button type="button" data-soiling="stark" class="calc-soiling rounded-xl border p-4 flex flex-col items-center justify-center gap-2 transition-all border-border bg-white hover:border-swiss-blue/40">
+                                    <svg class="w-7 h-7 text-foreground/70" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 3h.01"/><path d="M7 5h.01"/><path d="M11 7h.01"/><path d="M3 7h.01"/><path d="M7 9h.01"/><path d="M3 11h.01"/><rect width="4" height="4" x="15" y="5"/><path d="m19 9 2 2v10c0 .6-.4 1-1 1h-6c-.6 0-1-.4-1-1V11l2-2"/><path d="m13 14 8-2"/><path d="m13 19 8-2"/></svg>
+                                    <span class="text-sm font-semibold text-foreground">Stark</span>
+                                </button>
+                                <button type="button" data-soiling="extrem" class="calc-soiling rounded-xl border p-4 flex flex-col items-center justify-center gap-2 transition-all border-border bg-white hover:border-swiss-blue/40">
+                                    <svg class="w-7 h-7 text-foreground/70" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                                    <span class="text-sm font-semibold text-foreground">Extrem</span>
+                                </button>
+                            </div>
+                            <p id="soiling-hint" class="hidden text-xs text-destructive mt-2">Bitte Grad der Verschmutzung wählen</p>
+                        </div><!-- /step2 -->
 
-                                <label class="flex items-center justify-between gap-3 p-3 sm:p-4 rounded-xl border border-border bg-white cursor-pointer">
+                        <!-- Step 3: Options -->
+                        <div>
+                            <h3 class="text-sm font-bold uppercase tracking-wider text-muted-foreground mb-3">3. Optionen</h3>
+                            <div class="space-y-2.5">
+                                <div class="calc-option-row flex items-center justify-between gap-3 p-3 sm:p-4 rounded-xl border transition-colors bg-white border-border">
                                     <div class="flex items-center gap-3 min-w-0">
-                                        <svg class="w-5 h-5 text-cleaning-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75"/></svg>
+                                        <svg class="w-5 h-5 text-cleaning-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
                                         <div class="min-w-0">
-                                            <div class="font-semibold text-sm sm:text-base">ECO Reinigung (+25 %)</div>
+                                            <label for="opt-eco" class="calc-option-label font-semibold text-sm sm:text-base cursor-pointer">ECO Reinigung (+25 %)</label>
                                             <div class="text-xs text-muted-foreground">Pflanzlich, kinder- &amp; tierfreundlich</div>
                                         </div>
                                     </div>
-                                    <input type="checkbox" id="opt-eco" class="calc-option w-4 h-4 rounded accent-cleaning-green" data-option="eco">
-                                </label>
-
-                                <label class="flex items-center justify-between gap-3 p-3 sm:p-4 rounded-xl border border-border bg-white cursor-pointer">
+                                    <label class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center">
+                                        <input type="checkbox" id="opt-eco" class="calc-option peer sr-only" data-option="eco">
+                                        <span class="absolute inset-0 rounded-full bg-input transition-colors peer-checked:bg-primary peer-disabled:cursor-not-allowed peer-disabled:opacity-50"></span>
+                                        <span class="pointer-events-none relative block h-5 w-5 rounded-full bg-background shadow-lg transition-transform translate-x-0.5 peer-checked:translate-x-[22px]"></span>
+                                    </label>
+                                </div>
+                                <div class="calc-option-row flex items-center justify-between gap-3 p-3 sm:p-4 rounded-xl border transition-colors bg-white border-border">
                                     <div class="flex items-center gap-3 min-w-0">
-                                        <svg class="w-5 h-5 text-swiss-blue flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 9V6a2 2 0 00-2-2H6a2 2 0 00-2 2v3"/><path d="M2 11v5a2 2 0 002 2h16a2 2 0 002-2v-5a2 2 0 00-4 0v2H6v-2a2 2 0 00-4 0z"/></svg>
+                                        <svg class="w-5 h-5 text-swiss-blue flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M5 18v2"/><path d="M19 18v2"/></svg>
                                         <div class="min-w-0">
-                                            <div class="font-semibold text-sm sm:text-base">Lederpflege (+20 %)</div>
+                                            <label for="opt-leather" class="calc-option-label font-semibold text-sm sm:text-base cursor-pointer">Lederpflege (+20 %)</label>
                                             <div class="text-xs text-muted-foreground">Spezielle Lederpflege</div>
                                         </div>
                                     </div>
-                                    <input type="checkbox" id="opt-leather" class="calc-option w-4 h-4 rounded accent-swiss-blue" data-option="leather">
-                                </label>
-
-                                <label class="flex items-center justify-between gap-3 p-3 sm:p-4 rounded-xl border border-border bg-white cursor-pointer">
+                                    <label class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center">
+                                        <input type="checkbox" id="opt-leather" class="calc-option peer sr-only" data-option="leather">
+                                        <span class="absolute inset-0 rounded-full bg-input transition-colors peer-checked:bg-primary peer-disabled:cursor-not-allowed peer-disabled:opacity-50"></span>
+                                        <span class="pointer-events-none relative block h-5 w-5 rounded-full bg-background shadow-lg transition-transform translate-x-0.5 peer-checked:translate-x-[22px]"></span>
+                                    </label>
+                                </div>
+                                <div class="calc-option-row flex items-center justify-between gap-3 p-3 sm:p-4 rounded-xl border transition-colors bg-white border-border">
                                     <div class="flex items-center gap-3 min-w-0">
-                                        <svg class="w-5 h-5 text-booking-orange flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                        <svg class="w-5 h-5 text-booking-orange flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
                                         <div class="min-w-0">
-                                            <div class="font-semibold text-sm sm:text-base">Faserimprägnierung</div>
+                                            <label for="opt-impreg" class="calc-option-label font-semibold text-sm sm:text-base cursor-pointer">Faserimprägnierung</label>
                                             <div class="text-xs text-muted-foreground">+CHF 25 pro Sitzplatz — empfohlen</div>
                                         </div>
                                     </div>
-                                    <input type="checkbox" id="opt-impreg" class="calc-option w-4 h-4 rounded accent-booking-orange" data-option="impregnation">
-                                </label>
-
+                                    <label class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center">
+                                        <input type="checkbox" id="opt-impreg" class="calc-option peer sr-only" data-option="impregnation" disabled>
+                                        <span class="absolute inset-0 rounded-full bg-input transition-colors peer-checked:bg-primary peer-disabled:cursor-not-allowed peer-disabled:opacity-50"></span>
+                                        <span class="pointer-events-none relative block h-5 w-5 rounded-full bg-background shadow-lg transition-transform translate-x-0.5 peer-checked:translate-x-[22px]"></span>
+                                    </label>
+                                </div>
                             </div>
-                        </div><!-- /step2 -->
+                        </div><!-- /step3 -->
+
+                        <!-- Step 4: Cleaning wishes -->
+                        <div>
+                            <div class="flex items-center gap-3 mb-3">
+                                <h3 class="text-base font-bold text-foreground">Reinigungswünsche</h3>
+                                <span class="inline-flex items-center rounded-full bg-foreground text-background text-xs font-semibold px-3 py-1">optional</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                                <label class="flex items-center justify-between gap-2 cursor-pointer rounded-xl border px-3 py-2 transition-colors bg-white border-border hover:border-swiss-blue/40">
+                                    <div class="flex items-center gap-2.5 min-w-0">
+                                        <input type="checkbox" class="calc-wish w-4 h-4 rounded" data-wish="flecken">
+                                        <span class="wish-name text-sm text-foreground">Flecken</span>
+                                    </div>
+                                    <span class="wish-price text-xs tabular-nums text-muted-foreground">+CHF 35</span>
+                                </label>
+                                <label class="flex items-center justify-between gap-2 cursor-pointer rounded-xl border px-3 py-2 transition-colors bg-white border-border hover:border-swiss-blue/40">
+                                    <div class="flex items-center gap-2.5 min-w-0">
+                                        <input type="checkbox" class="calc-wish w-4 h-4 rounded" data-wish="rotwein">
+                                        <span class="wish-name text-sm text-foreground">Rotwein</span>
+                                    </div>
+                                    <span class="wish-price text-xs tabular-nums text-muted-foreground">+CHF 35</span>
+                                </label>
+                                <label class="flex items-center justify-between gap-2 cursor-pointer rounded-xl border px-3 py-2 transition-colors bg-white border-border hover:border-swiss-blue/40">
+                                    <div class="flex items-center gap-2.5 min-w-0">
+                                        <input type="checkbox" class="calc-wish w-4 h-4 rounded" data-wish="milch">
+                                        <span class="wish-name text-sm text-foreground">Milch</span>
+                                    </div>
+                                    <span class="wish-price text-xs tabular-nums text-muted-foreground">+CHF 35</span>
+                                </label>
+                                <label class="flex items-center justify-between gap-2 cursor-pointer rounded-xl border px-3 py-2 transition-colors bg-white border-border hover:border-swiss-blue/40">
+                                    <div class="flex items-center gap-2.5 min-w-0">
+                                        <input type="checkbox" class="calc-wish w-4 h-4 rounded" data-wish="blut">
+                                        <span class="wish-name text-sm text-foreground">Blut</span>
+                                    </div>
+                                    <span class="wish-price text-xs tabular-nums text-muted-foreground">+CHF 35</span>
+                                </label>
+                                <label class="flex items-center justify-between gap-2 cursor-pointer rounded-xl border px-3 py-2 transition-colors bg-white border-border hover:border-swiss-blue/40">
+                                    <div class="flex items-center gap-2.5 min-w-0">
+                                        <input type="checkbox" class="calc-wish w-4 h-4 rounded" data-wish="urin">
+                                        <span class="wish-name text-sm text-foreground">Urin</span>
+                                    </div>
+                                    <span class="wish-price text-xs tabular-nums text-muted-foreground">+CHF 35</span>
+                                </label>
+                                <label class="flex items-center justify-between gap-2 cursor-pointer rounded-xl border px-3 py-2 transition-colors bg-white border-border hover:border-swiss-blue/40">
+                                    <div class="flex items-center gap-2.5 min-w-0">
+                                        <input type="checkbox" class="calc-wish w-4 h-4 rounded" data-wish="erbrochenes">
+                                        <span class="wish-name text-sm text-foreground">Erbrochenes</span>
+                                    </div>
+                                    <span class="wish-price text-xs tabular-nums text-muted-foreground">+CHF 35</span>
+                                </label>
+                                <label class="flex items-center justify-between gap-2 cursor-pointer rounded-xl border px-3 py-2 transition-colors bg-white border-border hover:border-swiss-blue/40">
+                                    <div class="flex items-center gap-2.5 min-w-0">
+                                        <input type="checkbox" class="calc-wish w-4 h-4 rounded" data-wish="stiftspuren">
+                                        <span class="wish-name text-sm text-foreground">Stiftspuren</span>
+                                    </div>
+                                    <span class="wish-price text-xs tabular-nums text-muted-foreground">+CHF 35</span>
+                                </label>
+                                <label class="flex items-center justify-between gap-2 cursor-pointer rounded-xl border px-3 py-2 transition-colors bg-white border-border hover:border-swiss-blue/40">
+                                    <div class="flex items-center gap-2.5 min-w-0">
+                                        <input type="checkbox" class="calc-wish w-4 h-4 rounded" data-wish="bauarbeiten">
+                                        <span class="wish-name text-sm text-foreground">Bauarbeiten</span>
+                                    </div>
+                                    <span class="wish-price text-xs tabular-nums text-muted-foreground">+CHF 35</span>
+                                </label>
+                                <label class="flex items-center justify-between gap-2 cursor-pointer rounded-xl border px-3 py-2 transition-colors bg-white border-border hover:border-swiss-blue/40">
+                                    <div class="flex items-center gap-2.5 min-w-0">
+                                        <input type="checkbox" class="calc-wish w-4 h-4 rounded" data-wish="wasserschaden">
+                                        <span class="wish-name text-sm text-foreground">Wasserschaden</span>
+                                    </div>
+                                    <span class="wish-price text-xs tabular-nums text-muted-foreground">+CHF 35</span>
+                                </label>
+                            </div>
+                        </div><!-- /step4 -->
+
+                        <!-- Step 5: Notes -->
+                        <div>
+                            <div class="flex items-center gap-3 mb-3">
+                                <h3 class="text-base font-bold text-foreground">Zusätzliche Informationen</h3>
+                                <span class="inline-flex items-center rounded-full bg-foreground text-background text-xs font-semibold px-3 py-1">optional</span>
+                            </div>
+                            <textarea id="calc-notes" maxlength="1000" placeholder="Beschreiben Sie Ihre geplante Reinigung" class="flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm min-h-[100px] placeholder:text-muted-foreground"></textarea>
+                        </div><!-- /step5 -->
 
                     </div><!-- /left col -->
 
@@ -685,22 +784,25 @@
                                 Wählen Sie mindestens ein Möbelstück.
                             </div>
                             <div id="calc-result-onrequest" class="hidden">
-                                <div class="text-2xl sm:text-3xl font-bold mb-2 leading-tight">Preis auf Anfrage</div>
+                                <div class="text-2xl sm:text-3xl font-extrabold mb-2 leading-tight">Preis auf Anfrage</div>
                                 <div class="text-xs opacity-90 mb-4">Für Sonderformen erstellen wir nach kurzer Foto- oder Vor-Ort-Prüfung eine individuelle Offerte.</div>
                             </div>
                             <div id="calc-result-price" class="hidden">
-                                <div id="calc-total" class="text-4xl sm:text-5xl font-bold mb-1 leading-none">CHF 0.–</div>
-                                <div class="text-xs opacity-90 mb-3">Fixpreis inkl. Anfahrt, Material — MWST-frei</div>
+                                <div id="calc-total" class="text-4xl sm:text-5xl font-extrabold mb-1 leading-none"></div>
+                                <div id="calc-inclusive" class="text-xs opacity-90 mb-3">Fixpreis inkl. Anfahrt, Material — MWST-frei</div>
                                 <div id="calc-breakdown" class="bg-white/10 rounded-lg p-3 mb-3 space-y-1.5 text-xs"></div>
                                 <div id="calc-quantity-tip" class="hidden text-[11px] bg-white/10 rounded-lg px-3 py-2 mb-3 opacity-90">
                                     Tipp: 10 % Rabatt ab 2 Möbelstücken, 20 % ab 3+ Möbelstücken.
+                                </div>
+                                <div id="calc-need-soiling" class="text-xs bg-white/15 rounded-lg px-3 py-2 mb-3">
+                                    Bitte Grad der Verschmutzung wählen
                                 </div>
                                 <div id="calc-min-notice" class="hidden text-xs bg-white/15 rounded-lg px-3 py-2 mb-3">
                                     Mindestauftragswert CHF 220.– wird angewendet.
                                 </div>
                             </div>
 
-                            <a href="/#contact"
+                            <a id="calc-cta" href="/#contact"
                                class="flex items-center justify-center w-full px-4 py-3 bg-white text-swiss-blue hover:bg-gray-100 rounded-xl font-bold transition-colors">
                                 <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                                 Jetzt Termin anfragen
@@ -806,7 +908,7 @@
                 <div class="overflow-x-auto">
                     <table class="w-full">
                         <thead>
-                            <tr class="bg-cleaning-green text-foreground">
+                            <tr class="bg-cleaning-green text-white">
                                 <th class="text-left py-4 px-4 rounded-tl-lg font-semibold">Zusatzleistung</th>
                                 <th class="text-center py-4 px-4 font-semibold">Preis</th>
                                 <th class="text-left py-4 px-4 rounded-tr-lg font-semibold">Details</th>
@@ -875,59 +977,34 @@
                     </p>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-
-                    <!-- Sofa -->
-                    <div class="bg-white rounded-xl overflow-hidden shadow-md border border-border">
-                        <div class="grid grid-cols-2">
-                            <div class="relative">
-                                <img src="/img/services/polster-sofa-vorher.jpg" alt="3-Sitzer Sofa Vorher — Rotwein- &amp; Kaffeeflecken" class="w-full aspect-[4/3] object-cover" loading="lazy" />
-                                <span class="absolute bottom-2 left-2 bg-black/60 text-white text-xs px-2 py-0.5 rounded">Vorher</span>
+                <div class="relative w-full max-w-5xl mx-auto" role="region" aria-roledescription="carousel">
+                    <div id="polster-carousel" class="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth" style="scrollbar-width:none">
+                        @foreach (var slide in new[] {
+                            ("polster-sofa-nachher.jpg", "3-Sitzer Sofa — Rotwein- & Kaffeeflecken"),
+                            ("polster-sessel-nachher.jpg", "Sessel — Tiefenreinigung"),
+                            ("polster-stuhl-nachher.jpg", "Esszimmerstuhl — Fleckenentfernung"),
+                            ("polster-ecksofa-nachher.jpg", "Eck-Couch — Tiefenreinigung") })
+                        {
+                            <div role="group" aria-roledescription="slide" class="snap-start shrink-0 grow-0 basis-full md:basis-[calc(50%-0.5rem)] lg:basis-[calc(33.333%-0.67rem)] h-auto">
+                                <div class="bg-card border border-border rounded-b-xl overflow-hidden h-full flex flex-col">
+                                    <div class="aspect-[4/3] bg-muted flex items-center justify-center">
+                                        <img src="/img/services/@slide.Item1" alt="@slide.Item2" class="w-full h-full object-cover" loading="lazy" />
+                                    </div>
+                                    <div class="p-4 flex-1 flex items-start">
+                                        <p class="text-sm text-muted-foreground leading-relaxed">@slide.Item2</p>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="relative">
-                                <img src="/img/services/polster-sofa-nachher.jpg" alt="3-Sitzer Sofa Nachher — sauber" class="w-full aspect-[4/3] object-cover" loading="lazy" />
-                                <span class="absolute bottom-2 left-2 bg-cleaning-green/80 text-foreground text-xs px-2 py-0.5 rounded">Nachher</span>
-                            </div>
-                        </div>
-                        <div class="p-4">
-                            <p class="text-sm text-muted-foreground leading-relaxed">3-Sitzer Sofa — Rotwein- &amp; Kaffeeflecken</p>
-                        </div>
+                        }
                     </div>
-
-                    <!-- Sessel -->
-                    <div class="bg-white rounded-xl overflow-hidden shadow-md border border-border">
-                        <div class="grid grid-cols-2">
-                            <div class="relative">
-                                <img src="/img/services/polster-sessel-vorher.jpg" alt="Sessel Vorher — Tiefenreinigung" class="w-full aspect-[4/3] object-cover" loading="lazy" />
-                                <span class="absolute bottom-2 left-2 bg-black/60 text-white text-xs px-2 py-0.5 rounded">Vorher</span>
-                            </div>
-                            <div class="relative">
-                                <img src="/img/services/polster-sessel-nachher.jpg" alt="Sessel Nachher — sauber" class="w-full aspect-[4/3] object-cover" loading="lazy" />
-                                <span class="absolute bottom-2 left-2 bg-cleaning-green/80 text-foreground text-xs px-2 py-0.5 rounded">Nachher</span>
-                            </div>
-                        </div>
-                        <div class="p-4">
-                            <p class="text-sm text-muted-foreground leading-relaxed">Sessel — Tiefenreinigung</p>
-                        </div>
-                    </div>
-
-                    <!-- Stuhl -->
-                    <div class="bg-white rounded-xl overflow-hidden shadow-md border border-border">
-                        <div class="grid grid-cols-2">
-                            <div class="relative">
-                                <img src="/img/services/polster-stuhl-vorher.jpg" alt="Esszimmerstuhl Vorher — Fleckenentfernung" class="w-full aspect-[4/3] object-cover" loading="lazy" />
-                                <span class="absolute bottom-2 left-2 bg-black/60 text-white text-xs px-2 py-0.5 rounded">Vorher</span>
-                            </div>
-                            <div class="relative">
-                                <img src="/img/services/polster-stuhl-nachher.jpg" alt="Esszimmerstuhl Nachher — sauber" class="w-full aspect-[4/3] object-cover" loading="lazy" />
-                                <span class="absolute bottom-2 left-2 bg-cleaning-green/80 text-foreground text-xs px-2 py-0.5 rounded">Nachher</span>
-                            </div>
-                        </div>
-                        <div class="p-4">
-                            <p class="text-sm text-muted-foreground leading-relaxed">Esszimmerstuhl — Fleckenentfernung</p>
-                        </div>
-                    </div>
-
+                    <button type="button" onclick="polsterSlide(-1)" class="absolute h-8 w-8 rounded-full border border-input bg-background inline-flex items-center justify-center top-1/2 -translate-y-1/2 -left-4 md:-left-12 hover:bg-accent">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                        <span class="sr-only">Previous slide</span>
+                    </button>
+                    <button type="button" onclick="polsterSlide(1)" class="absolute h-8 w-8 rounded-full border border-input bg-background inline-flex items-center justify-center top-1/2 -translate-y-1/2 -right-4 md:-right-12 hover:bg-accent">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        <span class="sr-only">Next slide</span>
+                    </button>
                 </div>
             </div>
 
@@ -977,67 +1054,6 @@
         </div>
     </section>
 
-    <!-- ═══ FAQ ═══ -->
-    <section class="py-16 px-4 sm:px-6 lg:px-8 bg-muted/30">
-        <div class="max-w-4xl mx-auto">
-            <div class="text-center mb-8">
-                <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-4">Häufige Fragen zur Polsterreinigung</h2>
-            </div>
-            <div class="rounded-lg bg-card shadow-lg overflow-hidden">
-                <details class="group border-b border-border">
-                    <summary class="cursor-pointer list-none flex justify-between items-center px-6 py-4 font-medium text-foreground hover:bg-secondary/50">
-                        <span>Was kostet eine Polsterreinigung in Zürich?</span>
-                        <svg class="w-5 h-5 flex-shrink-0 ml-2 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-                    </summary>
-                    <div class="px-6 pb-4 text-muted-foreground">
-                        Die Preise beginnen bei CHF 55 für einen Esszimmerstuhl. Ein 2-Sitzer Sofa kostet CHF 180, ein 3-Sitzer CHF 240, ein Sessel CHF 110. Alle Preise sind Fixpreise inkl. Anfahrt und Material, MWST-frei. Mindestauftragswert CHF 220.
-                    </div>
-                </details>
-                <details class="group border-b border-border">
-                    <summary class="cursor-pointer list-none flex justify-between items-center px-6 py-4 font-medium text-foreground hover:bg-secondary/50">
-                        <span>Wie lange dauert eine Polsterreinigung?</span>
-                        <svg class="w-5 h-5 flex-shrink-0 ml-2 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-                    </summary>
-                    <div class="px-6 pb-4 text-muted-foreground">
-                        Je nach Möbelstück und Verschmutzungsgrad dauert eine professionelle Polsterreinigung zwischen 30 Minuten und 2 Stunden. Die Trocknungszeit beträgt in der Regel 2–4 Stunden.
-                    </div>
-                </details>
-                <details class="group border-b border-border">
-                    <summary class="cursor-pointer list-none flex justify-between items-center px-6 py-4 font-medium text-foreground hover:bg-secondary/50">
-                        <span>Welche Materialien können gereinigt werden?</span>
-                        <svg class="w-5 h-5 flex-shrink-0 ml-2 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-                    </summary>
-                    <div class="px-6 pb-4 text-muted-foreground">
-                        Wir reinigen alle gängigen Polstermaterialien: Stoff, Mikrofaser, Leder, Kunstleder, Velours und Mischgewebe. Bei Leder empfehlen wir die Lederpflege-Option (+20 %).
-                    </div>
-                </details>
-                <details class="group">
-                    <summary class="cursor-pointer list-none flex justify-between items-center px-6 py-4 font-medium text-foreground hover:bg-secondary/50">
-                        <span>Gibt es einen Mengenrabatt?</span>
-                        <svg class="w-5 h-5 flex-shrink-0 ml-2 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-                    </summary>
-                    <div class="px-6 pb-4 text-muted-foreground">
-                        Ja. Bei 2 Möbelstücken gewähren wir 10 % Rabatt, ab 3 Möbelstücken 20 % auf den Gesamtpreis.
-                    </div>
-                </details>
-            </div>
-        </div>
-    </section>
-
-    <!-- Related Services -->
-    <section class="py-12 px-4 sm:px-6 lg:px-8 bg-gray-50">
-        <div class="max-w-4xl mx-auto">
-            <h3 class="text-lg font-semibold text-foreground mb-4">Weitere Services</h3>
-            <div class="flex flex-wrap gap-3">
-                <a href="/" class="inline-flex items-center px-3 py-1.5 text-sm border border-input text-primary rounded-md hover:bg-accent hover:text-accent-foreground transition-colors">Endreinigung</a>
-                <a href="/bueroreinigung" class="inline-flex items-center px-3 py-1.5 text-sm border border-input text-primary rounded-md hover:bg-accent hover:text-accent-foreground transition-colors">Büroreinigung</a>
-                <a href="/grundreinigung" class="inline-flex items-center px-3 py-1.5 text-sm border border-input text-primary rounded-md hover:bg-accent hover:text-accent-foreground transition-colors">Grundreinigung</a>
-                <a href="/dienstleistungen" class="inline-flex items-center px-3 py-1.5 text-sm border border-input text-primary rounded-md hover:bg-accent hover:text-accent-foreground transition-colors">Alle Extra Services</a>
-            </div>
-        </div>
-    </section>
-
-    @await Html.PartialAsync("_Contact")
     @await Html.PartialAsync("~/Views/Shared/_Footer.cshtml")
 
 </main>
@@ -1046,34 +1062,42 @@
 (function () {
     'use strict';
 
-    // ── Piece definitions ──────────────────────────────────────────────────────
+    // ── Piece definitions (mirrors rich-lease-shine PolsterCalculator.tsx) ──────
     var PIECES = {
-        sofa2:       { price: 180, seats: 2, label: '2-Sitzer Sofa' },
-        sofa3:       { price: 240, seats: 3, label: '3-Sitzer Sofa' },
-        eckKlein:    { price: 330, seats: 4, label: 'Eck-Couch (L-Form)' },
-        eckGross:    { price: 420, seats: 6, label: 'Eck-Couch gross (U-Form)' },
+        sofa2:       { price: 180, seats: 2, label: '2-Sitzer' },
+        sofa3:       { price: 240, seats: 3, label: '3-Sitzer' },
+        eckKlein:    { price: 330, seats: 4, label: 'Eck-Couch klein' },
+        eckGross:    { price: 420, seats: 6, label: 'Eck-Couch gross' },
         sessel:      { price: 110, seats: 1, label: 'Sessel' },
         hocker:      { price:  70, seats: 1, label: 'Hocker' },
-        stuhlLehne:  { price:  55, seats: 1, label: 'Esszimmerstuhl (mit Lehne)' },
-        stuhlOhne:   { price:  50, seats: 1, label: 'Polsterhocker (ohne Lehne)' },
+        stuhlLehne:  { price:  55, seats: 1, label: 'Stuhl mit Lehne' },
+        stuhlOhne:   { price:  50, seats: 1, label: 'Stuhl ohne Lehne' },
         buero:       { price:  75, seats: 1, label: 'Bürostuhl' },
-        matratze:    { price: 120, seats: 2, label: 'Matratze (Einzel)' },
+        matratze:    { price: 120, seats: 2, label: 'Matratze' },
         individuell: { price:   0, seats: 0, label: 'Couch individuell', onRequest: true },
     };
     var MIN_ORDER = 220;
+    var WISH_PRICE = 35;
+    var SOILING_MULT = { leicht: 1.0, normal: 1.1, stark: 1.25, extrem: 1.5 };
+    var SOILING_LABEL = { leicht: 'leicht', normal: 'normal', stark: 'stark', extrem: 'extrem' };
 
     // ── State ──────────────────────────────────────────────────────────────────
     var counts = {};
     Object.keys(PIECES).forEach(function (k) { counts[k] = 0; });
+    var soiling = null;
 
     // ── DOM refs ───────────────────────────────────────────────────────────────
     var elEmpty     = document.getElementById('calc-result-empty');
     var elOnReq     = document.getElementById('calc-result-onrequest');
     var elPrice     = document.getElementById('calc-result-price');
     var elTotal     = document.getElementById('calc-total');
+    var elInclusive = document.getElementById('calc-inclusive');
     var elMinNote   = document.getElementById('calc-min-notice');
     var elBreakdown = document.getElementById('calc-breakdown');
     var elQtyTip    = document.getElementById('calc-quantity-tip');
+    var elNeedSoil  = document.getElementById('calc-need-soiling');
+    var elSoilHint  = document.getElementById('soiling-hint');
+    var elImpreg    = document.getElementById('opt-impreg');
 
     function escapeHtml(s) {
         return String(s).replace(/[&<>"']/g, function (c) {
@@ -1081,40 +1105,68 @@
         });
     }
 
+    function setActive(el, on, onClasses, offClasses) {
+        onClasses.forEach(function (c) { el.classList.toggle(c, on); });
+        (offClasses || []).forEach(function (c) { el.classList.toggle(c, !on); });
+    }
+
+    function wishKeys() {
+        return Array.prototype.filter.call(document.querySelectorAll('.calc-wish'), function (c) { return c.checked; })
+            .map(function (c) { return c.dataset.wish; });
+    }
+
     // ── Recalculate & render ───────────────────────────────────────────────────
     function render() {
         var totalItems = Object.keys(counts).reduce(function (s, k) { return s + counts[k]; }, 0);
         var eco        = document.getElementById('opt-eco').checked;
         var leather    = document.getElementById('opt-leather').checked;
-        var impreg     = document.getElementById('opt-impreg').checked;
+        if (totalItems === 0 && elImpreg.checked) elImpreg.checked = false;
+        elImpreg.disabled = totalItems === 0;
+        var impreg     = elImpreg.checked;
         var hasOnReq   = counts['individuell'] > 0;
 
-        // Update piece-card styles
+        // Piece-card styles
         document.querySelectorAll('.calc-piece').forEach(function (el) {
-            var k = el.dataset.key;
-            var active = counts[k] > 0;
-            el.classList.toggle('bg-swiss-blue/10', active);
-            el.classList.toggle('border-swiss-blue', active);
-            el.classList.toggle('ring-2', active);
-            el.classList.toggle('ring-swiss-blue/30', active);
-            el.classList.toggle('bg-white', !active);
-            el.classList.toggle('border-border', !active);
+            var active = counts[el.dataset.key] > 0;
+            setActive(el, active, ['bg-swiss-blue/10', 'border-swiss-blue', 'ring-2', 'ring-swiss-blue/30'], ['bg-white', 'border-border']);
             var icon = el.querySelector('.piece-icon');
-            if (icon) {
-                icon.classList.toggle('text-swiss-blue', active);
-                icon.classList.toggle('text-foreground/70', !active);
-            }
+            if (icon) setActive(icon, active, ['text-swiss-blue'], ['text-foreground/70']);
+            var name = el.querySelector('.piece-name');
+            if (name) setActive(name, active, ['text-swiss-blue'], ['text-foreground']);
+            var price = el.querySelector('.piece-price');
+            if (price) setActive(price, active, ['text-swiss-blue/80'], ['text-muted-foreground']);
         });
 
-        // Update option-label styles
+        // Soiling buttons
+        document.querySelectorAll('.calc-soiling').forEach(function (b) {
+            var active = soiling === b.dataset.soiling;
+            setActive(b, active, ['border-swiss-blue', 'bg-swiss-blue/5', 'ring-2', 'ring-swiss-blue/40'], ['border-border', 'bg-white']);
+            var ic = b.querySelector('svg');
+            if (ic) setActive(ic, active, ['text-swiss-blue'], ['text-foreground/70']);
+            var tx = b.querySelector('span');
+            if (tx) setActive(tx, active, ['text-swiss-blue'], ['text-foreground']);
+        });
+        elSoilHint.classList.toggle('hidden', !(totalItems > 0 && !soiling));
+
+        // Option rows (switches)
         document.querySelectorAll('.calc-option').forEach(function (chk) {
-            var label = chk.closest('label');
-            if (!label) return;
-            var on = chk.checked;
-            label.classList.toggle('bg-swiss-blue/10', on);
-            label.classList.toggle('border-swiss-blue', on);
-            label.classList.toggle('bg-white', !on);
-            label.classList.toggle('border-border', !on);
+            var row = chk.closest('.calc-option-row');
+            if (!row) return;
+            setActive(row, chk.checked, ['bg-swiss-blue/10', 'border-swiss-blue'], ['bg-white', 'border-border']);
+            var lab = row.querySelector('.calc-option-label');
+            if (lab) setActive(lab, chk.checked, ['text-swiss-blue']);
+        });
+
+        // Wish rows
+        var wishCount = 0;
+        document.querySelectorAll('.calc-wish').forEach(function (chk) {
+            var row = chk.closest('label');
+            if (chk.checked) wishCount++;
+            setActive(row, chk.checked, ['bg-swiss-blue/10', 'border-swiss-blue'], ['bg-white', 'border-border']);
+            var tx = row.querySelector('.wish-name');
+            if (tx) setActive(tx, chk.checked, ['text-swiss-blue', 'font-medium'], ['text-foreground']);
+            var pr = row.querySelector('.wish-price');
+            if (pr) setActive(pr, chk.checked, ['text-swiss-blue', 'font-semibold'], ['text-muted-foreground']);
         });
 
         if (totalItems === 0) {
@@ -1131,7 +1183,7 @@
             return;
         }
 
-        // Build itemized breakdown
+        // Itemized breakdown
         var items = [];
         var piecesSubtotal = 0;
         Object.keys(PIECES).forEach(function (k) {
@@ -1143,11 +1195,11 @@
         });
 
         // Mengenrabatt: 10 % bei 2 Möbelstücken, 20 % bei 3+
-        var pieceCount = items.reduce(function (s, it) { return s + it.qty; }, 0);
-        var quantityDiscountPct = pieceCount >= 3 ? 0.20 : pieceCount === 2 ? 0.10 : 0;
+        var quantityDiscountPct = totalItems >= 3 ? 0.20 : totalItems === 2 ? 0.10 : 0;
 
-        // Apply multipliers in order: leather → eco → impregnation
-        var running = piecesSubtotal;
+        var soilingMult = soiling ? SOILING_MULT[soiling] : 1;
+        var soilingExtra = piecesSubtotal * (soilingMult - 1);
+        var running = piecesSubtotal + soilingExtra;
         var leatherExtra = leather ? running * 0.20 : 0;
         running += leatherExtra;
         var ecoExtra = eco ? running * 0.25 : 0;
@@ -1158,17 +1210,22 @@
         var impregExtra = impreg ? seatSum * 25 : 0;
         running += impregExtra;
 
+        var wishesExtra = wishCount * WISH_PRICE;
+        running += wishesExtra;
+
         var discountAmount = running * quantityDiscountPct;
         var afterDiscount = running - discountAmount;
 
         var rounded  = Math.round(afterDiscount);
         var final    = Math.max(rounded, MIN_ORDER);
-        var belowMin = rounded < MIN_ORDER;
+        var belowMin = piecesSubtotal > 0 && rounded < MIN_ORDER;
 
-        elTotal.textContent = 'CHF ' + final + '.–';
-        elMinNote.classList.toggle('hidden', !belowMin);
+        var shown = soiling ? final : Math.max(Math.round(piecesSubtotal - piecesSubtotal * quantityDiscountPct), 0);
+        elTotal.textContent = 'CHF ' + shown + '.–';
+        elInclusive.textContent = soiling ? 'Fixpreis inkl. Anfahrt, Material — MWST-frei' : 'Vorläufig — Verschmutzungsgrad wählen für Endpreis';
+        elNeedSoil.classList.toggle('hidden', !!soiling);
+        elMinNote.classList.toggle('hidden', !(belowMin && soiling));
 
-        // Render breakdown
         var bdHtml = '';
         items.forEach(function (it) {
             bdHtml +=
@@ -1177,27 +1234,17 @@
                     '<span class="font-semibold tabular-nums">CHF ' + it.subtotal + '.–</span>' +
                 '</div>';
         });
-        if (leatherExtra > 0) {
-            bdHtml +=
-                '<div class="flex justify-between gap-2">' +
-                    '<span class="opacity-90">Lederpflege +20 %</span>' +
-                    '<span class="font-semibold tabular-nums">+CHF ' + Math.round(leatherExtra) + '.–</span>' +
-                '</div>';
+        function line(label, amount) {
+            return '<div class="flex justify-between gap-2">' +
+                '<span class="opacity-90">' + label + '</span>' +
+                '<span class="font-semibold tabular-nums">+CHF ' + amount + '.–</span>' +
+            '</div>';
         }
-        if (ecoExtra > 0) {
-            bdHtml +=
-                '<div class="flex justify-between gap-2">' +
-                    '<span class="opacity-90">ECO +25 %</span>' +
-                    '<span class="font-semibold tabular-nums">+CHF ' + Math.round(ecoExtra) + '.–</span>' +
-                '</div>';
-        }
-        if (impregExtra > 0) {
-            bdHtml +=
-                '<div class="flex justify-between gap-2">' +
-                    '<span class="opacity-90">Imprägnierung</span>' +
-                    '<span class="font-semibold tabular-nums">+CHF ' + Math.round(impregExtra) + '.–</span>' +
-                '</div>';
-        }
+        if (soilingExtra > 0) bdHtml += line('Verschmutzung (' + SOILING_LABEL[soiling] + ')', Math.round(soilingExtra));
+        if (leatherExtra > 0) bdHtml += line('Lederpflege +20 %', Math.round(leatherExtra));
+        if (ecoExtra > 0) bdHtml += line('ECO +25 %', Math.round(ecoExtra));
+        if (impregExtra > 0) bdHtml += line('Imprägnierung', Math.round(impregExtra));
+        if (wishesExtra > 0) bdHtml += line(wishCount + '× Reinigungswunsch', wishesExtra);
         if (quantityDiscountPct > 0) {
             bdHtml +=
                 '<div class="flex justify-between gap-2 pt-1.5 mt-1.5 border-t border-white/20">' +
@@ -1207,60 +1254,72 @@
         }
         elBreakdown.innerHTML = bdHtml;
 
-        // Quantity tip when only 1 piece selected
-        elQtyTip.classList.toggle('hidden', pieceCount !== 1);
+        elQtyTip.classList.toggle('hidden', totalItems !== 1);
 
         elEmpty.classList.add('hidden');
         elOnReq.classList.add('hidden');
         elPrice.classList.remove('hidden');
+        return final;
     }
 
     // ── Counter logic ──────────────────────────────────────────────────────────
+    function setPieceCount(el, n) {
+        var key = el.dataset.key;
+        var decBtn = el.querySelector('.decrement');
+        counts[key] = Math.max(0, n);
+        el.querySelector('.counter').textContent = counts[key];
+        decBtn.disabled = counts[key] === 0;
+        decBtn.classList.toggle('opacity-40', counts[key] === 0);
+        decBtn.classList.toggle('pointer-events-none', counts[key] === 0);
+        render();
+    }
     document.querySelectorAll('.calc-piece').forEach(function (el) {
-        var key       = el.dataset.key;
-        var counter   = el.querySelector('.counter');
-        var decBtn    = el.querySelector('.decrement');
-        var incBtn    = el.querySelector('.increment');
-
-        function setCount(n) {
-            counts[key] = Math.max(0, n);
-            counter.textContent = counts[key];
-            if (counts[key] === 0) {
-                decBtn.disabled = true;
-                decBtn.classList.add('opacity-40', 'pointer-events-none');
-            } else {
-                decBtn.disabled = false;
-                decBtn.classList.remove('opacity-40', 'pointer-events-none');
-            }
-            render();
-        }
-
-        incBtn.addEventListener('click', function () { setCount(counts[key] + 1); });
-        decBtn.addEventListener('click', function () { setCount(counts[key] - 1); });
+        el.querySelector('.increment').addEventListener('click', function () { setPieceCount(el, counts[el.dataset.key] + 1); });
+        el.querySelector('.decrement').addEventListener('click', function () { setPieceCount(el, counts[el.dataset.key] - 1); });
     });
 
-    // ── Option toggles ─────────────────────────────────────────────────────────
-    document.querySelectorAll('.calc-option').forEach(function (el) {
+    document.querySelectorAll('.calc-soiling').forEach(function (b) {
+        b.addEventListener('click', function () { soiling = b.dataset.soiling; render(); });
+    });
+    document.querySelectorAll('.calc-option, .calc-wish').forEach(function (el) {
         el.addEventListener('change', render);
     });
 
     // ── polsterAddPiece: called from the furniture grid buttons ────────────────
     window.polsterAddPiece = function (key) {
-        var calcSection = document.getElementById('polster-calculator');
-        // Increment the matching counter in the calculator
-        var pieces = document.querySelectorAll('.calc-piece');
-        pieces.forEach(function (el) {
-            if (el.dataset.key === key) {
-                var counter = el.querySelector('.counter');
-                var decBtn  = el.querySelector('.decrement');
-                counts[key] = counts[key] + 1;
-                counter.textContent = counts[key];
-                decBtn.disabled = false;
-                decBtn.classList.remove('opacity-40', 'pointer-events-none');
-            }
+        document.querySelectorAll('.calc-piece').forEach(function (el) {
+            if (el.dataset.key === key) setPieceCount(el, counts[key] + 1);
         });
-        render();
+        var calcSection = document.getElementById('polster-calculator');
         if (calcSection) calcSection.scrollIntoView({ behavior: 'smooth' });
+    };
+
+    // ── CTA: hand the request over to the contact form (sessionStorage) ────────
+    var cta = document.getElementById('calc-cta');
+    if (cta) cta.addEventListener('click', function () {
+        try {
+            var payload = {
+                pieces: Object.keys(PIECES).filter(function (k) { return counts[k] > 0; }).map(function (k) {
+                    return { key: k, label: PIECES[k].label, qty: counts[k], unit: PIECES[k].price };
+                }),
+                soiling: soiling,
+                wishes: wishKeys(),
+                notes: document.getElementById('calc-notes').value,
+                options: {
+                    eco: document.getElementById('opt-eco').checked,
+                    leather: document.getElementById('opt-leather').checked,
+                    impregnation: elImpreg.checked
+                },
+                total: render()
+            };
+            sessionStorage.setItem('polster-request', JSON.stringify(payload));
+        } catch (e) { /* ignore storage failures */ }
+    });
+
+    window.polsterSlide = function (dir) {
+        var c = document.getElementById('polster-carousel');
+        var per = window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1;
+        c.scrollBy({ left: dir * c.clientWidth / per, behavior: 'smooth' });
     };
 
     // Initial render

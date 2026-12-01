@@ -1,0 +1,45 @@
+{
+  "syncedAt": "2026-11-23",
+  "tables": {
+    "ratgeber_articles": {
+      "rowCount": 11,
+      "rows": {
+        "wohnungsuebergabe-checkliste-zuerich-2026": "900d700ea4a0b3da",
+        "endreinigung-kosten-zuerich": "a0856f8270a668c0",
+        "kaution-zurueckbekommen-abnahme": "841429cf09a51479",
+        "endreinigung-selber-machen-oder-firma": "69c7733b4d8d531d",
+        "hauswart-abnahme-pruefung": "09b2a4c96bb1850a",
+        "endreinigung-tipps-expats-zuerich": "fe7d6a079738305f",
+        "baureinigung-zuerich-kosten": "3289c7592d0b52e4",
+        "polsterreinigung-zuerich-preise-2026": "ffbe762182ecc27d",
+        "fensterreinigung-zuerich-tipps-preise": "e0e49d5441b57461",
+        "umzug-zuerich-checkliste-2026": "b30b243c6f9381c6",
+        "abmeldung-gemeinde-umzug-schweiz": "2c01d57681dc3490"
+      }
+    },
+    "google_reviews": {
+      "rowCount": 13,
+      "rows": {
+        "7b616673-422b-4a11-9aae-21154108c15c": "03b8fd568c641fb8",
+        "fc387d70-7c89-4e16-87d3-1e2b856bae2e": "c6792af234477918",
+        "f2479c4b-38ae-4520-84b7-ca72be5c34cc": "c2f5c2e198b29899",
+        "59fc275e-b47c-4aa0-b04e-fc0fa4e313ff": "3852e345fb1f0cec",
+        "ae51693d-587e-4969-95c0-9ee2a5220cb9": "877db2f0c2990ca1",
+        "5f4dcf13-6ad3-4416-b420-9951574eb309": "272b56e6276f1656",
+        "5733a888-99df-498d-b91d-367c4e3cd6a2": "8af1ca134ce33713",
+        "fa2921a8-c286-41cd-b1d2-a312a148e57d": "044a3e2c83d60da7",
+        "c414938e-0eca-4b7a-aea2-27209057bfa6": "e73b170da3351d87",
+        "77df09c3-ad41-4a71-80b8-a86c1ab7e99b": "e232b5f43fe680e4",
+        "744282c8-aaff-405e-b39c-0805afac7176": "461db72737046517",
+        "df3aca2e-dec2-4051-bad7-7f804766b51f": "44eb401f73bf158a",
+        "78140098-b2d9-4979-a6a0-2563bd299d87": "893041d78d26600b"
+      }
+    },
+    "google_reviews_cache": {
+      "rowCount": 1,
+      "rows": {
+        "ChIJC48RWyzclEsRsHndo70t9eU": "17fc881cff637e6b"
+      }
+    }
+  }
+}

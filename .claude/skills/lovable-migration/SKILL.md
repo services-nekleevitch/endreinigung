@@ -20,6 +20,31 @@ This project mirrors a Lovable-generated React site (`rich-lease-shine`) as an S
 
 > **Note**: There are two projects. `EndReinigung/` is the active one we migrate into. `EndreinigungZurich/` is an older shell project — leave it alone.
 
+## What to take from Lovable — and what not (user rule, 2026-11-23)
+
+> **German text, design and all prices are copied from Lovable word for word** (user rule, 2026-12-01). Prices include JSON-LD offers and Ratgeber article prices. Lovable's prices win even when they look inconsistent, e.g. Airbnb shows "bis CHF 389" in the text but 319 in its JSON-LD. Do not rephrase. Do not add sections, boxes or sentences Lovable doesn't have. Do not keep sections Lovable removed. Do not "improve" wording. Change German text or design only when the user explicitly says so. If something can't be ported 1:1 (e.g. Supabase-backed features), ask the user instead of writing your own version.
+>
+> **Why:** on 2026-12-01 the user found the district pages differed from Lovable.
+> - The ports of 2026-04-13 and 2026-04-29 had rephrased the calculator text and invented boxes ("Vollversicherter Betrieb", "Bereit für Ihre Endreinigung im Bezirk …").
+> - Later Lovable changes to those pages ("Kurz erklärt" box, price-card items) were never picked up.
+> - A per-commit diff never shows drift that already existed, so **always verify the rendered result** (step 6c).
+
+**Take from Lovable:**
+- design (layout, sections, styling, components, images)
+- German page content
+- links and routes, including new, removed and redirected pages
+
+**Never take from Lovable:**
+- **English texts.** The English site is ours. We translate every German change ourselves.
+- **Metadata in either language:** `<title>`, meta description, keywords, og tags.
+  - Our `ViewData["Title"]`, `["Description"]` and `["Keywords"]` stay as they are, even when Lovable changes its Helmet values.
+  - Exception: a brand-new page has no metadata of ours yet. Start its German metadata from Lovable's Helmet values and write the English one yourself.
+  - JSON-LD content that repeats the visible German text (FAQ answers, offers, prices) follows the German content. Only the meta tags are ours.
+
+**Pages Lovable removes:** answer **410 Gone**, not a redirect (user decision, 2026-11-23). Andelfingen, Hinwil, Meilen and Pfäffikon were removed on 2026-11-13. Their move-out, Baureinigung and Frühlingsputz district pages, the English versions and the old `/reinigung-x` URLs all return 410 through `HomeController.RemovedDistrict()` and `BezirkData.IsRemoved()`. Remove such pages from the sitemap, llms.txt, footer and internal links too.
+
+**Lovable CDN images:** an import like `@/assets/…/x.png.asset.json` is not in the repo. Download the file from `https://rich-lease-shine.lovable.app` + the JSON's `url`, check that it is an image, and save it under `wwwroot/img/`. The JSON's `content_type` tells you the real format, e.g. a `.png` name served as `image/webp`.
+
 ## English version: Lovable is partly translated, this site is fully translated
 
 **Lovable** translates only a few parts: the home page sections, the footer, Airbnb, Polsterreinigung (as the separate page `/en/upholstery-cleaning-zurich`) and the Ratgeber. Every other Lovable page is German only. Lovable keeps the language in `localStorage` and has no `/en` home page.
@@ -42,12 +67,15 @@ This project mirrors a Lovable-generated React site (`rich-lease-shine`) as an S
   - URLs in JavaScript: must be English URLs.
 - **Canonical and hreflang** come from the map, set in `_Layout`. An English page always canonicalizes to its own `/en` URL.
 - **Sitemap:** every German URL has an English twin with `xhtml:link` alternates. Regenerate it with `node .claude/skills/lovable-migration/sitemap-en.mjs .`, run from the repo root. The script is idempotent.
+  - After a migration, update `lastmod`: `node .claude/skills/lovable-migration/sitemap-lastmod.mjs . YYYY-MM-DD`.
+  - Ratgeber articles get their `dateModified` (the "Aktualisiert am" date). Every other URL gets the given date.
+  - Shared parts (footer, contact form) are on every page, so a migration that changes them changes every page.
 
 **What this means for every migration:**
 
 1. **German page changed → change its `.en.cshtml` the same way.** For most pages Lovable has no English text, so you translate the change yourself using the glossary in [`en-translation-brief.md`](en-translation-brief.md). A German-only change is unfinished work.
 2. **New Lovable page:** create the German view and its `.en.cshtml`. Add a URL pair in `LocalizedRoutes.cs` with an English slug such as `/en/xyz-cleaning-zurich`. Add a sitemap entry, then rerun `sitemap-en.mjs`.
-3. **Lovable has English for a section** (`t("key")`, `language === "en"`, `content_en` in the DB): prefer Lovable's wording. The exception is when Lovable's English is older than its German. On 2026-11-16, `endreinigung-kosten-zuerich` had 41 German blocks but only 3 English ones. In that case, translate the current German instead.
+3. **Lovable has English for a section** (`t("key")`, `language === "en"`, `content_en` in the DB): ignore it. Translate the German change yourself. Lovable's English is often older than its German anyway: on 2026-11-16, `endreinigung-kosten-zuerich` had 41 German blocks but only 3 English ones.
 4. **New Ratgeber article:** it needs an `enSlug`, `titleEn`, `introEn`, `blocksEn` (from `content_en`, otherwise translated), `metaTitleEn` and `metaDescriptionEn`.
 5. **Verify:** request the `/en/...` URL. Expect 200, `<html lang="en">` and the English canonical. Grep the HTML for German words (`und|mit|für|Ihre|Jetzt`).
 
@@ -195,10 +223,7 @@ For UI/functional verification, start the dev server and spot-check the changed 
    node .claude/skills/lovable-migration/meta-compare.mjs     # ~5 min, renders Lovable with headless Chrome
    ```
 
-4. **Read the verdict on each difference:**
-   - **`LOVABLE NEWER`:** migrate it.
-   - **`ours newer`:** leave it.
-   - **`?`:** check by hand.
+4. **Read the verdict on each difference.** Since 2026-11-23 the metadata is ours, so do **not** migrate differences, not even `LOVABLE NEWER` ones. Use the script only to catch our own mistakes: a page with no title, a missing description, or a removed page that still appears in the sitemap. Tell the user about any `LOVABLE NEWER` texts and let them decide.
 
    **Deliberate divergence:** on 2026-05-17 (`00c097b` "updated meta titles") the user rewrote ~40 of our titles into a "✓ Fixpreis …" style. Ratgeber titles were suffixed "| Ratgeber Zürich Endreinigung" at the same time. Those are intentionally different from Lovable. Never "fix" them back unless Lovable changed that text *after* 2026-05-17.
 5. **Stop the vite server** when done. Then run `git -C rich-lease-shine checkout -- supabase/functions/mcp/index.ts`: Lovable's `@lovable.dev/mcp-js` vite plugin rewrites that generated file on startup, and almost empties it. Finish with `git -C rich-lease-shine status` clean. Never commit in or push the Lovable repo.
@@ -210,6 +235,35 @@ Gotchas the script already handles (keep them if you change it):
 - **Browser:** use Chrome. `msedge.exe` started from node hands off to a broker process and returns empty output.
 - **Encoding:** our HTML encodes umlauts as `&#xFC;`, so decode before comparing. Descriptions can contain `'` (e.g. `CHF 1'289`).
 - **Unreliable dates:** dates are the last commit whose diff contains the exact text. `?`/`~` means only a fragment matched, or the text is built from data (Bezirk templates) or comes from the DB (Ratgeber, see step 2b).
+
+### 6c. Compare the rendered German text with Lovable (mandatory)
+
+[`text-compare.mjs`](text-compare.mjs) renders each German page in Lovable with headless Chrome and in our site, then lists the text that differs.
+
+1. **Start Lovable's current code from inside `rich-lease-shine`.** Started from the repo root, Tailwind fails with "border-border class does not exist", and every page renders empty:
+
+   ```bash
+   cd rich-lease-shine && npx vite --port 8089 --strictPort --host 127.0.0.1
+   ```
+
+2. **Start our site.** `dotnet watch` serves it on :5031.
+3. **Run it from the repo root:**
+
+   ```bash
+   node .claude/skills/lovable-migration/text-compare.mjs              # all German sitemap URLs, ~1 min per 4 pages
+   node .claude/skills/lovable-migration/text-compare.mjs /faq /standorte
+   ```
+
+4. **Read the output:**
+   - `- LOVABLE`: text Lovable shows that we don't.
+   - `+ OURS`: text only we show.
+   - `+ OURS (in Lovable source)`: the text is in Lovable's code but not rendered, usually collapsed FAQ answers or dialogs. It is normally not a real difference.
+5. **Fix every real difference** in the German view and in its `.en.cshtml`.
+   - Our metadata and the English texts are exempt.
+   - Shared header, footer and cookie banner are skipped by the tool.
+6. **Stop vite**, then restore the generated file: `git -C rich-lease-shine checkout -- supabase/functions/mcp/index.ts` (see 6b).
+
+The tool only compares text. Check design changes (layout, images, colours) by looking at both pages side by side.
 
 ### 7. Update the sync tracker
 

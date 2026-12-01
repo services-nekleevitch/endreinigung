@@ -23,10 +23,10 @@
     const COUNTABLE_PRICES = { balcony: 45, bath: 65, wc: 40, garage_pressure: 65 };
     const TOGGLE_LABELS = { bauschutt: T('Bauschutt-Entsorgung', 'Construction debris disposal'), fassade: T('Fassadenreinigung', 'Facade cleaning') };
     const COUNTABLE_LABELS = {
-        balcony: T('Extra Balkon / Terrasse', 'Extra balcony / terrace'),
-        bath: T('Anzahl Badezimmer', 'Number of bathrooms'),
+        balcony: T('+ Extra Balkon / Terrasse', '+ Extra Balcony / Terrace'),
+        bath: T('Anzahl Badezimmer', 'Number of Bathrooms'),
         wc: T('Separates WC', 'Separate WC'),
-        garage_pressure: T('Garage / Carport Hochdruckreinigung', 'Garage / carport pressure washing')
+        garage_pressure: T('Garage / Carport Hochdruckreinigung', 'Garage / Carport Pressure Washing')
     };
     // C# property names for hidden inputs
     const COUNTABLE_FIELD = {
@@ -88,7 +88,7 @@
         if (!isoDate) return '';
         const d = new Date(isoDate);
         if (isNaN(d.getTime())) return '';
-        return d.toLocaleDateString(EN ? 'en-GB' : 'de-CH', { day: '2-digit', month: 'long', year: 'numeric' });
+        return d.toLocaleDateString(EN ? 'en-GB' : 'de-CH', { day: 'numeric', month: 'long', year: 'numeric' });
     }
 
     // ===== Rendering =====
@@ -238,6 +238,9 @@
         });
     }
 
+    // Swiss number format with apostrophe (1'289), as formatCHF in the React app
+    const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "'");
+
     function renderStep2Summary() {
         const prices = getActivePrices();
         const price = prices[state.selectedRoom] || 0;
@@ -245,7 +248,7 @@
         const roomLabel = getRoomLabel(state.selectedRoom);
 
         const line = $('[data-summary-line]');
-        if (line) line.textContent = `${typeLabel} • ${roomLabel} • CHF ${price}`;
+        if (line) line.textContent = `${typeLabel} • ${roomLabel} • CHF ${fmt(price)}`;
 
         const apIcon = $('[data-summary-icon="apartment"]');
         const hsIcon = $('[data-summary-icon="house"]');
@@ -256,57 +259,61 @@
         if (incl) {
             const baths = 1 + (state.extraCounts.bath || 0);
             const wcs = state.extraCounts.wc || 0;
-            let html = `${T('Inkl.', 'Incl.')} <span class="font-bold text-booking-orange">${baths} ${T('Bad', baths === 1 ? 'bathroom' : 'bathrooms')}</span>`;
+            let html = `${T('Inkl.', 'Incl.')} <span class="font-bold text-booking-orange">${baths} ${T('Bad', baths === 1 ? 'Bathroom' : 'Bathrooms')}</span>`;
             if (wcs > 0) html += `, <span class="font-bold text-booking-orange">${wcs} WC</span>`;
             incl.innerHTML = html;
         }
     }
 
+    // <li> rows for the selected extras (summary on step 3 and booking summary on step 4)
+    function extrasListHtml() {
+        let html = '';
+        state.selectedAddOns.forEach((id) => {
+            html += `<li class="flex justify-between"><span class="text-muted-foreground">${TOGGLE_LABELS[id]}</span><span class="font-medium">+CHF ${fmt(TOGGLE_PRICES[id])}</span></li>`;
+        });
+        Object.keys(state.extraCounts).forEach((key) => {
+            const count = state.extraCounts[key];
+            if (!count) return;
+            html += `<li class="flex justify-between"><span class="text-muted-foreground">${COUNTABLE_LABELS[key]} (${count}×)</span><span class="font-medium">+CHF ${fmt(count * COUNTABLE_PRICES[key])}</span></li>`;
+        });
+        return html;
+    }
+
     function renderStep3() {
         const total = computeTotal();
         const totalEl = $('[data-price-total]');
-        if (totalEl) totalEl.textContent = String(total);
+        if (totalEl) totalEl.textContent = fmt(total);
 
         const list = $('[data-summary-list]');
         if (!list) return;
 
-        const prices = getActivePrices();
-        const base = prices[state.selectedRoom] || 0;
-        const typeLabel = state.propertyType === 'house' ? T('Haus', 'House') : T('Wohnung', 'Apartment');
         let html = '';
-        html += `<div class="flex justify-between"><span class="text-muted-foreground">${T('Baureinigung', 'Construction cleaning')} ${typeLabel}</span><span class="font-medium">${getRoomLabel(state.selectedRoom)}</span></div>`;
-        html += `<div class="flex justify-between"><span class="text-muted-foreground">${T('Grundpreis', 'Base price')}</span><span class="font-medium">CHF ${base}</span></div>`;
-        html += `<div class="flex justify-between"><span class="text-muted-foreground">${T('PLZ', 'Postcode')}</span><span class="font-medium">${state.zipCode}</span></div>`;
-
-        const hasExtras = state.selectedAddOns.size > 0 || Object.values(state.extraCounts).some((c) => c > 0);
-        if (hasExtras) {
-            html += `<div class="pt-2 border-t border-border"><span class="text-muted-foreground">${T('Extras', 'Extras')}</span><ul class="mt-1 space-y-1">`;
-            state.selectedAddOns.forEach((id) => {
-                html += `<li class="flex justify-between"><span class="text-muted-foreground">${TOGGLE_LABELS[id]}</span><span class="font-medium">+CHF ${TOGGLE_PRICES[id]}</span></li>`;
-            });
-            Object.keys(state.extraCounts).forEach((key) => {
-                const count = state.extraCounts[key];
-                if (!count) return;
-                const p = COUNTABLE_PRICES[key];
-                html += `<li class="flex justify-between"><span class="text-muted-foreground">${COUNTABLE_LABELS[key]} (${count}×)</span><span class="font-medium">+CHF ${count * p}</span></li>`;
-            });
-            html += `</ul></div>`;
+        html += `<div class="flex justify-between"><span class="text-muted-foreground">${T('Baureinigung', 'Construction cleaning')}</span><span class="font-medium">${getRoomLabel(state.selectedRoom)}</span></div>`;
+        html += `<div class="flex justify-between"><span class="text-muted-foreground">${T('PLZ', 'Postal Code')}</span><span class="font-medium">${state.zipCode}</span></div>`;
+        const extrasHtml = extrasListHtml();
+        if (extrasHtml) {
+            html += `<div class="pt-3 border-t border-border"><span class="text-muted-foreground">${T('Zusatzleistungen:', 'Extra services:')}</span><ul class="mt-2 space-y-1">${extrasHtml}</ul></div>`;
         }
-        html += `<div class="pt-2 border-t border-border flex justify-between font-semibold text-base"><span>Total</span><span class="text-cleaning-green">CHF ${total}</span></div>`;
         list.innerHTML = html;
     }
 
     function renderStep4Summary() {
         const total = computeTotal();
-        const typeLabel = state.propertyType === 'house' ? T('Haus', 'House') : T('Wohnung', 'Apartment');
         const room = $('[data-booking-room]');
-        if (room) room.textContent = `${T('Baureinigung', 'Construction cleaning')} ${typeLabel} • ${getRoomLabel(state.selectedRoom)}`;
+        if (room) room.textContent = getRoomLabel(state.selectedRoom);
         const dateEl = $('[data-booking-date]');
         if (dateEl) dateEl.textContent = state.cleaningDate ? formatDateDE(state.cleaningDate) : '—';
         const zipEl = $('[data-booking-zip]');
         if (zipEl) zipEl.textContent = state.zipCode;
+        const extrasEl = $('[data-booking-extras]');
+        if (extrasEl) {
+            const rows = extrasListHtml().replace(/<li /g, '<div ').replace(/<\/li>/g, '</div>');
+            extrasEl.innerHTML = rows;
+            extrasEl.classList.toggle('hidden', !rows);
+        }
         const totalEl = $('[data-booking-total]');
-        if (totalEl) totalEl.textContent = String(total);
+        if (totalEl) totalEl.textContent = fmt(total);
+        updateSubmitState();
     }
 
     function renderAll() {
@@ -336,18 +343,18 @@
         const zipErr = $('[data-zip-error]');
 
         if (!state.selectedRoom) {
-            if (roomErr) { roomErr.textContent = T('Bitte wählen Sie die Zimmeranzahl.', 'Please select the number of rooms.'); roomErr.classList.remove('hidden'); }
+            if (roomErr) { roomErr.textContent = T('Bitte wählen Sie die Zimmeranzahl aus.', 'Please select the number of rooms.'); roomErr.classList.remove('hidden'); }
             ok = false;
         } else if (roomErr) {
             roomErr.classList.add('hidden');
         }
 
         const zip = state.zipCode;
-        if (!zip || zip.length !== 4) {
-            if (zipErr) { zipErr.textContent = T('Bitte geben Sie Ihre 4-stellige Postleitzahl ein.', 'Please enter your 4-digit postcode.'); zipErr.classList.remove('hidden'); }
+        if (!zip) {
+            if (zipErr) { zipErr.textContent = T('Bitte geben Sie Ihre Postleitzahl ein.', 'Please enter your postal code.'); zipErr.classList.remove('hidden'); }
             ok = false;
-        } else if (typeof window.isValidZurichPlz === 'function' && !window.isValidZurichPlz(zip)) {
-            if (zipErr) { zipErr.textContent = T('Diese Postleitzahl liegt nicht in unserem Servicegebiet (Kanton Zürich).', 'This postcode is outside our service area (Canton of Zurich).'); zipErr.classList.remove('hidden'); }
+        } else if (zip.length !== 4 || (typeof window.isValidZurichPlz === 'function' && !window.isValidZurichPlz(zip))) {
+            if (zipErr) { zipErr.textContent = T('Diese Postleitzahl liegt nicht in unserem Servicegebiet (Kanton Zürich).', 'This postal code is not in our service area (Canton Zürich).'); zipErr.classList.remove('hidden'); }
             ok = false;
         } else if (zipErr) {
             zipErr.classList.add('hidden');
@@ -356,13 +363,21 @@
     }
 
     function validateStep3() {
-        const cleaningErr = $('[data-cleaning-date-error]');
-        if (!state.cleaningDate) {
-            if (cleaningErr) { cleaningErr.textContent = T('Bitte wählen Sie einen Reinigungstermin.', 'Please choose a cleaning date.'); cleaningErr.classList.remove('hidden'); }
-            return false;
-        }
-        if (cleaningErr) cleaningErr.classList.add('hidden');
-        return true;
+        return !!state.cleaningDate;
+    }
+
+    // "Weiter zu Buchung" stays disabled until a cleaning date is chosen (as in the React calculator)
+    function updateStep3Next() {
+        const btn = $('[data-action="next-3"]');
+        if (btn) btn.disabled = !state.cleaningDate;
+    }
+
+    // "Buchung bestätigen" stays disabled until the form is complete and a payment method is chosen
+    function updateSubmitState() {
+        const form = $('#bau-calc-booking-form');
+        const btn = form && form.querySelector('[data-action="submit"]');
+        if (!btn) return;
+        btn.disabled = !(state.paymentMethod && form.checkValidity());
     }
 
     // ===== Event wiring =====
@@ -447,8 +462,7 @@
             cleaning.min = today;
             cleaning.addEventListener('change', () => {
                 state.cleaningDate = cleaning.value;
-                const err = $('[data-cleaning-date-error]');
-                if (err) err.classList.add('hidden');
+                updateStep3Next();
             });
         }
         const back3 = $('[data-action="back-3"]');
@@ -468,8 +482,7 @@
                     b.classList.toggle('border-border', !sel);
                     b.classList.toggle('bg-card', !sel);
                 });
-                const err = $('[data-payment-error]');
-                if (err) err.classList.add('hidden');
+                updateSubmitState();
             });
         });
 
@@ -479,6 +492,7 @@
             sameChk.addEventListener('change', () => {
                 state.sameAsCustomer = sameChk.checked;
                 if (objBlock) objBlock.classList.toggle('hidden', state.sameAsCustomer);
+                setTimeout(updateSubmitState, 0);
                 ['bau-bk-ostreet', 'bau-bk-oplz', 'bau-bk-ocity'].forEach((id) => {
                     const el = document.getElementById(id);
                     if (el) el.required = !state.sameAsCustomer;
@@ -490,7 +504,11 @@
         if (back4) back4.addEventListener('click', () => goToStep(3));
 
         const form = $('#bau-calc-booking-form');
-        if (form) form.addEventListener('submit', handleBookingSubmit);
+        if (form) {
+            form.addEventListener('submit', handleBookingSubmit);
+            form.addEventListener('input', updateSubmitState);
+            form.addEventListener('change', updateSubmitState);
+        }
     }
 
     function wireProgressClicks() {
@@ -527,14 +545,11 @@
         const errEl = $('[data-submit-error]');
         if (errEl) errEl.classList.add('hidden');
 
-        if (!state.paymentMethod) {
-            const pe = $('[data-payment-error]');
-            if (pe) pe.classList.remove('hidden');
-            return;
-        }
+        if (!state.paymentMethod) return;
 
         const form = e.target;
         const submitBtn = form.querySelector('[data-action="submit"]');
+        const origSubmitHtml = submitBtn ? submitBtn.innerHTML : '';
 
         populateHiddenInputs();
 
@@ -560,16 +575,22 @@
             if (!res.ok || !data || !data.ok) {
                 const msg = (data && data.error) ? data.error : T('Buchung konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder rufen Sie uns an.', 'Your booking could not be sent. Please try again or call us.');
                 if (errEl) { errEl.textContent = msg; errEl.classList.remove('hidden'); }
-                if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = T('Buchung bestätigen ✓', 'Confirm booking ✓'); }
+                if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = origSubmitHtml; }
                 return;
             }
 
-            const idEl = $('[data-success-id]');
-            const dateEl = $('[data-success-date]');
+            const cleaningIso = data.cleaningDate || state.cleaningDate;
+            $$('[data-success-date]').forEach((el) => { el.textContent = cleaningIso ? formatDateDE(cleaningIso) : ''; });
+            const roomEl = $('[data-success-room]');
+            if (roomEl) roomEl.textContent = getRoomLabel(state.selectedRoom);
+            const addrEl = $('[data-success-address]');
+            if (addrEl) {
+                const v = (i) => (document.getElementById(i) || {}).value || '';
+                const same = state.sameAsCustomer;
+                addrEl.textContent = `${v(same ? 'bau-bk-cstreet' : 'bau-bk-ostreet')}, ${v(same ? 'bau-bk-cplz' : 'bau-bk-oplz')} ${v(same ? 'bau-bk-ccity' : 'bau-bk-ocity')}`;
+            }
             const totalEl = $('[data-success-total]');
-            if (idEl) idEl.textContent = data.bookingId || '';
-            if (dateEl) dateEl.textContent = data.cleaningDate ? formatDateDE(data.cleaningDate) : '';
-            if (totalEl) totalEl.textContent = String(data.total || computeTotal());
+            if (totalEl) totalEl.textContent = fmt(data.total || computeTotal());
             state.step = 5;
             renderAll();
         } catch (err) {
@@ -577,7 +598,7 @@
                 errEl.textContent = T('Netzwerkfehler. Bitte versuchen Sie es erneut oder rufen Sie uns an.', 'Network error. Please try again or call us.');
                 errEl.classList.remove('hidden');
             }
-            if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = T('Buchung bestätigen ✓', 'Confirm booking ✓'); }
+            if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = origSubmitHtml; }
         }
     }
 

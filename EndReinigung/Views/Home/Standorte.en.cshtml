@@ -8,14 +8,10 @@
     {
         new { Slug = "zuerich",     BezirkName = "Zurich City",  BadgeLabel = "City of Zurich",      LocalValueProp = "Move-out cleaning in the city of Zurich – on site in every district",              GemeindenCount = 12, Link = "/umzugsreinigung-stadt-zuerich",        HeroImg = "/img/bezirke/umzugsreinigung-stadt-zuerich-hero.avif" },
         new { Slug = "affoltern",   BezirkName = "Affoltern",     BadgeLabel = "Affoltern district",  LocalValueProp = "Move-out cleaning in Affoltern district – local office in 8910",            GemeindenCount = 14, Link = "/umzugsreinigung-bezirk-affoltern",      HeroImg = "/img/bezirke/umzugsreinigung-bezirk-affoltern-zuerich-hero.avif" },
-        new { Slug = "andelfingen", BezirkName = "Andelfingen",   BadgeLabel = "Andelfingen district",LocalValueProp = "Move-out cleaning in Andelfingen district – across the whole Zurich Weinland",    GemeindenCount = 23, Link = "/umzugsreinigung-bezirk-andelfingen",    HeroImg = "/img/bezirke/umzugsreinigung-bezirk-andelfingen-zuerich-hero.avif" },
         new { Slug = "buelach",     BezirkName = "Bülach",        BadgeLabel = "Bülach district",     LocalValueProp = "Move-out cleaning in Bülach district – airport region and Unterland",      GemeindenCount = 22, Link = "/umzugsreinigung-bezirk-buelach",         HeroImg = "/img/bezirke/umzugsreinigung-bezirk-buelach-zuerich-hero.avif" },
         new { Slug = "dielsdorf",   BezirkName = "Dielsdorf",     BadgeLabel = "Dielsdorf district",  LocalValueProp = "Move-out cleaning in Dielsdorf district – Furttal, Wehntal and Rafzerfeld foothills", GemeindenCount = 22, Link = "/umzugsreinigung-bezirk-dielsdorf",   HeroImg = "/img/bezirke/umzugsreinigung-bezirk-dielsdorf-zuerich-hero.avif" },
         new { Slug = "dietikon",    BezirkName = "Dietikon",      BadgeLabel = "Dietikon district",   LocalValueProp = "Move-out cleaning in Dietikon district – across the whole Limmat Valley",              GemeindenCount = 11, Link = "/umzugsreinigung-bezirk-dietikon",       HeroImg = "/img/bezirke/umzugsreinigung-bezirk-dietikon-zuerich-hero.avif" },
-        new { Slug = "hinwil",      BezirkName = "Hinwil",        BadgeLabel = "Hinwil district",     LocalValueProp = "Move-out cleaning in Hinwil district – across the whole Zurich Oberland",         GemeindenCount = 11, Link = "/umzugsreinigung-bezirk-hinwil",          HeroImg = "/img/bezirke/umzugsreinigung-bezirk-hinwil-zuerich-hero.avif" },
         new { Slug = "horgen",      BezirkName = "Horgen",        BadgeLabel = "Horgen district",     LocalValueProp = "End-of-lease cleaning on the left shore of Lake Zurich",                               GemeindenCount = 11, Link = "/umzugsreinigung-bezirk-horgen",          HeroImg = "/img/bezirke/umzugsreinigung-bezirk-horgen-zuerich-hero.avif" },
-        new { Slug = "meilen",      BezirkName = "Meilen",        BadgeLabel = "Meilen district",     LocalValueProp = "Move-out cleaning in Meilen district – along the whole Gold Coast",            GemeindenCount = 11, Link = "/umzugsreinigung-bezirk-meilen",          HeroImg = "/img/bezirke/umzugsreinigung-bezirk-meilen-zuerich-hero.avif" },
-        new { Slug = "pfaeffikon",  BezirkName = "Pfäffikon",     BadgeLabel = "Pfäffikon district",  LocalValueProp = "Move-out cleaning in Pfäffikon district – at Lake Pfäffikon and in the Töss Valley", GemeindenCount = 12, Link = "/umzugsreinigung-bezirk-pfaeffikon",      HeroImg = "/img/bezirke/umzugsreinigung-bezirk-pfaeffikon-zuerich-hero.avif" },
         new { Slug = "uster",       BezirkName = "Uster",         BadgeLabel = "Uster district",      LocalValueProp = "Move-out cleaning in Uster district – across the whole Lake Greifensee area",         GemeindenCount = 10, Link = "/umzugsreinigung-bezirk-uster",           HeroImg = "/img/bezirke/umzugsreinigung-bezirk-uster-zuerich-hero.avif" },
         new { Slug = "winterthur",  BezirkName = "Winterthur",    BadgeLabel = "Winterthur district", LocalValueProp = "Move-out cleaning in Winterthur district – city and surroundings",               GemeindenCount = 16, Link = "/umzugsreinigung-bezirk-winterthur",      HeroImg = "/img/bezirke/umzugsreinigung-bezirk-winterthur-zuerich-hero.avif" },
     };
@@ -43,7 +39,7 @@
                 "name": "Do you charge call-out fees?",
                 "acceptedAnswer": {
                     "@@type": "Answer",
-                    "text": "No. Travel is included in the fixed price, whether you are in the city of Zurich or on the edge of a district (e.g. Andelfingen or Pfäffikon). There are no surcharges for distance or rural locations."
+                    "text": "No. Travel is included in the fixed price, in the city of Zurich and the districts listed. There are no surcharges for distance or rural locations."
                 }
             },
             {
@@ -59,7 +55,7 @@
                 "name": "Do you also clean outside the canton of Zurich?",
                 "acceptedAnswer": {
                     "@@type": "Answer",
-                    "text": "We mainly serve the canton of Zurich (city of Zurich + 11 districts). We assess jobs in neighbouring cantons (Aargau, Schwyz, Schaffhausen, Thurgau, Zug) individually. Just ask, it is often possible."
+                    "text": "We mainly serve the canton of Zurich (city of Zurich and further districts). We assess jobs in neighbouring cantons (Aargau, Schwyz, Schaffhausen, Thurgau, Zug) individually. Just ask, it is often possible."
                 }
             }
         ]
@@ -70,21 +66,22 @@
 <div class="min-h-screen bg-background">
 
     <!-- ═══════════════════════════════════════ HERO ═══════════════════════════════════════ -->
-    <section class="bg-gradient-to-b from-primary/5 to-background py-12 md:py-20 pt-24 md:pt-32">
+    <main class="pt-20 md:pt-28">
+    <section class="bg-gradient-to-b from-primary/5 to-background py-12 md:py-20">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
             <!-- Breadcrumb -->
             <nav aria-label="Breadcrumb" class="text-sm text-muted-foreground mb-4">
                 <a href="/" class="hover:text-primary transition-colors">Home</a>
                 <span class="mx-2">/</span>
-                <span class="text-foreground font-medium">Locations</span>
+                <span class="text-foreground">Locations</span>
             </nav>
 
             <h1 class="text-3xl md:text-5xl font-bold text-foreground mb-4 leading-tight">
-                Our Service Area: City of Zurich &amp; All 11 Districts
+                Our Service Area: City of Zurich &amp; Further Districts
             </h1>
             <p class="text-lg md:text-xl text-muted-foreground max-w-3xl">
-                With our head office in Affoltern am Albis, we are at home across the whole canton of Zurich. Choose your city or district to see all the details of our local service.
+                With our head office in Affoltern am Albis, we clean in the city of Zurich and the districts listed. Choose your city or district to see all the details of our local service.
             </p>
 
             <!-- TLDR / Kurz erklärt (mirrors rich-lease-shine/src/components/seo/TLDR.tsx) -->
@@ -94,10 +91,10 @@
                     <span class="text-[11px] font-medium uppercase tracking-[0.12em] text-swiss-blue">In brief</span>
                 </div>
                 <div class="text-sm md:text-base leading-relaxed text-swiss-blue-dark font-light">
-                    <strong>End-of-lease cleaning across the whole canton of Zurich</strong>: the city of Zurich and all 11 districts. Our head office is centrally located in Affoltern am Albis. We clean without a call-out surcharge, even in rural municipalities, and are often available within 48 hours for short-notice appointments.
+                    <strong>End-of-lease cleaning in the city of Zurich and further districts</strong>. Our head office is centrally located in Affoltern am Albis. We clean without a call-out surcharge, even in rural municipalities, and are often available within 48 hours for short-notice appointments.
                 </div>
                 <ul class="mt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-2 text-sm text-swiss-blue-dark/85 font-light list-none">
-                    @foreach (var b in new[] { "City of Zurich + 11 districts covered", "Head office: Seewadelstrasse 5, 8910 Affoltern am Albis", "Call-out included in the fixed price, no distance surcharges", "Often on site within 30 minutes" })
+                    @foreach (var b in new[] { "City of Zurich and further districts covered", "Head office: Seewadelstrasse 5, 8910 Affoltern am Albis", "Call-out included in the fixed price, no distance surcharges", "Often on site within 30 minutes" })
                     {
                         <li class="flex gap-2">
                             <span class="mt-2 h-1 w-1 rounded-full bg-swiss-blue/60 shrink-0" aria-hidden="true"></span>
@@ -174,50 +171,29 @@
                 Frequently asked questions about our service area
             </h2>
 
-            <div class="space-y-4">
+            <div class="space-y-6">
 
-                <details class="group bg-background rounded-xl border border-border overflow-hidden">
-                    <summary class="flex items-center justify-between cursor-pointer p-6 list-none">
-                        <span class="text-lg font-semibold text-foreground">Do you charge call-out fees?</span>
-                        <svg class="w-5 h-5 text-muted-foreground transition-transform group-open:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-                        </svg>
-                    </summary>
-                    <div class="px-6 pb-6 text-muted-foreground leading-relaxed">
-                        No. Travel is included in the fixed price, whether you are in the city of Zurich or on the edge of a district (e.g. Andelfingen or Pfäffikon). There are no surcharges for distance or rural locations.
-                    </div>
-                </details>
+                <div class="bg-background rounded-xl p-6 border border-border">
+                    <h3 class="text-lg font-semibold text-foreground mb-2">Do you charge call-out fees?</h3>
+                    <p class="text-muted-foreground leading-relaxed">No. Travel is included in the fixed price, in the city of Zurich and the districts listed. There are no surcharges for distance or rural locations.</p>
+                </div>
 
-                <details class="group bg-background rounded-xl border border-border overflow-hidden">
-                    <summary class="flex items-center justify-between cursor-pointer p-6 list-none">
-                        <span class="text-lg font-semibold text-foreground">Is there a minimum order value?</span>
-                        <svg class="w-5 h-5 text-muted-foreground transition-transform group-open:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-                        </svg>
-                    </summary>
-                    <div class="px-6 pb-6 text-muted-foreground leading-relaxed">
-                        For end-of-lease cleaning the minimum order value is CHF&nbsp;550 (1–1.5&nbsp;rooms). Specialist cleaning such as windows or upholstery has service-specific minimum prices from CHF&nbsp;249. There is no minimum volume for commercial contracts.
-                    </div>
-                </details>
+                <div class="bg-background rounded-xl p-6 border border-border">
+                    <h3 class="text-lg font-semibold text-foreground mb-2">Is there a minimum order value?</h3>
+                    <p class="text-muted-foreground leading-relaxed">For end-of-lease cleaning the minimum order value is CHF&nbsp;550 (1–1.5&nbsp;rooms). Specialist cleaning such as windows or upholstery has service-specific minimum prices from CHF&nbsp;249. There is no minimum volume for commercial contracts.</p>
+                </div>
 
-                <details class="group bg-background rounded-xl border border-border overflow-hidden">
-                    <summary class="flex items-center justify-between cursor-pointer p-6 list-none">
-                        <span class="text-lg font-semibold text-foreground">Do you also clean outside the canton of Zurich?</span>
-                        <svg class="w-5 h-5 text-muted-foreground transition-transform group-open:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-                        </svg>
-                    </summary>
-                    <div class="px-6 pb-6 text-muted-foreground leading-relaxed">
-                        We mainly serve the canton of Zurich (city of Zurich + 11 districts). We assess jobs in neighbouring cantons (Aargau, Schwyz, Schaffhausen, Thurgau, Zug) individually. Just ask, it is often possible.
-                    </div>
-                </details>
+                <div class="bg-background rounded-xl p-6 border border-border">
+                    <h3 class="text-lg font-semibold text-foreground mb-2">Do you also clean outside the canton of Zurich?</h3>
+                    <p class="text-muted-foreground leading-relaxed">We mainly serve the canton of Zurich (city of Zurich and further districts). We assess jobs in neighbouring cantons (Aargau, Schwyz, Schaffhausen, Thurgau, Zug) individually. Just ask, it is often possible.</p>
+                </div>
 
             </div>
 
             <!-- CTA -->
             <div class="mt-10 text-center">
                 <a href="/calculator"
-                   class="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-7 py-3.5 text-base font-semibold text-primary-foreground shadow-sm hover:bg-primary/90 transition-colors">
+                   class="inline-flex items-center justify-center h-11 px-8 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors">
                     Calculate the price for my address
                 </a>
             </div>
@@ -225,6 +201,8 @@
     </section>
 
     @await Html.PartialAsync("_Contact")
+
+    </main>
 
 </div>
 

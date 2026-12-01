@@ -13,7 +13,7 @@
 - [Endreinigung & Umzugsreinigung (Hauptseite)](https://zurich-endreinigung.ch/): Zentrale Pillar-Seite für Endreinigung mit Abnahmegarantie.
 - [Spezialreinigung](https://zurich-endreinigung.ch/spezialreinigung): Hub für alle 10 Einzelservices (Fenster, Polster, Teppich, Matratzen, Hochdruck, Tapeten, Frühlingsputz, Event, Boot, Grundreinigung).
 - [Gewerbereinigung](https://zurich-endreinigung.ch/gewerbereinigung): Hub für B2B-Reinigung — Büro, Praxis, Bau und Airbnb.
-- [Standorte](https://zurich-endreinigung.ch/standorte): Hub für alle Einsatzgebiete — Stadt Zürich + 11 Bezirke.
+- [Standorte](https://zurich-endreinigung.ch/standorte): Hub für alle Einsatzgebiete — Stadt Zürich und weitere Bezirke.
 
 ## Kernleistungen
 
@@ -44,14 +44,10 @@
 
 - [Stadt Zürich](https://zurich-endreinigung.ch/umzugsreinigung-stadt-zuerich)
 - [Bezirk Affoltern](https://zurich-endreinigung.ch/umzugsreinigung-bezirk-affoltern)
-- [Bezirk Andelfingen](https://zurich-endreinigung.ch/umzugsreinigung-bezirk-andelfingen)
 - [Bezirk Bülach](https://zurich-endreinigung.ch/umzugsreinigung-bezirk-buelach)
 - [Bezirk Dielsdorf](https://zurich-endreinigung.ch/umzugsreinigung-bezirk-dielsdorf)
 - [Bezirk Dietikon](https://zurich-endreinigung.ch/umzugsreinigung-bezirk-dietikon)
-- [Bezirk Hinwil](https://zurich-endreinigung.ch/umzugsreinigung-bezirk-hinwil)
 - [Bezirk Horgen](https://zurich-endreinigung.ch/umzugsreinigung-bezirk-horgen)
-- [Bezirk Meilen](https://zurich-endreinigung.ch/umzugsreinigung-bezirk-meilen)
-- [Bezirk Pfäffikon](https://zurich-endreinigung.ch/umzugsreinigung-bezirk-pfaeffikon)
 - [Bezirk Uster](https://zurich-endreinigung.ch/umzugsreinigung-bezirk-uster)
 - [Bezirk Winterthur](https://zurich-endreinigung.ch/umzugsreinigung-bezirk-winterthur)
 

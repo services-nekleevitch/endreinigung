@@ -49,7 +49,7 @@
 
 <main class="min-h-screen pt-16 md:pt-[6.25rem] bg-background">
 
-    <h1 class="sr-only">Construction Cleaning Cost Calculator Zurich</h1>
+    <h1 class="sr-only">Construction Cleaning Cost Calculator</h1>
 
     <section id="baureinigung-calculator" class="py-10 md:py-16 bg-secondary">
         <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -138,8 +138,8 @@
                     </div>
 
                     <button type="button" data-action="next-1"
-                            class="w-full h-14 text-lg font-semibold bg-booking-orange hover:bg-booking-orange-dark text-white rounded-lg transition-colors">
-                        Continue to extras →
+                            class="w-full h-14 inline-flex items-center justify-center text-lg font-semibold bg-booking-orange hover:bg-booking-orange-dark text-white rounded-lg transition-colors">
+                        Continue to Extras<svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                     </button>
                 </section>
 
@@ -147,9 +147,9 @@
                 <section data-step="2" class="space-y-6 hidden">
                     <div class="text-center mb-2">
                         <div class="inline-flex items-center justify-center w-12 h-12 bg-primary/10 rounded-full mb-3">
-                            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
                         </div>
-                        <h2 class="text-2xl font-bold text-foreground">Choose extras</h2>
+                        <h2 class="text-2xl font-bold text-foreground">Choose Extras</h2>
                         <div class="mt-3 inline-flex items-center gap-3 bg-cleaning-green/10 text-cleaning-green rounded-2xl px-6 py-3 text-lg font-bold border border-cleaning-green/30">
                             <svg class="w-5 h-5" data-summary-icon="apartment" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
                             <svg class="w-5 h-5 hidden" data-summary-icon="house" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -158,78 +158,59 @@
                         <p class="text-sm text-muted-foreground mt-1" data-summary-incl>—</p>
                     </div>
 
-                    <!-- Baureinigung inclusions -->
                     <div class="bg-secondary rounded-xl p-5 border border-border">
                         <div class="flex items-center gap-2 mb-1">
-                            <svg class="w-5 h-5 text-booking-orange" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                            <h3 class="font-semibold text-foreground">Construction cleaning — everything included</h3>
+                            <svg class="w-5 h-5 text-booking-orange" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+                            <h3 class="font-semibold text-foreground">Construction cleaning — all inclusive</h3>
                         </div>
                         <p class="text-amber-500 font-bold text-sm mb-4">100% quality guarantee</p>
-
-                        @{
-                            var bauIncludedItems = new[]
-                            {
-                                "Complete removal of construction dust",
-                                "Removal of heavy dirt",
-                                "Floors sanded & mopped",
-                                "Sanitary facilities cleaned",
-                                "Windows inside & outside",
-                                "Fine cleaning of all surfaces",
-                                "Kitchen appliances cleaned",
-                                "Fixed price — no hidden costs",
-                            };
-                        }
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-foreground/80">
                             <ul class="space-y-2.5">
-                                @foreach (var item in bauIncludedItems.Take(4))
-                                {
-                                    <li class="flex items-start gap-2">
-                                        <svg class="w-4 h-4 text-cleaning-green mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                                        <span>@item</span>
-                                    </li>
-                                }
+                                <li class="flex items-start gap-2"><svg class="w-4 h-4 text-cleaning-green mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg><span>Remove all construction dust</span></li>
+                                <li class="flex items-start gap-2"><svg class="w-4 h-4 text-cleaning-green mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg><span>Remove coarse dirt</span></li>
+                                <li class="flex items-start gap-2"><svg class="w-4 h-4 text-cleaning-green mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg><span>Sand &amp; mop floors</span></li>
+                                <li class="flex items-start gap-2"><svg class="w-4 h-4 text-cleaning-green mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg><span>Clean sanitary facilities</span></li>
                             </ul>
                             <ul class="space-y-2.5">
-                                @foreach (var item in bauIncludedItems.Skip(4))
-                                {
-                                    <li class="flex items-start gap-2">
-                                        <svg class="w-4 h-4 text-cleaning-green mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                                        <span>@item</span>
-                                    </li>
-                                }
+                                <li class="flex items-start gap-2"><svg class="w-4 h-4 text-cleaning-green mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg><span>Windows inside &amp; out</span></li>
+                                <li class="flex items-start gap-2"><svg class="w-4 h-4 text-cleaning-green mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg><span>Fine cleaning of all surfaces</span></li>
+                                <li class="flex items-start gap-2"><svg class="w-4 h-4 text-cleaning-green mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg><span>Clean kitchen appliances</span></li>
+                                <li class="flex items-start gap-2"><svg class="w-4 h-4 text-cleaning-green mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg><span>Fixed price — no hidden costs</span></li>
                             </ul>
                         </div>
                     </div>
 
-                    <!-- Optional extras -->
                     <div>
-                        <label class="text-base font-medium text-foreground mb-3 block">Optional extra services</label>
+                        <label class="text-base font-medium text-foreground mb-3 block">Optional Extra Services</label>
                         <div class="grid gap-3" data-extras-container>
                             @{
                                 var toggles = new (string Key, string Label, int Price)[] {
                                     ("bauschutt", "Construction debris disposal", (int)BaureinigungPricing.PriceBauschutt),
                                     ("fassade",   "Facade cleaning",    (int)BaureinigungPricing.PriceFassade),
                                 };
-                                foreach (var (key, label, price) in toggles)
-                                {
-                                    <div data-extra-toggle="@key" data-extra-price="@price"
-                                         class="flex items-center justify-between p-4 rounded-xl border-2 border-border bg-card cursor-pointer transition-all hover:border-booking-orange/50">
-                                        <div class="flex items-center gap-3">
-                                            <div class="w-4 h-4 rounded border-2 border-slate-300 flex items-center justify-center shrink-0" data-check></div>
-                                            <span class="font-medium text-foreground">@label</span>
-                                        </div>
-                                        <span class="text-orange-600 font-semibold">+CHF @price</span>
+                            }
+                            @foreach (var (key, label, price) in toggles)
+                            {
+                                <div data-extra-toggle="@key" data-extra-price="@price"
+                                     class="flex items-center justify-between p-4 rounded-xl border-2 border-border bg-card cursor-pointer transition-all hover:border-booking-orange/50">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-4 h-4 rounded border-2 border-slate-300 flex items-center justify-center shrink-0" data-check></div>
+                                        <span class="font-medium text-foreground">@label</span>
                                     </div>
-                                }
+                                    <span class="text-orange-600 font-semibold">+CHF @price</span>
+                                </div>
+                            }
 
-                                var countables = new (string Key, string Label, int Price)[] {
-                                    ("balcony", "+ Extra balcony / terrace", 45),
-                                    ("bath", "Number of bathrooms", 65),
-                                    ("wc", "Separate WC", 40),
-                                    ("garage_pressure", "Garage / carport pressure washing", 65),
+                            @{
+                                var countables = new (string Key, string Label, int Price, string? Unit)[] {
+                                    ("balcony", "+ Extra Balcony / Terrace", 45, null),
+                                    ("bath", "Number of Bathrooms", 65, null),
+                                    ("wc", "Separate WC", 40, null),
+                                    ("garage_pressure", "Garage / Carport Pressure Washing", 65, null),
                                 };
-                                foreach (var (key, label, price) in countables)
+                                foreach (var (key, label, price, unit) in countables)
                                 {
+                                    var unitSuffix = unit is null ? "" : $" / {unit}";
                                     <div data-extra-countable="@key" data-extra-price="@price" data-max="3"
                                          class="p-4 rounded-xl border-2 border-slate-200 bg-white cursor-pointer transition-all hover:border-orange-300">
                                         <div class="flex items-center justify-between">
@@ -237,7 +218,7 @@
                                                 <div class="w-4 h-4 rounded border-2 border-slate-300 flex items-center justify-center" data-check></div>
                                                 <span class="font-medium text-slate-900">@label</span>
                                             </div>
-                                            <span class="text-orange-600 font-semibold" data-extra-price-label>+CHF @price</span>
+                                            <span class="text-orange-600 font-semibold" data-extra-price-label>+CHF @price@unitSuffix</span>
                                         </div>
                                         <div data-extra-counter class="hidden items-center gap-3 mt-3 pt-3 border-t border-orange-200">
                                             <span class="text-sm text-slate-600">Quantity:</span>
@@ -259,64 +240,64 @@
                     </div>
 
                     <div class="flex gap-3">
-                        <button type="button" data-action="back-2" class="h-14 px-6 rounded-lg border-2 border-border bg-card text-foreground font-medium hover:bg-muted transition-colors">← Back</button>
-                        <button type="button" data-action="next-2" class="flex-1 h-14 text-lg font-semibold bg-booking-orange hover:bg-booking-orange-dark text-white rounded-lg transition-colors">Continue to price →</button>
+                        <button type="button" data-action="back-2" class="h-14 px-6 inline-flex items-center justify-center rounded-lg border-2 border-border bg-card text-foreground font-medium hover:bg-muted transition-colors"><svg class="mr-2 w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Back</button>
+                        <button type="button" data-action="next-2" class="flex-1 h-14 inline-flex items-center justify-center text-lg font-semibold bg-booking-orange hover:bg-booking-orange-dark text-white rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Continue to Fixed Price<svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
                     </div>
                 </section>
 
-                <!-- STEP 3 — Price & Date -->
+                <!-- STEP 3 — Price &amp; Date -->
                 <section data-step="3" class="space-y-6 hidden">
                     <div class="text-center mb-2">
                         <div class="inline-flex items-center justify-center w-12 h-12 bg-cleaning-green/15 rounded-full mb-3">
-                            <svg class="w-6 h-6 text-cleaning-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            <svg class="w-6 h-6 text-cleaning-green" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
                         </div>
-                        <h2 class="text-2xl font-bold text-foreground">Your fixed price</h2>
-                        <p class="text-muted-foreground mt-1">No hidden costs. Everything included.</p>
+                        <h2 class="text-2xl font-bold text-foreground">Your Fixed Price</h2>
+                        <p class="text-muted-foreground mt-2">No hidden costs • All inclusive</p>
                     </div>
 
                     <div class="bg-gradient-to-br from-cleaning-green/15 to-cleaning-green/5 rounded-2xl p-8 text-center text-foreground">
                         <div class="text-5xl font-bold mb-2">CHF <span data-price-total>0</span></div>
-                        <p class="text-cleaning-green font-medium">Fixed price incl. VAT &amp; quality guarantee</p>
+                        <p class="text-cleaning-green font-medium">Fixed price incl. travel, materials</p>
                         <div class="mt-6 pt-6 border-t border-cleaning-green/20 grid grid-cols-3 gap-4 text-sm">
                             <div>
-                                <svg class="w-5 h-5 mx-auto mb-1 text-cleaning-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                                <span class="text-muted-foreground">Liability insured</span>
+                                <svg class="w-5 h-5 mx-auto mb-1 text-cleaning-green" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+                                <span class="text-muted-foreground">Insured</span>
                             </div>
                             <div>
-                                <svg class="w-5 h-5 mx-auto mb-1 text-cleaning-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3l2 7h7l-5.5 4 2 7L12 17l-5.5 4 2-7L3 10h7z"/></svg>
-                                <span class="text-muted-foreground">Quality guaranteed</span>
+                                <svg class="w-5 h-5 mx-auto mb-1 text-cleaning-green" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>
+                                <span class="text-muted-foreground">Guaranteed</span>
                             </div>
                             <div>
-                                <svg class="w-5 h-5 mx-auto mb-1 text-cleaning-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                                <span class="text-muted-foreground">On time</span>
+                                <svg class="w-5 h-5 mx-auto mb-1 text-cleaning-green" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                <span class="text-muted-foreground">Punctual</span>
                             </div>
                         </div>
                     </div>
 
-                    <div class="p-5 bg-secondary border-0 rounded-xl">
-                        <h3 class="font-semibold text-foreground mb-3">Summary</h3>
-                        <div class="space-y-2 text-sm" data-summary-list>
+                    <div class="p-6 bg-secondary border-0 rounded-xl">
+                        <h4 class="font-semibold text-foreground mb-4">Summary</h4>
+                        <div class="space-y-3 text-sm" data-summary-list>
                             <!-- populated by JS -->
                         </div>
                     </div>
 
                     <div>
-                        <label class="text-base font-bold text-primary mb-2 block">Preferred cleaning date *</label>
+                        <label class="text-base font-bold text-primary mb-3 block">Preferred Cleaning Date</label>
                         <input type="date" id="bau-calc-cleaning-date" class="w-full h-14 px-4 text-base rounded-xl border-2 border-border focus:border-primary outline-none transition-colors" />
-                        <p data-cleaning-date-error class="text-sm text-red-600 mt-1 hidden"></p>
+                        <p data-cleaning-date-error class="text-sm text-destructive mt-1 hidden"></p>
                     </div>
 
                     <div class="flex gap-3">
-                        <button type="button" data-action="back-3" class="h-14 px-6 rounded-lg border-2 border-border bg-card text-foreground font-medium hover:bg-muted transition-colors">← Back</button>
-                        <button type="button" data-action="next-3" class="flex-1 h-14 text-lg font-semibold bg-booking-orange hover:bg-booking-orange-dark text-white rounded-lg transition-colors">Continue to booking →</button>
+                        <button type="button" data-action="back-3" class="h-14 px-6 inline-flex items-center justify-center rounded-lg border-2 border-border bg-card text-foreground font-medium hover:bg-muted transition-colors"><svg class="mr-2 w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Back</button>
+                        <button type="button" data-action="next-3" disabled class="flex-1 h-14 inline-flex items-center justify-center text-lg font-semibold bg-booking-orange hover:bg-booking-orange-dark text-white rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Continue to Booking<svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
                     </div>
-                    <p class="text-center text-xs text-muted-foreground">Free cancellation up to 48 h before the appointment.</p>
+                    <p class="text-center text-sm text-muted-foreground">Free cancellation up to 48h before the appointment</p>
                 </section>
 
                 <!-- STEP 4 — Booking -->
                 <section data-step="4" class="space-y-6 hidden">
                     <form id="bau-calc-booking-form" asp-controller="Calculator" asp-action="Book" method="post" class="space-y-6">
-                        <!-- Hidden state populated by JS -->
+                        <!-- Hidden state (populated by JS before submit) -->
                         <input type="hidden" name="Service" value="baureinigung" />
                         <input type="hidden" name="PropertyType" data-hidden="PropertyType" />
                         <input type="hidden" name="RoomSize" data-hidden="RoomSize" />
@@ -332,26 +313,29 @@
                         <input type="hidden" name="PaymentMethod" data-hidden="PaymentMethod" />
                         <input type="hidden" name="SameAsCustomer" data-hidden="SameAsCustomer" value="false" />
 
-                        <!-- Compact summary -->
-                        <div class="p-4 bg-secondary border-0 rounded-xl text-sm space-y-1.5">
-                            <div class="flex justify-between"><span class="text-muted-foreground">Property</span><span class="font-medium" data-booking-room>—</span></div>
-                            <div class="flex justify-between"><span class="text-muted-foreground">Date</span><span class="font-medium" data-booking-date>—</span></div>
-                            <div class="flex justify-between"><span class="text-muted-foreground">Postcode</span><span class="font-medium" data-booking-zip>—</span></div>
-                            <div class="pt-2 border-t border-border flex justify-between font-semibold text-base">
-                                <span>Total</span><span class="text-cleaning-green">CHF <span data-booking-total>0</span></span>
+                        <div class="p-4 bg-secondary border-0 rounded-xl">
+                            <h4 class="font-semibold text-foreground mb-3 text-sm">Your Booking</h4>
+                            <div class="space-y-1.5 text-sm">
+                                <div class="flex justify-between"><span class="text-muted-foreground">Apartment</span><span class="font-medium" data-booking-room>—</span></div>
+                                <div class="flex justify-between"><span class="text-muted-foreground">Date</span><span class="font-medium" data-booking-date>—</span></div>
+                                <div class="flex justify-between"><span class="text-muted-foreground">Postal Code</span><span class="font-medium" data-booking-zip>—</span></div>
+                                <div data-booking-extras class="hidden pt-2 border-t border-border"></div>
+                                <div class="pt-2 border-t border-border flex justify-between font-semibold text-base">
+                                    <span>Total</span><span class="text-cleaning-green">CHF <span data-booking-total>0</span></span>
+                                </div>
                             </div>
                         </div>
 
                         <div>
-                            <h3 class="text-xl font-bold text-foreground mb-4">Your contact details</h3>
+                            <h3 class="text-xl font-bold text-foreground mb-4">Your Details</h3>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label for="bau-bk-firstname" class="block text-sm font-medium text-foreground mb-1.5">First name *</label>
+                                    <label for="bau-bk-firstname" class="block text-sm font-medium text-foreground mb-1.5">First Name *</label>
                                     <input type="text" id="bau-bk-firstname" name="FirstName" required placeholder="John"
                                            class="w-full h-12 px-4 rounded-lg border-2 border-input focus:border-primary outline-none transition-colors" />
                                 </div>
                                 <div>
-                                    <label for="bau-bk-lastname" class="block text-sm font-medium text-foreground mb-1.5">Last name *</label>
+                                    <label for="bau-bk-lastname" class="block text-sm font-medium text-foreground mb-1.5">Last Name *</label>
                                     <input type="text" id="bau-bk-lastname" name="LastName" required placeholder="Smith"
                                            class="w-full h-12 px-4 rounded-lg border-2 border-input focus:border-primary outline-none transition-colors" />
                                 </div>
@@ -361,7 +345,7 @@
                                            class="w-full h-12 px-4 rounded-lg border-2 border-input focus:border-primary outline-none transition-colors" />
                                 </div>
                                 <div>
-                                    <label for="bau-bk-phone" class="block text-sm font-medium text-foreground mb-1.5">Phone *</label>
+                                    <label for="bau-bk-phone" class="block text-sm font-medium text-foreground mb-1.5">Phone Number *</label>
                                     <input type="tel" id="bau-bk-phone" name="Phone" required placeholder="+41 79 123 45 67"
                                            class="w-full h-12 px-4 rounded-lg border-2 border-input focus:border-primary outline-none transition-colors" />
                                 </div>
@@ -369,111 +353,142 @@
                         </div>
 
                         <div>
-                            <h3 class="text-lg font-bold text-foreground mb-4">Billing address</h3>
+                            <h3 class="text-lg font-bold text-foreground mb-4">Customer Address</h3>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div class="sm:col-span-2">
-                                    <label for="bau-bk-cstreet" class="block text-sm font-medium text-foreground mb-1.5">Street &amp; no. *</label>
+                                    <label for="bau-bk-cstreet" class="block text-sm font-medium text-foreground mb-1.5">Street &amp; No. *</label>
                                     <input type="text" id="bau-bk-cstreet" name="CustomerStreet" required placeholder="Bahnhofstrasse 1"
                                            class="w-full h-12 px-4 rounded-lg border-2 border-input focus:border-primary outline-none transition-colors" />
                                 </div>
                                 <div>
-                                    <label for="bau-bk-cplz" class="block text-sm font-medium text-foreground mb-1.5">Postcode *</label>
+                                    <label for="bau-bk-cplz" class="block text-sm font-medium text-foreground mb-1.5">Postal Code *</label>
                                     <input type="text" id="bau-bk-cplz" name="CustomerPlz" required inputmode="numeric" maxlength="4" placeholder="8000"
                                            class="w-full h-12 px-4 rounded-lg border-2 border-input focus:border-primary outline-none transition-colors" />
                                 </div>
                                 <div>
                                     <label for="bau-bk-ccity" class="block text-sm font-medium text-foreground mb-1.5">City *</label>
-                                    <input type="text" id="bau-bk-ccity" name="CustomerCity" required placeholder="Zurich"
+                                    <input type="text" id="bau-bk-ccity" name="CustomerCity" required placeholder="Zürich"
                                            class="w-full h-12 px-4 rounded-lg border-2 border-input focus:border-primary outline-none transition-colors" />
                                 </div>
                             </div>
                         </div>
 
-                        <label class="flex items-center gap-3 py-3 px-4 bg-secondary rounded-xl border border-border cursor-pointer">
+                        <label class="flex items-center gap-3 py-2 px-4 bg-secondary rounded-xl border border-border cursor-pointer">
                             <input type="checkbox" id="bau-bk-same-address" class="w-4 h-4 rounded border-border accent-primary" />
-                            <span class="text-sm">Property address is the same as the billing address</span>
+                            <span class="text-sm">Property address is the same as customer address</span>
                         </label>
 
                         <div data-object-address>
-                            <h3 class="text-lg font-bold text-foreground mb-4">Property address (property to be cleaned)</h3>
+                            <h3 class="text-lg font-bold text-foreground mb-4">Property Address</h3>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div class="sm:col-span-2">
-                                    <label for="bau-bk-ostreet" class="block text-sm font-medium text-foreground mb-1.5">Street &amp; no. *</label>
+                                    <label for="bau-bk-ostreet" class="block text-sm font-medium text-foreground mb-1.5">Street &amp; No. *</label>
                                     <input type="text" id="bau-bk-ostreet" name="ObjectStreet" placeholder="Musterstrasse 10"
                                            class="w-full h-12 px-4 rounded-lg border-2 border-input focus:border-primary outline-none transition-colors" />
                                 </div>
                                 <div>
-                                    <label for="bau-bk-oplz" class="block text-sm font-medium text-foreground mb-1.5">Postcode *</label>
+                                    <label for="bau-bk-oplz" class="block text-sm font-medium text-foreground mb-1.5">Postal Code *</label>
                                     <input type="text" id="bau-bk-oplz" name="ObjectPlz" inputmode="numeric" maxlength="4" placeholder="8000"
                                            class="w-full h-12 px-4 rounded-lg border-2 border-input focus:border-primary outline-none transition-colors" />
                                 </div>
                                 <div>
                                     <label for="bau-bk-ocity" class="block text-sm font-medium text-foreground mb-1.5">City *</label>
-                                    <input type="text" id="bau-bk-ocity" name="ObjectCity" placeholder="Zurich"
+                                    <input type="text" id="bau-bk-ocity" name="ObjectCity" placeholder="Zürich"
                                            class="w-full h-12 px-4 rounded-lg border-2 border-input focus:border-primary outline-none transition-colors" />
                                 </div>
                             </div>
                         </div>
 
                         <div>
-                            <label for="bau-bk-notes" class="block text-sm font-medium text-foreground mb-1.5">Notes</label>
-                            <textarea id="bau-bk-notes" name="Notes" rows="3" placeholder="e.g. construction phase, access, special soiling …"
+                            <label for="bau-bk-notes" class="block text-sm font-medium text-foreground mb-1.5">Additional Information</label>
+                            <textarea id="bau-bk-notes" name="Notes" rows="3" placeholder="Special requests, access information, etc."
                                       class="w-full px-4 py-3 rounded-lg border-2 border-input focus:border-primary outline-none transition-colors resize-none"></textarea>
                         </div>
 
                         <div>
-                            <label class="text-base font-medium text-foreground mb-3 block">Payment method *</label>
+                            <label class="text-base font-medium text-foreground mb-3 block">Payment Method *</label>
                             <div class="grid grid-cols-3 gap-3">
                                 <button type="button" data-payment="twint" class="p-3 sm:p-4 rounded-xl border-2 border-border bg-card transition-all text-center hover:border-booking-orange/50">
-                                    <svg class="w-5 h-5 sm:w-6 sm:h-6 mx-auto mb-1.5 text-foreground/70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                                    <svg class="w-5 h-5 sm:w-6 sm:h-6 mx-auto mb-1.5 text-foreground/70" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
                                     <div class="font-medium text-[11px] sm:text-sm text-foreground">TWINT</div>
                                 </button>
                                 <button type="button" data-payment="bank" class="p-3 sm:p-4 rounded-xl border-2 border-border bg-card transition-all text-center hover:border-booking-orange/50">
-                                    <svg class="w-5 h-5 sm:w-6 sm:h-6 mx-auto mb-1.5 text-foreground/70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                                    <svg class="w-5 h-5 sm:w-6 sm:h-6 mx-auto mb-1.5 text-foreground/70" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
                                     <div class="font-medium text-[11px] sm:text-sm text-foreground">Prepayment</div>
                                 </button>
                                 <button type="button" data-payment="cash" class="p-3 sm:p-4 rounded-xl border-2 border-border bg-card transition-all text-center hover:border-booking-orange/50">
-                                    <svg class="w-5 h-5 sm:w-6 sm:h-6 mx-auto mb-1.5 text-foreground/70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
-                                    <div class="font-medium text-[11px] sm:text-sm text-foreground">Cash</div>
+                                    <svg class="w-5 h-5 sm:w-6 sm:h-6 mx-auto mb-1.5 text-foreground/70" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+                                    <div class="font-medium text-[11px] sm:text-sm text-foreground">Cash Payment</div>
                                 </button>
                             </div>
-                            <p data-payment-error class="text-sm text-red-600 mt-2 hidden">Please select a payment method.</p>
-                            <p class="text-sm text-muted-foreground mt-3 italic">Payment is made after a successful handover — regardless of the payment method chosen.</p>
+                            <p class="text-sm text-muted-foreground mt-3 italic">For new customers: Payment at handover via TWINT or cash.</p>
                         </div>
 
                         <label class="flex items-start gap-3 cursor-pointer">
                             <input type="checkbox" id="bau-bk-terms" name="TermsAccepted" value="true" required class="mt-1 w-4 h-4 rounded border-border accent-primary" />
                             <span class="text-sm leading-relaxed">
-                                I accept the <a href="/agb" target="_blank" rel="noopener" class="text-primary underline">Terms and Conditions</a> and the <a href="/datenschutz" target="_blank" rel="noopener" class="text-primary underline">Privacy Policy</a>.
+                                I have read the <a href="/agb" target="_blank" rel="noopener noreferrer" class="text-primary underline">Terms &amp; Conditions</a> and accept them.
                             </span>
                         </label>
 
                         <div data-submit-error class="hidden p-3 rounded-lg bg-red-50 border border-red-300 text-red-900 text-sm"></div>
 
                         <div class="flex gap-3">
-                            <button type="button" data-action="back-4" class="h-14 px-6 rounded-lg border-2 border-border bg-card text-foreground font-medium hover:bg-muted transition-colors">← Back</button>
-                            <button type="submit" data-action="submit" class="flex-1 h-14 text-lg font-semibold bg-booking-orange hover:bg-booking-orange-dark text-white rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
-                                Confirm booking ✓
+                            <button type="button" data-action="back-4" class="h-14 px-6 inline-flex items-center justify-center rounded-lg border-2 border-border bg-card text-foreground font-medium hover:bg-muted transition-colors"><svg class="mr-2 w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Back</button>
+                            <button type="submit" data-action="submit" disabled class="flex-1 h-14 inline-flex items-center justify-center text-lg font-semibold bg-booking-orange hover:bg-booking-orange-dark text-white rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                                Confirm Booking<svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
                             </button>
                         </div>
                     </form>
                 </section>
 
                 <!-- STEP 5 — Success -->
-                <section data-step="5" class="space-y-6 hidden text-center py-8">
-                    <div class="inline-flex items-center justify-center w-20 h-20 bg-cleaning-green/15 rounded-full mb-2">
-                        <svg class="w-10 h-10 text-cleaning-green" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <section data-step="5" class="space-y-6 hidden">
+                    <div class="text-center">
+                        <div class="inline-flex items-center justify-center w-14 h-14 bg-cleaning-green/15 rounded-full mb-4">
+                            <svg class="w-7 h-7 text-cleaning-green" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-foreground">Booking request received</h3>
+                        <p class="text-muted-foreground mt-1 text-base">We are checking our team’s availability.</p>
                     </div>
-                    <h2 class="text-3xl font-bold text-foreground">Thank you for your booking!</h2>
-                    <p class="text-muted-foreground max-w-lg mx-auto">
-                        We have received your request. We will contact you within 24 hours to confirm your appointment.
-                    </p>
-                    <div class="max-w-md mx-auto p-5 bg-secondary rounded-xl text-left text-sm space-y-2">
-                        <div class="flex justify-between"><span class="text-muted-foreground">Booking number</span><span class="font-semibold" data-success-id>—</span></div>
-                        <div class="flex justify-between"><span class="text-muted-foreground">Cleaning date</span><span class="font-semibold" data-success-date>—</span></div>
-                        <div class="flex justify-between"><span class="text-muted-foreground">Total</span><span class="font-semibold text-cleaning-green">CHF <span data-success-total>0</span></span></div>
+
+                    <div class="bg-cleaning-green/5 border border-cleaning-green/20 rounded-xl p-5 text-sm leading-relaxed text-foreground/90">
+                        <p>Thank you for your trust! We are currently checking availability for your appointment on <span class="font-semibold" data-success-date></span>. You will receive the final confirmation by email shortly.</p>
                     </div>
-                    <a href="/" class="inline-flex items-center gap-2 mt-4 text-primary font-medium hover:underline">← Back to homepage</a>
+
+                    <div class="p-5 bg-secondary border-0 rounded-xl">
+                        <h4 class="font-semibold text-foreground mb-3 text-sm">Summary</h4>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between"><span class="text-muted-foreground">Service</span><span class="font-medium">Construction cleaning</span></div>
+                            <div class="flex justify-between"><span class="text-muted-foreground">Property</span><span class="font-medium" data-success-room></span></div>
+                            <div class="flex justify-between"><span class="text-muted-foreground">Address</span><span class="font-medium text-right" data-success-address></span></div>
+                            <div class="flex justify-between"><span class="text-muted-foreground">Date</span><span class="font-medium" data-success-date></span></div>
+                            <div class="flex justify-between pt-2 border-t border-border"><span class="text-muted-foreground">Fixed price</span><span class="font-bold text-cleaning-green">CHF <span data-success-total>0</span></span></div>
+                            <div class="flex justify-between items-center"><span class="text-muted-foreground">Status</span><span class="text-booking-orange font-medium italic text-xs">Request being processed</span></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-primary/5 border border-primary/15 rounded-xl p-5">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-primary mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+                            <div>
+                                <h4 class="font-bold text-foreground text-base">100% handover guarantee</h4>
+                                <p class="text-sm text-foreground/80 mt-1 leading-relaxed">Sit back and relax – our team attends the handover. If the property manager is not 100% satisfied, we fix any defects immediately and free of charge on site.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-secondary rounded-xl p-5 border border-border">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-muted-foreground mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                            <div>
+                                <h4 class="font-semibold text-foreground text-sm mb-1">Next steps</h4>
+                                <p class="text-sm text-muted-foreground leading-relaxed">Together with the confirmation, we will email you the preparation checklist (e.g. defrost the fridge, make sure power/water is available) as well as the details about your cleaning team.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="/" class="w-full inline-flex items-center justify-center h-10 px-4 rounded-md border border-input bg-background text-sm font-medium hover:bg-accent hover:text-accent-foreground transition-colors">Back to home page</a>
                 </section>
 
             </div>

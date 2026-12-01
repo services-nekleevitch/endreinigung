@@ -7,6 +7,10 @@
     const ROOT = document.getElementById('calculator');
     if (!ROOT) return;
 
+    // Language: the English page (/en/...) renders <html lang="en">; German output is unchanged.
+    const EN = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+    const T = (de, en) => (EN ? en : de);
+
     // ===== Price data (mirror of PriceCalculator.cs) =====
     const APARTMENT_PRICES = {
         '1': 500, '1.5': 550, '2': 600, '2.5': 650, '3': 800, '3.5': 850,
@@ -22,14 +26,14 @@
         carpet: 120, balcony_pressure: 50, garage_pressure: 65
     };
     const EXTRA_LABELS = {
-        basement: 'Estrich',
-        balcony: 'Extra Balkon / Terrasse',
-        utility_balcony: 'Nebenbalkon',
-        bath: 'Anzahl Badezimmer',
-        wc: 'Separates WC',
-        carpet: 'Teppich Shampoo-Reinigung',
-        balcony_pressure: 'Balkon / Terrasse Hochdruckreinigung',
-        garage_pressure: 'Garage / Carport Hochdruckreinigung'
+        basement: T('Estrich', 'Attic / storage room'),
+        balcony: T('+ Extra Balkon / Terrasse', '+ Extra Balcony / Terrace'),
+        utility_balcony: T('+ Extra Reduit-Balkon', '+ Extra Utility Balcony'),
+        bath: T('Anzahl Badezimmer', 'Number of Bathrooms'),
+        wc: T('Separates WC', 'Separate WC'),
+        carpet: T('Teppich Shampoo-Reinigung', 'Carpet Shampoo Cleaning'),
+        balcony_pressure: T('Balkon / Terrasse Hochdruckreinigung', 'Balcony / Terrace Pressure Washing'),
+        garage_pressure: T('Garage / Carport Hochdruckreinigung', 'Garage / Carport Pressure Washing')
     };
     // C# property names for hidden inputs
     const COUNTABLE_FIELD = {
@@ -67,6 +71,10 @@
 
     function getRoomLabel(value) {
         if (!value) return '';
+        if (EN) {
+            const n = value.endsWith('.5') ? value : String(parseInt(value, 10));
+            return n === '1' ? '1 room' : `${n} rooms`;
+        }
         return value.endsWith('.5') ? `${value} Zimmer` : `${parseInt(value, 10)} Zimmer`;
     }
 
@@ -95,7 +103,7 @@
         if (!isoDate) return '';
         const d = new Date(isoDate);
         if (isNaN(d.getTime())) return '';
-        return d.toLocaleDateString('de-CH', { day: '2-digit', month: 'long', year: 'numeric' });
+        return d.toLocaleDateString(EN ? 'en-GB' : 'de-CH', { day: 'numeric', month: 'long', year: 'numeric' });
     }
 
     // ===== Rendering =====
@@ -192,7 +200,7 @@
         if (houseIcon) houseIcon.classList.toggle('hidden', state.propertyType !== 'house');
 
         const title = $('[data-label-size-title]');
-        if (title) title.textContent = state.propertyType === 'house' ? 'Hausgrösse wählen' : 'Wohnungsgrösse wählen';
+        if (title) title.textContent = state.propertyType === 'house' ? T('Hausgrösse wählen', 'Choose House Size') : T('Wohnungsgrösse wählen', 'Choose Apartment Size');
     }
 
     function renderExtras() {
@@ -257,7 +265,7 @@
     function renderStep2Summary() {
         const prices = getActivePrices();
         const price = prices[state.selectedRoom] || 0;
-        const typeLabel = state.propertyType === 'house' ? 'Haus' : 'Wohnung';
+        const typeLabel = state.propertyType === 'house' ? T('Haus', 'House') : T('Wohnung', 'Apartment');
         const roomLabel = getRoomLabel(state.selectedRoom);
 
         const line = $('[data-summary-line]');
@@ -272,15 +280,28 @@
         if (incl) {
             const baths = 1 + (state.extraCounts.bath || 0);
             const wcs = state.extraCounts.wc || 0;
-            const n = parseFloat(state.selectedRoom || '0');
-            const balkone = 1 + (n >= 4 ? 1 : 0); // base balcony + auto-included Nebenbalkon for 4+ rooms
-            const parts = [`<span class="font-bold text-booking-orange">${baths} Badezimmer</span>`];
-            if (wcs > 0) parts.push(`<span class="font-bold text-booking-orange">${wcs} WC</span>`);
-            parts.push(`<span class="font-bold text-booking-orange">${balkone} Balkon</span>`);
-            // Join: all but last with ", ", last with " und "
-            const last = parts.pop();
-            incl.innerHTML = `Inkl. ${parts.join(', ')} und ${last}`;
+            const hasUtility = parseFloat(state.selectedRoom || '0') >= 4; // Reduit-Balkon included from 4 rooms
+            const b = (txt) => `<span class="font-bold text-booking-orange">${txt}</span>`;
+            let html = `${T('Inkl.', 'Incl.')} ${b(`${baths} ${T('Badezimmer', 'Bathroom')}`)}`;
+            if (wcs > 0) html += `, ${b(`${wcs} WC`)}`;
+            html += `, ${b(`1 ${T('Balkon', 'Balcony')}`)}`;
+            if (hasUtility) html += ` ${T('und', 'and')} ${b(`1 ${T('Reduit-Balkon', 'Utility Balcony')}`)}`;
+            incl.innerHTML = html;
         }
+    }
+
+    // <li> rows for the selected extras (summary on step 3 and booking summary on step 4)
+    function extrasListHtml() {
+        let html = '';
+        state.selectedAddOns.forEach((id) => {
+            html += `<li class="flex justify-between"><span class="text-muted-foreground">${EXTRA_LABELS[id]}</span><span class="font-medium">+CHF ${TOGGLE_PRICES[id]}</span></li>`;
+        });
+        Object.keys(state.extraCounts).forEach((key) => {
+            const count = state.extraCounts[key];
+            if (!count) return;
+            html += `<li class="flex justify-between"><span class="text-muted-foreground">${EXTRA_LABELS[key]} (${count}×)</span><span class="font-medium">+CHF ${count * COUNTABLE_PRICES[key]}</span></li>`;
+        });
+        return html;
     }
 
     function renderStep3() {
@@ -291,44 +312,35 @@
         const list = $('[data-summary-list]');
         if (!list) return;
 
-        const prices = getActivePrices();
-        const base = prices[state.selectedRoom] || 0;
-        const typeLabel = state.propertyType === 'house' ? 'Haus' : 'Wohnung';
+        const sizeLabel = state.propertyType === 'house' ? T('Hausgrösse', 'House Size') : T('Wohnungsgrösse', 'Apartment Size');
         let html = '';
-        html += `<div class="flex justify-between"><span class="text-muted-foreground">${typeLabel}</span><span class="font-medium">${getRoomLabel(state.selectedRoom)}</span></div>`;
-        html += `<div class="flex justify-between"><span class="text-muted-foreground">Grundpreis</span><span class="font-medium">CHF ${base}</span></div>`;
-        html += `<div class="flex justify-between"><span class="text-muted-foreground">PLZ</span><span class="font-medium">${state.zipCode}</span></div>`;
+        html += `<div class="flex justify-between"><span class="text-muted-foreground">${sizeLabel}</span><span class="font-medium">${getRoomLabel(state.selectedRoom)}</span></div>`;
+        html += `<div class="flex justify-between"><span class="text-muted-foreground">${T('PLZ', 'Postal Code')}</span><span class="font-medium">${state.zipCode}</span></div>`;
 
-        const hasExtras = state.selectedAddOns.size > 0 || Object.values(state.extraCounts).some((c) => c > 0);
-        if (hasExtras) {
-            html += `<div class="pt-2 border-t border-border"><span class="text-muted-foreground">Extras</span><ul class="mt-1 space-y-1">`;
-            state.selectedAddOns.forEach((id) => {
-                html += `<li class="flex justify-between"><span class="text-muted-foreground">${EXTRA_LABELS[id]}</span><span class="font-medium">+CHF ${TOGGLE_PRICES[id]}</span></li>`;
-            });
-            Object.keys(state.extraCounts).forEach((key) => {
-                const count = state.extraCounts[key];
-                if (!count) return;
-                const p = COUNTABLE_PRICES[key];
-                const unit = key === 'carpet' ? ` (${count} Zimmer)` : ` (${count}×)`;
-                html += `<li class="flex justify-between"><span class="text-muted-foreground">${EXTRA_LABELS[key]}${unit}</span><span class="font-medium">+CHF ${count * p}</span></li>`;
-            });
-            html += `</ul></div>`;
+        const extrasHtml = extrasListHtml();
+        if (extrasHtml) {
+            html += `<div class="pt-3 border-t border-border"><span class="text-muted-foreground">${T('Zusatzleistungen:', 'Extra services:')}</span><ul class="mt-2 space-y-1">${extrasHtml}</ul></div>`;
         }
-        html += `<div class="pt-2 border-t border-border flex justify-between font-semibold text-base"><span>Total</span><span class="text-cleaning-green">CHF ${total}</span></div>`;
         list.innerHTML = html;
     }
 
     function renderStep4Summary() {
         const total = computeTotal();
-        const typeLabel = state.propertyType === 'house' ? 'Haus' : 'Wohnung';
         const room = $('[data-booking-room]');
-        if (room) room.textContent = `${typeLabel} • ${getRoomLabel(state.selectedRoom)}`;
+        if (room) room.textContent = getRoomLabel(state.selectedRoom);
         const dateEl = $('[data-booking-date]');
         if (dateEl) dateEl.textContent = state.cleaningDate ? formatDateDE(state.cleaningDate) : '—';
         const zipEl = $('[data-booking-zip]');
         if (zipEl) zipEl.textContent = state.zipCode;
+        const extrasEl = $('[data-booking-extras]');
+        if (extrasEl) {
+            const rows = extrasListHtml().replace(/<li /g, '<div ').replace(/<\/li>/g, '</div>');
+            extrasEl.innerHTML = rows;
+            extrasEl.classList.toggle('hidden', !rows);
+        }
         const totalEl = $('[data-booking-total]');
         if (totalEl) totalEl.textContent = String(total);
+        updateSubmitState();
     }
 
     function renderAll() {
@@ -358,18 +370,18 @@
         const zipErr = $('[data-zip-error]');
 
         if (!state.selectedRoom) {
-            if (roomErr) { roomErr.textContent = 'Bitte wählen Sie die Zimmeranzahl.'; roomErr.classList.remove('hidden'); }
+            if (roomErr) { roomErr.textContent = T('Bitte wählen Sie die Zimmeranzahl aus.', 'Please select the number of rooms.'); roomErr.classList.remove('hidden'); }
             ok = false;
         } else if (roomErr) {
             roomErr.classList.add('hidden');
         }
 
         const zip = state.zipCode;
-        if (!zip || zip.length !== 4) {
-            if (zipErr) { zipErr.textContent = 'Bitte geben Sie Ihre 4-stellige Postleitzahl ein.'; zipErr.classList.remove('hidden'); }
+        if (!zip) {
+            if (zipErr) { zipErr.textContent = T('Bitte geben Sie Ihre Postleitzahl ein.', 'Please enter your postal code.'); zipErr.classList.remove('hidden'); }
             ok = false;
-        } else if (typeof window.isValidZurichPlz === 'function' && !window.isValidZurichPlz(zip)) {
-            if (zipErr) { zipErr.textContent = 'Diese Postleitzahl liegt nicht in unserem Servicegebiet (Kanton Zürich).'; zipErr.classList.remove('hidden'); }
+        } else if (zip.length !== 4 || (typeof window.isValidZurichPlz === 'function' && !window.isValidZurichPlz(zip))) {
+            if (zipErr) { zipErr.textContent = T('Diese Postleitzahl liegt nicht in unserem Servicegebiet (Kanton Zürich).', 'This postal code is not in our service area (Canton Zürich).'); zipErr.classList.remove('hidden'); }
             ok = false;
         } else if (zipErr) {
             zipErr.classList.add('hidden');
@@ -378,24 +390,28 @@
     }
 
     function validateStep3() {
-        const cleaningErr = $('[data-cleaning-date-error]');
         const handoverErr = $('[data-handover-date-error]');
-        let ok = true;
-
-        if (!state.cleaningDate) {
-            if (cleaningErr) { cleaningErr.textContent = 'Bitte wählen Sie einen Reinigungstermin.'; cleaningErr.classList.remove('hidden'); }
-            ok = false;
-        } else if (cleaningErr) {
-            cleaningErr.classList.add('hidden');
+        if (!state.cleaningDate) return false;
+        if (state.handoverDate && state.handoverDate < state.cleaningDate) {
+            if (handoverErr) { handoverErr.textContent = T('Das Übergabedatum muss am selben Tag oder nach dem Reinigungsdatum liegen.', 'The handover date must be on or after the cleaning date.'); handoverErr.classList.remove('hidden'); }
+            return false;
         }
+        if (handoverErr) handoverErr.classList.add('hidden');
+        return true;
+    }
 
-        if (state.handoverDate && state.cleaningDate && state.handoverDate < state.cleaningDate) {
-            if (handoverErr) { handoverErr.textContent = 'Übergabe muss nach dem Reinigungstermin liegen.'; handoverErr.classList.remove('hidden'); }
-            ok = false;
-        } else if (handoverErr) {
-            handoverErr.classList.add('hidden');
-        }
-        return ok;
+    // "Weiter zu Buchung" stays disabled until a cleaning date is chosen (as in the React calculator)
+    function updateStep3Next() {
+        const btn = $('[data-action="next-3"]');
+        if (btn) btn.disabled = !state.cleaningDate;
+    }
+
+    // "Buchung bestätigen" stays disabled until the form is complete and a payment method is chosen
+    function updateSubmitState() {
+        const form = $('#calc-booking-form');
+        const btn = form && form.querySelector('[data-action="submit"]');
+        if (!btn) return;
+        btn.disabled = !(state.paymentMethod && form.checkValidity());
     }
 
     // ===== Event wiring =====
@@ -495,6 +511,7 @@
                 if (hEl) hEl.min = state.cleaningDate;
                 const err = $('[data-cleaning-date-error]');
                 if (err) err.classList.add('hidden');
+                updateStep3Next();
             });
         }
         const handover = $('#calc-handover-date');
@@ -512,8 +529,13 @@
         }
         const notFixed = $('#calc-handover-not-fixed');
         if (notFixed) {
+            const popup = $('[data-notfixed-popup]');
+            const setPopup = (show) => { if (popup) popup.classList.toggle('hidden', !show); };
+            $$('[data-popup-close]').forEach((b) => b.addEventListener('click', () => setPopup(false)));
+            if (popup) popup.addEventListener('click', (e) => { if (e.target === popup) setPopup(false); });
             notFixed.addEventListener('change', () => {
                 state.handoverNotFixed = notFixed.checked;
+                if (state.handoverNotFixed) setPopup(true);
                 if (state.handoverNotFixed) {
                     state.handoverDate = '';
                     state.handoverTime = '';
@@ -541,8 +563,7 @@
                     b.classList.toggle('border-border', !sel);
                     b.classList.toggle('bg-card', !sel);
                 });
-                const err = $('[data-payment-error]');
-                if (err) err.classList.add('hidden');
+                updateSubmitState();
             });
         });
 
@@ -553,6 +574,7 @@
             sameChk.addEventListener('change', () => {
                 state.sameAsCustomer = sameChk.checked;
                 if (objBlock) objBlock.classList.toggle('hidden', state.sameAsCustomer);
+                setTimeout(updateSubmitState, 0);
                 // Toggle required attribute on object fields
                 ['bk-ostreet', 'bk-oplz', 'bk-ocity'].forEach((id) => {
                     const el = document.getElementById(id);
@@ -565,7 +587,11 @@
         if (back4) back4.addEventListener('click', () => goToStep(3));
 
         const form = $('#calc-booking-form');
-        if (form) form.addEventListener('submit', handleBookingSubmit);
+        if (form) {
+            form.addEventListener('submit', handleBookingSubmit);
+            form.addEventListener('input', updateSubmitState);
+            form.addEventListener('change', updateSubmitState);
+        }
     }
 
     function wireProgressClicks() {
@@ -604,14 +630,11 @@
         const errEl = $('[data-submit-error]');
         if (errEl) errEl.classList.add('hidden');
 
-        if (!state.paymentMethod) {
-            const pe = $('[data-payment-error]');
-            if (pe) pe.classList.remove('hidden');
-            return;
-        }
+        if (!state.paymentMethod) return;
 
         const form = e.target;
         const submitBtn = form.querySelector('[data-action="submit"]');
+        const origSubmitHtml = submitBtn ? submitBtn.innerHTML : '';
 
         populateHiddenInputs();
 
@@ -623,7 +646,7 @@
 
         if (submitBtn) {
             submitBtn.disabled = true;
-            submitBtn.textContent = 'Wird gesendet …';
+            submitBtn.textContent = T('Wird gesendet …', 'Sending …');
         }
 
         try {
@@ -637,27 +660,33 @@
             const data = await res.json().catch(() => null);
 
             if (!res.ok || !data || !data.ok) {
-                const msg = (data && data.error) ? data.error : 'Buchung konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder rufen Sie uns an.';
+                const msg = (data && data.error) ? data.error : T('Buchung konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder rufen Sie uns an.', 'Your booking could not be sent. Please try again or call us.');
                 if (errEl) { errEl.textContent = msg; errEl.classList.remove('hidden'); }
-                if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Buchung bestätigen ✓'; }
+                if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = origSubmitHtml; }
                 return;
             }
 
             // Success
-            const idEl = $('[data-success-id]');
-            const dateEl = $('[data-success-date]');
+            const cleaningIso = data.cleaningDate || state.cleaningDate;
+            $$('[data-success-date]').forEach((el) => { el.textContent = cleaningIso ? formatDateDE(cleaningIso) : ''; });
+            const roomEl = $('[data-success-room]');
+            if (roomEl) roomEl.textContent = getRoomLabel(state.selectedRoom);
+            const addrEl = $('[data-success-address]');
+            if (addrEl) {
+                const v = (i) => (document.getElementById(i) || {}).value || '';
+                const same = state.sameAsCustomer;
+                addrEl.textContent = `${v(same ? 'bk-cstreet' : 'bk-ostreet')}, ${v(same ? 'bk-cplz' : 'bk-oplz')} ${v(same ? 'bk-ccity' : 'bk-ocity')}`;
+            }
             const totalEl = $('[data-success-total]');
-            if (idEl) idEl.textContent = data.bookingId || '';
-            if (dateEl) dateEl.textContent = data.cleaningDate ? formatDateDE(data.cleaningDate) : '';
             if (totalEl) totalEl.textContent = String(data.total || computeTotal());
             state.step = 5;
             renderAll();
         } catch (err) {
             if (errEl) {
-                errEl.textContent = 'Netzwerkfehler. Bitte versuchen Sie es erneut oder rufen Sie uns an.';
+                errEl.textContent = T('Netzwerkfehler. Bitte versuchen Sie es erneut oder rufen Sie uns an.', 'Network error. Please try again or call us.');
                 errEl.classList.remove('hidden');
             }
-            if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Buchung bestätigen ✓'; }
+            if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = origSubmitHtml; }
         }
     }
 

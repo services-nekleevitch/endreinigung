@@ -6,7 +6,7 @@
 }
 <!-- Fixed Pricing -->
 <section id="pakete" class="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50 scroll-mt-16 md:scroll-mt-[6.25rem]">
-    <div class="max-w-7xl mx-auto">
+    <div class="max-w-5xl mx-auto">
         <!-- Header -->
         <div class="text-center mb-12">
             <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-4">@pricingTitle</h2>
@@ -27,7 +27,7 @@
                     new { Size = $"5{dash}5.5 {roomsWord}", Price = isEn ? "CHF 1150" : "1150 CHF", Popular = false },
                     new { Size = $"6{dash}6.5 {roomsWord}", Price = isEn ? "CHF 1350" : "1350 CHF", Popular = false }
                 };
-                var features = new[] { "pricing.f_complete", "pricing.f_ready", "pricing.f_all_rooms", "pricing.f_windows", "pricing.f_blinds", "pricing.f_guarantee" };
+                var features = new[] { "pricing.f_complete_cleaning", "pricing.f_bathroom", "pricing.f_kitchen_appliances", "pricing.f_windows_blinds_balcony", "pricing.f_basement_mailbox", "pricing.f_guarantee" };
                 var i = 0;
             }
             @foreach (var option in pricingOptions) {
@@ -38,7 +38,7 @@
                         </div>
                     }
                     <div class="absolute top-4 right-4">
-                        <div class="text-foreground text-xs font-bold px-3 py-1 rounded-full @(option.Popular ? "bg-cleaning-green" : "bg-trust-gold")">@SharedLocalizer["pricing.fixed_price"]</div>
+                        <div class="text-white text-xs font-bold px-3 py-1 rounded-full @(option.Popular ? "bg-cleaning-green" : "bg-trust-gold")">@SharedLocalizer["pricing.fixed_price"]</div>
                     </div>
                     <div class="text-center mb-6">
                         <div class="flex items-center justify-center mb-4">
@@ -85,7 +85,7 @@
                 </div>
                 <div class="space-y-2 mb-6">
                     @{
-                        var customFeatures = new[] { "pricing.f_complete_cleaning", "pricing.f_ready", "pricing.f_all_rooms", "pricing.f_windows", "pricing.f_blinds", "pricing.f_basement_full", "pricing.f_guarantee" };
+                        var customFeatures = new[] { "pricing.f_all_rooms", "pricing.f_windows", "pricing.f_blinds", "pricing.f_balcony", "pricing.f_mailbox", "pricing.f_basement_full", "pricing.f_guarantee", "pricing.presence" };
                     }
                     @foreach (var feature in customFeatures) {
                         <div class="flex items-start">

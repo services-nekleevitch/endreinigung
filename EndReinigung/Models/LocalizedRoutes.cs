@@ -24,6 +24,7 @@ namespace EndReinigung.Models
             ("/", "/en"),
             ("/dienstleistungen", "/en/services"),
             ("/umzugsreinigung-stadt-zuerich", "/en/move-out-cleaning-zurich"),
+            ("/umzugsreinigung-affoltern-am-albis", "/en/move-out-cleaning-affoltern-am-albis"),
             ("/abnahmegarantie", "/en/handover-guarantee"),
             ("/calculator", "/en/calculator"),
             ("/fensterreinigung", "/en/window-cleaning-zurich"),

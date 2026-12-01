@@ -1,9 +1,17 @@
 @model EndReinigung.Models.Bezirk
+@using EndReinigung.Models
 @{
     var bezirkName = Model.Name;
     var slug = Model.Slug;
     var pageUrl = $"https://zurich-endreinigung.ch/fruehlingsputz-bezirk-{slug}";
     var gemeindenNames = string.Join(", ", Model.Gemeinden.Select(g => g.Name));
+    var dn = DistrictPageContent.DisplayName(Model);
+    var loc = DistrictPageContent.Location(dn);
+    var districtFaqs = DistrictPageContent.Faqs("spring", dn, Model.Gemeinden.Select(g => (g.Name, g.Plz)), false);
+    var faqSection = new DistrictFaqSection(districtFaqs, DistrictPageContent.NeighbourLinks("spring", Model.Slug, false));
+    var pkg = DistrictPageContent.SpringPackages;
+    var offersJson = string.Join(",\n            ", pkg.Select(p =>
+        "{ \"@type\": \"Offer\", \"name\": \"" + p.Name + "\", \"price\": " + p.Price + ", \"priceCurrency\": \"CHF\", \"url\": \"" + pageUrl + "?package=" + p.Id + "#booking\" }"));
 
     ViewData["Title"] = $"Frühlingsputz {bezirkName} — Frühlingsreinigung ab CHF 390 | Zürich Endreinigung";
     ViewData["Description"] = $"Professioneller Frühlingsputz im {bezirkName} zum Fixpreis. Ab CHF 390, inkl. Küche, Bad & Fenster. Jetzt buchen!";
@@ -19,14 +27,17 @@
         "@@id": "@(pageUrl)#service",
         "inLanguage": "de-CH",
         "serviceType": "Frühlingsreinigung",
-        "name": "Zürich Endreinigung - Frühlingsreinigung @bezirkName",
-        "description": "Professioneller Frühlingsputz im @bezirkName zum Fixpreis. Ab CHF 390.",
+        "name": "Frühlingsreinigung @dn",
+        "description": "Professioneller Frühlingsputz im @dn zum Fixpreis. Ab CHF 390.",
         "provider": { "@@id": "https://zurich-endreinigung.ch/#business" },
         "areaServed": {
             "@@type": "AdministrativeArea",
             "name": "@bezirkName"
         },
-        "url": "@pageUrl"
+        "url": "@pageUrl",
+        "offers": [
+            @Html.Raw(offersJson)
+        ]
     }
     </script>
     <script type="application/ld+json">
@@ -46,38 +57,7 @@
         "@@type": "FAQPage",
         "inLanguage": "de-CH",
         "mainEntity": [
-            {
-                "@@type": "Question",
-                "name": "Was kostet ein Frühlingsputz im @bezirkName?",
-                "acceptedAnswer": {
-                    "@@type": "Answer",
-                    "text": "Im @bezirkName beginnen unsere Fixpreise für die Frühlingsreinigung bei CHF 390 für eine 1–1.5-Zimmer-Wohnung. Grössere Wohnungen und Einfamilienhäuser gehen bis CHF 1'190. Anfahrt sowie ECO- oder Standard-Reinigungsmittel sind im Preis inbegriffen."
-                }
-            },
-            {
-                "@@type": "Question",
-                "name": "Was umfasst eine professionelle Frühlingsreinigung im @bezirkName?",
-                "acceptedAnswer": {
-                    "@@type": "Answer",
-                    "text": "Wir reinigen Böden, Fenster (innen und aussen), Storen, Küche inklusive Backofen und Kühlschrank, Bad und Sanitäranlagen sowie sämtliche Oberflächen. Auf Wunsch entkalken wir Armaturen und reinigen Polstermöbel. Eine Frühlingsreinigung im @bezirkName dauert je nach Wohnungsgrösse 3–8 Stunden."
-                }
-            },
-            {
-                "@@type": "Question",
-                "name": "Wann ist der beste Zeitpunkt für einen Frühlingsputz im @bezirkName?",
-                "acceptedAnswer": {
-                    "@@type": "Answer",
-                    "text": "Klassischerweise wird der Frühlingsputz im @bezirkName zwischen März und Mai gebucht. In dieser Zeit empfehlen wir, frühzeitig zu reservieren — kurzfristige Termine sind in der Saison nur eingeschränkt verfügbar. Ausserhalb der Saison sind wir oft innerhalb von 48 Stunden bei Ihnen."
-                }
-            },
-            {
-                "@@type": "Question",
-                "name": "Bieten Sie ECO-Reinigung im @bezirkName an?",
-                "acceptedAnswer": {
-                    "@@type": "Answer",
-                    "text": "Ja. Auf Wunsch verwenden wir im @bezirkName ausschliesslich biologisch abbaubare ECO-Reinigungsmittel ohne aggressive Chemie. Das ist besonders bei Haushalten mit Kleinkindern, Allergikern und Haustieren beliebt — gegen einen geringen Aufpreis."
-                }
-            }
+            @Html.Raw(DistrictPageContent.FaqJsonItems(districtFaqs))
         ]
     }
     </script>
@@ -99,18 +79,18 @@
                     </div>
                     <div class="inline-flex items-center px-4 py-2 bg-booking-orange rounded-full">
                         <svg class="w-4 h-4 text-primary-foreground mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                        <span class="text-primary-foreground text-sm font-bold">@bezirkName</span>
+                        <span class="text-primary-foreground text-sm font-bold">@dn</span>
                     </div>
                 </div>
 
                 <h1 class="text-3xl md:text-5xl font-bold text-primary-foreground mb-2 md:mb-6 leading-tight font-heading">
-                    Frühlingsputz @bezirkName
+                    Frühlingsputz @dn
                     <br />
                     <span class="bg-gradient-accent bg-clip-text text-transparent">Professionelle Frühlingsreinigung zum Fixpreis</span>
                 </h1>
 
                 <p class="text-lg md:text-xl text-primary-foreground/90 mb-6 md:mb-8">
-                    Ihr professioneller Frühlingsputz in @bezirkName und Umgebung. Gründliche Reinigung zum Fixpreis — von Ihrem lokalen Team aus Zürich.
+                    Ihr professioneller Frühlingsputz @loc und Umgebung. Gründliche Reinigung zum Fixpreis — von Ihrem lokalen Team aus Zürich.
                 </p>
 
                 <ul class="space-y-1.5 sm:space-y-3 mb-8 md:mb-10">
@@ -124,15 +104,15 @@
                     </li>
                     <li class="flex items-center text-primary-foreground/90 text-base md:text-xl">
                         <span class="mr-3 text-lg">✅</span>
-                        <span class="font-medium">Professionelles Team in @bezirkName &amp; Umgebung</span>
+                        <span class="font-medium">Professionelles Team @loc &amp; Umgebung</span>
                     </li>
                 </ul>
 
                 <div class="flex flex-col sm:flex-row gap-4">
-                    <a href="/calculator" class="inline-flex items-center justify-center text-base px-8 py-6 rounded-xl bg-booking-orange hover:bg-booking-orange-dark text-white font-bold transition-colors">
+                    <button type="button" data-spring-package="basis" class="inline-flex items-center justify-center text-base px-8 py-6 rounded-xl bg-booking-orange hover:bg-booking-orange-dark text-white font-bold transition-colors">
                         <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                         Jetzt Fixpreis berechnen
-                    </a>
+                    </button>
                     <a href="tel:+41765017738" class="inline-flex items-center justify-center gap-2 h-12 px-8 rounded-xl border-2 border-primary-foreground/30 text-primary-foreground font-bold hover:bg-primary-foreground/10 transition-all">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.37 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.33 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
                         Jetzt anrufen
@@ -157,17 +137,17 @@
     <!-- ═══ LOCAL CONTENT ═══ -->
     <section class="py-16 md:py-20 bg-background">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6 font-heading">Ihre Frühlingsreinigung in @bezirkName</h2>
+            <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6 font-heading">Ihre Frühlingsreinigung @loc</h2>
             <div class="prose prose-lg max-w-none text-muted-foreground space-y-4">
-                <p>Wir sind Ihr lokaler Partner für professionelle Frühlingsreinigung im @bezirkName. Unser erfahrenes Team ist in @gemeindenNames und der gesamten Region regelmässig im Einsatz.</p>
-                <p>Als Reinigungsfirma mit Sitz in Zürich kennen wir die Bedürfnisse unserer Kunden im @bezirkName genau. Ob Wohnung, Haus oder Büro — wir bringen Ihre Räume zum Strahlen. Zum fairen Fixpreis, ohne versteckte Kosten.</p>
+                <p>Wir sind Ihr Partner für Frühlingsreinigung @loc. Wir bedienen @gemeindenNames und die gesamte Region.</p>
+                <p>Ob Wohnung oder Haus — wir reinigen Ihre Räume gemäss dem gewählten Paket. Zum fairen Fixpreis, ohne versteckte Kosten.</p>
             </div>
 
             <h3 class="text-xl md:text-2xl font-bold text-foreground mt-10 mb-6 font-heading">Frühlingsreinigung in folgenden Gemeinden</h3>
             <div class="flex flex-wrap gap-2">
                 @foreach (var g in Model.Gemeinden)
                 {
-                    <span class="inline-flex items-center text-sm px-4 py-2 rounded-full bg-secondary text-secondary-foreground">@g.Name</span>
+                    <span class="inline-flex items-center text-sm px-4 py-2 rounded-full bg-secondary text-secondary-foreground"><a href="@(pageUrl.Replace("https://zurich-endreinigung.ch", ""))?package=basis&amp;zip=@g.Plz#booking" data-spring-package="basis" data-spring-zip="@g.Plz">@g.Name (@g.Plz)</a></span>
                 }
             </div>
         </div>
@@ -177,7 +157,7 @@
     <section class="py-16 md:py-20 bg-muted/30">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-3 font-heading text-center">Unsere Frühlingsreinigung-Pakete</h2>
-            <p class="text-center text-muted-foreground mb-10 max-w-xl mx-auto">Faire Fixpreise für Ihren Frühlingsputz im @bezirkName</p>
+            <p class="text-center text-muted-foreground mb-10 max-w-xl mx-auto">Faire Fixpreise für Ihren Frühlingsputz im @dn</p>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 
                 <!-- Basis-Paket -->
@@ -192,7 +172,7 @@
                         <li class="flex items-start gap-2"><span class="text-cleaning-green mt-0.5">✓</span> Fenster innen</li>
                         <li class="flex items-start gap-2"><span class="text-cleaning-green mt-0.5">✓</span> Staubsaugen &amp; Wischen</li>
                     </ul>
-                    <a href="/calculator" class="flex items-center justify-center w-full px-4 py-3 bg-booking-orange hover:bg-booking-orange-dark text-white font-bold rounded-xl transition-colors">Jetzt buchen</a>
+                    <button type="button" data-spring-package="basis" class="flex items-center justify-center w-full px-4 py-3 bg-booking-orange hover:bg-booking-orange-dark text-white font-bold rounded-xl transition-colors">Jetzt buchen</button>
                 </div>
 
                 <!-- Komfort-Paket -->
@@ -210,7 +190,7 @@
                         <li class="flex items-start gap-2"><span class="text-cleaning-green mt-0.5">✓</span> Backofen &amp; Kühlschrank</li>
                         <li class="flex items-start gap-2"><span class="text-cleaning-green mt-0.5">✓</span> Balkon / Terrasse</li>
                     </ul>
-                    <a href="/calculator" class="flex items-center justify-center w-full px-4 py-3 bg-booking-orange hover:bg-booking-orange-dark text-white font-bold rounded-xl transition-colors">Jetzt buchen</a>
+                    <button type="button" data-spring-package="komfort" class="flex items-center justify-center w-full px-4 py-3 bg-booking-orange hover:bg-booking-orange-dark text-white font-bold rounded-xl transition-colors">Jetzt buchen</button>
                 </div>
 
                 <!-- Premium-Paket -->
@@ -225,12 +205,14 @@
                         <li class="flex items-start gap-2"><span class="text-cleaning-green mt-0.5">✓</span> Jalousien &amp; Rollläden</li>
                         <li class="flex items-start gap-2"><span class="text-cleaning-green mt-0.5">✓</span> Garten-Terrasse</li>
                     </ul>
-                    <a href="/calculator" class="flex items-center justify-center w-full px-4 py-3 bg-booking-orange hover:bg-booking-orange-dark text-white font-bold rounded-xl transition-colors">Jetzt buchen</a>
+                    <button type="button" data-spring-package="premium" class="flex items-center justify-center w-full px-4 py-3 bg-booking-orange hover:bg-booking-orange-dark text-white font-bold rounded-xl transition-colors">Jetzt buchen</button>
                 </div>
 
             </div>
         </div>
     </section>
+
+    @await Html.PartialAsync("_DistrictFaq", faqSection)
 
     <!-- ═══ FINAL CTA ═══ -->
     <section class="py-16 md:py-20 bg-gradient-hero">
@@ -238,10 +220,10 @@
             <h2 class="text-2xl md:text-4xl font-bold text-primary-foreground mb-4 font-heading">Bereit für Ihren Frühlingsputz?</h2>
             <p class="text-primary-foreground/80 text-lg mb-8">Berechnen Sie jetzt Ihren Fixpreis oder rufen Sie uns direkt an — wir beraten Sie gerne.</p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="/calculator" class="inline-flex items-center justify-center text-base px-8 py-6 rounded-xl bg-booking-orange hover:bg-booking-orange-dark text-white font-bold transition-colors">
+                <button type="button" data-spring-package="basis" class="inline-flex items-center justify-center text-base px-8 py-6 rounded-xl bg-booking-orange hover:bg-booking-orange-dark text-white font-bold transition-colors">
                     <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                     Fixpreis berechnen
-                </a>
+                </button>
                 <a href="tel:+41765017738" class="inline-flex items-center justify-center gap-2 h-12 px-8 rounded-xl border-2 border-primary-foreground/30 text-primary-foreground font-bold hover:bg-primary-foreground/10 transition-all">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.37 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.33 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
                     +41 76 501 77 38
@@ -251,5 +233,7 @@
     </section>
 
 </div>
+
+@await Html.PartialAsync("_SpringBooking", dn)
 
 @await Html.PartialAsync("~/Views/Shared/_Footer.cshtml")

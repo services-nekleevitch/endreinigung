@@ -21,7 +21,7 @@
             {
                 <p class="text-base md:text-xl text-white/90 max-w-3xl mx-auto">@contactSubtitle2</p>
             }
-            else if (!hasOverride)
+            else
             {
                 <p class="text-base md:text-xl text-white/90 max-w-3xl mx-auto">@SharedLocalizer["contact.subtitle_2"]</p>
             }
@@ -52,90 +52,36 @@
                     </div>
                 }
 
-                <form asp-controller="Contact" asp-action="Send" method="post" class="space-y-6">
+                <form asp-controller="Contact" asp-action="Send" method="post" class="space-y-5">
                     <input type="hidden" name="ReturnUrl" value="@returnPath" />
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div>
-                            <label for="firstName" class="block text-sm font-medium text-foreground mb-2">@SharedLocalizer["contact.first_name"] *</label>
-                            <input type="text" id="firstName" name="FirstName" class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-swiss-blue focus:border-transparent transition-colors" required />
-                        </div>
-                        <div>
-                            <label for="lastName" class="block text-sm font-medium text-foreground mb-2">@SharedLocalizer["contact.last_name"] *</label>
-                            <input type="text" id="lastName" name="LastName" class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-swiss-blue focus:border-transparent transition-colors" required />
-                        </div>
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-foreground mb-2">Name *</label>
+                        <input type="text" id="name" name="Name" class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-swiss-blue focus:border-transparent transition-colors" required />
                     </div>
                     <div>
-                        <label for="email" class="block text-sm font-medium text-foreground mb-2">@SharedLocalizer["contact.email"] *</label>
-                        <input type="email" id="email" name="Email" class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-swiss-blue focus:border-transparent transition-colors" required />
+                        <label for="phone" class="block text-sm font-medium text-foreground mb-2">@(isEn ? "Phone" : "Telefon") *</label>
+                        <input type="tel" id="phone" name="Phone" placeholder="@(isEn ? "Phone number" : "Telefonnummer")" class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-swiss-blue focus:border-transparent transition-colors" required />
                     </div>
                     <div>
-                        <label for="phone" class="block text-sm font-medium text-foreground mb-2">@SharedLocalizer["contact.phone"]</label>
-                        <input type="tel" id="phone" name="Phone" class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-swiss-blue focus:border-transparent transition-colors" />
+                        <label for="email" class="block text-sm font-medium text-foreground mb-2">@(isEn ? "Email" : "E-Mail") *</label>
+                        <input type="email" id="email" name="Email" placeholder="@(isEn ? "Email address" : "E-Mail-Adresse")" class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-swiss-blue focus:border-transparent transition-colors" required />
                     </div>
                     <div>
-                        <label for="address" class="block text-sm font-medium text-foreground mb-2">@SharedLocalizer["contact.address"] *</label>
-                        <input type="text" id="address" name="Address" placeholder="@SharedLocalizer["contact.address_placeholder"]" class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-swiss-blue focus:border-transparent transition-colors" required />
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div>
-                            <label for="rooms" class="block text-sm font-medium text-foreground mb-2">@SharedLocalizer["contact.rooms"]</label>
-                            <select id="rooms" name="Rooms" class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-swiss-blue focus:border-transparent transition-colors">
-                                <option value="">@SharedLocalizer["contact.select"]</option>
-                                @for (var r = 1.0; r <= 15; r += 0.5) {
-                                    <option value="@r">@r @SharedLocalizer["hero.rooms"]</option>
-                                }
-                            </select>
-                        </div>
-                        <div>
-                            <label for="moveOut" class="block text-sm font-medium text-foreground mb-2">@SharedLocalizer["contact.move_date"]</label>
-                            <input type="date" id="moveOut" name="MoveOut" class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-swiss-blue focus:border-transparent transition-colors" />
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div>
-                            <label for="objektart" class="block text-sm font-medium text-foreground mb-2">@SharedLocalizer["contact.property_type"] *</label>
-                            <select id="objektart" name="Objektart" class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-swiss-blue focus:border-transparent transition-colors" required>
-                                <option value="">@SharedLocalizer["contact.select_please"]</option>
-                                <option value="wohnung">@SharedLocalizer["contact.apartment"]</option>
-                                <option value="haus">@SharedLocalizer["contact.house"]</option>
-                                <option value="buero">@SharedLocalizer["contact.office"]</option>
-                                <option value="praxis">@SharedLocalizer["contact.practice"]</option>
-                                <option value="laden">@SharedLocalizer["contact.shop"]</option>
-                                <option value="restaurant">@SharedLocalizer["contact.restaurant"]</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label for="stockwerk" class="block text-sm font-medium text-foreground mb-2">@SharedLocalizer["contact.floor"] *</label>
-                            <select id="stockwerk" name="Stockwerk" class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-swiss-blue focus:border-transparent transition-colors" required>
-                                <option value="">@SharedLocalizer["contact.select_please"]</option>
-                                <option value="eg">@SharedLocalizer["contact.ground"]</option>
-                                <option value="1">@(isEn ? "1st floor" : "1. OG")</option>
-                                <option value="2">@(isEn ? "2nd floor" : "2. OG")</option>
-                                <option value="3">@(isEn ? "3rd floor" : "3. OG")</option>
-                                <option value="4">@(isEn ? "4th floor" : "4. OG")</option>
-                                <option value="5">@(isEn ? "5th floor+" : "5. OG+")</option>
-                                <option value="dg">@SharedLocalizer["contact.attic"]</option>
-                                <option value="ug">@SharedLocalizer["contact.basement"]</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label for="moebelierung" class="block text-sm font-medium text-foreground mb-2">@SharedLocalizer["contact.furnishing"] *</label>
-                            <select id="moebelierung" name="Moebelierung" class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-swiss-blue focus:border-transparent transition-colors" required>
-                                <option value="">@SharedLocalizer["contact.select_please"]</option>
-                                <option value="unmoebliert">@SharedLocalizer["contact.unfurnished"]</option>
-                                <option value="teilmoebliert">@SharedLocalizer["contact.partly_furnished"]</option>
-                                <option value="moebliert">@SharedLocalizer["contact.furnished"]</option>
-                            </select>
-                        </div>
+                        <label for="sqm" class="block text-sm font-medium text-foreground mb-2">@(isEn ? "Property Size (m²)" : "Objektgrösse (m²)") *</label>
+                        <input type="number" id="sqm" name="Sqm" min="10" max="500" placeholder="@(isEn ? "e.g. 75" : "z.B. 75")" class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-swiss-blue focus:border-transparent transition-colors" required />
                     </div>
                     <div>
-                        <label for="message" class="block text-sm font-medium text-foreground mb-2">@SharedLocalizer["contact.additional_info"]</label>
-                        <textarea id="message" name="Message" rows="4" placeholder="@SharedLocalizer["contact.additional_placeholder"]" class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-swiss-blue focus:border-transparent transition-colors resize-none"></textarea>
+                        <label for="address" class="block text-sm font-medium text-foreground mb-2">@(isEn ? "Property Address" : "Objektadresse") *</label>
+                        <input type="text" id="address" name="Address" placeholder="Strasse, PLZ, Ort" class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-swiss-blue focus:border-transparent transition-colors" required />
                     </div>
-                    <button type="submit" class="w-full bg-swiss-blue hover:bg-swiss-blue-dark text-white font-bold py-4 text-lg rounded-lg transition-colors">
-                        @SharedLocalizer["contact.submit"]
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-foreground mb-2">@(isEn ? "Message (optional)" : "Nachricht (optional)")</label>
+                        <textarea id="message" name="Message" rows="3" placeholder="@(isEn ? "Additional details, questions or special requests..." : "Zusätzliche Angaben, Fragen oder besondere Wünsche...")" class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-swiss-blue focus:border-transparent transition-colors resize-y"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-swiss-blue hover:bg-swiss-blue-dark text-white font-bold py-4 text-lg rounded-md transition-colors">
+                        @(isEn ? "Get Free Quote" : "Kostenloses Angebot Erhalten")
                     </button>
-                    <p class="text-sm text-muted-foreground text-center">@SharedLocalizer["contact.required"]</p>
+                    <p class="text-sm text-muted-foreground text-center">@(isEn ? "Your data will be treated confidentially." : "Ihre Daten werden vertraulich behandelt.")</p>
                 </form>
             </div>
         </div>

@@ -14,24 +14,41 @@
     ViewData["Title"] = "Hochdruckreinigung Zürich | Terrasse, Balkon, Einfahrt";
     ViewData["Description"] = "Balkonreinigung ab CHF 290, Terrassenreinigung ab CHF 300. Professionelle Hochdruckreinigung in Zürich für Sitzplätze, Pflastersteine und Einfahrten. Foto-Offerte.";
     ViewData["Keywords"] = "Hochdruckreinigung Zürich, Terrassenreinigung, Balkonreinigung, Pflastersteinreinigung, Grünbelag entfernen, Einfahrt reinigen, Profi-Hochdruck";
+    ViewData["Contact.Title"] = "Kostenlose Foto-Offerte für Ihre Hochdruckreinigung im Kanton Zürich";
+    ViewData["Contact.Subtitle2"] = "Kontaktieren Sie uns noch heute für ein unverbindliches Angebot. Wir sind da, um Ihnen zu helfen!";
     ViewData["Canonical"] = "https://zurich-endreinigung.ch/hochdruckreinigung-zuerich";
 
     // Single source of truth for prices: mirrors rich-lease-shine/src/lib/hochdruckPricing.ts.
     // Used by the package cards, the form <option>s, the calculator script and the JSON-LD below.
     var pakete = new List<HdPkg>
     {
-        new("Balkon", "Balkon", "Balkon S", "Bis 8 m²", 8, new[]{"Boden","Geländer","Spritzschutz Nachbarn"}, 290, "+50 bei Imprägnierung", new[]{ new HdExtra("impraegnierung","Imprägnierung",50) }),
-        new("Balkon", "Balkon", "Balkon M", "Bis 15 m²", 15, new[]{"Boden","Geländer","Spritzschutz","Möbel zur Seite"}, 290, "+90 bei Imprägnierung", new[]{ new HdExtra("impraegnierung","Imprägnierung",90) }),
-        new("Terrasse", "Terrasse", "Terrasse S", "Bis 20 m²", 20, new[]{"Profi-Hochdruck","Pflanzen-Schutz","Endkontrolle"}, 300, "+120 bei Naturstein", Array.Empty<HdExtra>()),
-        new("Terrasse", "Terrasse", "Terrasse M", "Bis 40 m²", 40, new[]{"Profi-Hochdruck","Fugensand-Check","Endkontrolle"}, 600, "+220 bei Imprägnierung", new[]{ new HdExtra("impraegnierung","Imprägnierung",220) }),
-        new("Terrasse", "Terrasse", "Terrasse L", "Bis 70 m²", 70, new[]{"Profi-Hochdruck","Fugensand","Imprägnierung optional"}, 1050, "+380 bei Imprägnierung", new[]{ new HdExtra("impraegnierung","Imprägnierung",380) }),
-        new("Pflaster", "Sitzplatz/Pflaster", "Sitzplatz S", "Bis 25 m²", 25, new[]{"Pflaster","Fugen","Grünbelag entfernen"}, 375, "+120 bei Fugensand-Neu", new[]{ new HdExtra("fugensand","Fugensand-Neu",120) }),
-        new("Pflaster", "Sitzplatz/Pflaster", "Sitzplatz M", "Bis 50 m²", 50, new[]{"Pflaster","Fugen","Fugensand-Check"}, 750, "+180 bei Fugensand-Neu", new[]{ new HdExtra("fugensand","Fugensand-Neu",180) }),
-        new("Einfahrt", "Einfahrt", "Einfahrt S", "Bis 40 m²", 40, new[]{"Beton/Pflaster","Endkontrolle"}, 600, "+150 bei Ölflecken", new[]{ new HdExtra("oelfleck","Ölfleckenbehandlung",150) }),
-        new("Einfahrt", "Einfahrt", "Einfahrt M", "Bis 70 m²", 70, new[]{"Beton/Pflaster","Ölfleck-Check","Endkontrolle"}, 1050, "+180 bei Ölflecken", new[]{ new HdExtra("oelfleck","Ölfleckenbehandlung",180) }),
+        new("Balkon", "Balkon", "Balkon S", "Bis 8 m²", 8, new[]{"Boden","Geländer","Spritzschutz Nachbarn"}, 150, "+50 bei Imprägnierung", new[]{ new HdExtra("impraegnierung","Imprägnierung",50) }),
+        new("Balkon", "Balkon", "Balkon M", "Bis 15 m²", 15, new[]{"Boden","Geländer","Spritzschutz","Möbel zur Seite"}, 225, "+90 bei Imprägnierung", new[]{ new HdExtra("impraegnierung","Imprägnierung",90) }),
+        new("Terrasse", "Terrasse", "Terrasse S", "Bis 20 m²", 20, new[]{"Profi-Hochdruck","Pflanzen-Schutz","Endkontrolle"}, 390, "+120 bei Naturstein", Array.Empty<HdExtra>()),
+        new("Terrasse", "Terrasse", "Terrasse M", "Bis 40 m²", 40, new[]{"Profi-Hochdruck","Fugensand-Check","Endkontrolle"}, 560, "+220 bei Imprägnierung", new[]{ new HdExtra("impraegnierung","Imprägnierung",220) }),
+        new("Terrasse", "Terrasse", "Terrasse L", "Bis 70 m²", 70, new[]{"Profi-Hochdruck","Fugensand","Imprägnierung optional"}, 790, "+380 bei Imprägnierung", new[]{ new HdExtra("impraegnierung","Imprägnierung",380) }),
+        new("Pflaster", "Sitzplatz/Pflaster", "Sitzplatz S", "Bis 25 m²", 25, new[]{"Pflaster","Fugen","Grünbelag entfernen"}, 350, "+120 bei Fugensand-Neu", new[]{ new HdExtra("fugensand","Fugensand-Neu",120) }),
+        new("Pflaster", "Sitzplatz/Pflaster", "Sitzplatz M", "Bis 50 m²", 50, new[]{"Pflaster","Fugen","Fugensand-Check"}, 560, "+180 bei Fugensand-Neu", new[]{ new HdExtra("fugensand","Fugensand-Neu",180) }),
+        new("Einfahrt", "Einfahrt", "Einfahrt S", "Bis 40 m²", 40, new[]{"Beton/Pflaster","Endkontrolle"}, 430, "+150 bei Ölflecken", new[]{ new HdExtra("oelfleck","Ölfleckenbehandlung",150) }),
+        new("Einfahrt", "Einfahrt", "Einfahrt M", "Bis 70 m²", 70, new[]{"Beton/Pflaster","Ölfleck-Check","Endkontrolle"}, 670, "+180 bei Ölflecken", new[]{ new HdExtra("oelfleck","Ölfleckenbehandlung",180) }),
         new("Hauseingang", "Hauseingang", "Hauseingang & Treppe", "Pauschal", null, new[]{"Eingang + 1 Treppe bis 8 Stufen"}, 290, "+60 pro zusätzl. Treppe", new[]{ new HdExtra("treppe","Zusätzliche Treppen (je bis 8 Stufen)",60,true) }),
         new("Pool", "Pool", "Pool-Umrandung", "Bis 30 m²", 30, new[]{"Alge/Kalk entfernen","Saisonal"}, 720, "+150 bei Naturstein", Array.Empty<HdExtra>()),
         new("Bundle", "Frühlingsputz XL", "Frühlingsputz XL", "Bundle", null, new[]{"Terrasse + Balkon + Hauseingang"}, 970, "Bundlepreis CHF 970; kein zusätzlicher automatischer Rabatt", Array.Empty<HdExtra>()),
+    };
+    var ic = new Dictionary<string,string> {
+        ["sun"] = "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>",
+        ["building"] = "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" ry=\"2\"/><path d=\"M9 22v-4h6v4\"/><path d=\"M8 6h.01\"/><path d=\"M16 6h.01\"/><path d=\"M12 6h.01\"/><path d=\"M12 10h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 10h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 10h.01\"/><path d=\"M8 14h.01\"/>",
+        ["layout-grid"] = "<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>",
+        ["car"] = "<path d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\"/><circle cx=\"7\" cy=\"17\" r=\"2\"/><path d=\"M9 17h6\"/><circle cx=\"17\" cy=\"17\" r=\"2\"/>",
+        ["door-open"] = "<path d=\"M13 4h3a2 2 0 0 1 2 2v14\"/><path d=\"M2 20h3\"/><path d=\"M13 20h9\"/><path d=\"M10 12v.01\"/><path d=\"M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z\"/>",
+        ["waves"] = "<path d=\"M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/><path d=\"M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/><path d=\"M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/>",
+        ["fence"] = "<path d=\"M4 3 2 5v15c0 .6.4 1 1 1h2c.6 0 1-.4 1-1V5Z\"/><path d=\"M6 8h4\"/><path d=\"M6 18h4\"/><path d=\"m12 3-2 2v15c0 .6.4 1 1 1h2c.6 0 1-.4 1-1V5Z\"/><path d=\"M14 8h4\"/><path d=\"M14 18h4\"/><path d=\"m20 3-2 2v15c0 .6.4 1 1 1h2c.6 0 1-.4 1-1V5Z\"/>",
+        ["sparkles"] = "<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"/><path d=\"M20 3v4\"/><path d=\"M22 5h-4\"/><path d=\"M4 17v2\"/><path d=\"M5 18H3\"/>",
+        ["camera"] = "<path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/>",
+        ["file-check"] = "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"m9 15 2 2 4-4\"/>",
+        ["shield"] = "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/>",
+        ["droplets"] = "<path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z\"/><path d=\"M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\"/>",
+        ["calendar"] = "<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/>",
     };
     var objekte = pakete.Select(p => p.Objekt).Distinct().Concat(new[] { "Gartenmauer", "Anderes Objekt" }).ToList();
     var anfahrtOptionen = new[] {
@@ -50,10 +67,10 @@
               A = "Wir prüfen den Fugensand. Im Paket Terrasse L ist Fugensand enthalten; Fugensand-Neu kostet beim Sitzplatz S CHF 120 und beim Sitzplatz M CHF 180 zusätzlich. Weitere Arbeiten nach individueller Offerte." },
         new { Q = "Muss ich zu Hause sein?",
               A = "Nein, wir brauchen nur einen Wasseranschluss und eine Steckdose 230 V." },
-        new { Q = "Welche Zahlungsmittel akzeptieren Sie?",
+        new { Q = "Welche Zahlungsmittel?",
               A = "Rechnung 30 Tage, TWINT oder Bar am selben Tag." },
         new { Q = "Welche Mindestpreise und Zuschläge gelten?",
-              A = "Der Mindest-Endpreis beträgt CHF 290 pro Auftrag, auch nach allfälligen bestätigten Rabatten; er wird nicht als Zuschlag addiert. Die zwölf Basispakete kosten CHF 290 bis CHF 1050. Normale Verschmutzung und Standardmaterial Stein/Beton sind enthalten. Nur passende Paket-Zusätze kommen hinzu. Sondergrössen, besondere Materialien und starke Verschmutzung benötigen eine individuelle Offerte. Es gibt keinen automatischen Frühlings- oder Bündelrabatt." },
+              A = "Der Mindest-Endpreis beträgt CHF 150 pro Auftrag, auch nach allfälligen bestätigten Rabatten; er wird nicht als Zuschlag addiert. Die zwölf Basispakete kosten CHF 150 bis CHF 970. Normale Verschmutzung und Standardmaterial Stein/Beton sind enthalten. Nur passende Paket-Zusätze kommen hinzu. Sondergrössen, besondere Materialien und starke Verschmutzung benötigen eine individuelle Offerte. Es gibt keinen automatischen Frühlings- oder Bündelrabatt." },
         new { Q = "Wie weit fahren Sie?",
               A = "Bis 20 km ab Zürich HB ist die Anfahrt inklusive, auch bei 10–20 km (CHF 0). Über 20 bis 30 km kostet sie CHF 60. Über 30 km erstellen wir eine individuelle Offerte; es wird kein fester Gesamtpreis automatisch berechnet." },
     };
@@ -67,7 +84,7 @@
         ["@type"] = "AggregateOffer",
         ["@id"] = pageUrl + "#packages",
         ["name"] = "Hochdruckreinigung Zürich – Basispakete ohne optionale Zusätze",
-        ["description"] = "Nur Basispaket-Preise. Normale Verschmutzung und Stein/Beton inklusive; Anfahrt bis 20 km ab Zürich HB inklusive, über 20–30 km CHF 60. Extras und individuelle Offerten können höher ausfallen. Mindest-Endpreis CHF 290.",
+        ["description"] = "Nur Basispaket-Preise. Normale Verschmutzung und Stein/Beton inklusive; Anfahrt bis 20 km ab Zürich HB inklusive, über 20–30 km CHF 60. Extras und individuelle Offerten können höher ausfallen. Mindest-Endpreis CHF 150.",
         ["priceCurrency"] = "CHF",
         ["lowPrice"] = pakete.Min(p => p.Price),
         ["highPrice"] = pakete.Max(p => p.Price),
@@ -89,7 +106,7 @@
         ["inLanguage"] = "de-CH",
         ["name"] = "Hochdruckreinigung Zürich",
         ["serviceType"] = "Hochdruckreinigung",
-        ["description"] = "Professionelle Hochdruckreinigung für Terrasse, Balkon, Sitzplatz, Einfahrt und Hauseingang im Kanton Zürich. Zwölf Basispakete CHF 290–1050; Extras und Sonderobjekte nach individueller Offerte. Anfahrt bis 20 km ab Zürich HB inklusive; über 20–30 km CHF 60, über 30 km individuelle Offerte. Mindest-Endpreis CHF 290.",
+        ["description"] = "Professionelle Hochdruckreinigung für Terrasse, Balkon, Sitzplatz, Einfahrt und Hauseingang im Kanton Zürich. Zwölf Basispakete CHF 150–970; Extras und Sonderobjekte nach individueller Offerte. Anfahrt bis 20 km ab Zürich HB inklusive; über 20–30 km CHF 60, über 30 km individuelle Offerte. Mindest-Endpreis CHF 150.",
         ["provider"] = new Dictionary<string, object> { ["@id"] = "https://zurich-endreinigung.ch/#business" },
         ["areaServed"] = new Dictionary<string, object> { ["@type"] = "AdministrativeArea", ["name"] = "Kanton Zürich" },
         ["url"] = pageUrl,
@@ -141,16 +158,16 @@
         <div class="max-w-3xl">
             <div class="flex flex-wrap gap-2 mb-3">
                 <span class="inline-block text-white font-semibold text-sm px-4 py-1.5 rounded-full bg-primary">
-                    &#128167; Privatkunden &middot; Kanton Zürich
+                    💧 Privatkunden · Kanton Zürich
                 </span>
                 <span class="inline-block border-2 border-white text-white font-semibold text-sm px-4 py-1.5 rounded-full">
                     &#128737;&#65039; Versichert
                 </span>
-                <span class="inline-block bg-cleaning-green text-foreground font-semibold text-sm px-4 py-1.5 rounded-full">
-                    &#10003; Festpreis-Garantie
+                <span class="inline-block bg-cleaning-green text-white font-semibold text-sm px-4 py-1.5 rounded-full">
+                    ✅ Festpreis-Garantie
                 </span>
             </div>
-            <h1 class="text-2xl md:text-4xl font-bold text-white mb-3 leading-tight drop-shadow-lg">
+            <h1 class="text-2xl md:text-4xl font-extrabold text-white mb-3 leading-tight drop-shadow-lg">
                 Hochdruckreinigung mit sichtbarem Ergebnis
             </h1>
             <p class="text-base md:text-lg text-white font-medium mb-4 max-w-2xl drop-shadow-md">
@@ -181,7 +198,7 @@
                 <svg class="w-5 h-5 text-trust-gold" fill="currentColor" viewBox="0 0 20 20">
                   <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                 </svg>
-                <span class="text-white/80 text-sm ml-2 inline-flex items-center gap-1.5">@GoogleReviewData.Snapshot.Rating.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)/5 Bewertung auf <svg class="w-16 h-5 inline-block" viewBox="0 0 272 92" xmlns="http://www.w3.org/2000/svg"><path d="M115.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18C71.25 34.32 81.24 25 93.5 25s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44S80.99 39.2 80.99 47.18c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z" fill="#EA4335"/><path d="M163.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18c0-12.85 9.99-22.18 22.25-22.18s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44s-12.51 5.46-12.51 13.44c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z" fill="#FBBC05"/><path d="M209.75 26.34v39.82c0 16.38-9.66 23.07-21.08 23.07-10.75 0-17.22-7.19-19.66-13.07l8.48-3.53c1.51 3.61 5.21 7.87 11.17 7.87 7.31 0 11.84-4.51 11.84-13v-3.19h-.34c-2.18 2.69-6.38 5.04-11.68 5.04-11.09 0-21.25-9.66-21.25-22.09 0-12.52 10.16-22.26 21.25-22.26 5.29 0 9.49 2.35 11.68 4.96h.34v-3.61h9.25zm-8.56 20.92c0-7.81-5.21-13.52-11.84-13.52-6.72 0-12.35 5.71-12.35 13.52 0 7.73 5.63 13.36 12.35 13.36 6.63 0 11.84-5.63 11.84-13.36z" fill="#4285F4"/><path d="M225 3v65h-9.5V3h9.5z" fill="#34A853"/><path d="M262.02 54.48l7.56 5.04c-2.44 3.61-8.32 9.83-18.48 9.83-12.6 0-22.01-9.74-22.01-22.18 0-13.19 9.49-22.18 20.92-22.18 11.51 0 17.14 9.16 18.98 14.11l1.01 2.52-29.65 12.28c2.27 4.45 5.8 6.72 10.75 6.72 4.96 0 8.4-2.44 10.92-6.14zm-23.27-7.98l19.82-8.23c-1.09-2.77-4.37-4.7-8.23-4.7-4.95 0-11.84 4.37-11.59 12.93z" fill="#EA4335"/><path d="M35.29 41.19V32H67c.31 1.64.47 3.58.47 5.68 0 7.06-1.93 15.79-8.15 22.01-6.05 6.3-13.78 9.66-24.02 9.66C16.32 69.35.36 53.89.36 34.91.36 15.93 16.32.47 35.3.47c10.5 0 17.98 4.12 23.6 9.49l-6.64 6.64c-4.03-3.78-9.49-6.72-16.97-6.72-13.86 0-24.7 11.17-24.7 25.03 0 13.86 10.84 25.03 24.7 25.03 8.99 0 14.11-3.61 17.39-6.89 2.66-2.66 4.41-6.46 5.1-11.65l-22.49-.01z" fill="#4285F4"/></svg></span>
+                <span class="text-white/80 text-sm ml-2 inline-flex items-center gap-1.5">@GoogleReviewData.Snapshot.Rating.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture)/5 Bewertung auf <svg class="w-16 h-5 inline-block" viewBox="0 0 272 92" xmlns="http://www.w3.org/2000/svg"><path d="M115.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18C71.25 34.32 81.24 25 93.5 25s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44S80.99 39.2 80.99 47.18c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z" fill="#EA4335"/><path d="M163.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18c0-12.85 9.99-22.18 22.25-22.18s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44s-12.51 5.46-12.51 13.44c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z" fill="#FBBC05"/><path d="M209.75 26.34v39.82c0 16.38-9.66 23.07-21.08 23.07-10.75 0-17.22-7.19-19.66-13.07l8.48-3.53c1.51 3.61 5.21 7.87 11.17 7.87 7.31 0 11.84-4.51 11.84-13v-3.19h-.34c-2.18 2.69-6.38 5.04-11.68 5.04-11.09 0-21.25-9.66-21.25-22.09 0-12.52 10.16-22.26 21.25-22.26 5.29 0 9.49 2.35 11.68 4.96h.34v-3.61h9.25zm-8.56 20.92c0-7.81-5.21-13.52-11.84-13.52-6.72 0-12.35 5.71-12.35 13.52 0 7.73 5.63 13.36 12.35 13.36 6.63 0 11.84-5.63 11.84-13.36z" fill="#4285F4"/><path d="M225 3v65h-9.5V3h9.5z" fill="#34A853"/><path d="M262.02 54.48l7.56 5.04c-2.44 3.61-8.32 9.83-18.48 9.83-12.6 0-22.01-9.74-22.01-22.18 0-13.19 9.49-22.18 20.92-22.18 11.51 0 17.14 9.16 18.98 14.11l1.01 2.52-29.65 12.28c2.27 4.45 5.8 6.72 10.75 6.72 4.96 0 8.4-2.44 10.92-6.14zm-23.27-7.98l19.82-8.23c-1.09-2.77-4.37-4.7-8.23-4.7-4.95 0-11.84 4.37-11.59 12.93z" fill="#EA4335"/><path d="M35.29 41.19V32H67c.31 1.64.47 3.58.47 5.68 0 7.06-1.93 15.79-8.15 22.01-6.05 6.3-13.78 9.66-24.02 9.66C16.32 69.35.36 53.89.36 34.91.36 15.93 16.32.47 35.3.47c10.5 0 17.98 4.12 23.6 9.49l-6.64 6.64c-4.03-3.78-9.49-6.72-16.97-6.72-13.86 0-24.7 11.17-24.7 25.03 0 13.86 10.84 25.03 24.7 25.03 8.99 0 14.11-3.61 17.39-6.89 2.66-2.66 4.41-6.46 5.1-11.65l-22.49-.01z" fill="#4285F4"/></svg></span>
             </a>
             <div class="flex flex-wrap gap-3">
                 <a href="#offerte" class="inline-flex items-center px-8 py-3 text-lg font-semibold bg-booking-orange hover:bg-booking-orange-dark text-white rounded-lg shadow-button transition-all">
@@ -199,25 +216,20 @@
 <!-- ═══ TLDR + TRUST BAR ═══ -->
 <section class="py-5 md:py-8 bg-background border-y border-border">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="rounded-xl bg-secondary/30 p-4 md:p-6 mb-6">
-            <h2 class="text-base font-bold text-foreground mb-2">Kurz erklärt</h2>
-            <p class="text-sm text-foreground leading-relaxed mb-3">
+        <aside aria-label="Kurz erklärt" class="max-w-5xl mx-auto border-t border-border/60 pt-5 mt-3 md:mt-4 mb-8 md:mb-10">
+            <div class="flex items-center gap-2 mb-3">
+                <svg class="h-3.5 w-3.5 text-swiss-blue" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">@Html.Raw(ic["sparkles"])</svg>
+                <span class="text-[11px] font-medium uppercase tracking-[0.12em] text-swiss-blue">Kurz erklärt</span>
+            </div>
+            <div class="text-sm md:text-base leading-relaxed text-swiss-blue-dark font-light">
                 <strong>Hochdruckreinigung in Zürich</strong> für Terrasse, Balkon, Sitzplatz, Einfahrt und Hauseingang. Wir reinigen mit professionellem Hochdruck, prüfen den Fugensand und liefern sichtbare Vorher-/Nachher-Ergebnisse. Foto-Offerte innert 24 h, Festpreis-Garantie nach Bestätigung — keine Überraschungen am Ende.
-            </p>
-            <ul class="space-y-1">
-                @foreach (var b in new[] {
-                    "Zwölf Basispakete: CHF 290–1050; optionale Zusätze separat",
-                    "Foto-Offerte innert 24 h, Festpreis-Garantie nach Bestätigung",
-                    "Versichert mit 5 Mio. CHF Haftpflichtdeckung"
-                })
-                {
-                    <li class="flex items-start gap-2 text-sm text-foreground">
-                        <svg class="w-4 h-4 text-cleaning-green flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                        @b
-                    </li>
-                }
+            </div>
+            <ul class="mt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-2 text-sm text-swiss-blue-dark/85 font-light list-none">
+                <li class="flex gap-2"><span class="mt-2 h-1 w-1 rounded-full bg-swiss-blue/60 shrink-0" aria-hidden="true"></span><span>Zwölf Basispakete: CHF 150–970; optionale Zusätze separat</span></li>
+                <li class="flex gap-2"><span class="mt-2 h-1 w-1 rounded-full bg-swiss-blue/60 shrink-0" aria-hidden="true"></span><span>Foto-Offerte innert 24 h, Festpreis-Garantie nach Bestätigung</span></li>
+                <li class="flex gap-2"><span class="mt-2 h-1 w-1 rounded-full bg-swiss-blue/60 shrink-0" aria-hidden="true"></span><span>Versichert mit 5 Mio. CHF Haftpflichtdeckung</span></li>
             </ul>
-        </div>
+        </aside>
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
             @{
                 var trustItems = new[] {
@@ -266,21 +278,21 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             @{
                 var objektCards = new[] {
-                    new { Title = "Terrasse", Desc = "Stein- oder Holzterrasse, tiefe Reinigung bis in die Fuge" },
-                    new { Title = "Balkon", Desc = "Diskrete, nachbarschaftsfreundliche Reinigung mit Spritzschutz" },
-                    new { Title = "Sitzplatz / Pflaster", Desc = "Grünbelag und Moos raus, Steine frisch" },
-                    new { Title = "Garageneinfahrt", Desc = "Ölflecken, Reifenspuren, Rost — gründlich gelöst" },
-                    new { Title = "Hauseingang &amp; Treppe", Desc = "Erster Eindruck zählt, auch bei Mietobjekten" },
-                    new { Title = "Pool-Umrandung", Desc = "Algen und Kalk vor der Badesaison entfernen" },
-                    new { Title = "Gartenmauer", Desc = "Bis 3 m Höhe, Natur- oder Kunststein" },
-                    new { Title = "Frühlingsputz XL", Desc = "Ganzes Aussen-Set in einem Termin, zum Bundlepreis" },
+                    new { Title = "Terrasse", Desc = "Stein- oder Holzterrasse, tiefe Reinigung bis in die Fuge", Icon = "sun" },
+                    new { Title = "Balkon", Desc = "Diskrete, nachbarschaftsfreundliche Reinigung mit Spritzschutz", Icon = "building" },
+                    new { Title = "Sitzplatz / Pflaster", Desc = "Grünbelag und Moos raus, Steine frisch", Icon = "layout-grid" },
+                    new { Title = "Garageneinfahrt", Desc = "Ölflecken, Reifenspuren, Rost — gründlich gelöst", Icon = "car" },
+                    new { Title = "Hauseingang &amp; Treppe", Desc = "Erster Eindruck zählt, auch bei Mietobjekten", Icon = "door-open" },
+                    new { Title = "Pool-Umrandung", Desc = "Algen und Kalk vor der Badesaison entfernen", Icon = "waves" },
+                    new { Title = "Gartenmauer", Desc = "Bis 3 m Höhe, Natur- oder Kunststein", Icon = "fence" },
+                    new { Title = "Frühlingsputz XL", Desc = "Ganzes Aussen-Set in einem Termin, zum Bundlepreis", Icon = "sparkles" },
                 };
             }
             @foreach (var card in objektCards)
             {
                 <div class="rounded-lg border-0 shadow-md bg-card p-6 text-center hover:shadow-lg transition-shadow">
                     <div class="bg-primary/10 rounded-full w-16 h-16 mx-auto mb-4 flex items-center justify-center">
-                        <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                        <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">@Html.Raw(ic[card.Icon])</svg>
                     </div>
                     <h3 class="font-bold text-foreground mb-2">@Html.Raw(card.Title)</h3>
                     <p class="text-muted-foreground text-sm">@card.Desc</p>
@@ -299,15 +311,17 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             @{
                 var steps = new[] {
-                    new { Num = "1", Title = "Fotos senden via WhatsApp / Formular", Desc = "2–4 Bilder reichen für die Offerte." },
-                    new { Num = "2", Title = "Festpreis innert 24 h", Desc = "Schriftlich, verbindlich, ohne Vor-Ort-Termin." },
-                    new { Num = "3", Title = "Wir reinigen — Sie geniessen", Desc = "Ergebnis-Foto nach der Arbeit." },
+                    new { Title = "Fotos senden via WhatsApp / Formular", Desc = "2–4 Bilder reichen.", Icon = "camera", Bg = "bg-primary/10", Color = "text-primary" },
+                    new { Title = "Festpreis innert 24 h", Desc = "Schriftlich, verbindlich, ohne Vor-Ort-Termin.", Icon = "file-check", Bg = "bg-booking-orange/10", Color = "text-booking-orange" },
+                    new { Title = "Wir reinigen — Sie geniessen", Desc = "Ergebnis-Foto nach der Arbeit.", Icon = "sparkles", Bg = "bg-cleaning-green/15", Color = "text-cleaning-green" },
                 };
             }
             @foreach (var step in steps)
             {
                 <div class="text-center">
-                    <div class="bg-gradient-hero text-primary-foreground rounded-2xl w-20 h-20 mx-auto mb-6 flex items-center justify-center font-bold text-3xl">@step.Num</div>
+                    <div class="@step.Bg rounded-2xl p-6 w-20 h-20 mx-auto mb-6 flex items-center justify-center">
+                        <svg class="w-10 h-10 @step.Color" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">@Html.Raw(ic[step.Icon])</svg>
+                    </div>
                     <h3 class="text-xl font-bold text-foreground mb-3">@step.Title</h3>
                     <p class="text-muted-foreground">@step.Desc</p>
                 </div>
@@ -322,30 +336,34 @@
         <div class="text-center mb-8">
             <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-4">Unsere Pauschal-Pakete</h2>
             <p class="text-base text-muted-foreground max-w-3xl mx-auto">
-                Fixpreis inkl. Anfahrt, Material: bis 20 km ab Zürich HB (auch 10–20 km CHF 0), Maschine, Personal, Pflanzenschutz und Endkontrolle. Normale Verschmutzung und Stein/Beton inklusive. Über 20–30 km: CHF 60; über 30 km: individuelle Offerte. Mindest-Endpreis CHF 290, auch nach bestätigten Rabatten. Passende Extras separat; Sondergrössen und Materialien nach Offerte.
+                Fixpreis inkl. Anfahrt, Material: bis 20 km ab Zürich HB (auch 10–20 km CHF 0), Maschine, Personal, Pflanzenschutz und Endkontrolle. Normale Verschmutzung und Stein/Beton inklusive. Über 20–30 km: CHF 60; über 30 km: individuelle Offerte. Mindest-Endpreis CHF 150, auch nach bestätigten Rabatten. Passende Extras separat; Sondergrössen und Materialien nach Offerte.
             </p>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 pt-4">
             @foreach (var p in pakete)
             {
                 bool isBundle = p.Category == "Bundle";
-                <div class="relative rounded-lg border-2 @(isBundle ? "border-primary shadow-lg" : "border-gray-200") bg-white p-4 sm:p-6 flex flex-col hover:shadow-xl transition-shadow">
+                <div class="relative rounded-lg border-2 @(isBundle ? "border-swiss-blue shadow-lg" : "border-gray-200") bg-white cursor-pointer p-4 sm:p-6 flex flex-col hover:shadow-xl transition-shadow">
                     @if (isBundle)
                     {
                         <div class="absolute -top-4 left-1/2 -translate-x-1/2">
-                            <span class="bg-primary text-white text-xs font-bold px-4 py-1.5 rounded-full whitespace-nowrap">Am beliebtesten</span>
+                            <span class="bg-swiss-blue text-white text-xs font-bold px-4 py-1.5 rounded-full whitespace-nowrap">Am beliebtesten</span>
                         </div>
                     }
                     <div class="absolute top-4 right-4">
-                        <span class="@(isBundle ? "bg-cleaning-green" : "bg-trust-gold") text-foreground text-xs font-bold px-3 py-1 rounded-full">Fixpreis</span>
+                        <span class="@(isBundle ? "bg-cleaning-green" : "bg-trust-gold") text-white text-xs font-bold px-3 py-1 rounded-full">Fixpreis</span>
                     </div>
-                    <div class="text-center mb-4 mt-2">
+                    <div class="text-center mb-6">
+                        @{ var pk = p.Category == "Balkon" ? "sun" : p.Category == "Terrasse" ? "layout-grid" : p.Category == "Pflaster" ? "fence" : p.Category == "Einfahrt" ? "car" : p.Category == "Hauseingang" ? "door-open" : p.Category == "Pool" ? "waves" : "sparkles"; }
+                        <div class="flex items-center justify-center mb-4">
+                            <svg class="w-8 h-8 text-swiss-blue" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">@Html.Raw(ic[pk])</svg>
+                        </div>
                         <h3 class="text-xl font-bold text-foreground mb-1 leading-tight">@p.Name</h3>
                         <p class="text-xs text-muted-foreground mb-2">@p.Limit</p>
-                        <div class="text-3xl font-bold text-primary mb-1">@p.Price CHF</div>
+                        <div class="text-3xl font-bold text-swiss-blue mb-1">@p.Price CHF</div>
                         <p class="text-xs text-muted-foreground">Fixpreis inkl. Anfahrt, Material</p>
                     </div>
-                    <ul class="space-y-2 mb-4 flex-1">
+                    <ul class="space-y-2 mb-6 flex-1">
                         @foreach (var item in p.Inkl)
                         {
                             <li class="flex items-start">
@@ -354,11 +372,12 @@
                             </li>
                         }
                         <li class="flex items-start pt-2 border-t border-gray-100">
-                            <svg class="w-4 h-4 text-primary mr-2 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            <svg class="w-4 h-4 text-swiss-blue mr-2 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                             <span class="text-xs font-semibold text-foreground">Add-on: @p.Addon</span>
                         </li>
                     </ul>
-                    <a href="#offerte" class="block w-full text-center py-2.5 bg-primary hover:bg-primary/90 text-white text-sm font-semibold rounded-lg mt-auto">
+                    <a href="#offerte" class="inline-flex items-center justify-center whitespace-nowrap rounded-md h-10 px-4 py-2 w-full bg-swiss-blue hover:bg-swiss-blue/90 text-white text-sm font-medium mt-auto transition-colors">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">@Html.Raw(ic["calendar"])</svg>
                         Dieses Paket buchen
                     </a>
                 </div>
@@ -384,7 +403,7 @@
     <div class="max-w-5xl mx-auto">
         <div class="text-center mb-8">
             <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-4">Transparenter Preis-Rechner</h2>
-            <p class="text-base text-muted-foreground max-w-2xl mx-auto">Passendes Basispaket plus bestätigte Paket-Zusätze und Anfahrt. Mindest-Endpreis CHF 290; Sonderfälle erhalten eine individuelle Offerte.</p>
+            <p class="text-base text-muted-foreground max-w-2xl mx-auto">Passendes Basispaket plus bestätigte Paket-Zusätze und Anfahrt. Mindest-Endpreis CHF 150; Sonderfälle erhalten eine individuelle Offerte.</p>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-6">
             <!-- Inputs -->
@@ -437,19 +456,19 @@
                 </div>
                 <div class="mt-5 pt-5 border-t border-border">
                     <p class="text-sm font-semibold text-foreground mb-2">Rabatte</p>
-                    <p class="text-sm text-muted-foreground">Keine automatischen Saison- oder Bündelrabatte. Frühlingsputz XL: Bundlepreis CHF 970, Grössen nach Foto-Offerte. Mindest-Endpreis auch nach bestätigten Rabatten CHF 290.</p>
+                    <p class="text-sm text-muted-foreground">Keine automatischen Saison- oder Bündelrabatte. Frühlingsputz XL: Bundlepreis CHF 970, Grössen nach Foto-Offerte. Mindest-Endpreis auch nach bestätigten Rabatten CHF 150.</p>
                 </div>
                 <details class="mt-5">
                     <summary class="text-sm text-primary font-semibold cursor-pointer hover:underline">Wie rechnen wir?</summary>
                     <div class="mt-3 p-4 bg-muted/50 rounded-xl text-xs text-muted-foreground leading-relaxed">
-                        <p class="font-mono mb-2">ENDPREIS = MAX(290, Basispaket + passende Paket-Zusätze + Anfahrt)</p>
+                        <p class="font-mono mb-2">ENDPREIS = MAX(150, Basispaket + passende Paket-Zusätze + Anfahrt)</p>
                         <ul class="space-y-1">
                             <li>Das kleinste passende der zwölf Pakete bestimmt den Basispreis, nicht ein unabhängiger m²-Satz.</li>
                             <li>Normale Verschmutzung und Stein/Beton sind inklusive.</li>
                             <li>Naturstein: Terrasse S +CHF 120, Pool-Umrandung +CHF 150; andere Materialien nach individueller Offerte.</li>
                             <li>Anfahrt ab Zürich HB: bis 20 km CHF 0; über 20–30 km CHF 60; über 30 km individuelle Offerte.</li>
                             <li>Unpassende Grössen, besondere Verschmutzung und unbestätigte Bundle-Grössen: individuelle Offerte ohne festen Gesamtpreis.</li>
-                            <li>Allfällige Rabatte nur nach Bestätigung; Mindest-Endpreis danach CHF 290.</li>
+                            <li>Allfällige Rabatte nur nach Bestätigung; Mindest-Endpreis danach CHF 150.</li>
                         </ul>
                     </div>
                 </details>
@@ -457,7 +476,7 @@
             <!-- Result -->
             <div class="rounded-2xl bg-card shadow-lg p-6 flex flex-col justify-center">
                 <p class="text-sm font-semibold text-muted-foreground mb-2">Ihre Paketberechnung</p>
-                <p id="calc-result" class="text-4xl md:text-5xl font-bold text-primary mb-3">CHF 600.–</p>
+                <p id="calc-result" class="text-4xl md:text-5xl font-bold text-primary mb-3">CHF 560.–</p>
                 <p id="calc-detail" class="text-sm text-muted-foreground mb-6"></p>
                 <div id="calc-hint" class="hidden mb-4 p-3 rounded-xl bg-trust-gold/10 border border-trust-gold/30 text-xs text-foreground leading-relaxed">
                     Schauen Sie unsere <a href="#pakete" class="font-semibold text-primary hover:underline">Pauschal-Pakete</a> an — dieselben Basispakete gelten auch im Rechner.
@@ -493,12 +512,12 @@
                         <div class="relative aspect-[4/3] bg-muted rounded-lg overflow-hidden">
                             <img src="/img/services/@r.Before" alt="@r.Title vor der Hochdruckreinigung"
                                  class="w-full h-full object-cover" width="1024" height="768" loading="lazy" />
-                            <span class="absolute top-2 left-2 bg-red-600/90 text-white text-xs font-semibold px-2 py-0.5 rounded">Vorher</span>
+                            <span class="absolute top-2 left-2 bg-destructive/90 text-white text-xs font-semibold px-2 py-0.5 rounded">Vorher</span>
                         </div>
                         <div class="relative aspect-[4/3] bg-muted rounded-lg overflow-hidden">
                             <img src="/img/services/@r.After" alt="@r.Title nach der Hochdruckreinigung"
                                  class="w-full h-full object-cover" width="1024" height="768" loading="lazy" />
-                            <span class="absolute top-2 left-2 bg-cleaning-green/90 text-foreground text-xs font-semibold px-2 py-0.5 rounded">Nachher</span>
+                            <span class="absolute top-2 left-2 bg-cleaning-green/90 text-white text-xs font-semibold px-2 py-0.5 rounded">Nachher</span>
                         </div>
                     </div>
                     <h3 class="font-bold text-foreground">@r.Title</h3>
@@ -518,25 +537,25 @@
                 <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-4">Offerte innert 24 h — ohne Termin vor Ort.</h2>
                 <p class="text-muted-foreground mb-6 leading-relaxed">
                     Senden Sie uns 2–4 Fotos Ihres Objekts via WhatsApp (+41 76 501 77 38) oder per E-Mail an
-                    <a href="mailto:info@zurich-endreinigung.ch" class="text-primary hover:underline">info@zurich-endreinigung.ch</a>
+                    info@zurich-endreinigung.ch
                     — den Rest übernehmen wir. Sie erhalten innert 24 h einen verbindlichen Festpreis.
                 </p>
                 <div class="space-y-4 mb-6">
-                    @foreach (var pt in new[] {
-                        "2–4 Fotos genügen für die Offerte",
-                        "Schriftlicher Festpreis innert 24 h",
-                        "Vollversichert mit Haftungsdeckung",
-                        "Profi-Hochdruck für jedes Material"
+                    @foreach (var (pt, pi) in new[] {
+                        ("2–4 Fotos genügen für die Offerte", "camera"),
+                        ("Schriftlicher Festpreis innert 24 h", "file-check"),
+                        ("Vollversichert mit Haftungsdeckung", "shield"),
+                        ("Profi-Hochdruck für jedes Material", "sparkles")
                     })
                     {
                         <div class="flex items-center gap-3">
-                            <svg class="w-5 h-5 text-primary flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            <svg class="w-5 h-5 text-primary flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">@Html.Raw(ic[pi])</svg>
                             <span class="text-foreground">@pt</span>
                         </div>
                     }
                 </div>
                 <div class="p-6 bg-gradient-hero text-primary-foreground rounded-2xl shadow-xl text-center">
-                    <svg class="w-10 h-10 mx-auto mb-3 opacity-90" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    <svg class="w-10 h-10 mx-auto mb-3 opacity-90" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">@Html.Raw(ic["droplets"])</svg>
                     <h3 class="text-xl font-bold mb-2">Festpreis-Garantie</h3>
                     <p class="text-sm opacity-90">Was wir Ihnen offerieren, das gilt — keine Überraschungen, keine versteckten Kosten.</p>
                 </div>
@@ -618,7 +637,7 @@
             <a href="/" class="inline-flex items-center px-3 py-1.5 text-sm border border-border text-primary rounded-md hover:bg-primary hover:text-primary-foreground transition-colors">Endreinigung</a>
             <a href="/praxisreinigung-zuerich" class="inline-flex items-center px-3 py-1.5 text-sm border border-border text-primary rounded-md hover:bg-primary hover:text-primary-foreground transition-colors">Praxisreinigung</a>
             <a href="/bueroreinigung" class="inline-flex items-center px-3 py-1.5 text-sm border border-border text-primary rounded-md hover:bg-primary hover:text-primary-foreground transition-colors">Büroreinigung</a>
-            <a href="/dienstleistungen" class="inline-flex items-center px-3 py-1.5 text-sm border border-border text-primary rounded-md hover:bg-primary hover:text-primary-foreground transition-colors">Alle Extra Services</a>
+            <a href="/dienstleistungen" class="inline-flex items-center px-3 py-1.5 text-sm border border-border text-primary rounded-md hover:bg-primary hover:text-primary-foreground transition-colors">Alle Dienstleistungen</a>
         </div>
     </div>
 </section>
@@ -632,7 +651,7 @@
     // Package data comes from the C# list at the top of this view (single source of truth).
     var PKGS = @Html.Raw(ToJson(pakete));
     var TRAVEL = @Html.Raw(ToJson(anfahrtOptionen));
-    var DEFAULT_NOTE = 'Paketwahl ist eine unverbindliche Anfrage; Fläche, Material, Extras und Anfahrt werden per Foto-Offerte bestätigt. Mindest-Endpreis CHF 290. Anfahrt bis 20 km ab Zürich HB inklusive, über 20–30 km CHF 60, über 30 km individuelle Offerte.';
+    var DEFAULT_NOTE = 'Paketwahl ist eine unverbindliche Anfrage; Fläche, Material, Extras und Anfahrt werden per Foto-Offerte bestätigt. Mindest-Endpreis CHF 150. Anfahrt bis 20 km ab Zürich HB inklusive, über 20–30 km CHF 60, über 30 km individuelle Offerte.';
     var CALC_PAKET = 'Individuelle Offerte (Rechner-Ergebnis)';
 
     function $(id) { return document.getElementById(id); }
@@ -666,7 +685,7 @@
                 extrasTotal += extra.price * qty;
             }
         });
-        var final = (reasons.length || !pkg) ? null : Math.max(290, pkg.price + materialExtra + extrasTotal + travel);
+        var final = (reasons.length || !pkg) ? null : Math.max(150, pkg.price + materialExtra + extrasTotal + travel);
         return { pkg: pkg, final: final, reasons: reasons, travel: travel, extrasTotal: extrasTotal, materialExtra: materialExtra, anfrage: final === null };
     }
 
@@ -740,7 +759,7 @@
             $('calc-detail').textContent = r.reasons.join('. ') + '. Kein fester Gesamtpreis.';
         } else {
             el.className = 'text-4xl md:text-5xl font-bold text-primary mb-3';
-            el.textContent = formatChf(r.final === null ? 290 : r.final);
+            el.textContent = formatChf(r.final === null ? 150 : r.final);
             $('calc-detail').textContent = r.pkg.name + ': Basis CHF ' + r.pkg.price + '; Zusätze CHF ' + (r.extrasTotal + r.materialExtra) +
                 '; Anfahrt CHF ' + r.travel + '. Verbindlich nach Bestätigung der Foto-Offerte.';
         }

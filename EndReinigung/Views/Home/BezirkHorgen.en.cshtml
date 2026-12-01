@@ -71,39 +71,23 @@
                 "name": "How much does move-out cleaning cost in the Horgen district?",
                 "acceptedAnswer": {
                     "@@type": "Answer",
-                    "text": "Our fixed prices in the Horgen district range from CHF 550 for a 1–1.5-room apartment to CHF 1'350 for 6–6.5 rooms. Travel to Wädenswil, Thalwil, Horgen, Kilchberg and all other municipalities is included — no surcharges for the Lake Zurich region."
+                    "text": "The fixed prices are listed in the price offers on this page. Use the calculator to choose the right offer for your apartment."
                 }
             },
             {
                 "@@type": "Question",
-                "name": "How does the handover guarantee work at the apartment handover?",
+                "name": "Which municipalities in the Horgen district do you serve?",
                 "acceptedAnswer": {
                     "@@type": "Answer",
-                    "text": "We attend the handover to the property management in the Horgen district in person. If the landlord points out defects, we re-clean free of charge on the same day or within 24 hours — until the apartment is accepted. That way your rental deposit is fully preserved."
+                    "text": "We serve Adliswil (8134), Hirzel (8816), Horgen (8810), Hütten (8825), Kilchberg (8802), Langnau am Albis (8135), Oberrieden (8824), Richterswil (8805), Rüschlikon (8803), Thalwil (8800), Wädenswil (8820)."
                 }
             },
             {
                 "@@type": "Question",
-                "name": "How quickly can a follow-up cleaning be done in the Horgen district?",
+                "name": "How can I book the move-out cleaning?",
                 "acceptedAnswer": {
                     "@@type": "Answer",
-                    "text": "For follow-up cleanings after the handover inspection we are usually on site within 24 hours. Our teams are stationed in Horgen, Thalwil and Wädenswil, so short travel distances are guaranteed throughout the district."
-                }
-            },
-            {
-                "@@type": "Question",
-                "name": "Which municipalities in the Horgen district do you clean?",
-                "acceptedAnswer": {
-                    "@@type": "Answer",
-                    "text": "We serve all municipalities in the Horgen district — Adliswil, Horgen, Kilchberg, Langnau am Albis, Oberrieden, Richterswil, Rüschlikon, Thalwil, Wädenswil and the border area with the Säuliamt region (postcodes 8810, 8800, 8820, 8134, 8803, 8802, 8805)."
-                }
-            },
-            {
-                "@@type": "Question",
-                "name": "Do I have to be present at the apartment handover myself?",
-                "acceptedAnswer": {
-                    "@@type": "Answer",
-                    "text": "No — many of our customers in the Horgen district are not on site at the handover (e.g. because of a move abroad). We take over the complete handover including key return and document the result in writing."
+                    "text": "Use the move-out cleaning calculator or contact us for a quote and to arrange a date."
                 }
             }
         ]
@@ -113,120 +97,122 @@
 
 <div class="min-h-screen flex flex-col">
 
-    <!-- Breadcrumb -->
-    <nav class="bg-background border-b border-border pt-20 md:pt-[6.5rem]" aria-label="Breadcrumb">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-            <ol class="flex items-center gap-2 text-sm text-muted-foreground flex-wrap">
-                <li>
-                    <a href="/" class="hover:text-swiss-blue transition-colors">Home</a>
-                </li>
-                <li>
-                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-                </li>
-                <li>
-                    <a href="/standorte" class="hover:text-swiss-blue transition-colors">Service area</a>
-                </li>
-                <li>
-                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-                </li>
-                <li class="font-medium text-foreground" aria-current="page">Horgen district</li>
-            </ol>
+    <!-- Hero Section (mirrors homepage hero look) -->
+    <header class="relative bg-gradient-hero overflow-hidden pt-20 md:pt-[6.25rem]">
+        <div class="absolute inset-0">
+            <img src="/img/bezirke/horgen-lakeside-panorama.webp"
+                 alt="Horgen district – move-out cleaning with handover guarantee"
+                 loading="eager" fetchpriority="high" decoding="async" width="1920" height="1080"
+                 class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/30 to-black/45"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-black/40 via-black/10 to-transparent"></div>
         </div>
-    </nav>
+        <div class="relative z-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10 sm:pt-28 sm:pb-16 w-full">
+                <div class="max-w-3xl mx-auto text-left">
+                    <!-- Badges -->
+                    <div class="flex flex-wrap justify-start gap-3 mb-3 sm:mb-6">
+                        <div class="inline-flex items-center px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full border border-white/20 animate-fade-in">
+                            <span class="text-white/90 text-sm font-medium">🌍 Expat Friendly</span>
+                        </div>
+                        <div class="inline-flex items-center px-4 py-2 bg-booking-orange rounded-full border border-booking-orange shadow-lg animate-fade-in animate-pulse">
+                            <span class="text-white text-sm font-bold">✓ We attend the handover</span>
+                        </div>
+                        <div class="inline-flex items-center px-4 py-2 bg-cleaning-green rounded-full border border-cleaning-green shadow-lg animate-fade-in">
+                            <span class="text-foreground text-sm font-bold">Fixed price</span>
+                        </div>
+                    </div>
 
-    <!-- Hero Section -->
-    <header class="relative pt-20 md:pt-[7.75rem] pb-12 overflow-hidden">
-        <img src="/img/bezirke/umzugsreinigung-bezirk-horgen-zuerich-hero.avif"
-             alt="Horgen district – move-out cleaning with handover guarantee"
-             loading="eager" fetchpriority="high" width="1920" height="1080"
-             class="absolute inset-0 w-full h-full object-cover" />
-        <div class="absolute inset-0 bg-gradient-hero opacity-75"></div>
-        <div class="absolute inset-0 bg-black/20"></div>
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white">
-            <div class="max-w-3xl">
-                <!-- Badges -->
-                <div class="flex flex-wrap gap-3 mb-3 sm:mb-6">
-                    <div class="inline-flex items-center px-4 py-2 bg-primary-foreground/10 backdrop-blur-sm rounded-full border border-primary-foreground/20 animate-fade-in">
-                        <span class="text-primary-foreground/90 text-sm font-medium">🌍 Expat Friendly</span>
-                    </div>
-                    <div class="inline-flex items-center px-4 py-2 bg-booking-orange rounded-full border border-booking-orange shadow-lg animate-fade-in animate-pulse">
-                        <span class="text-primary-foreground text-sm font-bold">🏠 We attend the handover</span>
-                    </div>
-                    <div class="inline-flex items-center px-4 py-2 bg-cleaning-green rounded-full border border-cleaning-green shadow-lg animate-fade-in">
-                        <span class="text-primary-foreground text-sm font-bold">💰 Fixed price</span>
-                    </div>
-                    <div class="inline-flex items-center px-4 py-2 bg-booking-orange rounded-full animate-fade-in">
-                        <svg class="w-4 h-4 text-primary-foreground mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                        <span class="text-primary-foreground text-sm font-bold">Horgen district</span>
+                    <h1 class="text-3xl md:text-5xl font-bold text-white mb-2 md:mb-6 leading-tight animate-slide-up font-heading">
+                        Professional Move-Out Cleaning in the Horgen District
+                        <br />
+                        <span class="bg-gradient-accent bg-clip-text text-transparent">with Handover Guarantee</span>
+                    </h1>
+
+                    <!-- Bulleted Benefits -->
+                    <div class="mb-8 md:mb-10 animate-slide-up" style="animation-delay: 200ms">
+                        <ul class="space-y-1.5 sm:space-y-3">
+                            <li class="flex items-start text-white/90 text-base md:text-xl">
+                                <span class="mr-3 text-lg flex-shrink-0">✅</span>
+                                <span class="font-medium">End-of-lease cleaning in Horgen with handover guarantee</span>
+                            </li>
+                            <li class="flex items-start text-white/90 text-base md:text-xl">
+                                <span class="mr-3 text-lg flex-shrink-0">✅</span>
+                                <span class="font-medium">We attend the handover in person</span>
+                            </li>
+                            <li class="flex items-start text-white/90 text-base md:text-xl">
+                                <span class="mr-3 text-lg flex-shrink-0">✅</span>
+                                <span class="font-medium">Fixed price with no surprises</span>
+                            </li>
+                        </ul>
                     </div>
                 </div>
 
-                <h1 class="text-3xl md:text-5xl font-bold text-primary-foreground mb-2 md:mb-4 leading-tight animate-slide-up font-heading">
-                    Move-Out Cleaning Horgen District
-                    <br />
-                    <span class="bg-gradient-accent bg-clip-text text-transparent">End-of-Lease Cleaning with Handover Guarantee on Lake Zurich</span>
-                </h1>
-
-                <p class="text-primary-foreground/90 text-base md:text-lg mb-6 animate-slide-up" style="animation-delay: 100ms">
-                    <strong>Move-out cleaning in the Horgen district</strong> covers the entire left shore of Lake Zurich — <strong>from Adliswil and Kilchberg to Wädenswil and Richterswil</strong>. We are the <strong>cleaning company for the Horgen district</strong> for demanding apartment handovers by the lake.
-                </p>
-
-                <!-- Bulleted Benefits -->
-                <ul class="space-y-1.5 sm:space-y-3 mb-8 md:mb-10 animate-slide-up" style="animation-delay: 200ms">
-                    <li class="flex items-center text-primary-foreground/90 text-base md:text-xl">
-                        <span class="mr-3 text-lg">✅</span>
-                        <span class="font-medium">Swiss quality &amp; fair prices</span>
-                    </li>
-                    <li class="flex items-center text-primary-foreground/90 text-base md:text-xl">
-                        <span class="mr-3 text-lg">✅</span>
-                        <span class="font-medium">Deposit back after your move-out cleaning — guaranteed</span>
-                    </li>
-                    <li class="flex items-center text-primary-foreground/90 text-base md:text-xl">
-                        <span class="mr-3 text-lg">✅</span>
-                        <span class="font-medium">Professional end-of-lease cleaning in Horgen &amp; surroundings</span>
-                    </li>
-                </ul>
-
-                <!-- Mini Calculator Form -->
-                <div class="bg-primary-foreground/10 backdrop-blur-sm rounded-2xl border border-primary-foreground/20 p-4 sm:p-6 max-w-2xl animate-slide-up" style="animation-delay: 400ms">
-                    <p class="text-primary-foreground/80 text-sm font-medium mb-4">Calculate your fixed price instantly:</p>
-                    <form id="horgen-hero-form" class="grid grid-cols-1 sm:grid-cols-[1.5fr_1fr_auto] gap-3">
-                        <div class="relative">
-                            <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground pointer-events-none z-10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                            <select id="horgen-room-size" class="w-full h-12 rounded-xl bg-white text-foreground pl-10 pr-4 border-2 border-border focus:ring-2 focus:ring-booking-orange focus:border-booking-orange outline-none appearance-none text-sm cursor-pointer">
-                                <option value="">Select number of rooms</option>
-                                <option value="1.5">1.5 rooms</option>
-                                <option value="2">2 rooms</option>
-                                <option value="2.5">2.5 rooms</option>
-                                <option value="3">3 rooms</option>
-                                <option value="3.5">3.5 rooms</option>
-                                <option value="4">4 rooms</option>
-                                <option value="4.5">4.5 rooms</option>
-                                <option value="5">5 rooms</option>
-                                <option value="5.5">5.5 rooms</option>
-                                <option value="6">6 rooms</option>
-                                <option value="6.5+">6.5+ rooms</option>
-                            </select>
-                        </div>
-                        <div class="relative">
-                            <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                            <input type="text" id="horgen-zip-code" placeholder="e.g. 8810" maxlength="4"
-                                   class="w-full h-12 rounded-xl border-2 bg-white text-foreground pl-10 pr-4 placeholder:text-muted-foreground focus:ring-2 focus:ring-booking-orange focus:border-booking-orange outline-none text-sm border-border" />
-                        </div>
-                        <button type="submit" class="h-12 px-6 text-sm rounded-xl bg-gradient-to-r from-booking-orange to-booking-orange-dark text-white font-semibold shadow-button hover:shadow-hero transition-all duration-200 hover:scale-105 whitespace-nowrap">
-                            Calculate price
-                        </button>
-                    </form>
-                    <p id="horgen-hero-error" class="text-[13px] font-medium text-booking-orange-dark mt-2 min-h-[1.25rem]"></p>
-
-                    <!-- Google Rating -->
-                    <div class="mt-4 pt-4 border-t border-primary-foreground/20">
-                        <a href="https://share.google/f60Gr7soQQux5lExT" target="_blank" rel="noopener noreferrer"
-                           class="flex items-center gap-1 hover:opacity-80 transition-opacity">
-                            <span class="text-trust-gold text-lg">★★★★★</span>
-                            <span class="text-primary-foreground/80 text-sm ml-2">5/5 rating on Google</span>
+                <!-- Calculator Mini-Form -->
+                <div class="relative bg-white/40 backdrop-blur-sm rounded-2xl border border-white/20 p-3 sm:p-8 animate-slide-up max-w-3xl mx-auto" style="animation-delay: 600ms">
+                    <!-- Animated Badge -->
+                    <div class="absolute -top-[50px] -right-[0px] sm:-top-[60px] sm:-right-[45px] z-50">
+                        <a href="/en/calculator?zip=8810" aria-label="Calculate instant price" class="relative w-[70px] h-[70px] sm:w-[120px] sm:h-[120px] flex items-center justify-center cursor-pointer">
+                            <span class="absolute inset-0 rounded-full bg-booking-orange/75 animate-ping" style="animation-duration: 1.5s"></span>
+                            <span class="absolute inset-0 rounded-full bg-booking-orange/50 animate-pulse" style="animation-duration: 2s"></span>
+                            <div class="relative w-[70px] h-[70px] sm:w-[120px] sm:h-[120px] rounded-full bg-gradient-to-br from-[hsl(25,95%,53%)] to-[hsl(21,90%,48%)] border-2 sm:border-4 border-white shadow-2xl flex flex-col items-center justify-center hover:scale-110 transition-transform duration-200">
+                                <span class="text-xl sm:text-4xl text-yellow-300 animate-pulse mb-0.5 sm:mb-1" style="animation-duration: 2s">⚡</span>
+                                <span class="text-[8px] sm:text-xs font-black text-white leading-tight text-center uppercase tracking-wide">INSTANT<br/>PRICE!</span>
+                            </div>
                         </a>
                     </div>
+
+                    <form id="horgen-hero-form" class="grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1fr] gap-6">
+                        <div class="relative space-y-2">
+                            <label for="horgen-room-size" class="text-white/90 text-sm font-medium">Apartment size</label>
+                            <div class="relative">
+                                <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground pointer-events-none z-10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                                <select id="horgen-room-size" class="w-full h-14 rounded-2xl bg-white text-foreground pl-12 pr-4 border-2 border-border focus:ring-2 focus:ring-booking-orange focus:border-booking-orange hover:border-booking-orange/50 transition-all duration-200 outline-none appearance-none text-base cursor-pointer">
+                                    <option value="">Select number of rooms</option>
+                                    <option value="1.5">1.5 rooms</option>
+                                    <option value="2">2 rooms</option>
+                                    <option value="2.5">2.5 rooms</option>
+                                    <option value="3">3 rooms</option>
+                                    <option value="3.5">3.5 rooms</option>
+                                    <option value="4">4 rooms</option>
+                                    <option value="4.5">4.5 rooms</option>
+                                    <option value="5">5 rooms</option>
+                                    <option value="5.5">5.5 rooms</option>
+                                    <option value="6">6 rooms</option>
+                                    <option value="6.5+">6.5+ rooms</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="relative space-y-2">
+                            <label for="horgen-zip-code" class="text-white/90 text-sm font-medium">Postcode</label>
+                            <div class="relative">
+                                <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                <input type="text" id="horgen-zip-code" placeholder="e.g. 8810" maxlength="4"
+                                       class="w-full h-14 rounded-2xl border-2 bg-white text-foreground pl-12 pr-4 placeholder:text-muted-foreground focus:ring-2 focus:ring-booking-orange focus:border-booking-orange hover:border-booking-orange/50 transition-all duration-200 outline-none text-base border-border" />
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-white/90 text-sm font-medium opacity-0 hidden md:block">Action</label>
+                            <button type="submit" class="w-full h-14 text-base rounded-2xl bg-gradient-to-r from-booking-orange to-booking-orange-dark text-white font-semibold shadow-button hover:shadow-hero transition-all duration-200 hover:scale-105">
+                                See your fixed price
+                            </button>
+                        </div>
+                    </form>
+                    <p id="horgen-hero-error" class="text-[13px] font-medium text-booking-orange-dark mt-2"></p>
+
+                    <!-- Spacer to maintain calculator height -->
+                    <div class="mt-4 sm:mt-6 pt-4 sm:pt-6"></div>
+                </div>
+
+                <!-- Google Rating -->
+                <div class="mt-4 sm:mt-8 pt-4 sm:pt-8 border-t border-white/20 animate-slide-up" style="animation-delay: 600ms">
+                    <a href="https://share.google/f60Gr7soQQux5lExT" target="_blank" rel="noopener noreferrer" class="flex items-center justify-start gap-1 hover:opacity-80 transition-opacity">
+                        @for (var i = 0; i < 5; i++)
+                        {
+                            <svg class="w-5 h-5 text-trust-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        }
+                        <span class="text-white/80 text-sm ml-2 inline-flex items-center gap-1.5">5/5 rating on <svg class="w-16 h-5 inline-block" viewBox="0 0 272 92" xmlns="http://www.w3.org/2000/svg"><path d="M115.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18C71.25 34.32 81.24 25 93.5 25s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44S80.99 39.2 80.99 47.18c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z" fill="#EA4335"/><path d="M163.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18c0-12.85 9.99-22.18 22.25-22.18s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44s-12.51 5.46-12.51 13.44c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z" fill="#FBBC05"/><path d="M209.75 26.34v39.82c0 16.38-9.66 23.07-21.08 23.07-10.75 0-17.22-7.19-19.66-13.07l8.48-3.53c1.51 3.61 5.21 7.87 11.17 7.87 7.31 0 11.84-4.51 11.84-13v-3.19h-.34c-2.18 2.69-6.38 5.04-11.68 5.04-11.09 0-21.25-9.66-21.25-22.09 0-12.52 10.16-22.26 21.25-22.26 5.29 0 9.49 2.35 11.68 4.96h.34v-3.61h9.25zm-8.56 20.92c0-7.81-5.21-13.52-11.84-13.52-6.72 0-12.35 5.71-12.35 13.52 0 7.73 5.63 13.36 12.35 13.36 6.63 0 11.84-5.63 11.84-13.36z" fill="#4285F4"/><path d="M225 3v65h-9.5V3h9.5z" fill="#34A853"/><path d="M262.02 54.48l7.56 5.04c-2.44 3.61-8.32 9.83-18.48 9.83-12.6 0-22.01-9.74-22.01-22.18 0-13.19 9.49-22.18 20.92-22.18 11.51 0 17.14 9.16 18.98 14.11l1.01 2.52-29.65 12.28c2.27 4.45 5.8 6.72 10.75 6.72 4.96 0 8.4-2.44 10.92-6.14zm-23.27-7.98l19.82-8.23c-1.09-2.77-4.37-4.7-8.23-4.7-4.95 0-11.84 4.37-11.59 12.93z" fill="#EA4335"/><path d="M35.29 41.19V32H67c.31 1.64.47 3.58.47 5.68 0 7.06-1.93 15.79-8.15 22.01-6.05 6.3-13.78 9.66-24.02 9.66C16.32 69.35.36 53.89.36 34.91.36 15.93 16.32.47 35.3.47c10.5 0 17.98 4.12 23.6 9.49l-6.64 6.64c-4.03-3.78-9.49-6.72-16.97-6.72-13.86 0-24.7 11.17-24.7 25.03 0 13.86 10.84 25.03 24.7 25.03 8.99 0 14.11-3.61 17.39-6.89 2.66-2.66 4.41-6.46 5.1-11.65l-22.49-.01z" fill="#4285F4"/></svg></span>
+                    </a>
                 </div>
             </div>
         </div>
@@ -234,86 +220,21 @@
 
     @await Html.PartialAsync("_TrustBar")
 
-    <!-- TLDR Section -->
-    <section class="py-10 md:py-12 bg-muted/40">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <ul class="flex flex-col sm:flex-row gap-4 sm:gap-8 justify-center">
-                <li class="flex items-start gap-3">
-                    <span class="text-2xl leading-none mt-0.5">✅</span>
-                    <div>
-                        <span class="font-bold text-foreground">Fixed prices from CHF 550</span>
-                        <p class="text-sm text-muted-foreground">Transparent prices — no hidden costs</p>
-                    </div>
-                </li>
-                <li class="flex items-start gap-3">
-                    <span class="text-2xl leading-none mt-0.5">🏅</span>
-                    <div>
-                        <span class="font-bold text-foreground">100% handover guarantee</span>
-                        <p class="text-sm text-muted-foreground">We attend the apartment handover in person</p>
-                    </div>
-                </li>
-                <li class="flex items-start gap-3">
-                    <span class="text-2xl leading-none mt-0.5">🛡️</span>
-                    <div>
-                        <span class="font-bold text-foreground">CHF 5m insurance</span>
-                        <p class="text-sm text-muted-foreground">Fully insured business for your peace of mind</p>
-                    </div>
-                </li>
-            </ul>
-        </div>
-    </section>
-
     <!-- Local Content Block -->
     <section class="py-16 md:py-20 bg-background">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6 font-heading">
-                End-of-lease cleaning on Lake Zurich — your cleaning partner in the Horgen district
+                End-of-lease cleaning in Horgen and on Lake Zurich – with 100% handover guarantee
             </h2>
             <div class="prose prose-lg max-w-none text-muted-foreground space-y-4">
                 <p>
-                    Along the left shore of Lake Zurich we look after customers in <strong>Horgen (8810)</strong>,
-                    <strong>Thalwil (8800)</strong> and <strong>Wädenswil (8820)</strong> — from the charming
-                    lakeside villa to the modern rental apartment. Our team knows the local conditions and
-                    works closely with property managers throughout the Horgen district.
+                    Zürich Endreinigung offers professional end-of-lease and move-out cleaning in Horgen (8810), Thalwil (8800), Wädenswil (8820) and throughout the Horgen district – at transparent fixed prices and with a 100% handover guarantee.
                 </p>
                 <p>
-                    Whether it is a historic property in Kilchberg, a new-build apartment in Adliswil or a family
-                    apartment in Richterswil: we guarantee a broom-clean handover and accompany you personally to
-                    the handover inspection. Our expertise includes lakeside properties with large window
-                    fronts, terraces and conservatories — typical of the premium residential areas on Lake Zurich.
+                    We clean apartments and houses thoroughly, including kitchen, bathroom, windows, blinds and balcony. Large window fronts, terraces and conservatories are also part of our range of services.
                 </p>
                 <p>
-                    With our <strong>100% handover guarantee</strong> you take no risk. Should the property
-                    management find any defects, we re-clean free of charge. Fixed prices, no hidden
-                    costs — transparent and fair for all 11 municipalities in the Horgen district.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Logistics Section -->
-    <section class="py-14 md:py-18 bg-muted/30">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-xl md:text-2xl font-bold text-foreground mb-4 font-heading">
-                Local logistics in the Horgen district: property managers, access, parking
-            </h2>
-            <div class="prose prose-base max-w-none text-muted-foreground">
-                <p>
-                    In the Horgen district we work with <strong>premium property managers such as Wincasa, Livit and specialised letting agents</strong> on the left shore of Lake Zurich, who look after high-quality lakeside properties to high handover standards. In Kilchberg and Rüschlikon the hillside properties are reached via narrow private roads — we plan the journey carefully and bring the equipment in one trip. In <strong>Thalwil and Adliswil</strong> lift bookings and resident parking permits for the housing developments are standard. In the more rural municipalities such as Hirzel, Hütten and Oberrieden we can stop right at the entrance — which makes the apartment handover more relaxed.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Regional Availability Section -->
-    <section class="py-14 md:py-18 bg-background">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-xl md:text-2xl font-bold text-foreground mb-4 font-heading">
-                Available across the Horgen district
-            </h2>
-            <div class="prose prose-base max-w-none text-muted-foreground">
-                <p>
-                    Throughout the Horgen district we offer, besides move-out cleaning, <strong>premium window cleaning for floor-to-ceiling lake-view windows, specialist cleaning for marble and natural stone, cleaning of conservatories and terraces and subscription cleaning for villas, apartments and apartment buildings</strong>. All cleaning services from a single source — from weekly maintenance cleaning to the complete apartment handover.
+                    Your benefits: personal support at the apartment handover, free re-cleaning for cleaning-related complaints and no hidden costs. We make sure your apartment handover on Lake Zurich is clean and stress-free.
                 </p>
             </div>
         </div>
@@ -325,7 +246,7 @@
     <section class="py-16 md:py-20 bg-background">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-3 font-heading text-center">
-                Your cleaning partner in every municipality of the Horgen district
+                All municipalities in the Horgen district
             </h2>
             <p class="text-center text-muted-foreground mb-10 max-w-xl mx-auto">
                 We clean in all 11 municipalities on the left shore of Lake Zurich
@@ -379,24 +300,31 @@
         </div>
     </section>
 
-    @await Html.PartialAsync("_Var2Services")
-
-    <!-- CTA Section -->
-    <section class="py-16 md:py-20 bg-swiss-blue">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-2xl md:text-3xl font-bold text-primary-foreground mb-4 font-heading">
-                Ready for your end-of-lease cleaning in the Horgen district?
-            </h2>
-            <p class="text-primary-foreground/80 text-lg mb-8 max-w-xl mx-auto">
-                Fixed price, personal handover attendance and 100% handover guarantee — no risk.
-            </p>
-            <a href="/calculator"
-               class="inline-flex items-center justify-center px-8 py-4 bg-booking-orange text-white text-lg font-bold rounded-xl shadow-button hover:bg-booking-orange-dark transition-colors duration-200 hover:scale-105">
-                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                Request a free quote
-            </a>
+    <!-- FAQ -->
+    <section class="py-16 md:py-20 bg-background">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6 font-heading">Frequently asked questions</h2>
+            <div>
+                <details class="group border-b border-border py-4">
+                    <summary class="flex cursor-pointer list-none items-center justify-between text-left font-semibold text-foreground">How much does move-out cleaning cost in the Horgen district?<svg class="w-4 h-4 flex-shrink-0 ml-3 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></summary>
+                    <p class="pt-3 text-muted-foreground">The fixed prices are listed in the price offers on this page. Use the calculator to choose the right offer for your apartment.</p>
+                </details>
+                <details class="group border-b border-border py-4">
+                    <summary class="flex cursor-pointer list-none items-center justify-between text-left font-semibold text-foreground">Which municipalities in the Horgen district do you serve?<svg class="w-4 h-4 flex-shrink-0 ml-3 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></summary>
+                    <p class="pt-3 text-muted-foreground">We serve Adliswil (8134), Hirzel (8816), Horgen (8810), Hütten (8825), Kilchberg (8802), Langnau am Albis (8135), Oberrieden (8824), Richterswil (8805), Rüschlikon (8803), Thalwil (8800), Wädenswil (8820).</p>
+                </details>
+                <details class="group border-b border-border py-4">
+                    <summary class="flex cursor-pointer list-none items-center justify-between text-left font-semibold text-foreground">How can I book the move-out cleaning?<svg class="w-4 h-4 flex-shrink-0 ml-3 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></summary>
+                    <p class="pt-3 text-muted-foreground">Use the move-out cleaning calculator or contact us for a quote and to arrange a date.</p>
+                </details>
+            </div>
+            <nav aria-label="Neighbouring districts" class="mt-10 flex flex-wrap gap-x-6 gap-y-3">
+                <a href="/en/move-out-cleaning-district-affoltern" class="text-primary hover:underline">Move-out cleaning Affoltern district</a>
+            </nav>
         </div>
     </section>
+
+    @await Html.PartialAsync("_Var2Services")
 
 </div>
 
