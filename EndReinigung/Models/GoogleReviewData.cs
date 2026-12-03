@@ -82,7 +82,7 @@ namespace EndReinigung.Models
 
         public static IReadOnlyList<GoogleReview> Reviews => Snapshot.Reviews;
 
-        public static string ReviewsUrl => $"https://search.google.com/local/reviews?place_id={Snapshot.PlaceId}";
+        public static string ReviewsUrl => "https://share.google/f60Gr7soQQux5lExT";
 
         private static GoogleReviewsSnapshot LoadFromDisk()
         {

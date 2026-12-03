@@ -274,6 +274,14 @@ namespace EndReinigung.Controllers
         [Route("umzugsreinigung-affoltern-am-albis")]
         public IActionResult UmzugsreinigungAffolternAmAlbis() => View();
 
+        // Town page for Hedingen (Lovable UmzugsreinigungHedingen.tsx, 2026-11-28).
+        [Route("umzugsreinigung-hedingen")]
+        public IActionResult UmzugsreinigungHedingen() => View();
+
+        // Town page for Adliswil (Lovable UmzugsreinigungAdliswil.tsx, 2026-12-02).
+        [Route("umzugsreinigung-adliswil")]
+        public IActionResult UmzugsreinigungAdliswil() => View();
+
         [Route("umzugsreinigung-stadt-zuerich")]
         public IActionResult UmzugsreinigungStadtZuerich() => View("Umzugsreinigung");
 
@@ -288,20 +296,19 @@ namespace EndReinigung.Controllers
             ViewData["HyperLocalH2"] = "Ihr Partner für Reinigungen in allen Gemeinden des Bezirks Affoltern";
             ViewData["LocalValueProp"] = "Umzugsreinigung Bezirk Affoltern – Büro vor Ort in 8910";
             ViewData["ExamplePlz"] = "8910";
-            ViewData["Title"] = "Umzugsreinigung Affoltern | 100% Abnahmegarantie ab CHF 550";
-            ViewData["Description"] = "Umzugsreinigung im Bezirk Affoltern: 1–1.5 Zi. CHF 550, 2–2.5 Zi. CHF 650, 3–3.5 Zi. CHF 850. 100% Abnahmegarantie mit persönlicher Begleitung bei der Übergabe.";
+            ViewData["Title"] = "Umzugsreinigung Affoltern | 100% Abnahmegarantie ab CHF 499";
+            ViewData["Description"] = "Umzugsreinigung im Bezirk Affoltern: 1–1.5 Zi. ab CHF 499, 2–2.5 Zi. ab CHF 599, 3–3.5 Zi. ab CHF 799. 100% Abnahmegarantie mit persönlicher Begleitung bei der Übergabe.";
             ViewData["Canonical"] = "https://zurich-endreinigung.ch/umzugsreinigung-bezirk-affoltern";
             ViewData["HeroImage"] = "/img/bezirke/umzugsreinigung-bezirk-affoltern-zuerich-hero.avif";
             ViewData["KeywordRegion"] = "Bezirk Affoltern";
             ViewData["BoundaryPhrase"] = "von Aeugst am Albis bis Maschwanden";
-            ViewData["HeroIntroLine"] = "Die <strong>Umzugsreinigung Bezirk Affoltern</strong> ist unser Heimspiel. Wir decken das gesamte Knonaueramt ab — <strong>von Aeugst am Albis bis Maschwanden</strong>, von Bonstetten bis Rifferswil. Unser Büro steht in 8910 Affoltern am Albis.";
-            ViewData["LogisticsParagraph"] = "Wir kennen die Hausverwaltungen im Säuliamt persönlich — <strong>Genossenschaften wie die ABZ in Bonstetten, regionale Verwaltungen in Affoltern und Mettmenstetten</strong> sowie die kleineren privaten Liegenschaftsverwaltungen in den Dörfern. Logistisch hat das Knonaueramt eigene Themen: enge Innenhof-Zufahrten in den Dorfkernen von Hedingen und Mettmenstetten, schmale Erschliessungsstrassen in Kappel, und in Obfelden kommen wir mit unseren Reinigungsfahrzeugen oft direkt an die Hauseingänge — was Zeit spart und die Wohnungsabgabe entspannter macht.";
-            ViewData["RegionalAvailability"] = "Im gesamten Knonaueramt bieten wir neben der Umzugsreinigung auch <strong>Abo-Reinigungen für Mehrfamilienhäuser, Fenster- und Storenreinigung sowie Spezialreinigungen</strong> nach Renovation oder Wasserschaden an. Als lokale Reinigungsfirma sind wir oft innerhalb von 30 Minuten beim Kunden.";
+            ViewData["HeroIntroLine"] = "Wir übernehmen Umzugs- und Endreinigungen in allen 14 Gemeinden des <strong>Bezirks Affoltern / Knonaueramts</strong> – von Aeugst am Albis bis Maschwanden. Diese Seite bietet Ihnen den regionalen Überblick über unser Einsatzgebiet und die Reinigung zum Fixpreis.";
+            ViewData["LogisticsParagraph"] = "Für Einsätze im Knonaueramt klären wir den Zugang zum Gebäude, die Schlüsselübergabe und Möglichkeiten zum Ausladen des Materials vorab. Bitte nennen Sie uns bei der Anfrage die Gemeinde, die Wohnungsgrösse und den gewünschten Termin. So können wir Reinigung und eine Begleitung bei der Wohnungsabgabe nach Vereinbarung abstimmen.";
+            ViewData["RegionalAvailability"] = "Neben der Umzugsreinigung können Sie im Bezirk Affoltern auch <strong>Fenster- und Storenreinigung sowie weitere Spezialreinigungen</strong> anfragen. Den Leistungsumfang und die Terminmöglichkeiten klären wir für Ihr Objekt individuell.";
             ViewData["Paragraphs"] = new[] {
-                "Als lokale Reinigungsfirma in Zürich reinigen wir Ihre Mietwohnung übergabebereit und sind bei der Wohnungsabgabe persönlich dabei — bis das Protokoll unterschrieben ist.",
-                "Das <strong>Knonaueramt</strong> wächst seit Jahren stark — junge Familien ziehen aus der Stadt zu, und Mietwohnungen wechseln entsprechend häufig den Mieter. Mit unserem Büro an der <strong>Seewadelstrasse 5 in Affoltern am Albis (8910)</strong> sind wir die naheliegende Wahl für die <strong>Umzugsreinigung Bezirk Affoltern</strong>. Wir kennen die Familienwohnungen in Bonstetten und Hedingen genauso wie die ländlicheren Liegenschaften in Kappel am Albis, Knonau und Rifferswil.",
-                "Eine <strong>Endreinigung mit Abnahmegarantie</strong> bedeutet bei uns: Wir sind bei der Wohnungsabgabe persönlich anwesend, und falls die Verwaltung Mängel festhalten will, beheben wir diese sofort vor Ort — ohne Aufpreis. Im Säuliamt prüfen viele Verwaltungen die Backöfen, Dampfabzüge, Lamellenstoren und die Innenseiten der Schränke besonders genau. Wir gehen diese Punkte standardmässig durch, bevor der Vermieter eintrifft.",
-                "Als <strong>Reinigungsfirma Bezirk Affoltern</strong> arbeiten wir mit kurzen Wegen: Mettmenstetten, Obfelden, Wettswil, Stallikon und Maschwanden erreichen wir zuverlässig und pünktlich. Fixpreise gelten für alle 14 Gemeinden im Knonaueramt — unabhängig davon, ob Sie in einer 2.5-Zimmer-Wohnung in Hausen am Albis oder einem Einfamilienhaus in Aeugst wohnen."
+                "Unser Einsatzgebiet umfasst alle 14 Gemeinden im <strong>Knonaueramt</strong>. Dazu gehören Obfelden, Bonstetten und Hedingen ebenso wie Mettmenstetten, Hausen am Albis und die weiteren unten aufgeführten Gemeinden. Wählen Sie Ihre Gemeinde, um eine Reinigung für Ihre Postleitzahl anzufragen.",
+                "Dieser regionale Überblick ergänzt unsere Stadtseite für Affoltern am Albis (8910), wo sich unser Firmensitz befindet. Für jede Anfrage stimmen wir die vereinbarten Reinigungsleistungen, den Zugang zur Wohnung und den Termin mit Ihnen ab.",
+                "<strong>100% Abnahmegarantie – kostenlose Nachreinigung bei reinigungsbezogenen Beanstandungen.</strong> Die Garantie gilt für die vereinbarten Reinigungsleistungen, nicht für Schäden, Reparaturen oder andere mietrechtliche Forderungen. Eine persönliche Begleitung bei der Wohnungsabgabe erfolgt nach Vereinbarung."
             };
             ViewData["GemeindenSubtitle"] = "Wir reinigen in allen 14 Gemeinden im Knonaueramt";
             ViewData["Gemeinden"] = "Aeugst am Albis:8914,Affoltern am Albis:8910,Bonstetten:8906,Hausen am Albis:8915,Hedingen:8908,Kappel am Albis:8926,Knonau:8934,Maschwanden:8933,Mettmenstetten:8932,Obfelden:8912,Ottenbach:8913,Rifferswil:8911,Stallikon:8143,Wettswil am Albis:8907";
@@ -320,8 +327,8 @@ namespace EndReinigung.Controllers
             ViewData["HyperLocalH2"] = "Ihr Partner für Reinigungen in allen Gemeinden des Bezirks Bülach";
             ViewData["LocalValueProp"] = "Umzugsreinigung Bezirk Bülach – Flughafenregion und Unterland";
             ViewData["ExamplePlz"] = "8180";
-            ViewData["Title"] = "Umzugsreinigung Bülach | 100% Abnahmegarantie ab CHF 550";
-            ViewData["Description"] = "Umzugsreinigung im Bezirk Bülach: 1–1.5 Zi. CHF 550, 2–2.5 Zi. CHF 650, 3–3.5 Zi. CHF 850. 100% Abnahmegarantie mit persönlicher Begleitung bei der Übergabe.";
+            ViewData["Title"] = "Umzugsreinigung Bülach | 100% Abnahmegarantie ab CHF 499";
+            ViewData["Description"] = "Umzugsreinigung im Bezirk Bülach: 1–1.5 Zi. ab CHF 499, 2–2.5 Zi. ab CHF 599, 3–3.5 Zi. ab CHF 799. 100% Abnahmegarantie mit persönlicher Begleitung bei der Übergabe.";
             ViewData["Canonical"] = "https://zurich-endreinigung.ch/umzugsreinigung-bezirk-buelach";
             ViewData["HeroImage"] = "/img/bezirke/umzugsreinigung-bezirk-buelach-zuerich-hero.avif";
             ViewData["KeywordRegion"] = "Bezirk Bülach";
@@ -351,8 +358,8 @@ namespace EndReinigung.Controllers
             ViewData["HyperLocalH2"] = "Ihr Partner für Reinigungen in allen Gemeinden des Bezirks Dielsdorf";
             ViewData["LocalValueProp"] = "Umzugsreinigung Bezirk Dielsdorf – Furttal, Wehntal und Rafzerfeld-Vorland";
             ViewData["ExamplePlz"] = "8157";
-            ViewData["Title"] = "Umzugsreinigung Dielsdorf | 100% Abnahmegarantie ab CHF 550";
-            ViewData["Description"] = "Umzugsreinigung im Bezirk Dielsdorf: 1–1.5 Zi. CHF 550, 2–2.5 Zi. CHF 650, 3–3.5 Zi. CHF 850. 100% Abnahmegarantie mit persönlicher Begleitung bei der Übergabe.";
+            ViewData["Title"] = "Umzugsreinigung Dielsdorf | 100% Abnahmegarantie ab CHF 499";
+            ViewData["Description"] = "Umzugsreinigung im Bezirk Dielsdorf: 1–1.5 Zi. ab CHF 499, 2–2.5 Zi. ab CHF 599, 3–3.5 Zi. ab CHF 799. 100% Abnahmegarantie mit persönlicher Begleitung bei der Übergabe.";
             ViewData["Canonical"] = "https://zurich-endreinigung.ch/umzugsreinigung-bezirk-dielsdorf";
             ViewData["HeroImage"] = "/img/bezirke/umzugsreinigung-bezirk-dielsdorf-zuerich-hero.avif";
             ViewData["KeywordRegion"] = "Bezirk Dielsdorf";
@@ -382,8 +389,8 @@ namespace EndReinigung.Controllers
             ViewData["HyperLocalH2"] = "Ihr Partner für Reinigungen in allen Gemeinden des Bezirks Dietikon";
             ViewData["LocalValueProp"] = "Umzugsreinigung Bezirk Dietikon – im ganzen Limmattal";
             ViewData["ExamplePlz"] = "8953";
-            ViewData["Title"] = "Umzugsreinigung Dietikon | 100% Abnahmegarantie ab CHF 550";
-            ViewData["Description"] = "Umzugsreinigung im Bezirk Dietikon: 1–1.5 Zi. CHF 550, 2–2.5 Zi. CHF 650, 3–3.5 Zi. CHF 850. 100% Abnahmegarantie mit persönlicher Begleitung bei der Übergabe.";
+            ViewData["Title"] = "Umzugsreinigung Dietikon | 100% Abnahmegarantie ab CHF 499";
+            ViewData["Description"] = "Umzugsreinigung im Bezirk Dietikon: 1–1.5 Zi. ab CHF 499, 2–2.5 Zi. ab CHF 599, 3–3.5 Zi. ab CHF 799. 100% Abnahmegarantie mit persönlicher Begleitung bei der Übergabe.";
             ViewData["Canonical"] = "https://zurich-endreinigung.ch/umzugsreinigung-bezirk-dietikon";
             ViewData["HeroImage"] = "/img/bezirke/umzugsreinigung-bezirk-dietikon-zuerich-hero.avif";
             ViewData["KeywordRegion"] = "Bezirk Dietikon";
@@ -413,8 +420,8 @@ namespace EndReinigung.Controllers
             ViewData["HyperLocalH2"] = "Ihr Partner für Reinigungen in allen Gemeinden des Bezirks Uster";
             ViewData["LocalValueProp"] = "Umzugsreinigung Bezirk Uster – im ganzen Greifensee-Gebiet";
             ViewData["ExamplePlz"] = "8610";
-            ViewData["Title"] = "Umzugsreinigung Uster | 100% Abnahmegarantie ab CHF 550";
-            ViewData["Description"] = "Umzugsreinigung im Bezirk Uster: 1–1.5 Zi. CHF 550, 2–2.5 Zi. CHF 650, 3–3.5 Zi. CHF 850. 100% Abnahmegarantie mit persönlicher Begleitung bei der Übergabe.";
+            ViewData["Title"] = "Umzugsreinigung Uster | 100% Abnahmegarantie ab CHF 499";
+            ViewData["Description"] = "Umzugsreinigung im Bezirk Uster: 1–1.5 Zi. ab CHF 499, 2–2.5 Zi. ab CHF 599, 3–3.5 Zi. ab CHF 799. 100% Abnahmegarantie mit persönlicher Begleitung bei der Übergabe.";
             ViewData["Canonical"] = "https://zurich-endreinigung.ch/umzugsreinigung-bezirk-uster";
             ViewData["HeroImage"] = "/img/bezirke/umzugsreinigung-bezirk-uster-zuerich-hero.avif";
             ViewData["KeywordRegion"] = "Bezirk Uster";
@@ -444,8 +451,8 @@ namespace EndReinigung.Controllers
             ViewData["HyperLocalH2"] = "Ihr Partner für Reinigungen in allen Gemeinden des Bezirks Winterthur";
             ViewData["LocalValueProp"] = "Umzugsreinigung Bezirk Winterthur – Stadt und Umland";
             ViewData["ExamplePlz"] = "8400";
-            ViewData["Title"] = "Umzugsreinigung Winterthur | 100% Abnahmegarantie ab CHF 550";
-            ViewData["Description"] = "Umzugsreinigung im Bezirk Winterthur: 1–1.5 Zi. CHF 550, 2–2.5 Zi. CHF 650, 3–3.5 Zi. CHF 850. 100% Abnahmegarantie mit persönlicher Begleitung bei der Übergabe.";
+            ViewData["Title"] = "Umzugsreinigung Winterthur | 100% Abnahmegarantie ab CHF 499";
+            ViewData["Description"] = "Umzugsreinigung im Bezirk Winterthur: 1–1.5 Zi. ab CHF 499, 2–2.5 Zi. ab CHF 599, 3–3.5 Zi. ab CHF 799. 100% Abnahmegarantie mit persönlicher Begleitung bei der Übergabe.";
             ViewData["Canonical"] = "https://zurich-endreinigung.ch/umzugsreinigung-bezirk-winterthur";
             ViewData["HeroImage"] = "/img/bezirke/umzugsreinigung-bezirk-winterthur-zuerich-hero.avif";
             ViewData["KeywordRegion"] = "Bezirk Winterthur";

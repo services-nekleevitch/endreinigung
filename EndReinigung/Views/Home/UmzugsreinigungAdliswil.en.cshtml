@@ -1,0 +1,690 @@
+@using Microsoft.AspNetCore.Html
+@*
+    English town page for Adliswil (Lovable has no English version; translated from UmzugsreinigungAdliswil.cshtml).
+    Reviews: App_Data/google-reviews.json (snapshot of Lovable's google_reviews table); review wording stays original.
+*@
+@{
+    ViewData["Title"] = "Move-Out Cleaning Adliswil | Fixed Price";
+    ViewData["Description"] = "Move-out cleaning in 8134 Adliswil. Fixed price and handover guarantee in writing, pay only after the handover inspection. Also window and pressure washing.";
+    ViewData["Keywords"] = "move-out cleaning Adliswil, end-of-lease cleaning Adliswil, apartment cleaning Adliswil, cleaning company Adliswil, move-out cleaning 8134, move-out cleaning Horgen district";
+    ViewData["Canonical"] = "https://zurich-endreinigung.ch/en/move-out-cleaning-adliswil";
+
+    var pageUrl = "https://zurich-endreinigung.ch/en/move-out-cleaning-adliswil";
+    const string plz = "8134";
+    const string reviewAuthor = "Csizmar Enikő";
+
+    HtmlString Icon(string name, string cls)
+    {
+        var inner = name switch
+        {
+            "sofa" => "<path d=\"M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3\"/><path d=\"M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z\"/><path d=\"M4 18v2\"/><path d=\"M20 18v2\"/><path d=\"M12 4v9\"/>",
+            "cookingpot" => "<path d=\"M2 12h20\"/><path d=\"M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\"/><path d=\"m4 8 16-4\"/><path d=\"m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8\"/>",
+            "showerhead" => "<path d=\"m4 4 2.5 2.5\"/><path d=\"M13.5 6.5a4.95 4.95 0 0 0-7 7\"/><path d=\"M15 5 5 15\"/><path d=\"M14 17v.01\"/><path d=\"M10 16v.01\"/><path d=\"M13 13v.01\"/><path d=\"M16 10v.01\"/><path d=\"M11 20v.01\"/><path d=\"M17 14v.01\"/><path d=\"M20 11v.01\"/>",
+            "appwindow" => "<rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/><path d=\"M10 4v4\"/><path d=\"M2 8h20\"/><path d=\"M6 4v4\"/>",
+            "clipboard" => "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>",
+            "sparkles" => "<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"/><path d=\"M20 3v4\"/><path d=\"M22 5h-4\"/><path d=\"M4 17v2\"/><path d=\"M5 18H3\"/>",
+            "key" => "<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"/><circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>",
+            "blinds" => "<path d=\"M3 3h18\"/><path d=\"M20 7H8\"/><path d=\"M20 11H8\"/><path d=\"M10 19h10\"/><path d=\"M8 15h12\"/><path d=\"M4 3v14\"/><circle cx=\"4\" cy=\"19\" r=\"2\"/>",
+            "droplets" => "<path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z\"/><path d=\"M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\"/>",
+            "armchair" => "<path d=\"M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3\"/><path d=\"M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z\"/><path d=\"M5 18v2\"/><path d=\"M19 18v2\"/>",
+            "building" => "<path d=\"M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z\"/><path d=\"M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2\"/><path d=\"M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2\"/><path d=\"M10 6h4\"/><path d=\"M10 10h4\"/><path d=\"M10 14h4\"/><path d=\"M10 18h4\"/>",
+            "stethoscope" => "<path d=\"M11 2v2\"/><path d=\"M5 2v2\"/><path d=\"M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1\"/><path d=\"M8 15a6 6 0 0 0 12 0v-3\"/><circle cx=\"20\" cy=\"10\" r=\"2\"/>",
+            "mappin" => "<path d=\"M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>",
+            "home" => "<path d=\"m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><polyline points=\"9 22 9 12 15 12 15 22\"/>",
+            "arrow" => "<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>",
+            "chevron" => "<path d=\"m9 18 6-6-6-6\"/>",
+            "chevronleft" => "<path d=\"m15 18-6-6 6-6\"/>",
+            "shield" => "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/>",
+            "award" => "<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\"/><circle cx=\"12\" cy=\"8\" r=\"6\"/>",
+            "users" => "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>",
+            "clock" => "<circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/>",
+            "star" => "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>",
+            _ => ""
+        };
+        return new HtmlString($"<svg class=\"{cls}\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">{inner}</svg>");
+    }
+
+    // English relative age of a review ("3 weeks ago"), computed at render time.
+    string RelEn(long unix)
+    {
+        var days = (int)(DateTimeOffset.UtcNow - DateTimeOffset.FromUnixTimeSeconds(unix)).TotalDays;
+        if (days < 1) return "today";
+        if (days < 7) return days == 1 ? "1 day ago" : $"{days} days ago";
+        if (days < 30) { var w = days / 7; return w == 1 ? "1 week ago" : $"{w} weeks ago"; }
+        if (days < 365) { var m = days / 30; return m == 1 ? "1 month ago" : $"{m} months ago"; }
+        var y = days / 365;
+        return y == 1 ? "1 year ago" : $"{y} years ago";
+    }
+
+    // Owner-set visible starting prices for the Adliswil cards only, keyed by first room number.
+    var priceLabels = new Dictionary<string, string> {
+        ["1"] = "from CHF 499", ["2"] = "from CHF 599", ["3"] = "from CHF 799",
+        ["4"] = "from CHF 919", ["5"] = "from CHF 1’099", ["6"] = "from CHF 1’299"
+    };
+
+    var included = new (string Icon, string Title, string Text)[] {
+        ("sofa", "Living rooms and bedrooms", "Floors, surfaces and empty, accessible built-in wardrobes. Sweeping the cellar and cleaning the letterbox are included in the fixed price. We clean other ancillary rooms as stated in the quote."),
+        ("cookingpot", "Kitchen and appliances", "Hob, oven, fridge, extractor hood with accessible filters, fronts, plus empty cupboards and drawers."),
+        ("showerhead", "Bathroom and toilet", "Shower, bathtub, washbasin and toilet; we descale suitable taps and clean shower screens and tiles. Please state a separate toilet when you enquire."),
+        ("appwindow", "Windows and blinds", "Agreed, accessible windows with frames and sills, plus blinds and roller shutters. For large or hard-to-reach glass areas, we ask for photos.")
+    };
+
+    var steps = new (string Icon, string Title, string Text)[] {
+        ("clipboard", "Step 1: Enter your details", "Enter your postcode and apartment size in our price calculator."),
+        ("sparkles", "Step 2: Get your fixed price instantly", "Based on your details, you instantly receive a transparent quote – with no hidden costs."),
+        ("key", "Step 3: Book, hand over the keys & relax", "We carry out the end-of-lease cleaning and attend the apartment handover in person for the cleaning inspection.")
+    };
+
+    var photos = new (string Src, string Alt)[] {
+        ("/img/projects/kueche.webp", "Cleaned kitchen with hob and worktop"),
+        ("/img/projects/bad-dusche.webp", "Cleaned bathroom with shower"),
+        ("/img/projects/wohnzimmer.webp", "Empty, cleaned living room")
+    };
+
+    var services = new (string To, string Img, string Icon, string Title, string Text)[] {
+        ("/fensterreinigung", "/img/services/fensterreinigung.jpg", "appwindow", "Window cleaning in Adliswil", "Windows inside and out, including frames and sills – for apartments, houses, offices and business premises. Bookable separately; for the quote we need the number of windows, accessibility and photos."),
+        ("/fensterreinigung", "/img/services/storenreinigung.jpg", "blinds", "Blind cleaning in Adliswil", "We clean accessible slat blinds and roller shutters in a material-appropriate way. Can be combined with window cleaning."),
+        ("/hochdruckreinigung-zuerich", "/img/services/hochdruckreinigung-zuerich.webp", "droplets", "Pressure washing in Adliswil", "For suitable terraces, balconies, seating areas, entrances and paved surfaces. The method depends on material, condition and joints. Please provide photos and m²; bookable separately or in addition."),
+        ("/polsterreinigung", "/img/services/polsterreinigung.avif", "armchair", "Upholstery cleaning in Adliswil", "Sofas and armchairs. For an assessment we need photos and the care label.")
+    };
+
+    var business = new (string To, string Img, string Icon, string Title, string Text)[] {
+        ("/bueroreinigung", "/img/services/bueroreinigung-zuerich.webp", "building", "Office cleaning in Adliswil", "Workstations, meeting rooms, kitchenettes and sanitary areas – regularly or as a one-off for an office move."),
+        ("/praxisreinigung-zuerich", "/img/services/praxisreinigung-zuerich.webp", "stethoscope", "Medical practice cleaning in Adliswil", "Reception, waiting areas, sanitary facilities and agreed practice rooms – taking into account the agreed working hours and surface requirements.")
+    };
+
+    var faqs = new (string Q, string A)[] {
+        ("How much does end-of-lease cleaning in Adliswil cost?", "The base price starts at CHF 499 for 1 room (1.5 rooms: CHF 549) and at CHF 799 for 3 rooms (3.5 rooms: CHF 849), for normal levels of soiling including travel and materials. You receive the agreed fixed price in writing in your booking confirmation after booking. You only pay once the property management has approved the cleaning."),
+        ("Are end-of-lease cleaning, move-out cleaning and moving cleaning the same thing?", "Yes. All three terms describe the cleaning of the rented property before it is handed back. The scope of services in your quote is what counts."),
+        ("Do you work directly in Adliswil?", "Yes, 8134 Adliswil is part of our service area. Our head office is at Seewadelstrasse 5 in 8910 Affoltern am Albis; from there we organise our jobs in Adliswil."),
+        ("What does the handover guarantee cover, and do I have to be present at the handover?", "The handover guarantee covers free re-cleaning for cleaning-related complaints within the agreed scope. You receive the terms in writing in your booking confirmation. You do not necessarily have to be present yourself. Our personal attendance at the apartment handover is included in the fixed price. We can arrange the key handover in advance if you are not present at the handover yourself."),
+        ("What do I need to prepare before the move-out cleaning?", "The apartment should be empty, and water and electricity must be available. Please defrost the fridge and freezer 24 hours beforehand and agree access and keys with us.")
+    };
+
+    var nearby = new (string To, string Label, bool Active)[] {
+        ("/umzugsreinigung-bezirk-horgen", "Horgen district", true),
+        ("/standorte", "Locations", false)
+    };
+
+
+    var trustItems = new (string Icon, string Title, string Sub)[] {
+        ("shield", SharedLocalizer["trust.insured"].Value, SharedLocalizer["trust.insured_sub"].Value),
+        ("award", "100% Handover Guarantee", "In writing – free re-cleaning for cleaning-related complaints"),
+        ("users", SharedLocalizer["trust.expat"].Value, SharedLocalizer["trust.expat_sub"].Value),
+        ("clock", SharedLocalizer["trust.booking"].Value, SharedLocalizer["trust.booking_sub"].Value)
+    };
+
+    // Apartment cards: rooms, heading, text, accepted sentence, gallery photos (src, alt, top-aligned)
+    var apartments = new (string Rooms, string Heading, string Text, string Accepted, (string Src, string Alt, bool Top)[] Photos)[] {
+        ("1.5", "Move-out cleaning of a 1.5-room apartment in Adliswil",
+            "After the tenants moved out, we cleaned this 1.5-room apartment in Adliswil for handover to the property management.",
+            "The property management approved the cleaning at the apartment handover without any complaints.",
+            new[] {
+                ("/img/adliswil/kueche-fotomontage.webp", "Kitchen with built-in cupboards, oven and sink in the 1.5-room apartment", false),
+                ("/img/adliswil/wohnraum.webp", "Empty living area with open kitchen and balcony access in the 1.5-room apartment", false),
+                ("/img/adliswil/badezimmer.webp", "Bathroom with shower, washbasin and toilet in the 1.5-room apartment", false) }),
+        ("2.5", "End-of-lease cleaning of a 2.5-room apartment in Adliswil",
+            "For this end-of-lease cleaning, we prepared the 2.5-room apartment in Adliswil for the handover date.",
+            "The property management approved the end-of-lease cleaning at the handover without any complaints.",
+            new[] {
+                ("/img/adliswil/2-5-kueche.webp", "Open kitchen with cooking island in the 2.5-room apartment", false),
+                ("/img/adliswil/2-5-zimmer.webp", "Room with sloping ceiling, wooden floor and window in the 2.5-room apartment", false),
+                ("/img/adliswil/2-5-terrasse-1.webp", "Terrace with wooden cladding and sliding door in the 2.5-room apartment", false),
+                ("/img/adliswil/2-5-badezimmer.webp", "Bathroom with bathtub and washbasin in the 2.5-room apartment", false) }),
+        ("3.5", "Apartment cleaning after moving out of a 3.5-room apartment in Adliswil",
+            "We cleaned this 3.5-room apartment in Adliswil completely for handover after the tenants moved out.",
+            "At the apartment handover, the property management approved the cleaning without any complaints.",
+            new[] {
+                ("/img/adliswil/3-5-kueche.webp", "Kitchen with built-in cupboards and window in the 3.5-room apartment", true),
+                ("/img/adliswil/3-5-badezimmer.webp", "Bathroom with bathtub and two washbasins in the 3.5-room apartment", false),
+                ("/img/adliswil/3-5-zimmer.webp", "Empty room with wooden parquet and window in the 3.5-room apartment", true),
+                ("/img/adliswil/3-5-treppe.webp", "Wooden staircase and living area in the 3.5-room apartment", false),
+                ("/img/adliswil/3-5-wohnraum.webp", "Empty living area with wooden parquet in the 3.5-room apartment", false) })
+    };
+
+    // Highlighted review: verbatim (original German wording) from the reviews snapshot, only if it really mentions Adliswil.
+    var localReview = GoogleReviewData.Reviews.FirstOrDefault(r => r.AuthorName == reviewAuthor);
+    if (localReview != null && !localReview.Text.Contains("Adliswil")) { localReview = null; }
+
+    double? ratingValue = GoogleReviewData.Snapshot.Rating >= 1 && GoogleReviewData.Snapshot.Rating <= 5 ? GoogleReviewData.Snapshot.Rating : null;
+    var rating = GoogleReviewData.Snapshot.Rating.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture);
+    var ratingShort = GoogleReviewData.Snapshot.Rating.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
+
+    var jsonOptions = new System.Text.Json.JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
+    var faqSchemaJson = System.Text.Json.JsonSerializer.Serialize(new Dictionary<string, object> {
+        ["@context"] = "https://schema.org",
+        ["@type"] = "FAQPage",
+        ["inLanguage"] = "en",
+        ["mainEntity"] = faqs.Select(f => new Dictionary<string, object> {
+            ["@type"] = "Question",
+            ["name"] = f.Q,
+            ["acceptedAnswer"] = new Dictionary<string, object> { ["@type"] = "Answer", ["text"] = f.A }
+        }).ToList()
+    }, jsonOptions);
+    var offerCards = new (string Size, int Price)[] {
+        ("1–1.5 rooms", 499), ("2–2.5 rooms", 599), ("3–3.5 rooms", 799),
+        ("4–4.5 rooms", 919), ("5–5.5 rooms", 1099), ("6–6.5 rooms", 1299)
+    };
+    var serviceSchemaJson = System.Text.Json.JsonSerializer.Serialize(new Dictionary<string, object> {
+        ["@context"] = "https://schema.org",
+        ["@type"] = "Service",
+        ["name"] = "Move-out cleaning & end-of-lease cleaning in Adliswil",
+        ["serviceType"] = "Move-out cleaning and end-of-lease cleaning",
+        ["description"] = "Move-out cleaning and end-of-lease cleaning in 8134 Adliswil for private and commercial customers. Fixed price and handover guarantee terms in writing in the booking confirmation, payment only after the property management has approved the cleaning. Also window cleaning and pressure washing.",
+        ["url"] = pageUrl,
+        ["inLanguage"] = "en",
+        ["provider"] = new Dictionary<string, object> { ["@id"] = "https://zurich-endreinigung.ch/#business" },
+        ["areaServed"] = new Dictionary<string, object> { ["@type"] = "City", ["name"] = "Adliswil", ["postalCode"] = plz },
+        ["offers"] = new Dictionary<string, object> {
+            ["@type"] = "AggregateOffer", ["priceCurrency"] = "CHF", ["lowPrice"] = 499, ["highPrice"] = 1349, ["offerCount"] = 6,
+            ["offers"] = offerCards.Select(o => new Dictionary<string, object> {
+                ["@type"] = "Offer", ["name"] = o.Size, ["price"] = o.Price, ["priceCurrency"] = "CHF", ["url"] = pageUrl + "#pakete"
+            }).ToList()
+        }
+    }, jsonOptions);
+
+    var goldStarPath = "M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z";
+    const string heroBtn = "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm h-11 px-8 bg-amber-500 text-white font-bold hover:bg-amber-600 shadow-button hover:shadow-hero transition-all duration-300 hover:scale-105";
+}
+
+@section Head {
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "BreadcrumbList",
+        "itemListElement": [
+            { "@@type": "ListItem", "position": 1, "name": "Home", "item": "https://zurich-endreinigung.ch/en" },
+            { "@@type": "ListItem", "position": 2, "name": "Horgen district", "item": "https://zurich-endreinigung.ch/en/move-out-cleaning-district-horgen" },
+            { "@@type": "ListItem", "position": 3, "name": "Adliswil", "item": "https://zurich-endreinigung.ch/en/move-out-cleaning-adliswil" }
+        ]
+    }
+    </script>
+    <script type="application/ld+json">@Html.Raw(serviceSchemaJson)</script>
+    <script type="application/ld+json">@Html.Raw(faqSchemaJson)</script>
+}
+
+<div class="min-h-screen bg-background overflow-x-clip">
+
+    <nav aria-label="Breadcrumb" class="container mx-auto px-4 pt-20 md:pt-28 pb-3 text-sm text-muted-foreground">
+        <ol class="flex flex-wrap items-center gap-1">
+            <li><a href="/" class="hover:text-swiss-blue">Home</a></li>
+            @Icon("chevron", "w-4 h-4")
+            <li><a href="/umzugsreinigung-bezirk-horgen" class="hover:text-swiss-blue">Horgen district</a></li>
+            @Icon("chevron", "w-4 h-4")
+            <li class="text-foreground font-medium" aria-current="page">Adliswil</li>
+        </ol>
+    </nav>
+
+    <!-- Hero -->
+    <section class="relative overflow-hidden bg-foreground">
+        <div class="absolute inset-0">
+            <img src="/img/adliswil/adliswil-hero.webp" alt="View from the Sihl riverbed of Adliswil with the Felsenegg in the background" class="w-full h-full object-cover text-transparent" loading="eager" fetchpriority="high" />
+            <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/30 to-black/45"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-black/40 via-black/10 to-transparent"></div>
+        </div>
+        <a href="https://commons.wikimedia.org/wiki/File:Adliswil_Sihl_Felsenegg_20200205.jpg" target="_blank" rel="noopener noreferrer" class="absolute bottom-1 right-2 z-20 text-[10px] text-primary-foreground/60 hover:text-primary-foreground">Photo: Daniel Kraft · CC BY-SA 3.0</a>
+        <div class="relative z-10 text-primary-foreground">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10 sm:pt-10 sm:pb-16 w-full">
+                <div class="max-w-3xl mx-auto text-left">
+                    <div class="flex flex-wrap justify-start gap-2 mb-3 sm:mb-4">
+                        <div class="inline-flex items-center px-4 py-2 bg-primary-foreground/10 backdrop-blur-sm rounded-full border border-primary-foreground/20 animate-fade-in">
+                            <span class="text-primary-foreground/90 text-sm font-medium">🌍 Expat-friendly</span>
+                        </div>
+                        <div class="inline-flex items-center px-4 py-2 bg-cleaning-green rounded-full border border-cleaning-green shadow-lg animate-fade-in">
+                            <span class="text-primary-foreground text-sm font-bold">Fixed price</span>
+                        </div>
+                    </div>
+
+                    <h1 class="text-3xl md:text-5xl font-bold text-primary-foreground mb-3 md:mb-4 leading-tight font-heading drop-shadow-md">
+                        Move-Out &amp; End-of-Lease Cleaning in Adliswil
+                    </h1>
+
+                    <ul class="space-y-1 md:space-y-2 mb-4 md:mb-6">
+                        <li class="flex items-start text-primary-foreground text-[15px] leading-snug md:text-xl drop-shadow-md">
+                            <span aria-hidden="true" class="mr-2 md:mr-3 text-sm md:text-lg flex-shrink-0">✅</span>
+                            <span class="font-medium">Fixed price &amp; handover guarantee confirmed in writing</span>
+                        </li>
+                        <li class="flex items-start text-primary-foreground text-[15px] leading-snug md:text-xl drop-shadow-md">
+                            <span aria-hidden="true" class="mr-2 md:mr-3 text-sm md:text-lg flex-shrink-0">✅</span>
+                            <span class="font-medium">Personal support at the handover</span>
+                        </li>
+                        <li class="flex items-start text-primary-foreground text-[15px] leading-snug md:text-xl drop-shadow-md">
+                            <span aria-hidden="true" class="mr-2 md:mr-3 text-sm md:text-lg flex-shrink-0">✅</span>
+                            <span class="font-medium">Inspection first, then payment</span>
+                        </li>
+                    </ul>
+
+                    <div class="flex items-center mb-12 sm:mb-16">
+                        <a href="#angebot-anfordern" class="@heroBtn">Request a quote @Icon("arrow", "w-4 h-4")</a>
+                    </div>
+                </div>
+
+                <!-- Calculator Mini-Form -->
+                <div class="relative bg-white/40 backdrop-blur-sm rounded-2xl border border-white/20 p-3 sm:p-8 animate-slide-up [animation-delay:600ms] max-w-3xl mx-auto">
+                    <div class="absolute -top-[50px] -right-[0px] sm:-top-[60px] sm:-right-[45px] z-50">
+                        <a href="/calculator?zip=@plz" aria-label="Calculate price instantly" class="relative w-[70px] h-[70px] sm:w-[120px] sm:h-[120px] flex items-center justify-center cursor-pointer">
+                            <span class="absolute inset-0 rounded-full bg-booking-orange/75 animate-ping [animation-duration:1.5s]"></span>
+                            <span class="absolute inset-0 rounded-full bg-booking-orange/50 animate-pulse [animation-duration:2s]"></span>
+                            <div class="relative w-[70px] h-[70px] sm:w-[120px] sm:h-[120px] rounded-full bg-gradient-to-br from-[hsl(25,95%,53%)] to-[hsl(21,90%,48%)] border-2 sm:border-4 border-white shadow-2xl flex flex-col items-center justify-center hover:scale-110 transition-transform duration-200">
+                                <span class="text-xl sm:text-4xl text-yellow-300 animate-pulse [animation-duration:2s] mb-0.5 sm:mb-1">⚡</span>
+                                <span class="text-[8px] sm:text-xs font-black text-white leading-tight text-center uppercase tracking-wide">INSTANT<br />PRICE!</span>
+                            </div>
+                        </a>
+                    </div>
+                    <form id="adliswil-form" class="grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1fr] gap-4">
+                        <div class="relative space-y-2">
+                            <label for="adliswil-room" class="text-white/90 text-sm font-medium">Apartment size</label>
+                            @await Html.PartialAsync("_RoomSizeSelect", "adliswil-room")
+                        </div>
+                        <div class="relative space-y-2">
+                            <label for="adliswil-zip" class="text-white/90 text-sm font-medium">Postcode</label>
+                            <div class="relative">
+                                @Icon("mappin", "absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground pointer-events-none")
+                                <input id="adliswil-zip" type="text" placeholder="e.g. 8134" value="@plz" maxlength="4" class="w-full h-14 rounded-2xl border-2 bg-white text-foreground pl-12 pr-4 placeholder:text-muted-foreground focus:ring-2 focus:ring-booking-orange focus:border-booking-orange hover:border-booking-orange/50 transition-all duration-200 outline-none text-base" />
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-white/90 text-sm font-medium opacity-0 hidden md:block">Action</label>
+                            <button type="submit" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl font-bold hover:bg-amber-600 shadow-button hover:shadow-hero transition-all duration-300 hover:scale-105 bg-amber-500 text-white w-full h-14 px-8 text-base">See your fixed price now</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Google Rating -->
+                <div class="mt-4 sm:mt-8 pt-4 sm:pt-8 border-t border-primary-foreground/20 animate-slide-up [animation-delay:600ms] max-w-3xl mx-auto flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-6">
+                    <a href="https://share.google/f60Gr7soQQux5lExT" target="_blank" rel="noopener noreferrer" class="flex flex-wrap items-center justify-start gap-x-3 gap-y-2 hover:opacity-80 transition-opacity">
+                        @if (ratingValue is double rv)
+                        {
+                            <span class="inline-flex items-center gap-1 shrink-0" aria-hidden="true">
+                                @for (var i = 0; i < 5; i++)
+                                {
+                                    var fill = (20 * Math.Max(0, Math.Min(1, rv - i))).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+                                    <svg class="w-5 h-5 text-trust-gold" viewBox="0 0 20 20" fill="currentColor">
+                                        <defs><clipPath id="adliswil-rating-@i"><rect width="@fill" height="20" /></clipPath></defs>
+                                        <path class="opacity-25" d="@goldStarPath" />
+                                        <path clip-path="url(#adliswil-rating-@i)" d="@goldStarPath" />
+                                    </svg>
+                                }
+                            </span>
+                            <span class="text-primary-foreground/80 text-sm inline-flex flex-wrap items-center gap-1.5">@ratingShort/5 rating on <img src="/img/google-wordmark.svg" alt="Google" class="w-16 h-5 shrink-0" /></span>
+                        }
+                        else
+                        {
+                            <span class="text-primary-foreground/80 text-sm inline-flex flex-wrap items-center gap-1.5">View Google reviews</span>
+                        }
+                    </a>
+                    <div class="shrink-0 md:text-right">
+                        <p class="flex items-center gap-2 md:justify-end text-primary-foreground text-sm font-semibold mb-1">@Icon("mappin", "w-4 h-4 shrink-0")Service area: 8134 Adliswil</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust bar (page-specific guarantee text) -->
+    <section class="py-6 md:py-12 bg-background border-y border-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
+                @foreach (var t in trustItems)
+                {
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-10 h-10 md:w-14 md:h-14 bg-primary/10 rounded-full flex items-center justify-center mb-3 md:mb-4">
+                            @Icon(t.Icon, "w-5 h-5 md:w-7 md:h-7 text-primary")
+                        </div>
+                        <p class="text-sm md:text-base font-semibold text-foreground">@t.Title</p>
+                        <p class="text-xs md:text-sm text-muted-foreground mt-1">@t.Sub</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- Local -->
+    <section class="bg-black/50 py-14">
+        <div class="w-full px-4 sm:px-6 lg:px-8">
+            <div class="w-full flex gap-5">
+                <div class="hidden sm:flex shrink-0 w-14 h-14 rounded-xl bg-white/10 items-center justify-center">@Icon("home", "w-7 h-7 text-white")</div>
+                <div>
+                    <h2 class="text-2xl font-bold text-white mb-3">Your cleaning company for private and commercial customers in Adliswil</h2>
+                    <p class="text-blue-100 mb-3">Zürich Endreinigung takes care of your move-out cleaning and end-of-lease cleaning in 8134 Adliswil. We handle apartment cleaning when you move out in 8134 Adliswil and also clean houses, offices and business premises before handover. For private and commercial customers we also offer window cleaning and pressure washing in Adliswil. After booking, you receive the agreed fixed price and the terms of the handover guarantee in writing in your booking confirmation. If there are cleaning-related complaints, we re-clean free of charge. You only pay once the property management has approved the cleaning.</p>
+                    <p class="text-blue-100 mb-3">Are you handing back a rental apartment in the town centre, a house in Hofern-Sonnenberg or business premises in Sood? We tailor the cleaning to the property and the agreed handover date. Our service area also includes Oberleimbach, Zopf-Rellsten, Au-Tüfi and Buttenau-Sihlau. We organise our jobs from our head office in Affoltern am Albis.</p>
+                    <p class="text-blue-100 mb-3">For private households, we clarify ancillary areas, additional blinds, balcony and attic before booking. The key handover can be arranged in advance.</p>
+                    <p class="text-blue-100">For offices, practices and shops, we record work rooms, sanitary facilities, kitchenettes, glass surfaces and ancillary rooms based on the handover checklist and any requirements from the property management.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prices – same cards as homepage -->
+    @await Html.PartialAsync("_FixedPricing", null, new Microsoft.AspNetCore.Mvc.ViewFeatures.ViewDataDictionary(ViewData)
+    {
+        ["PricingTitle"] = "How much does move-out cleaning in Adliswil cost?",
+        ["PricingSubtitle"] = "Base prices apply to normal levels of soiling including travel and materials. The final quote depends on area, condition and additional services. For houses, commercial premises and special requirements, we prepare an individual quote.",
+        ["PricingServiceLabel"] = "Move-out cleaning in Adliswil",
+        ["PricingHideIncluded"] = true,
+        ["PricingBasementBroomClean"] = true,
+        ["PricingPriceLabels"] = priceLabels
+    })
+
+    <!-- Included + steps -->
+    <section class="py-14">
+        <div class="container mx-auto px-4 grid lg:grid-cols-2 gap-10">
+            <div>
+                <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6">What does our end-of-lease cleaning in Adliswil include?</h2>
+                <div class="grid sm:grid-cols-2 gap-4">
+                    @foreach (var item in included)
+                    {
+                        <div class="flex gap-3 rounded-xl border border-border bg-card p-4">
+                            @Icon(item.Icon, "w-8 h-8 text-swiss-blue shrink-0")
+                            <div><h3 class="font-semibold text-foreground">@item.Title</h3><p class="text-sm text-muted-foreground">@item.Text</p></div>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div>
+                <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6">How the apartment handover in Adliswil works</h2>
+                <ol class="grid sm:grid-cols-3 gap-6">
+                    @for (var i = 0; i < steps.Length; i++)
+                    {
+                        var step = steps[i];
+                        <li class="text-center">
+                            <span class="inline-flex w-7 h-7 rounded-full bg-cleaning-green text-primary-foreground text-sm font-bold items-center justify-center mb-2">@(i + 1)</span>
+                            <div class="mx-auto w-16 h-16 rounded-full bg-swiss-blue/10 flex items-center justify-center mb-3">@Icon(step.Icon, "w-8 h-8 text-swiss-blue")</div>
+                            <h3 class="font-semibold text-foreground">@step.Title</h3>
+                            <p class="text-sm text-muted-foreground">@step.Text</p>
+                        </li>
+                    }
+                </ol>
+                <p class="text-sm text-muted-foreground mt-6">To prepare documents, keys and the handover report, our <a href="/ratgeber/wohnungsuebergabe-checkliste-zuerich-2026" class="text-swiss-blue underline underline-offset-4 hover:text-swiss-blue/80">apartment handover checklist for Zurich</a> will help you.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photos -->
+    <section class="pb-14">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6">A look at our cleaning work</h2>
+            <div class="grid sm:grid-cols-3 gap-4">
+                @foreach (var ph in photos)
+                {
+                    <img src="@ph.Src" alt="@ph.Alt" loading="lazy" class="w-full aspect-[4/3] object-cover rounded-xl shadow-sm" />
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- Owner-confirmed jobs with photo galleries -->
+    <section class="pb-14" aria-labelledby="adliswil-apartments-heading">
+        <div class="container mx-auto px-4">
+            <h2 id="adliswil-apartments-heading" class="text-2xl md:text-3xl font-bold text-foreground mb-3">Cleaning projects in <span class="text-swiss-blue">Adliswil</span></h2>
+            <p class="text-muted-foreground mb-6">1.5-, 2.5- and 3.5-room apartments: notes for your cleaning enquiry. The photos show the respective apartments.</p>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                @foreach (var ap in apartments)
+                {
+                    <article class="overflow-hidden rounded-lg border border-border bg-card">
+                        <div class="relative border-b border-border bg-muted" data-adliswil-gallery role="region" aria-roledescription="carousel" aria-label="Photos of the @ap.Rooms-room apartment">
+                            <div class="overflow-hidden">
+                                <div class="flex transition-transform duration-300 ease-out" data-track>
+                                    @for (var pi = 0; pi < ap.Photos.Length; pi++)
+                                    {
+                                        var photo = ap.Photos[pi];
+                                        <div class="min-w-0 shrink-0 grow-0 basis-full" role="group" aria-roledescription="slide" aria-label="Image @(pi + 1) of @ap.Photos.Length">
+                                            <img src="@photo.Src" alt="@photo.Alt" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover @(photo.Top ? "object-top" : "object-center")" />
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                            <button type="button" data-prev aria-label="Previous image" title="Previous image" class="absolute left-3 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full border border-input bg-background/95 flex items-center justify-center hover:bg-accent z-10">
+                                @Icon("chevronleft", "h-4 w-4")
+                            </button>
+                            <button type="button" data-next aria-label="Next image" title="Next image" class="absolute right-3 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full border border-input bg-background/95 flex items-center justify-center hover:bg-accent z-10">
+                                @Icon("chevron", "h-4 w-4")
+                            </button>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-lg font-semibold text-foreground leading-relaxed mb-3">@ap.Heading</h3>
+                            <p class="text-sm text-muted-foreground leading-relaxed">@ap.Text <strong class="font-semibold text-foreground">@ap.Accepted</strong></p>
+                        </div>
+                    </article>
+                }
+            </div>
+            <div class="mt-6">
+                <h3 class="text-lg font-semibold text-foreground mb-3">What details do we need for your apartment cleaning in 8134 Adliswil?</h3>
+                <p class="text-sm text-muted-foreground leading-relaxed mb-3">Tell us the address in Adliswil, the living area in m², the number of rooms and your preferred handover date. Add photos of the kitchen, bathrooms, windows and blinds, as well as details about the balcony and ancillary rooms. Please also tell us the floor, lift access and parking or access options, so that we can coordinate the key handover and access to the vacated property with you. Travel and materials are included in the fixed price; additional areas and special requirements are recorded in the quote.</p>
+                <p class="text-sm text-muted-foreground leading-relaxed">After booking, you receive the agreed fixed price and the terms of the handover guarantee in writing in your booking confirmation. If there are cleaning-related complaints, we re-clean free of charge. You only pay once the property management has approved the cleaning.</p>
+            </div>
+            <a href="#angebot-anfordern" class="mt-4 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium h-10 py-2 px-0 text-swiss-blue underline-offset-4 hover:underline">Request a quote for your apartment in Adliswil @Icon("arrow", "w-4 h-4")</a>
+        </div>
+    </section>
+
+    <!-- Google Reviews — mirrors GoogleReviewsWidget.tsx -->
+    <section class="pb-14">
+        <div class="container mx-auto px-4">
+            @if (localReview != null)
+            {
+                <figure class="max-w-3xl mx-auto mb-10 rounded-md bg-card p-5 md:p-6 shadow-sm">
+                    <figcaption class="flex items-start justify-between gap-3 mb-3">
+                        <div class="flex items-start gap-3 min-w-0">
+                            @if (!string.IsNullOrEmpty(localReview.ProfilePhotoUrl))
+                            {
+                                <img src="@localReview.ProfilePhotoUrl" alt="@localReview.AuthorName" loading="lazy" referrerpolicy="no-referrer" onerror="var s=document.createElement('span');s.className='w-11 h-11 rounded-full flex items-center justify-center bg-swiss-blue text-primary-foreground font-medium text-lg shrink-0';s.setAttribute('aria-hidden','true');s.textContent='@localReview.Initial';this.replaceWith(s)" class="w-11 h-11 rounded-full object-cover shrink-0" />
+                            }
+                            else
+                            {
+                                <span class="w-11 h-11 rounded-full flex items-center justify-center bg-swiss-blue text-primary-foreground font-medium text-lg shrink-0" aria-hidden="true">@localReview.Initial</span>
+                            }
+                            <div class="min-w-0">
+                                <span class="block font-semibold text-foreground">@localReview.AuthorName</span>
+                                <span class="block text-xs text-muted-foreground mt-0.5">@RelEn(localReview.ReviewTime)</span>
+                            </div>
+                        </div>
+                        <img src="/img/google-wordmark.svg" alt="Google" class="w-16 h-6 object-contain shrink-0" />
+                    </figcaption>
+                    <div class="flex items-center gap-0.5 mb-3 text-gold-rating" aria-label="@localReview.Rating/5 on Google">
+                        @for (var s = 0; s < localReview.Rating; s++)
+                        {
+                            @Icon("star", "w-5 h-5 fill-current")
+                        }
+                    </div>
+                    <blockquote class="text-sm md:text-[15px] text-foreground leading-relaxed" lang="de">«@localReview.Text»</blockquote>
+                    <a href="https://share.google/f60Gr7soQQux5lExT" target="_blank" rel="noopener noreferrer" class="inline-block mt-3 text-sm text-swiss-blue hover:underline">View all reviews</a>
+                </figure>
+            }
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10 md:mb-14">
+                    <h2 class="text-3xl md:text-5xl font-medium tracking-wide text-foreground uppercase">Customer reviews</h2>
+                    <div class="w-16 h-1 bg-foreground mx-auto mt-4"></div>
+                </div>
+
+                <div class="bg-muted/50 rounded-lg px-6 md:px-10 py-6 md:py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                    <div>
+                        <div class="flex items-center gap-1.5 text-2xl md:text-3xl font-semibold text-foreground">
+                            <span class="font-medium"><span class="text-[#4285F4]">G</span><span class="text-[#EA4335]">o</span><span class="text-[#FBBC05]">o</span><span class="text-[#4285F4]">g</span><span class="text-[#34A853]">l</span><span class="text-[#EA4335]">e</span></span>
+                            <span>Reviews</span>
+                        </div>
+                        <div class="flex items-center gap-2 mt-2">
+                            <span class="text-xl md:text-2xl font-bold text-foreground">@rating</span>
+                            <span class="flex items-center">
+                                @for (var s = 0; s < 5; s++) {
+                                    <span class="relative inline-block w-5 h-5"><svg class="w-5 h-5 text-[#fbbc04]" fill="currentColor" viewBox="0 0 20 20"><path d="@goldStarPath"/></svg></span>
+                                }
+                            </span>
+                        </div>
+                    </div>
+                    <a href="https://share.google/f60Gr7soQQux5lExT" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-[#1a73e8] hover:bg-[#1765cc] text-white font-medium text-sm md:text-base px-6 py-3 rounded-full transition-colors whitespace-nowrap">Review us on Google</a>
+                </div>
+
+                <div id="google-reviews-widget" class="relative">
+                    <div class="overflow-hidden -ml-4">
+                        <div class="carousel-track flex">
+                            @foreach (var review in GoogleReviewData.Reviews)
+                            {
+                                <div class="carousel-slide pl-4 flex-shrink-0">
+                                    <div onclick="window.open('@GoogleReviewData.ReviewsUrl', '_blank', 'noopener,noreferrer')" title="Open review on Google" class="bg-white rounded-md p-5 md:p-6 h-full flex flex-col shadow-[0_1px_3px_rgba(0,0,0,0.06)] hover:shadow-[0_4px_12px_rgba(0,0,0,0.1)] transition-shadow cursor-pointer">
+                                        <div class="flex items-start gap-3 mb-3">
+                                            <div class="relative flex-shrink-0">
+                                                <div class="w-11 h-11 rounded-full flex items-center justify-center text-white font-medium text-lg" style="background-color: @review.AvatarColor">@review.Initial</div>
+                                                @if (!string.IsNullOrEmpty(review.ProfilePhotoUrl))
+                                                {
+                                                    <img src="@review.ProfilePhotoUrl" alt="@review.AuthorName" class="absolute inset-0 w-11 h-11 rounded-full object-cover" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" />
+                                                }
+                                                <span class="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full bg-white shadow flex items-center justify-center">
+                                                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                                                </span>
+                                            </div>
+                                            <div class="min-w-0">
+                                                <div class="flex items-center gap-1">
+                                                    <span class="font-semibold text-foreground truncate">@review.AuthorName</span>
+                                                    <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="#1a73e8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>
+                                                </div>
+                                                <div class="text-xs text-muted-foreground mt-0.5">@RelEn(review.ReviewTime)</div>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center gap-0.5 mb-3">
+                                            @for (var s = 0; s < review.Rating; s++) {
+                                                <span class="relative inline-block w-5 h-5"><svg class="w-5 h-5 text-[#fbbc04]" fill="currentColor" viewBox="0 0 20 20"><path d="@goldStarPath"/></svg></span>
+                                            }
+                                        </div>
+                                        <p class="text-sm md:text-[15px] text-foreground leading-relaxed line-clamp-3">@review.Text</p>
+                                        <button type="button" onclick="event.stopPropagation(); var p = this.previousElementSibling; var open = p.classList.toggle('line-clamp-3'); this.textContent = open ? 'Read more' : 'Show less';" class="text-sm text-[#1a73e8] hover:underline mt-1 self-start">Read more</button>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <button type="button" aria-label="Previous reviews" class="carousel-prev absolute top-1/2 -translate-y-1/2 -left-2 md:-left-5 w-10 h-10 rounded-full bg-muted/90 hover:bg-muted shadow-md flex items-center justify-center text-muted-foreground transition-colors z-10">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                    </button>
+                    <button type="button" aria-label="Next reviews" class="carousel-next absolute top-1/2 -translate-y-1/2 -right-2 md:-right-5 w-10 h-10 rounded-full bg-muted/90 hover:bg-muted shadow-md flex items-center justify-center text-muted-foreground transition-colors z-10">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+                </div>
+                <div id="google-reviews-widget-dots" class="flex items-center justify-center gap-2 mt-6"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="pb-14">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6">More cleaning services in Adliswil</h2>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                @foreach (var sv in services)
+                {
+                    <a href="@sv.To" class="group rounded-xl border border-border bg-card overflow-hidden hover:shadow-md transition-shadow">
+                        <img src="@sv.Img" alt="@sv.Title" loading="lazy" class="w-full aspect-[16/10] object-cover" />
+                        <div class="p-4">
+                            <div class="flex items-center gap-2 mb-1">@Icon(sv.Icon, "w-5 h-5 text-swiss-blue")<h3 class="font-semibold text-foreground">@sv.Title</h3></div>
+                            <p class="text-sm text-muted-foreground mb-2">@sv.Text</p>
+                            <span class="text-sm font-semibold text-booking-orange inline-flex items-center gap-1">Learn more @Icon("arrow", "w-4 h-4")</span>
+                        </div>
+                    </a>
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-muted py-14">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6">Cleaning for businesses</h2>
+            <div class="grid md:grid-cols-2 gap-5">
+                @foreach (var b in business)
+                {
+                    <a href="@b.To" class="flex flex-col sm:flex-row rounded-xl border border-border bg-card overflow-hidden hover:shadow-md transition-shadow">
+                        <img src="@b.Img" alt="@b.Title" loading="lazy" class="w-full h-48 sm:h-auto sm:w-56 md:w-64 object-cover" />
+                        <div class="p-6 flex gap-4">
+                            @Icon(b.Icon, "w-9 h-9 text-swiss-blue shrink-0")
+                            <div>
+                                <h3 class="text-lg font-semibold text-foreground mb-1">@b.Title</h3>
+                                <p class="text-muted-foreground mb-3">@b.Text</p>
+                                <span class="font-semibold text-booking-orange inline-flex items-center gap-1">Learn more @Icon("arrow", "w-4 h-4")</span>
+                            </div>
+                        </div>
+                    </a>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-14">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6">Frequently asked questions about end-of-lease cleaning in Adliswil</h2>
+            <div class="space-y-2">
+                @foreach (var f in faqs)
+                {
+                    <div class="faq-item rounded-xl border border-border bg-card px-4">
+                        <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left font-semibold py-4">
+                            <span>@f.Q</span>
+                            <svg class="faq-chevron w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div class="faq-answer text-muted-foreground">
+                            <div class="pb-4">@f.A</div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- Nearby -->
+    <section class="pb-14">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6">More locations nearby</h2>
+            <nav aria-label="More locations" class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                @foreach (var n in nearby)
+                {
+                    <a href="@n.To" class="flex items-center gap-2 rounded-lg border p-3 text-sm font-semibold transition-colors @(n.Active ? "bg-swiss-blue/10 border-swiss-blue text-swiss-blue" : "border-border bg-card text-foreground hover:border-swiss-blue")">
+                        @Icon("mappin", "w-4 h-4 text-swiss-blue")@n.Label
+                    </a>
+                }
+            </nav>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="pb-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-4">Request a quote for Adliswil now</h2>
+            <p class="text-muted-foreground max-w-3xl">Let us know whether you need move-out cleaning, window cleaning, pressure washing or commercial cleaning in Adliswil. Send us the address, your preferred date and a few photos. After booking, you receive the agreed fixed price and the terms of the handover guarantee in writing in your booking confirmation. If there are cleaning-related complaints, we re-clean free of charge. You only pay once the property management has approved the cleaning.</p>
+        </div>
+    </section>
+
+    <div id="angebot-anfordern" class="scroll-mt-24">
+        @await Html.PartialAsync("_AngebotForm", "Umzugsreinigung Adliswil")
+    </div>
+
+</div>
+
+@await Html.PartialAsync("~/Views/Shared/_Footer.cshtml")
+
+<script>
+    (function () {
+        var form = document.getElementById('adliswil-form');
+        if (form) {
+            var zipInput = document.getElementById('adliswil-zip');
+            zipInput.addEventListener('input', function () { this.value = this.value.replace(/\D/g, '').slice(0, 4); });
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                var room = document.getElementById('adliswil-room').value;
+                window.location.href = '/en/calculator?zip=' + encodeURIComponent(zipInput.value) + (room ? '&room=' + room : '');
+            });
+        }
+        document.querySelectorAll('[data-adliswil-gallery]').forEach(function (g) {
+            var track = g.querySelector('[data-track]');
+            var n = track.children.length, i = 0;
+            function go(to) { i = (to + n) % n; track.style.transform = 'translateX(-' + (i * 100) + '%)'; }
+            g.querySelector('[data-prev]').addEventListener('click', function () { go(i - 1); });
+            g.querySelector('[data-next]').addEventListener('click', function () { go(i + 1); });
+            var x0 = null;
+            g.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+            g.addEventListener('touchend', function (e) {
+                if (x0 === null) return;
+                var dx = e.changedTouches[0].clientX - x0; x0 = null;
+                if (Math.abs(dx) > 40) go(dx < 0 ? i + 1 : i - 1);
+            });
+        });
+    })();
+</script>

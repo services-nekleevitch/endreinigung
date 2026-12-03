@@ -9,9 +9,9 @@ namespace EndReinigung.Services
     {
         private static readonly Dictionary<string, decimal> ApartmentPrices = new()
         {
-            { "1", 500 }, { "1.5", 550 }, { "2", 600 }, { "2.5", 650 },
-            { "3", 800 }, { "3.5", 850 }, { "4", 920 }, { "4.5", 970 },
-            { "5", 1100 }, { "5.5", 1150 }, { "6", 1300 }, { "6.5", 1350 },
+            { "1", 499 }, { "1.5", 549 }, { "2", 599 }, { "2.5", 649 },
+            { "3", 799 }, { "3.5", 849 }, { "4", 919 }, { "4.5", 969 },
+            { "5", 1099 }, { "5.5", 1149 }, { "6", 1299 }, { "6.5", 1349 },
         };
 
         private static readonly Dictionary<string, decimal> HousePrices = new()

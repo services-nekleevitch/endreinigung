@@ -291,6 +291,12 @@
   <data name="pricing.f_basement_mailbox" xml:space="preserve">
     <value>Basement &amp; mailbox</value>
   </data>
+  <data name="pricing.f_basement_broom_clean_mailbox" xml:space="preserve">
+    <value>Basement swept clean &amp; mailbox</value>
+  </data>
+  <data name="pricing.feat_complete_broom_clean_sub" xml:space="preserve">
+    <value>Living spaces thoroughly cleaned, basement swept clean</value>
+  </data>
   <data name="pricing.f_windows" xml:space="preserve">
     <value>Windows, window frames &amp; sills</value>
   </data>

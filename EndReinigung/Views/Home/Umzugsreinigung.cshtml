@@ -1,14 +1,14 @@
 @using Microsoft.AspNetCore.Mvc.ViewFeatures
 @{
-    ViewData["Title"] = "Umzugsreinigung Zürich | 100% Abnahmegarantie ab CHF 550";
-    ViewData["Description"] = "Umzugsreinigung Zürich: 1–1.5 Zi. CHF 550, 2–2.5 Zi. CHF 650, 3–3.5 Zi. CHF 850. 100% Abnahmegarantie mit persönlicher Begleitung bei der Übergabe.";
+    ViewData["Title"] = "Umzugsreinigung Zürich | 100% Abnahmegarantie ab CHF 499";
+    ViewData["Description"] = "Umzugsreinigung Zürich: 1–1.5 Zi. ab CHF 499, 2–2.5 Zi. ab CHF 599, 3–3.5 Zi. ab CHF 799. 100% Abnahmegarantie mit persönlicher Begleitung bei der Übergabe.";
     ViewData["Canonical"] = "https://zurich-endreinigung.ch/umzugsreinigung-stadt-zuerich";
     ViewData["Keywords"] = "Umzugsreinigung Zürich, Zügelreinigung Zürich, Wohnungsreinigung Zürich, Umzugsreinigung Kosten, Umzugsreinigung Abnahmegarantie, Wohnungsabgabe Reinigung, Auszugsreinigung Zürich";
     ViewData["HeroPreload"] = "/img/zurich-cityscape.webp";
     ViewData["HeroPreloadMobile"] = "/img/zurich-cityscape-mobile.webp";
 
     var umzugsFaqs = new (string Q, string A)[] {
-        ("Wie viel kostet eine Umzugsreinigung in Zürich?", "Die Kosten für eine Umzugsreinigung in Zürich hängen von der Wohnungsgrösse ab. Bei uns beginnen die Fixpreise ab CHF 550 für eine 1-1.5 Zimmer Wohnung. Eine 3.5 Zimmer Wohnung kostet CHF 850, eine 5.5 Zimmer Wohnung CHF 1'150 und eine 6.5 Zimmer Wohnung CHF 1'350. Alle Preise sind Fixpreise inklusive Material, Anfahrt und 100% Abnahmegarantie. Nicht mehrwertsteuerpflichtig."),
+        ("Wie viel kostet eine Umzugsreinigung in Zürich?", "Die Kosten für eine Umzugsreinigung in Zürich hängen von der Wohnungsgrösse ab. Bei uns beginnen die Fixpreise bei CHF 499 für eine 1 Zimmer Wohnung (1.5 Zimmer: CHF 549). Eine 3.5 Zimmer Wohnung kostet CHF 849, eine 5.5 Zimmer Wohnung CHF 1'149 und eine 6.5 Zimmer Wohnung CHF 1'349. Alle Preise sind Fixpreise inklusive Material, Anfahrt und 100% Abnahmegarantie. Nicht mehrwertsteuerpflichtig."),
         ("Was beinhaltet die Abnahmegarantie bei einer Umzugsreinigung?", "Unsere 100% Abnahmegarantie bedeutet: Wir sind bei der Wohnungsübergabe persönlich anwesend. Sollte der Vermieter oder die Verwaltung reinigungsbezogene Beanstandungen haben, beheben wir diese kostenlos und wenn möglich direkt vor Ort. Für die Nachbesserung reinigungsbezogener Beanstandungen entstehen keine zusätzlichen Reinigungskosten."),
         ("Wie lange dauert eine professionelle Umzugsreinigung?", "Die Dauer einer Umzugsreinigung hängt von Wohnungsgrösse, Zustand, Ausstattung und Zugänglichkeit ab. Wir planen für jeden Auftrag ausreichend Zeit ein, damit alle vereinbarten Bereiche gründlich gereinigt und vor der Wohnungsübergabe kontrolliert werden können."),
         ("Kann ich eine Umzugsreinigung kurzfristig buchen?", "Ja. Kurzfristige Termine sind nach Verfügbarkeit möglich. Rufen Sie uns an unter +41 76 501 77 38 oder nutzen Sie unseren Online-Preisrechner."),
@@ -54,7 +54,7 @@
         "inLanguage": "de-CH",
         "serviceType": "Umzugsreinigung",
         "name": "Umzugsreinigung Zürich – Fixpreise nach Wohnungsgrösse",
-        "description": "Professionelle Umzugsreinigung in Zürich ab CHF 550 zum Fixpreis. 100% Abnahmegarantie und persönliche Anwesenheit bei der Wohnungsabgabe.",
+        "description": "Professionelle Umzugsreinigung in Zürich ab CHF 499 zum Fixpreis. 100% Abnahmegarantie und persönliche Anwesenheit bei der Wohnungsabgabe.",
         "provider": { "@@id": "https://zurich-endreinigung.ch/#business" },
         "areaServed": [
             { "@@type": "City", "name": "Zürich" },
@@ -63,16 +63,22 @@
         "offers": {
             "@@type": "AggregateOffer",
             "priceCurrency": "CHF",
-            "lowPrice": 550,
-            "highPrice": 1350,
-            "offerCount": 6,
+            "lowPrice": 499,
+            "highPrice": 1349,
+            "offerCount": 12,
             "offers": [
-                { "@@type": "Offer", "name": "1–1.5 Zimmer", "price": 550,  "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/umzugsreinigung-stadt-zuerich" },
-                { "@@type": "Offer", "name": "2–2.5 Zimmer", "price": 650,  "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/umzugsreinigung-stadt-zuerich" },
-                { "@@type": "Offer", "name": "3–3.5 Zimmer", "price": 850,  "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/umzugsreinigung-stadt-zuerich" },
-                { "@@type": "Offer", "name": "4–4.5 Zimmer", "price": 970,  "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/umzugsreinigung-stadt-zuerich" },
-                { "@@type": "Offer", "name": "5–5.5 Zimmer", "price": 1150, "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/umzugsreinigung-stadt-zuerich" },
-                { "@@type": "Offer", "name": "6–6.5 Zimmer", "price": 1350, "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/umzugsreinigung-stadt-zuerich" }
+                { "@@type": "Offer", "name": "1 Zimmer", "price": 499, "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/umzugsreinigung-stadt-zuerich" },
+                { "@@type": "Offer", "name": "1.5 Zimmer", "price": 549, "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/umzugsreinigung-stadt-zuerich" },
+                { "@@type": "Offer", "name": "2 Zimmer", "price": 599, "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/umzugsreinigung-stadt-zuerich" },
+                { "@@type": "Offer", "name": "2.5 Zimmer", "price": 649, "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/umzugsreinigung-stadt-zuerich" },
+                { "@@type": "Offer", "name": "3 Zimmer", "price": 799, "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/umzugsreinigung-stadt-zuerich" },
+                { "@@type": "Offer", "name": "3.5 Zimmer", "price": 849, "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/umzugsreinigung-stadt-zuerich" },
+                { "@@type": "Offer", "name": "4 Zimmer", "price": 919, "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/umzugsreinigung-stadt-zuerich" },
+                { "@@type": "Offer", "name": "4.5 Zimmer", "price": 969, "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/umzugsreinigung-stadt-zuerich" },
+                { "@@type": "Offer", "name": "5 Zimmer", "price": 1099, "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/umzugsreinigung-stadt-zuerich" },
+                { "@@type": "Offer", "name": "5.5 Zimmer", "price": 1149, "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/umzugsreinigung-stadt-zuerich" },
+                { "@@type": "Offer", "name": "6 Zimmer", "price": 1299, "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/umzugsreinigung-stadt-zuerich" },
+                { "@@type": "Offer", "name": "6.5 Zimmer", "price": 1349, "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/umzugsreinigung-stadt-zuerich" }
             ]
         }
     }
@@ -125,7 +131,7 @@
                     <ul class="space-y-1.5 sm:space-y-3 mb-8 md:mb-10 animate-slide-up" style="animation-delay: 200ms">
                         <li class="flex items-start text-white/90 text-base md:text-xl">
                             <span class="mr-3 text-lg flex-shrink-0">✅</span>
-                            <span class="font-medium">Fixpreis ab 550 CHF — keine versteckten Kosten</span>
+                            <span class="font-medium">Fixpreis ab 499 CHF — keine versteckten Kosten</span>
                         </li>
                         <li class="flex items-start text-white/90 text-base md:text-xl">
                             <span class="mr-3 text-lg flex-shrink-0">✅</span>
@@ -155,23 +161,7 @@
                             <!-- Wohnungsgrösse Field -->
                             <div class="relative space-y-2">
                                 <label class="text-white/90 text-sm font-medium">@SharedLocalizer["hero.room_size"]</label>
-                                <div class="relative">
-                                    <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground pointer-events-none z-10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                                    <select id="hero-room-size" class="w-full h-14 rounded-2xl bg-white text-foreground pl-12 pr-4 focus:ring-2 focus:ring-booking-orange focus:border-booking-orange hover:border-booking-orange/50 transition-all duration-200 outline-none appearance-none text-base cursor-pointer border-2 border-border">
-                                        <option value="">@SharedLocalizer["hero.select_rooms"]</option>
-                                        <option value="1.5">1.5 Zimmer</option>
-                                        <option value="2">2 Zimmer</option>
-                                        <option value="2.5">2.5 Zimmer</option>
-                                        <option value="3">3 Zimmer</option>
-                                        <option value="3.5">3.5 Zimmer</option>
-                                        <option value="4">4 Zimmer</option>
-                                        <option value="4.5">4.5 Zimmer</option>
-                                        <option value="5">5 Zimmer</option>
-                                        <option value="5.5">5.5 Zimmer</option>
-                                        <option value="6">6 Zimmer</option>
-                                        <option value="6.5+">6.5+ Zimmer</option>
-                                    </select>
-                                </div>
+                                @await Html.PartialAsync("_RoomSizeSelect", "hero-room-size")
                             </div>
 
                             <!-- PLZ Field -->
@@ -232,7 +222,7 @@
                     <span class="text-[11px] font-medium uppercase tracking-[0.12em] text-swiss-blue">Kurz erklärt</span>
                 </div>
                 <div class="text-sm md:text-base leading-relaxed text-swiss-blue-dark font-light">
-                    <strong>Umzugsreinigung in Zürich</strong>: die professionelle Reinigung Ihrer geräumten Wohnung vor der Übergabe an Vermieter oder Verwaltung. Unsere Fixpreise beginnen bei CHF 550 (1–1.5 Zimmer) und beinhalten Material und Anfahrt. Mit unserer 100% Abnahmegarantie sind wir bei der Wohnungsübergabe persönlich anwesend und beheben reinigungsbezogene Beanstandungen kostenlos.
+                    <strong>Umzugsreinigung in Zürich</strong>: die professionelle Reinigung Ihrer geräumten Wohnung vor der Übergabe an Vermieter oder Verwaltung. Unsere Fixpreise beginnen bei CHF 499 (1 Zimmer; 1.5 Zimmer CHF 549) und beinhalten Material und Anfahrt. Mit unserer 100% Abnahmegarantie sind wir bei der Wohnungsübergabe persönlich anwesend und beheben reinigungsbezogene Beanstandungen kostenlos.
                 </div>
             </aside>
         </div>
@@ -251,12 +241,12 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                 @{
                     var pricingOptions = new[] {
-                        new { Size = "1-1.5 Zimmer", Price = "550 CHF", Popular = false },
-                        new { Size = "2-2.5 Zimmer", Price = "650 CHF", Popular = false },
-                        new { Size = "3-3.5 Zimmer", Price = "850 CHF", Popular = true },
-                        new { Size = "4-4.5 Zimmer", Price = "970 CHF", Popular = false },
-                        new { Size = "5-5.5 Zimmer", Price = "1150 CHF", Popular = false },
-                        new { Size = "6-6.5 Zimmer", Price = "1350 CHF", Popular = false }
+                        new { Size = "1-1.5 Zimmer", Price = "ab CHF 499", Popular = false },
+                        new { Size = "2-2.5 Zimmer", Price = "ab CHF 599", Popular = false },
+                        new { Size = "3-3.5 Zimmer", Price = "ab CHF 799", Popular = true },
+                        new { Size = "4-4.5 Zimmer", Price = "ab CHF 919", Popular = false },
+                        new { Size = "5-5.5 Zimmer", Price = "ab CHF 1’099", Popular = false },
+                        new { Size = "6-6.5 Zimmer", Price = "ab CHF 1’299", Popular = false }
                     };
                     var pricingFeatures = new[] { "pricing.f_complete_cleaning", "pricing.f_bathroom", "pricing.f_kitchen_appliances", "pricing.f_windows_blinds_balcony", "pricing.f_basement_mailbox", "pricing.f_guarantee" };
                     var pi = 0;
@@ -806,6 +796,10 @@
 
             <div class="mt-12 border-t border-border pt-10">
                 <h3 class="text-2xl sm:text-3xl font-bold text-foreground mb-6 text-center">Umzugsreinigung in weiteren Bezirken des Kantons Zürich</h3>
+                <p class="text-muted-foreground mb-6 text-base md:text-lg leading-relaxed">
+                    Unser Firmensitz liegt in 8910 Affoltern am Albis im Knonaueramt, ausserhalb der Stadt Zürich.
+                    Informationen zur <a href="/umzugsreinigung-affoltern-am-albis" class="text-swiss-blue underline underline-offset-4 hover:text-swiss-blue/80">Umzugsreinigung direkt in Affoltern am Albis</a> finden Sie auf unserer lokalen Stadtseite; die Bezirksübersichten unten decken die jeweiligen Gemeinden ab.
+                </p>
                 <nav aria-label="Umzugsreinigung nach Bezirk">
                     <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                         @foreach (var bezSlug in new[] { "zuerich", "winterthur", "uster", "horgen", "buelach", "dietikon", "dielsdorf", "affoltern" }) {

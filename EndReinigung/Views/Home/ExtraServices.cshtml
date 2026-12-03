@@ -38,7 +38,7 @@
             "highPrice": 1190,
             "offerCount": 11,
             "offers": [
-                { "@@type": "Offer", "name": "Umzugsreinigung",                          "price": 550, "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/umzugsreinigung-stadt-zuerich" },
+                { "@@type": "Offer", "name": "Umzugsreinigung",                          "price": 499, "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/umzugsreinigung-stadt-zuerich" },
                 { "@@type": "Offer", "name": "Frühlingsreinigung",                       "price": 390, "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/fruehlingsputz-zuerich" },
                 { "@@type": "Offer", "name": "Baureinigung",                             "price": 25,  "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/dienstleistungen" },
                 { "@@type": "Offer", "name": "Fensterreinigung",                         "price": 249, "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/fensterreinigung" },
@@ -116,19 +116,16 @@
                 </a>
             </div>
             <div class="text-center">
-                <h1 class="text-3xl md:text-5xl font-bold text-foreground mb-4">@T("Professionelle Reinigungsservices in Zürich & Umgebung", "Professional Cleaning Services in Zurich & Surroundings")</h1>
-                <p class="text-lg text-muted-foreground max-w-2xl mx-auto">@T("Von der Umzugsreinigung bis zur Fenster-, Storen- und Büroreinigung – wir bieten professionelle Reinigungslösungen für Privat- und Geschäftskunden.", "From move-out cleaning to window, blind and office cleaning – we offer professional cleaning solutions for private and business customers.")</p>
+                <h1 class="text-3xl md:text-5xl font-bold text-foreground mb-4">@T("Reinigungsleistungen in Zürich & Umgebung", "Cleaning Services in Zurich & Surroundings")</h1>
+                <p class="text-lg text-muted-foreground max-w-2xl mx-auto">@T("Professionelle Reinigung für Privat- und Geschäftskunden – zuverlässig, gründlich und zu transparenten Preisen.", "Professional cleaning for private and business customers – reliable, thorough and at transparent prices.")</p>
             </div>
 
-            <!-- TL;DR -->
-            <div class="mt-6">
-                <div class="rounded-xl border border-primary/20 bg-white/60 backdrop-blur p-5 md:p-6">
-                    <div class="flex items-center gap-2 mb-3">
-                        <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
-                        <span class="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">@T("Unsere Reinigungsleistungen auf einen Blick", "Our cleaning services at a glance")</span>
-                    </div>
-                    <p class="text-sm md:text-[15px] text-foreground/80 leading-relaxed">@T("Entdecken Sie unsere Reinigungsservices in Zürich und Umgebung: von der Umzugsreinigung mit Abnahmegarantie über die Fenster- und Storenreinigung bis zur Büro-, Praxis-, Polster- und Hochdruckreinigung. Ob einmalige Spezialreinigung oder regelmässige Reinigung – wir bieten transparente Preise, persönliche Betreuung und eine zuverlässige Ausführung. Unsere Betriebshaftpflichtversicherung deckt Schäden bis zu CHF 5 Mio.", "Discover our cleaning services in Zurich and surroundings: from move-out cleaning with a handover guarantee through window and blind cleaning to office, practice, upholstery and pressure washing. Whether a one-off special clean or regular cleaning – we offer transparent prices, personal support and reliable execution. Our public liability insurance covers damage up to CHF 5 million.")</p>
-                </div>
+            <div class="mt-8 max-w-3xl mx-auto text-center space-y-4 text-muted-foreground leading-relaxed">
+                <p>@T("Von der Umzugsreinigung mit Abnahmegarantie über die Fenster- und Storenreinigung bis zur Büro-, Praxis- und Polsterreinigung: Wir bieten professionelle Reinigungsservices in Zürich und Umgebung – auch am Zürichsee, im Bezirk Affoltern sowie in Teilen von Aargau und Zug.", "From move-out cleaning with a handover guarantee through window and blind cleaning to office, practice and upholstery cleaning: we offer professional cleaning services in Zurich and surroundings – including Lake Zurich, the Affoltern district and parts of Aargau and Zug.")</p>
+                <p>@T("Ob einmalige Reinigung oder regelmässiger Service: Wir erstellen individuelle Fixpreisangebote, übernehmen die fachgerechte Ausführung und stehen Ihnen persönlich zur Seite. Unsere Betriebshaftpflichtversicherung bietet eine Deckung von bis zu CHF 5 Mio.", "Whether a one-off clean or a regular service: we prepare individual fixed-price quotes, carry out the work professionally and are personally at your side. Our public liability insurance provides cover of up to CHF 5 million.")</p>
+            </div>
+            <div class="mt-6 flex justify-center">
+                <a href="/kontakt" class="inline-flex items-center justify-center h-11 rounded-md px-8 bg-swiss-blue hover:bg-swiss-blue/90 text-white font-medium transition-colors">@T("Unverbindliche Offerte anfordern", "Request a non-binding quote")</a>
             </div>
         </div>
     </section>
@@ -136,13 +133,13 @@
     <!-- Trust Bar -->
     <section class="py-6 md:py-12 bg-background border-y border-border">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-2 md:grid-cols-5 gap-4 md:gap-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
                 <div class="flex flex-col items-center text-center">
                     <div class="w-10 h-10 md:w-14 md:h-14 bg-primary/10 rounded-full flex items-center justify-center mb-3 md:mb-4">
                         <svg class="w-5 h-5 md:w-7 md:h-7 text-primary" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>
                     </div>
-                    <p class="text-sm md:text-base font-semibold text-foreground">@T("Transparente Preise", "Transparent prices")</p>
-                    <p class="text-xs md:text-sm text-muted-foreground mt-1">@T("Individuelle Fixpreisangebote", "Individual fixed-price quotes")</p>
+                    <p class="text-sm md:text-base font-semibold text-foreground">@T("Transparente Fixpreisangebote", "Transparent fixed-price quotes")</p>
+                    <p class="text-xs md:text-sm text-muted-foreground mt-1">@T("Individuell offeriert", "Individually quoted")</p>
                 </div>
                 <div class="flex flex-col items-center text-center">
                     <div class="w-10 h-10 md:w-14 md:h-14 bg-primary/10 rounded-full flex items-center justify-center mb-3 md:mb-4">
@@ -163,14 +160,7 @@
                         <svg class="w-5 h-5 md:w-7 md:h-7 text-primary" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                     </div>
                     <p class="text-sm md:text-base font-semibold text-foreground">@T("Privat- und Geschäftskunden", "Private and business customers")</p>
-                    <p class="text-xs md:text-sm text-muted-foreground mt-1">@T("Reinigungsservices für alle", "Cleaning services for everyone")</p>
-                </div>
-                <div class="flex flex-col items-center text-center">
-                    <div class="w-10 h-10 md:w-14 md:h-14 bg-primary/10 rounded-full flex items-center justify-center mb-3 md:mb-4">
-                        <svg class="w-5 h-5 md:w-7 md:h-7 text-primary" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></svg>
-                    </div>
-                    <p class="text-sm md:text-base font-semibold text-foreground">@T("Einzeln oder kombiniert", "Individually or combined")</p>
-                    <p class="text-xs md:text-sm text-muted-foreground mt-1">@T("Einzelne Leistungen oder Reinigungspakete", "Single services or cleaning packages")</p>
+                    <p class="text-xs md:text-sm text-muted-foreground mt-1">@T("Reinigung für alle Kundengruppen", "Cleaning for all customer groups")</p>
                 </div>
             </div>
         </div>
@@ -179,6 +169,7 @@
     <!-- Services Grid -->
     <section class="py-12 px-4 sm:px-6 lg:px-8">
         <div class="max-w-7xl mx-auto">
+            <h2 class="text-2xl md:text-3xl font-bold text-foreground text-center mb-8">@T("Unsere Reinigungsservices im Überblick", "Our cleaning services at a glance")</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
 
                 <a href="/umzugsreinigung-stadt-zuerich" class="group flex flex-col bg-white rounded-xl overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1" style="border: 1.5px solid #dde3ee;">
@@ -189,7 +180,7 @@
                     </div>
                     <div class="p-6 pt-10 flex flex-col flex-1">
                         <h3 class="text-xl font-bold text-foreground mb-2">@T("Umzugsreinigung", "Moving Cleaning")</h3>
-                        <div class="text-2xl font-bold mb-1" style="color: #f5a800;">@T("ab 550 CHF", "from 550 CHF")</div>
+                        <div class="text-2xl font-bold mb-1" style="color: #f5a800;">@T("ab 499 CHF", "from 499 CHF")</div>
                         <span class="text-xs text-muted-foreground mb-3">@T("Fixpreis", "Fixed price")</span>
                         <div class="flex items-center gap-3 mb-4"><span class="inline-flex items-center gap-1 bg-secondary rounded-full px-2.5 py-1 text-xs font-medium"><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> @T("4-8 Std", "4-8 hrs")</span></div>
                         <p class="text-sm text-muted-foreground leading-relaxed mb-5">@T("Professionelle Umzugsreinigung mit Fixpreis und 100% Abnahmegarantie – kostenlose Nachreinigung bei reinigungsbezogenen Beanstandungen.", "Professional moving cleaning at fixed price with 100% handover guarantee – free re-cleaning for cleaning-related complaints.")</p>

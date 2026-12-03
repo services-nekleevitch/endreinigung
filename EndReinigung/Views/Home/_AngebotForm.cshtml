@@ -1,0 +1,78 @@
+@using System.Globalization
+@model string
+@{
+    // Port of Lovable components/AngebotForm.tsx (Lovable writes to Supabase; we e-mail the request via AngebotRequestController).
+    // Model: the service label sent with the enquiry, e.g. "Umzugsreinigung Affoltern am Albis".
+    // Optional ViewData["AngebotDefaultAddress"]: prefill for the address field.
+    var de = !(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en"
+        || Context.Request.Path.Value?.StartsWith("/en", StringComparison.OrdinalIgnoreCase) == true);
+    string T(string deText, string enText) => de ? deText : enText;
+    var returnPath = Context.Items[EndReinigung.Models.LocalizedRoutes.OriginalPathKey] as string ?? Context.Request.Path.Value;
+    var status = TempData["Angebot.Status"] as string;
+    var defaultAddress = ViewData["AngebotDefaultAddress"] as string ?? "";
+    const string inputCls = "w-full px-4 py-3 border border-input rounded-lg bg-white focus:ring-2 focus:ring-swiss-blue focus:border-transparent transition-colors";
+    const string labelCls = "text-sm font-medium text-foreground mb-2 block";
+}
+<section id="angebot" class="py-12 md:py-20 bg-[linear-gradient(135deg,hsl(210_95%_25%),hsl(210_90%_32%))] scroll-mt-16 md:scroll-mt-[6.25rem]">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-lg border text-card-foreground shadow-sm p-4 sm:p-6 md:p-8 bg-white/95 backdrop-blur-sm border-white/20">
+            <h3 class="text-2xl font-bold text-foreground mb-6">@T("Angebot Anfordern", "Request Quote")</h3>
+
+            @if (status == "success")
+            {
+                <div role="status" class="flex flex-col items-center gap-3 py-6 text-center">
+                    <svg class="w-10 h-10 text-cleaning-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                    <p class="text-lg font-semibold text-foreground">@T("Vielen Dank! Ihre Anfrage ist bei uns eingegangen.", "Thank you! Your request has been received.")</p>
+                    <p class="text-muted-foreground">@T("Wir melden uns in Kürze bei Ihnen.", "We'll get back to you shortly.")</p>
+                </div>
+            }
+            else
+            {
+                <form id="angebot-form" asp-controller="AngebotRequest" asp-action="Send" method="post" class="space-y-5">
+                    <input type="hidden" name="ReturnUrl" value="@returnPath" />
+                    <input type="hidden" name="Service" value="@Model" />
+                    <div>
+                        <label for="angebot-name" class="@labelCls">@T("Name", "Name") *</label>
+                        <input id="angebot-name" name="Name" type="text" autocomplete="name" maxlength="100" required class="@inputCls" />
+                    </div>
+                    <div>
+                        <label for="angebot-phone" class="@labelCls">@T("Telefon", "Phone") *</label>
+                        <input id="angebot-phone" name="Phone" type="tel" autocomplete="tel" minlength="6" maxlength="30" placeholder="@T("Telefonnummer", "Phone number")" required class="@inputCls" />
+                    </div>
+                    <div>
+                        <label for="angebot-email" class="@labelCls">@T("E-Mail", "Email") *</label>
+                        <input id="angebot-email" name="Email" type="email" autocomplete="email" maxlength="255" placeholder="@T("E-Mail-Adresse", "Email address")" required class="@inputCls" />
+                    </div>
+                    <div>
+                        <label for="angebot-area" class="@labelCls">@T("Objektgrösse (m²)", "Property Size (m²)") *</label>
+                        <input id="angebot-area" name="Area" type="number" min="10" max="500" placeholder="@T("z.B. 75", "e.g. 75")" required class="@inputCls" />
+                    </div>
+                    <div>
+                        <label for="angebot-address" class="@labelCls">@T("Objektadresse", "Property Address") *</label>
+                        <input id="angebot-address" name="Address" type="text" autocomplete="street-address" minlength="3" maxlength="300" placeholder="@T("Strasse, PLZ, Ort", "Street, ZIP, City")" value="@defaultAddress" required class="@inputCls" />
+                    </div>
+                    <div>
+                        <label for="angebot-message" class="@labelCls">@T("Nachricht (optional)", "Message (optional)")</label>
+                        <textarea id="angebot-message" name="Message" rows="3" maxlength="400" placeholder="@T("Zusätzliche Angaben, Fragen oder besondere Wünsche...", "Additional details, questions or special requests...")" class="@inputCls resize-y"></textarea>
+                    </div>
+
+                    @if (status == "invalid")
+                    {
+                        <p role="alert" class="text-sm text-destructive">@T("Bitte füllen Sie alle Pflichtfelder korrekt aus.", "Please fill in all required fields correctly.")</p>
+                    }
+                    else if (status == "error")
+                    {
+                        <p role="alert" class="text-sm text-destructive">@T("Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut.", "Your request could not be sent. Please try again.")</p>
+                    }
+
+                    <button type="submit" class="inline-flex items-center justify-center rounded-md w-full h-auto min-h-12 bg-swiss-blue hover:bg-swiss-blue-dark text-white font-bold py-4 text-lg transition-colors">
+                        <svg class="w-5 h-5 mr-2 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                        @T("Kostenloses Angebot Erhalten", "Get Free Quote")
+                    </button>
+
+                    <p class="text-sm text-muted-foreground text-center">@T("Ihre Daten werden vertraulich behandelt.", "Your data will be treated confidentially.")</p>
+                </form>
+            }
+        </div>
+    </div>
+</section>

@@ -291,6 +291,12 @@
   <data name="pricing.f_basement_mailbox" xml:space="preserve">
     <value>Keller &amp; Briefkasten</value>
   </data>
+  <data name="pricing.f_basement_broom_clean_mailbox" xml:space="preserve">
+    <value>Keller besenrein &amp; Briefkasten</value>
+  </data>
+  <data name="pricing.feat_complete_broom_clean_sub" xml:space="preserve">
+    <value>Wohnr&#228;ume gr&#252;ndlich, Keller besenrein</value>
+  </data>
   <data name="pricing.f_windows" xml:space="preserve">
     <value>Fenster, Fensterrahmen &amp; Fensterb&#228;nke</value>
   </data>

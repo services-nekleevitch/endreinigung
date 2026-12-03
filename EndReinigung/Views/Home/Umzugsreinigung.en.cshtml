@@ -1,14 +1,14 @@
 @using Microsoft.AspNetCore.Mvc.ViewFeatures
 @{
-    ViewData["Title"] = "Move-Out Cleaning Zurich | Handover Guarantee, CHF 550";
-    ViewData["Description"] = "Move-out cleaning Zurich: 1–1.5 rooms CHF 550, 2–2.5 rooms CHF 650, 3–3.5 rooms CHF 850. 100% handover guarantee, we attend the handover in person.";
+    ViewData["Title"] = "Move-Out Cleaning Zurich | Handover Guarantee, from CHF 499";
+    ViewData["Description"] = "Move-out cleaning Zurich: 1–1.5 rooms from CHF 499, 2–2.5 rooms from CHF 599, 3–3.5 rooms from CHF 799. 100% handover guarantee, we attend the handover in person.";
     ViewData["Canonical"] = "https://zurich-endreinigung.ch/en/move-out-cleaning-zurich";
     ViewData["Keywords"] = "move-out cleaning Zurich, end-of-lease cleaning Zurich, apartment cleaning Zurich, move-out cleaning cost, move-out cleaning handover guarantee, apartment handover cleaning, cleaning when moving out Zurich";
     ViewData["HeroPreload"] = "/img/zurich-cityscape.webp";
     ViewData["HeroPreloadMobile"] = "/img/zurich-cityscape-mobile.webp";
 
     var umzugsFaqs = new (string Q, string A)[] {
-        ("How much does move-out cleaning cost in Zurich?", "The cost of move-out cleaning in Zurich depends on the size of the apartment. Our fixed prices start at CHF 550 for a 1-1.5 room apartment. A 3.5-room apartment costs CHF 850, a 5.5-room apartment CHF 1'150 and a 6.5-room apartment CHF 1'350. All prices are fixed prices including materials, travel and the 100% handover guarantee. Not subject to VAT."),
+        ("How much does move-out cleaning cost in Zurich?", "The cost of move-out cleaning in Zurich depends on the size of the apartment. Our fixed prices start at CHF 499 for a 1-room apartment (1.5 rooms: CHF 549). A 3.5-room apartment costs CHF 849, a 5.5-room apartment CHF 1'149 and a 6.5-room apartment CHF 1'349. All prices are fixed prices including materials, travel and the 100% handover guarantee. Not subject to VAT."),
         ("What does the handover guarantee cover for a move-out cleaning?", "Our 100% handover guarantee means we attend the apartment handover in person. If the landlord or letting agency raises any cleaning-related complaints, we fix them free of charge and, where possible, on the spot. There are no additional cleaning costs for putting right cleaning-related complaints."),
         ("How long does a professional move-out cleaning take?", "The duration of a move-out cleaning depends on the size, condition, fittings and accessibility of the apartment. For every job we allow enough time so that all agreed areas are cleaned thoroughly and checked before the apartment handover."),
         ("Can I book a move-out cleaning at short notice?", "Yes. Short-notice appointments are possible subject to availability. Call us on +41 76 501 77 38 or use our online price calculator."),
@@ -65,7 +65,7 @@
         "inLanguage": "en",
         "serviceType": "Move-out cleaning",
         "name": "Move-Out Cleaning Zurich – fixed prices by apartment size",
-        "description": "Professional move-out cleaning in Zurich from CHF 550 at a fixed price. 100% handover guarantee and our personal attendance at the apartment handover.",
+        "description": "Professional move-out cleaning in Zurich from CHF 499 at a fixed price. 100% handover guarantee and our personal attendance at the apartment handover.",
         "provider": { "@@id": "https://zurich-endreinigung.ch/#business" },
         "areaServed": [
             { "@@type": "City", "name": "Zurich" },
@@ -74,16 +74,22 @@
         "offers": {
             "@@type": "AggregateOffer",
             "priceCurrency": "CHF",
-            "lowPrice": 550,
-            "highPrice": 1350,
-            "offerCount": 6,
+            "lowPrice": 499,
+            "highPrice": 1349,
+            "offerCount": 12,
             "offers": [
-                { "@@type": "Offer", "name": "1–1.5 rooms", "price": 550,  "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/en/move-out-cleaning-zurich" },
-                { "@@type": "Offer", "name": "2–2.5 rooms", "price": 650,  "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/en/move-out-cleaning-zurich" },
-                { "@@type": "Offer", "name": "3–3.5 rooms", "price": 850,  "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/en/move-out-cleaning-zurich" },
-                { "@@type": "Offer", "name": "4–4.5 rooms", "price": 970,  "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/en/move-out-cleaning-zurich" },
-                { "@@type": "Offer", "name": "5–5.5 rooms", "price": 1150, "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/en/move-out-cleaning-zurich" },
-                { "@@type": "Offer", "name": "6–6.5 rooms", "price": 1350, "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/en/move-out-cleaning-zurich" }
+                { "@@type": "Offer", "name": "1 room", "price": 499, "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/en/move-out-cleaning-zurich" },
+                { "@@type": "Offer", "name": "1.5 rooms", "price": 549, "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/en/move-out-cleaning-zurich" },
+                { "@@type": "Offer", "name": "2 rooms", "price": 599, "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/en/move-out-cleaning-zurich" },
+                { "@@type": "Offer", "name": "2.5 rooms", "price": 649, "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/en/move-out-cleaning-zurich" },
+                { "@@type": "Offer", "name": "3 rooms", "price": 799, "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/en/move-out-cleaning-zurich" },
+                { "@@type": "Offer", "name": "3.5 rooms", "price": 849, "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/en/move-out-cleaning-zurich" },
+                { "@@type": "Offer", "name": "4 rooms", "price": 919, "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/en/move-out-cleaning-zurich" },
+                { "@@type": "Offer", "name": "4.5 rooms", "price": 969, "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/en/move-out-cleaning-zurich" },
+                { "@@type": "Offer", "name": "5 rooms", "price": 1099, "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/en/move-out-cleaning-zurich" },
+                { "@@type": "Offer", "name": "5.5 rooms", "price": 1149, "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/en/move-out-cleaning-zurich" },
+                { "@@type": "Offer", "name": "6 rooms", "price": 1299, "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/en/move-out-cleaning-zurich" },
+                { "@@type": "Offer", "name": "6.5 rooms", "price": 1349, "priceCurrency": "CHF", "url": "https://zurich-endreinigung.ch/en/move-out-cleaning-zurich" }
             ]
         }
     }
@@ -136,7 +142,7 @@
                     <ul class="space-y-1.5 sm:space-y-3 mb-8 md:mb-10 animate-slide-up" style="animation-delay: 200ms">
                         <li class="flex items-start text-white/90 text-base md:text-xl">
                             <span class="mr-3 text-lg flex-shrink-0">✅</span>
-                            <span class="font-medium">Fixed price from CHF 550 — no hidden costs</span>
+                            <span class="font-medium">Fixed price from CHF 499 — no hidden costs</span>
                         </li>
                         <li class="flex items-start text-white/90 text-base md:text-xl">
                             <span class="mr-3 text-lg flex-shrink-0">✅</span>
@@ -166,23 +172,7 @@
                             <!-- Wohnungsgrösse Field -->
                             <div class="relative space-y-2">
                                 <label class="text-white/90 text-sm font-medium">@SharedLocalizer["hero.room_size"]</label>
-                                <div class="relative">
-                                    <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground pointer-events-none z-10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                                    <select id="hero-room-size" class="w-full h-14 rounded-2xl bg-white text-foreground pl-12 pr-4 focus:ring-2 focus:ring-booking-orange focus:border-booking-orange hover:border-booking-orange/50 transition-all duration-200 outline-none appearance-none text-base cursor-pointer border-2 border-border">
-                                        <option value="">@SharedLocalizer["hero.select_rooms"]</option>
-                                        <option value="1.5">1.5 rooms</option>
-                                        <option value="2">2 rooms</option>
-                                        <option value="2.5">2.5 rooms</option>
-                                        <option value="3">3 rooms</option>
-                                        <option value="3.5">3.5 rooms</option>
-                                        <option value="4">4 rooms</option>
-                                        <option value="4.5">4.5 rooms</option>
-                                        <option value="5">5 rooms</option>
-                                        <option value="5.5">5.5 rooms</option>
-                                        <option value="6">6 rooms</option>
-                                        <option value="6.5+">6.5+ rooms</option>
-                                    </select>
-                                </div>
+                                @await Html.PartialAsync("_RoomSizeSelect", "hero-room-size")
                             </div>
 
                             <!-- PLZ Field -->
@@ -243,7 +233,7 @@
                     <span class="text-[11px] font-medium uppercase tracking-[0.12em] text-swiss-blue">In brief</span>
                 </div>
                 <div class="text-sm md:text-base leading-relaxed text-swiss-blue-dark font-light">
-                    <strong>Move-out cleaning in Zurich</strong>: the professional cleaning of your cleared apartment before it is handed back to the landlord or letting agency. Our fixed prices start at CHF 550 (1–1.5 rooms) and include materials and travel. With our 100% handover guarantee we attend the apartment handover in person and fix cleaning-related complaints free of charge.
+                    <strong>Move-out cleaning in Zurich</strong>: the professional cleaning of your cleared apartment before it is handed back to the landlord or letting agency. Our fixed prices start at CHF 499 (1 room; 1.5 rooms CHF 549) and include materials and travel. With our 100% handover guarantee we attend the apartment handover in person and fix cleaning-related complaints free of charge.
                 </div>
             </aside>
         </div>
@@ -262,12 +252,12 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                 @{
                     var pricingOptions = new[] {
-                        new { Size = "1-1.5 rooms", Price = "550 CHF", Popular = false },
-                        new { Size = "2-2.5 rooms", Price = "650 CHF", Popular = false },
-                        new { Size = "3-3.5 rooms", Price = "850 CHF", Popular = true },
-                        new { Size = "4-4.5 rooms", Price = "970 CHF", Popular = false },
-                        new { Size = "5-5.5 rooms", Price = "1150 CHF", Popular = false },
-                        new { Size = "6-6.5 rooms", Price = "1350 CHF", Popular = false }
+                        new { Size = "1-1.5 rooms", Price = "from CHF 499", Popular = false },
+                        new { Size = "2-2.5 rooms", Price = "from CHF 599", Popular = false },
+                        new { Size = "3-3.5 rooms", Price = "from CHF 799", Popular = true },
+                        new { Size = "4-4.5 rooms", Price = "from CHF 919", Popular = false },
+                        new { Size = "5-5.5 rooms", Price = "from CHF 1’099", Popular = false },
+                        new { Size = "6-6.5 rooms", Price = "from CHF 1’299", Popular = false }
                     };
                     var pricingFeatures = new[] { "pricing.f_complete_cleaning", "pricing.f_bathroom", "pricing.f_kitchen_appliances", "pricing.f_windows_blinds_balcony", "pricing.f_basement_mailbox", "pricing.f_guarantee" };
                     var pi = 0;
@@ -817,6 +807,10 @@
 
             <div class="mt-12 border-t border-border pt-10">
                 <h3 class="text-2xl sm:text-3xl font-bold text-foreground mb-6 text-center">Move-out cleaning in other districts of the canton of Zurich</h3>
+                <p class="text-muted-foreground mb-6 text-base md:text-lg leading-relaxed">
+                    Our head office is located in 8910 Affoltern am Albis in the Knonaueramt, outside the city of Zurich.
+                    Information on <a href="/en/move-out-cleaning-affoltern-am-albis" class="text-swiss-blue underline underline-offset-4 hover:text-swiss-blue/80">move-out cleaning directly in Affoltern am Albis</a> can be found on our local city page; the district overviews below cover the respective municipalities.
+                </p>
                 <nav aria-label="Move-out cleaning by district">
                     <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                         @foreach (var bezSlug in new[] { "zuerich", "winterthur", "uster", "horgen", "buelach", "dietikon", "dielsdorf", "affoltern" }) {

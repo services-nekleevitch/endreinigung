@@ -1,11 +1,21 @@
 @{
+    // Port of Lovable components/FixedPricing.tsx.
     // Optional per-page overrides (see Abnahmegarantie.cshtml). Default to the shared resources.
     var pricingTitle = (string?)ViewData["PricingTitle"] ?? SharedLocalizer["pricing.title"].Value;
     var pricingSubtitle = (string?)ViewData["PricingSubtitle"] ?? SharedLocalizer["pricing.subtitle"].Value;
     var pricingIncludedTitle = (string?)ViewData["PricingIncludedTitle"] ?? SharedLocalizer["pricing.included_title"].Value;
+    // serviceLabel: line under the room size, already in the page's language (e.g. "Umzugsreinigung in Hedingen").
+    var pricingServiceLabel = ViewData["PricingServiceLabel"] as string;
+    // hideIncluded: hide the "included" strip below the cards.
+    var pricingHideIncluded = ViewData["PricingHideIncluded"] as bool? ?? false;
+    // basementBroomClean: "Keller besenrein & Briefkasten" on the standard cards (Adliswil only).
+    var pricingBasementBroomClean = ViewData["PricingBasementBroomClean"] as bool? ?? false;
+    // priceLabels: page-specific visible price per card, keyed by the card's first room number ("1".."6").
+    var pricingPriceLabels = ViewData["PricingPriceLabels"] as IDictionary<string, string>;
+    var pricingSectionClass = ViewData["PricingSectionClass"] as string ?? "";
 }
 <!-- Fixed Pricing -->
-<section id="pakete" class="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50 scroll-mt-16 md:scroll-mt-[6.25rem]">
+<section id="pakete" class="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50 scroll-mt-16 md:scroll-mt-[6.25rem] @pricingSectionClass">
     <div class="max-w-5xl mx-auto">
         <!-- Header -->
         <div class="text-center mb-12">
@@ -19,15 +29,18 @@
                 var isEn = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en";
                 var roomsWord = isEn ? "rooms" : "Zimmer";
                 var dash = isEn ? "–" : "-";
+                // Lovable's saved cards (website_content.fixed_pricing, 2026-12-03): each band shows the lower
+                // per-room price of src/lib/endreinigungPricing.ts as "ab CHF 499" / "from CHF 499".
+                string StartingPrice(int amount) => $"{(isEn ? "from" : "ab")} CHF {(amount >= 1000 ? $"{amount / 1000}’{amount % 1000:000}" : amount.ToString())}";
                 var pricingOptions = new[] {
-                    new { Size = $"1{dash}1.5 {roomsWord}", Price = isEn ? "CHF 550" : "550 CHF", Popular = false },
-                    new { Size = $"2{dash}2.5 {roomsWord}", Price = isEn ? "CHF 650" : "650 CHF", Popular = false },
-                    new { Size = $"3{dash}3.5 {roomsWord}", Price = isEn ? "CHF 850" : "850 CHF", Popular = true },
-                    new { Size = $"4{dash}4.5 {roomsWord}", Price = isEn ? "CHF 970" : "970 CHF", Popular = false },
-                    new { Size = $"5{dash}5.5 {roomsWord}", Price = isEn ? "CHF 1150" : "1150 CHF", Popular = false },
-                    new { Size = $"6{dash}6.5 {roomsWord}", Price = isEn ? "CHF 1350" : "1350 CHF", Popular = false }
+                    new { Band = "1", Size = $"1{dash}1.5 {roomsWord}", Price = StartingPrice(499), Popular = false },
+                    new { Band = "2", Size = $"2{dash}2.5 {roomsWord}", Price = StartingPrice(599), Popular = false },
+                    new { Band = "3", Size = $"3{dash}3.5 {roomsWord}", Price = StartingPrice(799), Popular = true },
+                    new { Band = "4", Size = $"4{dash}4.5 {roomsWord}", Price = StartingPrice(919), Popular = false },
+                    new { Band = "5", Size = $"5{dash}5.5 {roomsWord}", Price = StartingPrice(1099), Popular = false },
+                    new { Band = "6", Size = $"6{dash}6.5 {roomsWord}", Price = StartingPrice(1299), Popular = false }
                 };
-                var features = new[] { "pricing.f_complete_cleaning", "pricing.f_bathroom", "pricing.f_kitchen_appliances", "pricing.f_windows_blinds_balcony", "pricing.f_basement_mailbox", "pricing.f_guarantee" };
+                var features = new[] { "pricing.f_complete_cleaning", "pricing.f_bathroom", "pricing.f_kitchen_appliances", "pricing.f_windows_blinds_balcony", pricingBasementBroomClean ? "pricing.f_basement_broom_clean_mailbox" : "pricing.f_basement_mailbox", "pricing.f_guarantee" };
                 var i = 0;
             }
             @foreach (var option in pricingOptions) {
@@ -45,8 +58,8 @@
                             <svg class="w-8 h-8 text-swiss-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
                         </div>
                         <h3 class="text-xl font-bold text-foreground mb-1">@option.Size</h3>
-                        <p class="text-xs text-muted-foreground mb-2">@SharedLocalizer["pricing.cleaning_zurich"]</p>
-                        <div class="text-3xl font-bold text-swiss-blue mb-1">@option.Price</div>
+                        <p class="text-xs text-muted-foreground mb-2">@(pricingServiceLabel ?? SharedLocalizer["pricing.cleaning_zurich"].Value)</p>
+                        <div class="text-3xl font-bold text-swiss-blue mb-1">@(pricingPriceLabels != null && pricingPriceLabels.TryGetValue(option.Band, out var pageLabel) ? pageLabel : option.Price)</div>
                         <p class="text-xs text-muted-foreground">@SharedLocalizer["pricing.all_incl"]</p>
                     </div>
                     <div class="space-y-2 mb-6">
@@ -80,7 +93,7 @@
                     </div>
                     <h3 class="text-lg font-bold text-foreground mb-2 leading-tight">@SharedLocalizer["pricing.custom_size"]</h3>
                     <div class="text-2xl font-bold text-swiss-blue mb-1">@SharedLocalizer["pricing.custom_price"]</div>
-                    <p class="text-xs text-muted-foreground mb-1">@SharedLocalizer["pricing.custom_sub1"]</p>
+                    <p class="text-xs text-muted-foreground mb-1">@(pricingServiceLabel == null ? SharedLocalizer["pricing.custom_sub1"].Value : isEn ? $"Custom {char.ToLowerInvariant(pricingServiceLabel[0])}{pricingServiceLabel[1..]}" : $"Individuelle {pricingServiceLabel}")</p>
                     <p class="text-xs text-muted-foreground">@SharedLocalizer["pricing.custom_sub2"]</p>
                 </div>
                 <div class="space-y-2 mb-6">
@@ -103,6 +116,7 @@
         </div>
 
         <!-- Additional Info -->
+        @if (!pricingHideIncluded) {
         <div class="mt-12">
             <div class="p-4 sm:p-8 bg-white border-0 shadow-lg rounded-lg">
                 <div class="text-center">
@@ -110,7 +124,7 @@
                     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-6 mt-8">
                         @{
                             var includedItems = new[] {
-                                new { Key = "pricing.feat_complete", SubKey = "pricing.feat_complete_sub" },
+                                new { Key = "pricing.feat_complete", SubKey = pricingBasementBroomClean ? "pricing.feat_complete_broom_clean_sub" : "pricing.feat_complete_sub" },
                                 new { Key = "pricing.feat_kitchen", SubKey = "pricing.feat_kitchen_sub" },
                                 new { Key = "pricing.feat_windows", SubKey = "pricing.feat_windows_sub" },
                                 new { Key = "pricing.feat_guarantee", SubKey = "pricing.feat_guarantee_sub" },
@@ -131,5 +145,6 @@
                 </div>
             </div>
         </div>
+        }
     </div>
 </section>

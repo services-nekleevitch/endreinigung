@@ -1,6 +1,6 @@
 @{
     ViewData["Title"] = "Endreinigung Kosten Zürich | Fixpreis online berechnen";
-    ViewData["Description"] = "Was kostet Ihre Endreinigung? 1–1.5 Zimmer CHF 550, 2–2.5 Zimmer CHF 650, 3–3.5 Zimmer CHF 850. Berechnen Sie Ihren Fixpreis inklusive Abnahmegarantie.";
+    ViewData["Description"] = "Was kostet Ihre Endreinigung? 1–1.5 Zimmer ab CHF 499, 2–2.5 Zimmer ab CHF 599, 3–3.5 Zimmer ab CHF 799. Berechnen Sie Ihren Fixpreis inklusive Abnahmegarantie.";
     ViewData["Canonical"] = "https://zurich-endreinigung.ch/calculator";
     ViewData["Keywords"] = "Endreinigung Kosten Zürich, Endreinigung Preise, Umzugsreinigung Fixpreis, Endreinigung Rechner, Kostenrechner Reinigung";
 }
@@ -18,21 +18,22 @@
         "offers": {
             "@@type": "AggregateOffer",
             "priceCurrency": "CHF",
-            "lowPrice": "550",
+            "lowPrice": "499",
             "highPrice": "3099",
             "offerCount": 24,
             "offers": [
-                { "@@type": "Offer", "name": "Wohnung 1 Zimmer", "price": "550", "priceCurrency": "CHF" },
-                { "@@type": "Offer", "name": "Wohnung 1.5 Zimmer", "price": "550", "priceCurrency": "CHF" },
-                { "@@type": "Offer", "name": "Wohnung 2 Zimmer", "price": "650", "priceCurrency": "CHF" },
-                { "@@type": "Offer", "name": "Wohnung 2.5 Zimmer", "price": "650", "priceCurrency": "CHF" },
-                { "@@type": "Offer", "name": "Wohnung 3 Zimmer", "price": "850", "priceCurrency": "CHF" },
-                { "@@type": "Offer", "name": "Wohnung 3.5 Zimmer", "price": "850", "priceCurrency": "CHF" },
-                { "@@type": "Offer", "name": "Wohnung 4 Zimmer", "price": "970", "priceCurrency": "CHF" },
-                { "@@type": "Offer", "name": "Wohnung 4.5 Zimmer", "price": "970", "priceCurrency": "CHF" },
-                { "@@type": "Offer", "name": "Wohnung 5 Zimmer", "price": "1150", "priceCurrency": "CHF" },
-                { "@@type": "Offer", "name": "Wohnung 5.5 Zimmer", "price": "1150", "priceCurrency": "CHF" },
-                { "@@type": "Offer", "name": "Wohnung 6 Zimmer", "price": "1350", "priceCurrency": "CHF" },
+                { "@@type": "Offer", "name": "Wohnung 1 Zimmer", "price": "499", "priceCurrency": "CHF" },
+                { "@@type": "Offer", "name": "Wohnung 1.5 Zimmer", "price": "549", "priceCurrency": "CHF" },
+                { "@@type": "Offer", "name": "Wohnung 2 Zimmer", "price": "599", "priceCurrency": "CHF" },
+                { "@@type": "Offer", "name": "Wohnung 2.5 Zimmer", "price": "649", "priceCurrency": "CHF" },
+                { "@@type": "Offer", "name": "Wohnung 3 Zimmer", "price": "799", "priceCurrency": "CHF" },
+                { "@@type": "Offer", "name": "Wohnung 3.5 Zimmer", "price": "849", "priceCurrency": "CHF" },
+                { "@@type": "Offer", "name": "Wohnung 4 Zimmer", "price": "919", "priceCurrency": "CHF" },
+                { "@@type": "Offer", "name": "Wohnung 4.5 Zimmer", "price": "969", "priceCurrency": "CHF" },
+                { "@@type": "Offer", "name": "Wohnung 5 Zimmer", "price": "1099", "priceCurrency": "CHF" },
+                { "@@type": "Offer", "name": "Wohnung 5.5 Zimmer", "price": "1149", "priceCurrency": "CHF" },
+                { "@@type": "Offer", "name": "Wohnung 6 Zimmer", "price": "1299", "priceCurrency": "CHF" },
+                { "@@type": "Offer", "name": "Wohnung 6.5 Zimmer", "price": "1349", "priceCurrency": "CHF" },
                 { "@@type": "Offer", "name": "Haus 3 Zimmer", "price": "1299", "priceCurrency": "CHF" },
                 { "@@type": "Offer", "name": "Haus 4 Zimmer", "price": "1599", "priceCurrency": "CHF" },
                 { "@@type": "Offer", "name": "Haus 5 Zimmer", "price": "1899", "priceCurrency": "CHF" }
@@ -49,7 +50,7 @@
             {
                 "@@type": "Question",
                 "name": "Was kostet eine Endreinigung in Zürich?",
-                "acceptedAnswer": { "@@type": "Answer", "text": "Eine professionelle Endreinigung in Zürich kostet ab CHF 550 für eine 1-Zimmer-Wohnung. Der Fixpreis richtet sich nach Zimmerzahl und gewählten Extras wie Balkon, Badezimmer oder Teppichreinigung." }
+                "acceptedAnswer": { "@@type": "Answer", "text": "Eine professionelle Endreinigung in Zürich kostet ab CHF 499 für eine 1-Zimmer-Wohnung. Der Fixpreis richtet sich nach Zimmerzahl und gewählten Extras wie Balkon, Badezimmer oder Teppichreinigung." }
             },
             {
                 "@@type": "Question",
@@ -139,9 +140,9 @@
                     <div data-room-grid="apartment" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
                         @{
                             var apartments = new (string Value, string Label, int Price)[] {
-                                ("1", "1 Zimmer", 500), ("1.5", "1.5 Zimmer", 550), ("2", "2 Zimmer", 600), ("2.5", "2.5 Zimmer", 650),
-                                ("3", "3 Zimmer", 800), ("3.5", "3.5 Zimmer", 850), ("4", "4 Zimmer", 920), ("4.5", "4.5 Zimmer", 970),
-                                ("5", "5 Zimmer", 1100), ("5.5", "5.5 Zimmer", 1150), ("6", "6 Zimmer", 1300), ("6.5", "6.5 Zimmer", 1350),
+                                ("1", "1 Zimmer", 499), ("1.5", "1.5 Zimmer", 549), ("2", "2 Zimmer", 599), ("2.5", "2.5 Zimmer", 649),
+                                ("3", "3 Zimmer", 799), ("3.5", "3.5 Zimmer", 849), ("4", "4 Zimmer", 919), ("4.5", "4.5 Zimmer", 969),
+                                ("5", "5 Zimmer", 1099), ("5.5", "5.5 Zimmer", 1149), ("6", "6 Zimmer", 1299), ("6.5", "6.5 Zimmer", 1349),
                             };
                             foreach (var (value, label, price) in apartments)
                             {

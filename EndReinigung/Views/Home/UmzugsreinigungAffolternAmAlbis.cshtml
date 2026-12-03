@@ -2,15 +2,19 @@
 @*
     Town page for Affoltern am Albis. Mirrors rich-lease-shine/src/pages/UmzugsreinigungAffolternAmAlbis.tsx.
     Reviews: App_Data/google-reviews.json (snapshot of Lovable's google_reviews table).
+    Images: wwwroot/img/affoltern/ (downloaded from Lovable's *.asset.json files).
 *@
 @{
     ViewData["Title"] = "Umzugsreinigung Affoltern am Albis | Fixpreis & Abnahmegarantie";
-    ViewData["Description"] = "Umzugsreinigung und Endreinigung in Affoltern am Albis (8910) – Firmensitz vor Ort, Fixpreis ab CHF 550 inkl. Anfahrt und Material, 100 % Abnahmegarantie.";
+    ViewData["Description"] = "Umzugsreinigung und Endreinigung in Affoltern am Albis (8910) – Firmensitz vor Ort, Fixpreis ab CHF 499 inkl. Anfahrt und Material, 100 % Abnahmegarantie.";
     ViewData["Keywords"] = "Umzugsreinigung Affoltern am Albis, Endreinigung Affoltern am Albis, Wohnungsreinigung Affoltern am Albis, Reinigungsfirma Affoltern am Albis, Umzugsreinigung Säuliamt, Endreinigung Knonaueramt, Umzugsreinigung 8910";
     ViewData["Canonical"] = "https://zurich-endreinigung.ch/umzugsreinigung-affoltern-am-albis";
 
     var pageUrl = "https://zurich-endreinigung.ch/umzugsreinigung-affoltern-am-albis";
     var rating = GoogleReviewData.Snapshot.Rating.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture);
+    var heroRating = GoogleReviewData.Snapshot.Rating;
+    var heroRatingValid = heroRating >= 1 && heroRating <= 5;
+    var reviewsUrl = "https://share.google/f60Gr7soQQux5lExT";
 
     HtmlString Icon(string name, string cls)
     {
@@ -30,21 +34,12 @@
             "stethoscope" => "<path d=\"M11 2v2\"/><path d=\"M5 2v2\"/><path d=\"M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1\"/><path d=\"M8 15a6 6 0 0 0 12 0v-3\"/><circle cx=\"20\" cy=\"10\" r=\"2\"/>",
             "mappin" => "<path d=\"M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>",
             "home" => "<path d=\"m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><polyline points=\"9 22 9 12 15 12 15 22\"/>",
-            "calculator" => "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\"/><line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\"/><path d=\"M16 10h.01\"/><path d=\"M12 10h.01\"/><path d=\"M8 10h.01\"/><path d=\"M12 14h.01\"/><path d=\"M8 14h.01\"/><path d=\"M12 18h.01\"/><path d=\"M8 18h.01\"/>",
             "arrow" => "<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>",
-            "check" => "<path d=\"M20 6 9 17l-5-5\"/>",
-            "mail" => "<rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"/><path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\"/>",
             "chevron" => "<path d=\"m9 18 6-6-6-6\"/>",
             _ => ""
         };
         return new HtmlString($"<svg class=\"{cls}\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">{inner}</svg>");
     }
-
-    var prices = new (string Rooms, string Price)[] {
-        ("1 – 1.5 Zi.", "550"), ("2 – 2.5 Zi.", "650"),
-        ("3 – 3.5 Zi.", "850"), ("4 – 4.5 Zi.", "970"),
-        ("5 – 5.5 Zi.", "1'150"), ("6 – 6.5 Zi.", "1'350")
-    };
 
     var included = new (string Icon, string Title, string Text)[] {
         ("sofa", "Wohn- und Schlafräume", "Grundreinigung aller Räume, Schränke innen und aussen, Oberflächen und Böden."),
@@ -65,9 +60,21 @@
         ("/img/projects/wohnzimmer.webp", "Gereinigtes, leeres Wohnzimmer")
     };
 
+    var apartments = new (string Rooms, string Description, string[] Labels, string[] Images)[] {
+        ("2.5", "Bei dieser 2.5-Zimmer-Wohnung in Affoltern am Albis zeigen unsere Aufnahmen Küche, Badezimmer und Wohnräume. Die Bilder geben einen Einblick in die Bereiche, die bei einer gründlichen Umzugsreinigung und Endreinigung vor der Wohnungsabgabe besonders wichtig sind.",
+            new[] { "Küche", "Badezimmer", "Wohnbereich", "Zimmer", "Wohnbereich" },
+            Enumerable.Range(1, 5).Select(i => $"/img/affoltern/apartment-25-photo-{i}.webp").ToArray()),
+        ("3.5", "Die Bilder dieser 3.5-Zimmer-Wohnung in Affoltern am Albis zeigen Küche, Badezimmer, Wohnräume, Terrasse und Balkon. Bei einer Umzugsreinigung und Endreinigung gehören neben den Innenräumen auch Fenster, Storen und vereinbarte Aussenflächen zur sorgfältigen Planung.",
+            new[] { "Küche", "Badezimmer", "Wohnbereich", "Zimmer", "Terrasse", "Terrasse", "Balkon" },
+            Enumerable.Range(1, 7).Select(i => $"/img/affoltern/apartment-35-photo-{i}.webp").ToArray()),
+        ("5.5", "In dieser 5.5-Zimmer-Wohnung in Affoltern am Albis dokumentieren die Fotos unter anderem Küche, Spülbecken, Badezimmer, Zimmer, Eingangsbereich und Balkon. Eine umfassende Umzugsreinigung und Endreinigung erfordert bei grösseren Wohnungen eine genaue Abstimmung des Reinigungsumfangs vor der Übergabe.",
+            new[] { "Küche", "Küche", "Spülbecken", "Badezimmer", "Badewanne", "Badewanne", "Zimmer", "Eingangsbereich", "Balkon" },
+            Enumerable.Range(1, 9).Select(i => $"/img/affoltern/apartment-55-photo-{i}.webp").ToArray())
+    };
+
     var services = new (string To, string Img, string Icon, string Title, string Text)[] {
         ("/fensterreinigung", "/img/services/fensterreinigung.jpg", "appwindow", "Fensterreinigung in Affoltern am Albis", "Fenster innen und aussen – für klare Sicht in Affoltern am Albis und im Säuliamt."),
-        ("/fensterreinigung", "/img/services/storenreinigung.jpg", "blinds", "Storenreinigung in Affoltern am Albis", "Lamellen, Rollläden und Storen – gründlich und materialschonend in Affoltern am Albis und im Säuliamt."),
+        ("/fensterreinigung", "/img/services/storenreinigung.jpg", "blinds", "Storenreinigung in Affoltern am Albis", "Lamellenstoren als separat kalkulierte Zusatzleistung – hier geht es zur Fenster- und Storenreinigung."),
         ("/hochdruckreinigung-zuerich", "/img/services/hochdruckreinigung-zuerich.webp", "droplets", "Hochdruckreinigung in Affoltern am Albis", "Terrassen, Balkone und Aussenflächen in Affoltern am Albis und im Säuliamt."),
         ("/polsterreinigung", "/img/services/polsterreinigung.avif", "armchair", "Polsterreinigung in Affoltern am Albis", "Sofas, Sessel und Polster – Tiefenreinigung in Affoltern am Albis und im Säuliamt.")
     };
@@ -77,22 +84,30 @@
         ("/praxisreinigung-zuerich", "/img/services/praxisreinigung-zuerich.webp", "stethoscope", "Praxisreinigung in Affoltern am Albis", "Hygienische Reinigung von Arztpraxen und Therapieräumen in Affoltern am Albis und im Säuliamt.")
     };
 
-    var faqs = new (string Q, string A)[] {
-        ("Was kostet eine Endreinigung in Affoltern am Albis?", "Bei normalem Verschmutzungsgrad gelten unsere Fixpreise: von CHF 550 für 1 – 1.5 Zimmer bis CHF 1'350 für 6 – 6.5 Zimmer, inkl. Anfahrt und Material. Die definitive Offerte richtet sich nach Wohnungsgrösse, Zustand und allfälligen Zusatzleistungen."),
-        ("Sind Umzugsreinigung und Endreinigung dieselbe Dienstleistung?", "Ja. Umzugsreinigung, Endreinigung und Zügelreinigung bezeichnen dieselbe Reinigung der Mietwohnung vor der Wohnungsabgabe."),
-        ("Ist Zürich Endreinigung direkt in Affoltern am Albis ansässig?", "Ja. Unser Firmensitz befindet sich an der Seewadelstrasse 5 in 8910 Affoltern am Albis. Von hier aus organisieren wir unsere Einsätze im Knonaueramt und im Kanton Zürich."),
-        ("Muss ich bei der Wohnungsabgabe persönlich anwesend sein?", "Nicht zwingend. Auf Wunsch koordinieren wir die Schlüsselübergabe und begleiten die Wohnungsabnahme persönlich. Reinigungsbezogene Beanstandungen beheben wir kostenlos."),
-        ("Was muss ich vor der Umzugsreinigung vorbereiten?", "Die Wohnung sollte vollständig geräumt sein, Kühlschrank und Gefrierfach ca. 24 Stunden vorher abgetaut, Strom und Wasser angeschlossen und der Zugang bzw. die Schlüssel mit uns abgesprochen.")
+    var faqs = new (string Q, string A, string? LinkLabel, string? LinkTo)[] {
+        ("Was kostet eine Endreinigung in Affoltern am Albis?", "Bei normalem Verschmutzungsgrad gelten unsere Fixpreise: von CHF 499 für 1 Zimmer (1.5 Zimmer: CHF 549) bis CHF 1'349 für 6.5 Zimmer, inkl. Anfahrt und Material. Die definitive Offerte richtet sich nach Wohnungsgrösse, Zustand und allfälligen Zusatzleistungen.", null, null),
+        ("Sind Umzugsreinigung und Endreinigung dieselbe Dienstleistung?", "Ja. Umzugsreinigung, Endreinigung und Zügelreinigung bezeichnen dieselbe Reinigung der Mietwohnung vor der Wohnungsabgabe.", null, null),
+        ("Ist Zürich Endreinigung direkt in Affoltern am Albis ansässig?", "Ja. Unser Firmensitz befindet sich an der Seewadelstrasse 5 in 8910 Affoltern am Albis. Von hier aus organisieren wir unsere Einsätze im Knonaueramt und im Kanton Zürich.", null, null),
+        ("Muss ich bei der Wohnungsabgabe persönlich anwesend sein?", "Nicht zwingend. Nach Vereinbarung koordinieren wir die Schlüsselübergabe und begleiten auf Wunsch die Wohnungsabnahme persönlich. Unsere 100% Abnahmegarantie gilt nur für die vereinbarten Reinigungsleistungen: Reinigungsbezogene Beanstandungen beheben wir kostenlos. Schäden, Reparaturen und andere mietrechtliche Forderungen sind nicht Bestandteil der Garantie.", null, null),
+        ("Was muss ich vor der Umzugsreinigung vorbereiten?", "Die Wohnung sollte vollständig geräumt sein, Kühlschrank und Gefrierfach ca. 24 Stunden vorher abgetaut, Strom und Wasser angeschlossen und der Zugang bzw. die Schlüssel mit uns abgesprochen.", null, null),
+        ("Übernehmen Sie auch kurzfristige Umzugsreinigungen in Affoltern am Albis?", "Ja, kurzfristige Termine können Sie anfragen. Ob ein Einsatz möglich ist, hängt von unserer tatsächlichen Verfügbarkeit, dem Umfang der Wohnung und Ihrem Übergabetermin ab.", null, null),
+        ("Ist eine Besichtigung vor der Endreinigung möglich?", "Ja, bei Bedarf kann eine kurze Besichtigung nach Terminvereinbarung stattfinden, um den Reinigungsumfang und die definitive Fixpreisofferte zu klären. Die Bedingungen besprechen wir im Voraus.", null, null),
+        ("Reinigen Sie auch Wohnungen in Hedingen, Obfelden und Bonstetten?", "Ja, wir reinigen auch Wohnungen in Hedingen, Obfelden und Bonstetten im Bezirk Affoltern / Knonaueramt. Weitere Informationen zu unserem Einsatzgebiet finden Sie in der Bezirksübersicht Affoltern.", "Bezirksübersicht Affoltern", "/umzugsreinigung-bezirk-affoltern")
     };
 
     var nearby = new (string To, string Label, bool Active)[] {
-        ("/umzugsreinigung-bezirk-affoltern", "Bezirk Affoltern", true),
+        ("/umzugsreinigung-bezirk-affoltern", "Bezirk Affoltern / Knonaueramt", true),
         ("/umzugsreinigung-bezirk-dietikon", "Bezirk Dietikon", false),
         ("/umzugsreinigung-bezirk-horgen", "Bezirk Horgen", false),
         ("/umzugsreinigung-stadt-zuerich", "Stadt Zürich", false)
     };
 
-    var roomOptions = new[] { "1", "1.5", "2", "2.5", "3", "3.5", "4", "4.5", "5", "5.5", "6", "6.5" };
+
+    // Offers = the cards displayed by _FixedPricing (Lovable: fixedPricingOffers); upper bound of the 6-6.5 band is 1349.
+    var offerCards = new (string Size, int Price)[] {
+        ("1-1.5 Zimmer", 499), ("2-2.5 Zimmer", 599), ("3-3.5 Zimmer", 799),
+        ("4-4.5 Zimmer", 919), ("5-5.5 Zimmer", 1099), ("6-6.5 Zimmer", 1299)
+    };
 
     var jsonOptions = new System.Text.Json.JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
     var faqSchemaJson = System.Text.Json.JsonSerializer.Serialize(new Dictionary<string, object> {
@@ -108,13 +123,23 @@
     var serviceSchemaJson = System.Text.Json.JsonSerializer.Serialize(new Dictionary<string, object> {
         ["@context"] = "https://schema.org",
         ["@type"] = "Service",
-        ["name"] = "Umzugsreinigung Affoltern am Albis",
-        ["serviceType"] = "Umzugsreinigung",
+        ["name"] = "Umzugsreinigung & Endreinigung in Affoltern am Albis",
+        ["serviceType"] = "Umzugsreinigung und Endreinigung",
+        ["description"] = "Reinigung der Wohnung inklusive Fenster, Storen, Küche und Badezimmer. Persönliche Begleitung bei der Wohnungsabgabe nach Vereinbarung. 100% Abnahmegarantie – kostenlose Nachreinigung bei reinigungsbezogenen Beanstandungen.",
         ["url"] = pageUrl,
         ["inLanguage"] = "de-CH",
         ["provider"] = new Dictionary<string, object> { ["@id"] = "https://zurich-endreinigung.ch/#business" },
         ["areaServed"] = new Dictionary<string, object> { ["@type"] = "City", ["name"] = "Affoltern am Albis", ["postalCode"] = "8910" },
-        ["offers"] = new Dictionary<string, object> { ["@type"] = "AggregateOffer", ["priceCurrency"] = "CHF", ["lowPrice"] = 550, ["highPrice"] = 1350, ["offerCount"] = 6 }
+        ["offers"] = new Dictionary<string, object> {
+            ["@type"] = "AggregateOffer",
+            ["priceCurrency"] = "CHF",
+            ["lowPrice"] = 499,
+            ["highPrice"] = 1349,
+            ["offerCount"] = offerCards.Length,
+            ["offers"] = offerCards.Select(c => new Dictionary<string, object> {
+                ["@type"] = "Offer", ["name"] = c.Size, ["price"] = c.Price, ["priceCurrency"] = "CHF", ["url"] = pageUrl + "#pakete"
+            }).ToList()
+        }
     }, jsonOptions);
 
     var goldStarPath = "M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z";
@@ -136,7 +161,7 @@
     <script type="application/ld+json">@Html.Raw(faqSchemaJson)</script>
 }
 
-<div class="min-h-screen bg-background">
+<div class="min-h-screen bg-background overflow-x-clip">
 
     <nav aria-label="Breadcrumb" class="container mx-auto px-4 pt-28 pb-3 text-sm text-muted-foreground">
         <ol class="flex flex-wrap items-center gap-1">
@@ -150,122 +175,181 @@
 
     <!-- Hero -->
     <section class="relative overflow-hidden">
-        <img src="/img/bezirke/umzugsreinigung-bezirk-affoltern-zuerich-hero.avif" alt="Landschaft im Knonaueramt rund um Affoltern am Albis" loading="eager" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover" />
-        <div class="absolute inset-0 bg-gradient-to-r from-swiss-blue-dark/95 via-swiss-blue/85 to-swiss-blue/40"></div>
-        <div class="relative container mx-auto px-4 py-14 lg:py-20 grid lg:grid-cols-[1.2fr_1fr] gap-10 items-center text-primary-foreground">
-            <div>
-                <h1 class="text-3xl md:text-5xl font-bold leading-tight mb-4">Umzugsreinigung &amp; Endreinigung in Affoltern am Albis</h1>
-                <p class="text-lg md:text-xl font-semibold mb-5">Direkt vor Ort. Fixpreis und 100 % Abnahmegarantie.</p>
-                <div class="flex flex-wrap gap-2 mb-6">
-                    <span class="inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm font-semibold bg-cleaning-green text-primary-foreground">@Icon("check", "w-4 h-4")Fixpreis</span>
-                    <span class="inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm font-semibold bg-amber-500 text-primary-foreground">@Icon("check", "w-4 h-4")Expat-freundlich</span>
-                    <span class="inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm font-semibold bg-amber-500 text-primary-foreground">@Icon("check", "w-4 h-4")Wir sind bei der Abgabe dabei</span>
-                </div>
-                <p class="text-primary-foreground/90 max-w-xl mb-6">
-                    Sie ziehen in Affoltern am Albis um und möchten Ihre Wohnung sauber und bereit für die Übergabe hinterlassen? Wir sind mit unserem Firmensitz direkt in Affoltern am Albis ansässig und übernehmen Ihre Umzugsreinigung beziehungsweise Endreinigung zum vereinbarten Fixpreis.
-                </p>
-                <div class="flex flex-wrap items-center gap-6">
-                    <div class="flex items-center gap-2">
-                        @Icon("mappin", "w-6 h-6")
-                        <div class="text-sm"><strong class="block">Unser Firmensitz:</strong>8910 Affoltern am Albis</div>
+        <div class="absolute inset-0">
+            <img src="/img/affoltern/affoltern-am-albis-hero.webp" alt="Affoltern am Albis – Kirche, Bahnhof, Dorfstrasse und Landschaft im Knonaueramt" class="w-full h-full object-cover" loading="eager" fetchpriority="high" />
+            <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/30 to-black/45"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-black/40 via-black/10 to-transparent"></div>
+        </div>
+        <div class="relative z-10 text-primary-foreground">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10 sm:pt-10 sm:pb-16 w-full">
+                <div class="max-w-3xl mx-auto text-left">
+                    <!-- Badges -->
+                    <div class="flex flex-wrap justify-start gap-2 mb-3 sm:mb-4">
+                        <div class="inline-flex items-center px-4 py-2 bg-primary-foreground/10 backdrop-blur-sm rounded-full border border-primary-foreground/20 animate-fade-in">
+                            <span class="text-primary-foreground/90 text-sm font-medium">🌍 Expat-freundlich</span>
+                        </div>
+                        <div class="inline-flex items-center px-4 py-2 bg-cleaning-green rounded-full border border-cleaning-green shadow-lg animate-fade-in">
+                            <span class="text-primary-foreground text-sm font-bold">Fixpreis</span>
+                        </div>
                     </div>
-                    <a href="/kontakt" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm h-11 px-8 bg-amber-500 text-white font-bold hover:bg-amber-600 shadow-button hover:shadow-hero transition-all duration-300 hover:scale-105">Offerte anfragen @Icon("arrow", "w-4 h-4")</a>
-                </div>
-                <div class="mt-6 pt-6 border-t border-primary-foreground/20">
-                    <a href="https://share.google/f60Gr7soQQux5lExT" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1 hover:opacity-80 transition-opacity">
-                        @for (var i = 0; i < 5; i++)
-                        {
-                            <svg class="w-5 h-5 text-trust-gold" fill="currentColor" viewBox="0 0 20 20"><path d="@goldStarPath" /></svg>
-                        }
-                        <span class="text-primary-foreground/80 text-sm ml-2 inline-flex items-center gap-1.5">@(GoogleReviewData.Snapshot.Rating.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture))/5 Bewertung auf <svg class="w-16 h-5 inline-block" viewBox="0 0 272 92" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Google"><path d="M115.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18C71.25 34.32 81.24 25 93.5 25s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44S80.99 39.2 80.99 47.18c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z" fill="#EA4335"/><path d="M163.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18c0-12.85 9.99-22.18 22.25-22.18s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44S80.99 39.2 80.99 47.18c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z" fill="#FBBC05"/><path d="M209.75 26.34v39.82c0 16.38-9.66 23.07-21.08 23.07-10.75 0-17.22-7.19-19.66-13.07l8.48-3.53c1.51 3.61 5.21 7.87 11.17 7.87 7.31 0 11.84-4.51 11.84-13v-3.19h-.34c-2.18 2.69-6.38 5.04-11.68 5.04-11.09 0-21.25-9.66-21.25-22.09 0-12.52 10.16-22.26 21.25-22.26 5.29 0 9.49 2.35 11.68 4.96h.34v-3.61h9.25zm-8.56 20.92c0-7.81-5.21-13.52-11.84-13.52-6.72 0-12.35 5.71-12.35 13.52 0 7.73 5.63 13.36 12.35 13.36 6.63 0 11.84-5.63 11.84-13.36z" fill="#4285F4"/><path d="M225 3v65h-9.5V3h9.5z" fill="#34A853"/><path d="M262.02 54.48l7.56 5.04c-2.44 3.61-8.32 9.83-18.48 9.83-12.6 0-22.01-9.74-22.01-22.18 0-13.19 9.49-22.18 20.92-22.18 11.51 0 17.14 9.16 18.98 14.11l1.01 2.52-29.65 12.28c2.27 4.45 5.8 6.72 10.75 6.72 4.96 0 8.4-2.44 10.92-6.14zm-23.27-7.98l19.82-8.23c-1.09-2.77-4.37-4.7-8.23-4.7-4.95 0-11.84 4.37-11.59 12.93z" fill="#EA4335"/><path d="M35.29 41.19V32H67c.31 1.64.47 3.58.47 5.68 0 7.06-1.93 15.79-8.15 22.01-6.05 6.3-13.78 9.66-24.02 9.66C16.32 69.35.36 53.89.36 34.91.36 15.93 16.32.47 35.3.47c10.5 0 17.98 4.12 23.6 9.49l-6.64 6.64c-4.03-3.78-9.49-6.72-16.97-6.72-13.86 0-24.7 11.17-24.7 25.03 0 13.86 10.84 25.03 24.7 25.03 8.99 0 14.11-3.61 17.39-6.89 2.66-2.66 4.41-6.46 5.1-11.65l-22.49-.01z" fill="#4285F4"/></svg></span>
-                    </a>
-                </div>
-            </div>
-            <div class="relative rounded-2xl border border-primary-foreground/30 bg-swiss-blue-dark/60 backdrop-blur p-6 shadow-hero">
-                <!-- Animated Badge -->
-                <div class="absolute -top-[35px] -right-[5px] sm:-top-[50px] sm:-right-[20px] z-50">
-                    <a href="/calculator?zip=8910" aria-label="Sofort Preis berechnen" class="relative w-[70px] h-[70px] sm:w-[120px] sm:h-[120px] flex items-center justify-center cursor-pointer">
-                        <span class="absolute inset-0 rounded-full bg-booking-orange/75 animate-ping [animation-duration:1.5s]"></span>
-                        <span class="absolute inset-0 rounded-full bg-booking-orange/50 animate-pulse [animation-duration:2s]"></span>
-                        <div class="relative w-[70px] h-[70px] sm:w-[120px] sm:h-[120px] rounded-full bg-gradient-to-br from-[hsl(25,95%,53%)] to-[hsl(21,90%,48%)] border-2 sm:border-4 border-white shadow-2xl flex flex-col items-center justify-center hover:scale-110 transition-transform duration-200">
-                            <span class="text-xl sm:text-4xl text-yellow-300 animate-pulse [animation-duration:2s] mb-0.5 sm:mb-1">⚡</span>
-                            <span class="text-[8px] sm:text-xs font-black text-white leading-tight text-center uppercase tracking-wide">SOFORT<br />PREIS!</span>
-                        </div>
-                    </a>
-                </div>
-                <h2 class="text-2xl font-bold mb-4">Jetzt Fixpreis berechnen</h2>
-                <div class="grid sm:grid-cols-2 gap-3 mb-4">
-                    <label class="text-sm">Zimmeranzahl
-                        <div class="relative mt-1">
-                            @Icon("home", "absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none")
-                            <select id="affoltern-room" class="w-full h-11 rounded-lg bg-background text-foreground pl-9 pr-3 border border-border text-sm">
-                                <option value="">Bitte wählen</option>
-                                @foreach (var v in roomOptions)
-                                {
-                                    <option value="@v">@v Zimmer</option>
-                                }
-                            </select>
-                        </div>
-                    </label>
-                    <label class="text-sm">PLZ / Ort
-                        <div class="relative mt-1">
-                            @Icon("mappin", "absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none")
-                            <input id="affoltern-zip" value="8910" inputmode="numeric" class="w-full h-11 rounded-lg bg-background text-foreground pl-9 pr-3 border border-border text-sm" />
-                        </div>
-                    </label>
-                </div>
-                <button type="button" id="affoltern-calc" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm h-11 px-8 w-full bg-amber-500 text-white font-bold hover:bg-amber-600 shadow-button hover:shadow-hero transition-all duration-300 hover:scale-105">
-                    @Icon("calculator", "w-4 h-4") Jetzt Fixpreis berechnen @Icon("arrow", "w-4 h-4")
-                </button>
-            </div>
-        </div>
-    </section>
 
-    @await Html.PartialAsync("_TrustBar")
+                    <h1 class="text-3xl md:text-5xl font-bold text-primary-foreground mb-3 md:mb-4 leading-tight animate-slide-up font-heading">
+                        Umzugsreinigung &amp; Endreinigung in Affoltern am Albis
+                    </h1>
 
-    <!-- Local + prices -->
-    <section class="bg-muted py-14">
-        <div class="container mx-auto px-4 grid lg:grid-cols-2 gap-6">
-            <div class="rounded-2xl bg-card border border-border p-6 md:p-8 shadow-sm flex gap-5">
-                <div class="hidden sm:flex shrink-0 w-14 h-14 rounded-xl bg-swiss-blue/10 items-center justify-center">@Icon("home", "w-7 h-7 text-swiss-blue")</div>
-                <div>
-                    <h2 class="text-2xl font-bold text-foreground mb-3">Ihre Reinigungsfirma direkt in Affoltern am Albis</h2>
-                    <p class="text-muted-foreground mb-3">Affoltern am Albis ist nicht nur Teil unseres Einsatzgebiets, sondern auch der Standort unseres Unternehmens. Von hier aus organisieren wir unsere Reinigungsaufträge im Knonaueramt und im Kanton Zürich.</p>
-                    <p class="text-muted-foreground">Wir unterstützen Sie bei der Reinigung Ihrer Wohnung vor der Rückgabe an die Vermieterschaft oder Hausverwaltung und koordinieren auf Wunsch die Schlüsselübergabe sowie die persönliche Begleitung bei der Wohnungsabnahme.</p>
+                    <!-- Bulleted Benefits -->
+                    <div class="mb-5 md:mb-6 animate-slide-up [animation-delay:200ms]">
+                        <ul class="space-y-2">
+                            <li class="flex items-start text-primary-foreground/90 text-base md:text-xl">
+                                <span class="mr-3 text-lg flex-shrink-0">✅</span>
+                                <span class="font-medium">ab CHF 499 für 1–1.5 Zimmer · Fixpreis inkl. Anfahrt, Material</span>
+                            </li>
+                            <li class="flex items-start text-primary-foreground/90 text-base md:text-xl">
+                                <span class="mr-3 text-lg flex-shrink-0">✅</span>
+                                <span class="font-medium">Persönliche Begleitung bei der Wohnungsabgabe</span>
+                            </li>
+                            <li class="flex items-start text-primary-foreground/90 text-base md:text-xl">
+                                <span class="mr-3 text-lg flex-shrink-0">✅</span>
+                                <span class="font-medium">100% Abnahmegarantie – kostenlose Nachreinigung bei reinigungsbezogenen Beanstandungen.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="flex items-center mb-12 sm:mb-16">
+                        <a href="#angebot-anfordern" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm h-11 px-8 bg-amber-500 text-white font-bold hover:bg-amber-600 shadow-button hover:shadow-hero transition-all duration-300 hover:scale-105">Offerte anfragen @Icon("arrow", "w-4 h-4")</a>
+                    </div>
                 </div>
-            </div>
-            <div class="relative rounded-2xl bg-card border-2 border-swiss-blue p-6 md:p-8 shadow-xl">
-                <div class="absolute -top-3.5 left-6 bg-trust-gold text-white text-xs font-bold px-4 py-1.5 rounded-full shadow">Fixpreis</div>
-                <!-- Animated Badge -->
-                <div class="absolute -top-[35px] -right-[5px] sm:-top-[50px] sm:-right-[20px] z-50">
-                    <a href="/calculator?zip=8910" aria-label="Sofort Preis berechnen" class="relative w-[70px] h-[70px] sm:w-[120px] sm:h-[120px] flex items-center justify-center cursor-pointer">
-                        <span class="absolute inset-0 rounded-full bg-booking-orange/75 animate-ping [animation-duration:1.5s]"></span>
-                        <span class="absolute inset-0 rounded-full bg-booking-orange/50 animate-pulse [animation-duration:2s]"></span>
-                        <div class="relative w-[70px] h-[70px] sm:w-[120px] sm:h-[120px] rounded-full bg-gradient-to-br from-[hsl(25,95%,53%)] to-[hsl(21,90%,48%)] border-2 sm:border-4 border-white shadow-2xl flex flex-col items-center justify-center hover:scale-110 transition-transform duration-200">
-                            <span class="text-xl sm:text-4xl text-yellow-300 animate-pulse [animation-duration:2s] mb-0.5 sm:mb-1">⚡</span>
-                            <span class="text-[8px] sm:text-xs font-black text-white leading-tight text-center uppercase tracking-wide">SOFORT<br />PREIS!</span>
-                        </div>
-                    </a>
-                </div>
-                <h2 class="text-2xl font-bold text-foreground mb-2">Was kostet eine Umzugsreinigung in Affoltern am Albis?</h2>
-                <p class="text-sm text-muted-foreground mb-5">Fixpreis inkl. Anfahrt, Material – bei normalem Verschmutzungsgrad. Die definitive Offerte richtet sich nach Wohnungsgrösse, Zustand und Zusatzleistungen.</p>
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    @foreach (var p in prices)
-                    {
-                        <a href="/calculator?zip=8910" aria-label="Endreinigung für @p.Rooms berechnen – CHF @p.Price" class="group inline-flex items-center justify-center h-auto rounded-xl border border-swiss-blue/30 bg-swiss-blue/5 p-3 text-center whitespace-normal transition-colors hover:border-swiss-blue hover:bg-swiss-blue">
-                            <span class="block">
-                                <span class="block text-xs text-muted-foreground group-hover:text-white/80">@p.Rooms</span>
-                                <span class="block text-xl font-bold text-swiss-blue group-hover:text-white">CHF @p.Price</span>
-                            </span>
+
+                <!-- Calculator Mini-Form -->
+                <div class="relative bg-white/40 backdrop-blur-sm rounded-2xl border border-white/20 p-3 sm:p-8 animate-slide-up [animation-delay:600ms] max-w-3xl mx-auto">
+                    <!-- Animated Badge -->
+                    <div class="absolute -top-[50px] -right-[0px] sm:-top-[60px] sm:-right-[45px] z-50">
+                        <a href="/calculator?zip=8910" aria-label="Sofort Preis berechnen" class="relative w-[70px] h-[70px] sm:w-[120px] sm:h-[120px] flex items-center justify-center cursor-pointer">
+                            <span class="absolute inset-0 rounded-full bg-booking-orange/75 animate-ping [animation-duration:1.5s]"></span>
+                            <span class="absolute inset-0 rounded-full bg-booking-orange/50 animate-pulse [animation-duration:2s]"></span>
+                            <div class="relative w-[70px] h-[70px] sm:w-[120px] sm:h-[120px] rounded-full bg-gradient-to-br from-[hsl(25,95%,53%)] to-[hsl(21,90%,48%)] border-2 sm:border-4 border-white shadow-2xl flex flex-col items-center justify-center hover:scale-110 transition-transform duration-200">
+                                <span class="text-xl sm:text-4xl text-yellow-300 animate-pulse [animation-duration:2s] mb-0.5 sm:mb-1">⚡</span>
+                                <span class="text-[8px] sm:text-xs font-black text-white leading-tight text-center uppercase tracking-wide">SOFORT<br />PREIS!</span>
+                            </div>
                         </a>
-                    }
+                    </div>
+                    <form id="affoltern-calc-form" class="grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1fr] gap-4">
+                        <div class="relative space-y-2">
+                            <label for="affoltern-room" class="text-white/90 text-sm font-medium">Wohnungsgrösse</label>
+                            @await Html.PartialAsync("_RoomSizeSelect", "affoltern-room")
+                        </div>
+                        <div class="relative space-y-2">
+                            <label for="affoltern-zip" class="text-white/90 text-sm font-medium">PLZ</label>
+                            <div class="relative">
+                                @Icon("mappin", "absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground pointer-events-none")
+                                <input id="affoltern-zip" type="text" placeholder="z.B. 8910" value="8910" maxlength="4" class="w-full h-14 rounded-2xl border-2 bg-white text-foreground pl-12 pr-4 placeholder:text-muted-foreground focus:ring-2 focus:ring-booking-orange focus:border-booking-orange hover:border-booking-orange/50 transition-all duration-200 outline-none text-base" />
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-white/90 text-sm font-medium opacity-0 hidden md:block">Action</label>
+                            <button type="submit" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl w-full h-14 px-8 text-base bg-amber-500 text-white font-bold hover:bg-amber-600 shadow-button hover:shadow-hero transition-all duration-300 hover:scale-105">
+                                Jetzt Fixpreis sehen
+                            </button>
+                        </div>
+                    </form>
                 </div>
-                <a href="/calculator?zip=8910" class="mt-5 w-full inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium h-10 px-4 py-2 bg-swiss-blue hover:bg-swiss-blue/90 text-white">
-                    @Icon("calculator", "w-4 h-4") Jetzt Fixpreis berechnen @Icon("arrow", "w-4 h-4")
-                </a>
+
+                <!-- Google Rating -->
+                <div class="mt-4 sm:mt-8 pt-4 sm:pt-8 border-t border-primary-foreground/20 animate-slide-up [animation-delay:600ms] max-w-3xl mx-auto flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-6">
+                    <a href="@reviewsUrl" target="_blank" rel="noopener noreferrer" class="flex flex-wrap items-center justify-start gap-x-3 gap-y-2 hover:opacity-80 transition-opacity">
+                        @if (heroRatingValid)
+                        {
+                            <span class="inline-flex items-center gap-1 shrink-0" aria-hidden="true">
+                                @for (var i = 0; i < 5; i++)
+                                {
+                                    var fill = Math.Max(0, Math.Min(1, heroRating - i));
+                                    <svg class="w-5 h-5 text-trust-gold" viewBox="0 0 20 20" fill="currentColor">
+                                        <defs><clipPath id="affoltern-rating-@i"><rect width="@((20 * fill).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture))" height="20" /></clipPath></defs>
+                                        <path class="opacity-25" d="@goldStarPath" />
+                                        <path clip-path="url(#affoltern-rating-@i)" d="@goldStarPath" />
+                                    </svg>
+                                }
+                            </span>
+                        }
+                        <span class="text-primary-foreground/80 text-sm inline-flex flex-wrap items-center gap-1.5">
+                            @if (!heroRatingValid)
+                            {
+                                <text>Google-Bewertungen ansehen</text>
+                            }
+                            else
+                            {
+                                <text>@(heroRating.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture))/5 Bewertung auf <img src="/img/google-wordmark.svg" alt="Google" class="w-16 h-5 shrink-0" /></text>
+                            }
+                        </span>
+                    </a>
+                    <div class="shrink-0 md:text-right">
+                        <p class="text-primary-foreground text-sm font-semibold mb-1">Ihre Reinigungsfirma direkt vor Ort.</p>
+                        <p class="flex items-center gap-2 md:justify-end text-primary-foreground/90 text-sm">@Icon("mappin", "w-4 h-4 shrink-0")Firmensitz in 8910 Affoltern am Albis.</p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
+
+    <!-- Trust bar (second item overridden like Lovable) -->
+    <section class="py-6 md:py-12 bg-background border-y border-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
+                <div class="flex flex-col items-center text-center">
+                    <div class="w-10 h-10 md:w-14 md:h-14 bg-primary/10 rounded-full flex items-center justify-center mb-3 md:mb-4">
+                        <svg class="w-5 h-5 md:w-7 md:h-7 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <p class="text-sm md:text-base font-semibold text-foreground">@SharedLocalizer["trust.insured"]</p>
+                    <p class="text-xs md:text-sm text-muted-foreground mt-1">@SharedLocalizer["trust.insured_sub"]</p>
+                </div>
+                <div class="flex flex-col items-center text-center">
+                    <div class="w-10 h-10 md:w-14 md:h-14 bg-primary/10 rounded-full flex items-center justify-center mb-3 md:mb-4">
+                        <svg class="w-5 h-5 md:w-7 md:h-7 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                    </div>
+                    <p class="text-sm md:text-base font-semibold text-foreground">100% Abnahmegarantie</p>
+                    <p class="text-xs md:text-sm text-muted-foreground mt-1">Für vereinbarte Reinigungsleistungen</p>
+                </div>
+                <div class="flex flex-col items-center text-center">
+                    <div class="w-10 h-10 md:w-14 md:h-14 bg-primary/10 rounded-full flex items-center justify-center mb-3 md:mb-4">
+                        <svg class="w-5 h-5 md:w-7 md:h-7 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                    </div>
+                    <p class="text-sm md:text-base font-semibold text-foreground">@SharedLocalizer["trust.expat"]</p>
+                    <p class="text-xs md:text-sm text-muted-foreground mt-1">@SharedLocalizer["trust.expat_sub"]</p>
+                </div>
+                <div class="flex flex-col items-center text-center">
+                    <div class="w-10 h-10 md:w-14 md:h-14 bg-primary/10 rounded-full flex items-center justify-center mb-3 md:mb-4">
+                        <svg class="w-5 h-5 md:w-7 md:h-7 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <p class="text-sm md:text-base font-semibold text-foreground">@SharedLocalizer["trust.booking"]</p>
+                    <p class="text-xs md:text-sm text-muted-foreground mt-1">@SharedLocalizer["trust.booking_sub"]</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Local -->
+    <section class="bg-black/50 py-14">
+        <div class="w-full px-4 sm:px-6 lg:px-8">
+            <div class="w-full flex gap-5">
+                <div class="hidden sm:flex shrink-0 w-14 h-14 rounded-xl bg-white/10 items-center justify-center">@Icon("home", "w-7 h-7 text-white")</div>
+                <div>
+                    <h2 class="text-2xl font-bold text-white mb-3">Ihre Reinigungsfirma in Affoltern am Albis – Endreinigung mit Abnahmegarantie</h2>
+                    <p class="text-blue-100 mb-3">Als lokal ansässige Reinigungsfirma in Affoltern am Albis bieten wir professionelle Endreinigung, Umzugsreinigung und Wohnungsendreinigung zum transparenten Fixpreis. Unsere gründliche Reinigung vor der Wohnungsübergabe umfasst Küche, Backofen, Badezimmer, Böden, Fenster, Fensterrahmen und Storen. Ob Mietwohnung, Familienwohnung oder Einfamilienhaus – wir sorgen für eine sorgfältige Reinigung und bereiten Ihre Immobilie auf die Wohnungsabgabe vor.</p>
+                    <p class="text-blue-100 mb-3">Unser Firmensitz befindet sich in 8910 Affoltern am Albis, direkt im Knonaueramt (Säuliamt). Als Reinigungsunternehmen vor Ort betreuen wir Kunden in Affoltern am Albis und den umliegenden Gemeinden. Wir koordinieren Reinigungstermin, Wohnungszugang und Schlüsselübergabe persönlich. Auch in Hedingen, Obfelden, Bonstetten und weiteren Gemeinden bieten wir unsere Dienstleistungen an. Weitere Informationen finden Sie auf unserer Seite zur <a href="/umzugsreinigung-bezirk-affoltern" class="text-white underline underline-offset-4 hover:text-blue-100">Umzugsreinigung im Bezirk Affoltern</a>.</p>
+                    <p class="text-blue-100">Unsere <a href="/abnahmegarantie" class="text-white underline underline-offset-4 hover:text-blue-100">100 % Abnahmegarantie</a> gilt für die vereinbarten Reinigungsleistungen. Auf Wunsch begleiten wir die Wohnungsübergabe persönlich und führen bei reinigungsbezogenen Beanstandungen durch Vermieter oder Immobilienverwaltung eine kostenlose Nachreinigung durch, möglichst direkt vor Ort. Schäden, Reparaturen und andere mietrechtliche Forderungen sind von der Garantie ausgeschlossen.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prices – same cards as homepage -->
+    @await Html.PartialAsync("_FixedPricing", null, new Microsoft.AspNetCore.Mvc.ViewFeatures.ViewDataDictionary(ViewData)
+    {
+        ["PricingTitle"] = "Was kostet eine Umzugsreinigung in Affoltern am Albis?",
+        ["PricingSubtitle"] = "Fixpreis inkl. Anfahrt und Material – bei normalem Verschmutzungsgrad. Die definitive Offerte richtet sich nach Wohnungsgrösse, Zustand und Zusatzleistungen.",
+        ["PricingServiceLabel"] = "Umzugsreinigung in Affoltern am Albis",
+        ["PricingHideIncluded"] = true
+    })
 
     <!-- Included + steps -->
     <section class="py-14">
@@ -296,6 +380,7 @@
                         </li>
                     }
                 </ol>
+                <p class="text-sm text-muted-foreground mt-6">Für die Vorbereitung von Unterlagen, Schlüsseln und Übergabeprotokoll hilft Ihnen unsere <a href="/ratgeber/wohnungsuebergabe-checkliste-zuerich-2026" class="text-swiss-blue underline underline-offset-4 hover:text-swiss-blue/80">Checkliste zur Wohnungsübergabe in Zürich</a>.</p>
             </div>
         </div>
     </section>
@@ -310,6 +395,54 @@
                     <img src="@ph.Src" alt="@ph.Alt" loading="lazy" class="w-full aspect-[4/3] object-cover rounded-xl shadow-sm" />
                 }
             </div>
+        </div>
+    </section>
+
+    <!-- Local project galleries -->
+    <section class="pb-14" aria-labelledby="affoltern-projects-heading">
+        <div class="container mx-auto px-4">
+            <h2 id="affoltern-projects-heading" class="text-2xl md:text-3xl font-bold text-foreground mb-3">Unsere Reinigungsprojekte in <span class="text-swiss-blue">Affoltern am Albis</span></h2>
+            <p class="text-muted-foreground mb-6">Einblicke in unsere Reinigungsarbeiten mit eigenen Aufnahmen der 2.5-, 3.5- und 5.5-Zimmer-Wohnungen.</p>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                @foreach (var apt in apartments)
+                {
+                    <article class="overflow-hidden rounded-lg border border-border bg-card">
+                        <div data-apt-carousel tabindex="0" role="region" aria-roledescription="carousel" aria-label="Fotos einer @apt.Rooms-Zimmer-Wohnung" class="relative border-b border-border bg-muted">
+                            <div class="overflow-hidden">
+                                <div data-apt-track class="flex -ml-4 transition-transform duration-300 ease-out">
+                                    @for (var n = 0; n < apt.Images.Length; n++)
+                                    {
+                                        <div role="group" aria-roledescription="slide" aria-label="@apt.Labels[n], Bild @(n + 1) von @apt.Images.Length" class="min-w-0 shrink-0 grow-0 basis-full pl-4">
+                                            <figure>
+                                                <img src="@apt.Images[n]" alt="@apt.Labels[n] der @apt.Rooms-Zimmer-Wohnung" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover" />
+                                                <figcaption class="flex items-center justify-between px-4 py-3 text-sm text-muted-foreground">
+                                                    <span class="font-medium text-foreground">@apt.Labels[n]</span>
+                                                    <span>@(n + 1) / @apt.Images.Length</span>
+                                                </figcaption>
+                                            </figure>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                            <button type="button" data-apt-prev aria-label="Vorheriges Bild" title="Vorheriges Bild" class="absolute left-3 top-[calc(50%-24px)] inline-flex items-center justify-center h-8 w-8 rounded-full border border-input bg-background/95 hover:bg-accent hover:text-accent-foreground transition-colors">
+                                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                                <span class="sr-only">Previous slide</span>
+                            </button>
+                            <button type="button" data-apt-next aria-label="Nächstes Bild" title="Nächstes Bild" class="absolute right-3 top-[calc(50%-24px)] inline-flex items-center justify-center h-8 w-8 rounded-full border border-input bg-background/95 hover:bg-accent hover:text-accent-foreground transition-colors">
+                                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                <span class="sr-only">Next slide</span>
+                            </button>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-lg font-semibold text-foreground leading-relaxed mb-3">Endreinigung einer @apt.Rooms-Zimmer-Wohnung in Affoltern am Albis</h3>
+                            <p class="text-sm text-muted-foreground leading-relaxed">@apt.Description</p>
+                        </div>
+                    </article>
+                }
+            </div>
+            <a href="/referenzen" class="mt-6 inline-flex items-center gap-2 text-sm text-swiss-blue underline underline-offset-4 hover:text-swiss-blue/80">
+                Weitere Einblicke in unsere Reinigungsarbeiten @Icon("arrow", "w-4 h-4")
+            </a>
         </div>
     </section>
 
@@ -337,7 +470,7 @@
                             </span>
                         </div>
                     </div>
-                    <a href="https://share.google/f60Gr7soQQux5lExT" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-[#1a73e8] hover:bg-[#1765cc] text-white font-medium text-sm md:text-base px-6 py-3 rounded-full transition-colors whitespace-nowrap">Bewerten Sie uns auf Google</a>
+                    <a href="@reviewsUrl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-[#1a73e8] hover:bg-[#1765cc] text-white font-medium text-sm md:text-base px-6 py-3 rounded-full transition-colors whitespace-nowrap">Bewerten Sie uns auf Google</a>
                 </div>
 
                 <div id="google-reviews-widget" class="relative">
@@ -346,7 +479,7 @@
                             @foreach (var review in GoogleReviewData.Reviews)
                             {
                                 <div class="carousel-slide pl-4 flex-shrink-0">
-                                    <div onclick="window.open('@GoogleReviewData.ReviewsUrl', '_blank', 'noopener,noreferrer')" title="Bewertung auf Google öffnen" class="bg-white rounded-md p-5 md:p-6 h-full flex flex-col shadow-[0_1px_3px_rgba(0,0,0,0.06)] hover:shadow-[0_4px_12px_rgba(0,0,0,0.1)] transition-shadow cursor-pointer">
+                                    <div onclick="window.open('@reviewsUrl', '_blank', 'noopener,noreferrer')" title="Bewertung auf Google öffnen" class="bg-white rounded-md p-5 md:p-6 h-full flex flex-col shadow-[0_1px_3px_rgba(0,0,0,0.06)] hover:shadow-[0_4px_12px_rgba(0,0,0,0.1)] transition-shadow cursor-pointer">
                                         <div class="flex items-start gap-3 mb-3">
                                             <div class="relative flex-shrink-0">
                                                 <div class="w-11 h-11 rounded-full flex items-center justify-center text-white font-medium text-lg" style="background-color: @review.AvatarColor">@review.Initial</div>
@@ -446,7 +579,17 @@
                             <svg class="faq-chevron w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
                         </button>
                         <div class="faq-answer text-muted-foreground">
-                            <div class="pb-4">@f.A</div>
+                            <div class="pb-4">
+                                @if (f.LinkLabel != null)
+                                {
+                                    var idx = f.A.IndexOf(f.LinkLabel, StringComparison.Ordinal);
+                                    <text>@f.A.Substring(0, idx)<a href="@f.LinkTo" class="text-swiss-blue underline underline-offset-4 hover:text-swiss-blue/80">@f.LinkLabel</a>@f.A.Substring(idx + f.LinkLabel.Length)</text>
+                                }
+                                else
+                                {
+                                    @f.A
+                                }
+                            </div>
                         </div>
                     </div>
                 }
@@ -472,15 +615,13 @@
     <!-- CTA -->
     <section class="pb-16">
         <div class="container mx-auto px-4">
-            <div class="rounded-2xl bg-gradient-to-r from-swiss-blue-dark to-swiss-blue p-8 md:p-10 text-primary-foreground flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-hero">
-                <div>
-                    <h2 class="text-2xl md:text-3xl font-bold mb-2">Jetzt Offerte in Affoltern am Albis anfragen</h2>
-                    <p class="text-primary-foreground/90 max-w-2xl">Teilen Sie uns die wichtigsten Angaben zu Ihrer Wohnung und zum gewünschten Reinigungstermin mit. Wir prüfen den Umfang und erstellen eine passende Offerte.</p>
-                </div>
-                <a href="/kontakt" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm h-11 px-8 bg-amber-500 text-white font-bold hover:bg-amber-600 shadow-button hover:shadow-hero transition-all duration-300 hover:scale-105">@Icon("mail", "w-4 h-4") Offerte anfragen @Icon("arrow", "w-4 h-4")</a>
-            </div>
+            <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6">Jetzt Offerte in Affoltern am Albis anfragen</h2>
         </div>
     </section>
+
+    <div id="angebot-anfordern" class="scroll-mt-24">
+        @await Html.PartialAsync("_AngebotForm", "Umzugsreinigung Affoltern am Albis")
+    </div>
 
 </div>
 
@@ -488,12 +629,43 @@
 
 <script>
     (function () {
-        var btn = document.getElementById('affoltern-calc');
-        if (!btn) return;
-        btn.addEventListener('click', function () {
-            var room = document.getElementById('affoltern-room').value;
-            var zip = document.getElementById('affoltern-zip').value;
-            window.location.href = '/calculator?zip=' + encodeURIComponent(zip) + (room ? '&room=' + room : '');
+        var form = document.getElementById('affoltern-calc-form');
+        if (form) {
+            var zipInput = document.getElementById('affoltern-zip');
+            zipInput.addEventListener('input', function () {
+                this.value = this.value.replace(/\D/g, '').slice(0, 4);
+            });
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                var room = document.getElementById('affoltern-room').value;
+                var zip = zipInput.value;
+                window.location.href = '/calculator?zip=' + encodeURIComponent(zip) + (room ? '&room=' + room : '');
+            });
+        }
+
+        // Apartment photo carousels (looping, prev/next, swipe, arrow keys) – replaces Lovable's Embla carousel.
+        document.querySelectorAll('[data-apt-carousel]').forEach(function (root) {
+            var track = root.querySelector('[data-apt-track]');
+            var count = track.children.length;
+            var index = 0;
+            function go(i) {
+                index = (i + count) % count;
+                track.style.transform = 'translateX(-' + (index * 100) + '%)';
+            }
+            root.querySelector('[data-apt-prev]').addEventListener('click', function () { go(index - 1); });
+            root.querySelector('[data-apt-next]').addEventListener('click', function () { go(index + 1); });
+            root.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1); }
+                else if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1); }
+            });
+            var startX = null;
+            root.addEventListener('touchstart', function (e) { startX = e.changedTouches[0].screenX; }, { passive: true });
+            root.addEventListener('touchend', function (e) {
+                if (startX === null) return;
+                var diff = startX - e.changedTouches[0].screenX;
+                startX = null;
+                if (Math.abs(diff) > 40) go(diff > 0 ? index + 1 : index - 1);
+            });
         });
     })();
 </script>

@@ -38,8 +38,11 @@ This project mirrors a Lovable-generated React site (`rich-lease-shine`) as an S
 - **English texts.** The English site is ours. We translate every German change ourselves.
 - **Metadata in either language:** `<title>`, meta description, keywords, og tags.
   - Our `ViewData["Title"]`, `["Description"]` and `["Keywords"]` stay as they are, even when Lovable changes its Helmet values.
+  - **Exception, prices (user rule, 2026-12-03):** when prices change, update the **prices only** in our titles and descriptions, in both languages. They must match what the page shows: band cards say "ab CHF 499", so "1–1.5 Zi. CHF 550" becomes "1–1.5 Zi. ab CHF 499" (EN "from CHF 499"). Leave the wording as it is. After a price change, grep every `ViewData["Title"]` / `["Description"]` (views, `HomeController.cs`, `UmzugsreinigungBezirkTexts.cs`) for old amounts.
   - Exception: a brand-new page has no metadata of ours yet. Start its German metadata from Lovable's Helmet values and write the English one yourself.
   - JSON-LD content that repeats the visible German text (FAQ answers, offers, prices) follows the German content. Only the meta tags are ours.
+
+**Room-size dropdown (user decision, 2026-12-03):** every hero calculator form uses the shared partial `Views/Home/_RoomSizeSelect.cshtml` (model = the select id, `ViewData["RoomSelectCompact"]` for the small district variant). Its options are 1, 1.5, … 6.5 Zimmer, as on Lovable's Adliswil page. That is the calculator's per-room price table, so `?room=` always pre-fills. Lovable's other pages still use 1.5 … "6.5+". Do **not** port those option lists. When a Lovable page brings a new hero form, use the partial.
 
 **Pages Lovable removes:** answer **410 Gone**, not a redirect (user decision, 2026-11-23). Andelfingen, Hinwil, Meilen and Pfäffikon were removed on 2026-11-13. Their move-out, Baureinigung and Frühlingsputz district pages, the English versions and the old `/reinigung-x` URLs all return 410 through `HomeController.RemovedDistrict()` and `BezirkData.IsRemoved()`. Remove such pages from the sitemap, llms.txt, footer and internal links too.
 
@@ -147,6 +150,8 @@ Fingerprints only cover content fields. Reviews deliberately ignore `updated_at`
 - Before overwriting a changed article, diff it field by field. Our copy can contain deliberate local fixes, for example internal links rewritten to our URLs (`/umzugsreinigung-stadt-zuerich`). Ask the user when in doubt.
 - Edit the JSON with a node script that `JSON.parse` → modify → `JSON.stringify(data, null, 2)` with CRLF line endings. That round-trips byte-identically, so the diff touches only the changed article.
 
+- **Dates (user decision, 2026-12-03):** when an article's content changes in a migration (text or prices), set its `dateModified` to the migration date, even if Lovable still shows an older date. This date is the visible "Aktualisiert am", the JSON-LD `dateModified` and the sitemap `lastmod`, so set it before running `sitemap-lastmod.mjs`.
+
 After the changes are applied, run `--write-state` and commit `.lovable-db-sync.json` together with the JSON files.
 
 > `App_Data/*.json` is loaded **once at startup**, from the build output (`bin/Debug/net8.0/App_Data/`). `dotnet watch` does not copy it there or restart. Rebuild, or copy the file into `bin/...` and restart the app (Ctrl+R in the watch terminal) to see the change locally.
@@ -163,6 +168,10 @@ Group into buckets before editing anything:
 - **New assets** — images added to `src/assets/`. Copy matching files into `EndReinigung/wwwroot/img/`.
 - **Sitemap / robots.txt** — [`public/sitemap.xml`](../../../rich-lease-shine/public/sitemap.xml) changes mirror to [`EndReinigung/wwwroot/sitemap.xml`](../../../EndReinigung/wwwroot/sitemap.xml).
 - **Deleted pages** — pages removed from React (`Var1/2/3`, `LP2`). Leave the Razor view in place unless user confirms removal — deletion is irreversible and the Razor view may still be accessed elsewhere.
+
+### 3b. Ask before starting agents (user rule, 2026-12-03)
+
+Before you start **any** subagent, show the user the buckets from step 3 with a rough size each (files, changed lines, new pages). Then **ask how many agents to start**, for example "0 (I do it all myself), 2, or one per bucket (N)". Wait for the answer. Agents run faster, but they cost more tokens in total, and the user wants to decide that per migration.
 
 ### 4. Conversion rules (React → Razor)
 
@@ -186,7 +195,7 @@ Order matters — do things that unblock other work first:
 
 1. **Copy new image assets** first (so views referencing them don't 404 during testing).
 2. **Apply small bulk changes** (email domain, keywords, text edits) directly with Edit.
-3. **Delegate big rewrites** — use the Agent tool with `subagent_type: general-purpose`, `model: sonnet`, one agent per page. Include a pointer to the existing similar Razor view as a pattern reference.
+3. **Delegate big rewrites** (only as many agents as the user agreed in step 3b) — use the Agent tool with `subagent_type: general-purpose`, `model: sonnet`, one agent per page. Include a pointer to the existing similar Razor view as a pattern reference.
 4. **Add routes/redirects** in `HomeController.cs`. New pages get full actions; redirects use `RedirectPermanent("/new-path")`.
 5. **Update sitemap.xml** — add new URLs, remove deleted ones, match priorities from the React sitemap.
 6. **Update tracking files**: set `.lovable-sync` `last_migrated_commit` to the HEAD hash you just migrated. Run `db-sync.mjs --write-state` for the database content (step 2b).

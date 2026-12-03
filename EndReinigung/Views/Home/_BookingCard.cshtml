@@ -5,7 +5,7 @@
     var price = ViewData["Price"] as string;
     var isEn = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en";
     if (string.IsNullOrEmpty(rooms)) { rooms = isEn ? "3–3.5 rooms" : "3–3.5 Zimmer"; }
-    if (string.IsNullOrEmpty(price)) { price = "CHF 850"; }
+    if (string.IsNullOrEmpty(price)) { price = isEn ? "from CHF 799" : "ab CHF 799"; }
 }
 <div class="flex flex-col max-h-[420px] h-[420px] w-full bg-navy text-navy-light border border-navy-border rounded-xl overflow-hidden">
     <div class="flex flex-col flex-1 min-h-0 p-5">

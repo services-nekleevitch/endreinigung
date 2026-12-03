@@ -2,11 +2,13 @@
 # After each migration, update the commit hash from the Lovable GitHub repo.
 # Next time, diff only what changed: git diff <hash>..lovable/main -- src/
 
-last_migrated_date=2026-11-23
-last_migrated_commit=6eaab40df05f17d6bcdb3cb08c740e40b5f6b149
+last_migrated_date=2026-12-03
+last_migrated_commit=c4dd6c4f7bf65910d6dc48a629fa31682fd7d3ee
+# 2026-12-03: 77 commits — per-room prices 499–1349 ("ab CHF"), Affoltern am Albis town page rework, new town pages Hedingen + Adliswil, AngebotForm, Dienstleistungen intro, Bezirk Affoltern texts
 lovable_repo=https://github.com/services-nekleevitch/rich-lease-shine.git
 
 # Previous baselines:
+# 2026-11-23 / 6eaab40df05f17d6bcdb3cb08c740e40b5f6b149 (37 commits — German pages verbatim to Lovable)
 # 2026-11-14 / c81b5529283e231fcc6713d0773440eb6ba249b7 (24 commits — Hochdruck fixed packages)
 # 2026-10-02 / 33b568c4bbb03b3ff369c88210de40f317ede104 (530 commits)
 # 2026-09-16 / b2b7d003839ed38cb28f987f0c11a6a93cf43638 (241 commits — URL moves /umzugsreinigung-zuerich→/umzugsreinigung-stadt-zuerich and /extra-services→/dienstleistungen, new /referenzen, nav rework, 20 FAQ answers rewritten for legal accuracy, site JSON-LD @graph)
@@ -17,5 +19,5 @@ lovable_repo=https://github.com/services-nekleevitch/rich-lease-shine.git
 # 2026-04-15 / 4214ee6bc501971c8b914bd396138730d0df0d58
 # 2026-04-13 / 3ce27095decbab1a2bcf225ed24e8bd89be23151 (rich-lease-shine-main (4).zip)
 #
-# Next time: cd rich-lease-shine && git pull && git diff 6eaab40..HEAD --stat -- src/ public/ supabase/migrations/
+# Next time: cd rich-lease-shine && git pull && git diff c4dd6c4..HEAD --stat -- src/ public/ supabase/migrations/
 # Note: Ratgeber article CONTENT lives in supabase/migrations/*.sql (not src/) — replay them against App_Data/ratgeber-articles.json.

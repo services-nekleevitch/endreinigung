@@ -1,6 +1,6 @@
 @{
     ViewData["Title"] = "End-of-Lease Cleaning Cost Zurich | Fixed Price";
-    ViewData["Description"] = "What does your end-of-lease cleaning cost? 1–1.5 rooms CHF 550, 2–2.5 rooms CHF 650, 3–3.5 rooms CHF 850. Get your fixed price incl. handover guarantee.";
+    ViewData["Description"] = "What does your end-of-lease cleaning cost? 1–1.5 rooms from CHF 499, 2–2.5 rooms from CHF 599, 3–3.5 rooms from CHF 799. Get your fixed price incl. handover guarantee.";
     ViewData["Canonical"] = "https://zurich-endreinigung.ch/en/calculator";
     ViewData["Keywords"] = "end-of-lease cleaning cost Zurich, end-of-lease cleaning prices, move-out cleaning fixed price, cleaning cost calculator";
 }
@@ -18,21 +18,22 @@
         "offers": {
             "@@type": "AggregateOffer",
             "priceCurrency": "CHF",
-            "lowPrice": "550",
+            "lowPrice": "499",
             "highPrice": "3099",
             "offerCount": 24,
             "offers": [
-                { "@@type": "Offer", "name": "Apartment 1 room", "price": "550", "priceCurrency": "CHF" },
-                { "@@type": "Offer", "name": "Apartment 1.5 rooms", "price": "550", "priceCurrency": "CHF" },
-                { "@@type": "Offer", "name": "Apartment 2 rooms", "price": "650", "priceCurrency": "CHF" },
-                { "@@type": "Offer", "name": "Apartment 2.5 rooms", "price": "650", "priceCurrency": "CHF" },
-                { "@@type": "Offer", "name": "Apartment 3 rooms", "price": "850", "priceCurrency": "CHF" },
-                { "@@type": "Offer", "name": "Apartment 3.5 rooms", "price": "850", "priceCurrency": "CHF" },
-                { "@@type": "Offer", "name": "Apartment 4 rooms", "price": "970", "priceCurrency": "CHF" },
-                { "@@type": "Offer", "name": "Apartment 4.5 rooms", "price": "970", "priceCurrency": "CHF" },
-                { "@@type": "Offer", "name": "Apartment 5 rooms", "price": "1150", "priceCurrency": "CHF" },
-                { "@@type": "Offer", "name": "Apartment 5.5 rooms", "price": "1150", "priceCurrency": "CHF" },
-                { "@@type": "Offer", "name": "Apartment 6 rooms", "price": "1350", "priceCurrency": "CHF" },
+                { "@@type": "Offer", "name": "Apartment 1 room", "price": "499", "priceCurrency": "CHF" },
+                { "@@type": "Offer", "name": "Apartment 1.5 rooms", "price": "549", "priceCurrency": "CHF" },
+                { "@@type": "Offer", "name": "Apartment 2 rooms", "price": "599", "priceCurrency": "CHF" },
+                { "@@type": "Offer", "name": "Apartment 2.5 rooms", "price": "649", "priceCurrency": "CHF" },
+                { "@@type": "Offer", "name": "Apartment 3 rooms", "price": "799", "priceCurrency": "CHF" },
+                { "@@type": "Offer", "name": "Apartment 3.5 rooms", "price": "849", "priceCurrency": "CHF" },
+                { "@@type": "Offer", "name": "Apartment 4 rooms", "price": "919", "priceCurrency": "CHF" },
+                { "@@type": "Offer", "name": "Apartment 4.5 rooms", "price": "969", "priceCurrency": "CHF" },
+                { "@@type": "Offer", "name": "Apartment 5 rooms", "price": "1099", "priceCurrency": "CHF" },
+                { "@@type": "Offer", "name": "Apartment 5.5 rooms", "price": "1149", "priceCurrency": "CHF" },
+                { "@@type": "Offer", "name": "Apartment 6 rooms", "price": "1299", "priceCurrency": "CHF" },
+                { "@@type": "Offer", "name": "Apartment 6.5 rooms", "price": "1349", "priceCurrency": "CHF" },
                 { "@@type": "Offer", "name": "House 3 rooms", "price": "1299", "priceCurrency": "CHF" },
                 { "@@type": "Offer", "name": "House 4 rooms", "price": "1599", "priceCurrency": "CHF" },
                 { "@@type": "Offer", "name": "House 5 rooms", "price": "1899", "priceCurrency": "CHF" }
@@ -49,7 +50,7 @@
             {
                 "@@type": "Question",
                 "name": "How much does end-of-lease cleaning cost in Zurich?",
-                "acceptedAnswer": { "@@type": "Answer", "text": "Professional end-of-lease cleaning in Zurich starts at CHF 550 for a 1-room apartment. The fixed price depends on the number of rooms and any extras you choose, such as balcony, bathroom or carpet cleaning." }
+                "acceptedAnswer": { "@@type": "Answer", "text": "Professional end-of-lease cleaning in Zurich starts at CHF 499 for a 1-room apartment. The fixed price depends on the number of rooms and any extras you choose, such as balcony, bathroom or carpet cleaning." }
             },
             {
                 "@@type": "Question",
@@ -139,9 +140,9 @@
                     <div data-room-grid="apartment" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
                         @{
                             var apartments = new (string Value, string Label, int Price)[] {
-                                ("1", "1 room", 500), ("1.5", "1.5 rooms", 550), ("2", "2 rooms", 600), ("2.5", "2.5 rooms", 650),
-                                ("3", "3 rooms", 800), ("3.5", "3.5 rooms", 850), ("4", "4 rooms", 920), ("4.5", "4.5 rooms", 970),
-                                ("5", "5 rooms", 1100), ("5.5", "5.5 rooms", 1150), ("6", "6 rooms", 1300), ("6.5", "6.5 rooms", 1350),
+                                ("1", "1 room", 499), ("1.5", "1.5 rooms", 549), ("2", "2 rooms", 599), ("2.5", "2.5 rooms", 649),
+                                ("3", "3 rooms", 799), ("3.5", "3.5 rooms", 849), ("4", "4 rooms", 919), ("4.5", "4.5 rooms", 969),
+                                ("5", "5 rooms", 1099), ("5.5", "5.5 rooms", 1149), ("6", "6 rooms", 1299), ("6.5", "6.5 rooms", 1349),
                             };
                             foreach (var (value, label, price) in apartments)
                             {

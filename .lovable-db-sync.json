@@ -1,11 +1,11 @@
 {
-  "syncedAt": "2026-11-23",
+  "syncedAt": "2026-12-03",
   "tables": {
     "ratgeber_articles": {
       "rowCount": 11,
       "rows": {
-        "wohnungsuebergabe-checkliste-zuerich-2026": "900d700ea4a0b3da",
-        "endreinigung-kosten-zuerich": "a0856f8270a668c0",
+        "wohnungsuebergabe-checkliste-zuerich-2026": "bd8ae59123830673",
+        "endreinigung-kosten-zuerich": "633f097c5aef62c1",
         "kaution-zurueckbekommen-abnahme": "841429cf09a51479",
         "endreinigung-selber-machen-oder-firma": "69c7733b4d8d531d",
         "hauswart-abnahme-pruefung": "09b2a4c96bb1850a",
@@ -21,7 +21,7 @@
       "rowCount": 13,
       "rows": {
         "7b616673-422b-4a11-9aae-21154108c15c": "03b8fd568c641fb8",
-        "fc387d70-7c89-4e16-87d3-1e2b856bae2e": "c6792af234477918",
+        "fc387d70-7c89-4e16-87d3-1e2b856bae2e": "1b57c1d976d8398d",
         "f2479c4b-38ae-4520-84b7-ca72be5c34cc": "c2f5c2e198b29899",
         "59fc275e-b47c-4aa0-b04e-fc0fa4e313ff": "3852e345fb1f0cec",
         "ae51693d-587e-4969-95c0-9ee2a5220cb9": "877db2f0c2990ca1",

@@ -78,16 +78,22 @@
             "@@type": "AggregateOffer",
             "url": "@canonical",
             "priceCurrency": "CHF",
-            "lowPrice": 550,
-            "highPrice": 1350,
-            "offerCount": 6,
+            "lowPrice": 499,
+            "highPrice": 1349,
+            "offerCount": 12,
             "offers": [
-                { "@@type": "Offer", "name": "1–1.5 Zimmer", "price": 550,  "priceCurrency": "CHF", "url": "@canonical" },
-                { "@@type": "Offer", "name": "2–2.5 Zimmer", "price": 650,  "priceCurrency": "CHF", "url": "@canonical" },
-                { "@@type": "Offer", "name": "3–3.5 Zimmer", "price": 850,  "priceCurrency": "CHF", "url": "@canonical" },
-                { "@@type": "Offer", "name": "4–4.5 Zimmer", "price": 970,  "priceCurrency": "CHF", "url": "@canonical" },
-                { "@@type": "Offer", "name": "5–5.5 Zimmer", "price": 1150, "priceCurrency": "CHF", "url": "@canonical" },
-                { "@@type": "Offer", "name": "6–6.5 Zimmer", "price": 1350, "priceCurrency": "CHF", "url": "@canonical" }
+                { "@@type": "Offer", "name": "1 Zimmer", "price": 499, "priceCurrency": "CHF", "url": "@canonical" },
+                { "@@type": "Offer", "name": "1.5 Zimmer", "price": 549, "priceCurrency": "CHF", "url": "@canonical" },
+                { "@@type": "Offer", "name": "2 Zimmer", "price": 599, "priceCurrency": "CHF", "url": "@canonical" },
+                { "@@type": "Offer", "name": "2.5 Zimmer", "price": 649, "priceCurrency": "CHF", "url": "@canonical" },
+                { "@@type": "Offer", "name": "3 Zimmer", "price": 799, "priceCurrency": "CHF", "url": "@canonical" },
+                { "@@type": "Offer", "name": "3.5 Zimmer", "price": 849, "priceCurrency": "CHF", "url": "@canonical" },
+                { "@@type": "Offer", "name": "4 Zimmer", "price": 919, "priceCurrency": "CHF", "url": "@canonical" },
+                { "@@type": "Offer", "name": "4.5 Zimmer", "price": 969, "priceCurrency": "CHF", "url": "@canonical" },
+                { "@@type": "Offer", "name": "5 Zimmer", "price": 1099, "priceCurrency": "CHF", "url": "@canonical" },
+                { "@@type": "Offer", "name": "5.5 Zimmer", "price": 1149, "priceCurrency": "CHF", "url": "@canonical" },
+                { "@@type": "Offer", "name": "6 Zimmer", "price": 1299, "priceCurrency": "CHF", "url": "@canonical" },
+                { "@@type": "Offer", "name": "6.5 Zimmer", "price": 1349, "priceCurrency": "CHF", "url": "@canonical" }
             ]
         }
     }
@@ -103,7 +109,7 @@
                 "name": "Was kostet eine Umzugsreinigung im @bezirkName?",
                 "acceptedAnswer": {
                     "@@type": "Answer",
-                    "text": "Unsere Fixpreise im @bezirkName beginnen bei CHF 550 für 1–1.5 Zimmer und gehen bis CHF 1'350 für 6–6.5 Zimmer. Anfahrt und Material sind im Preis enthalten — auch bei Einsätzen in entlegeneren Gemeinden des @bezirkName."
+                    "text": "Unsere Fixpreise im @bezirkName beginnen bei CHF 499 für 1 Zimmer und gehen bis CHF 1'349 für 6.5 Zimmer. Anfahrt und Material sind im Preis enthalten — auch bei Einsätzen in entlegeneren Gemeinden des @bezirkName."
                 }
             },
             {
@@ -225,23 +231,7 @@
                 <div class="bg-primary-foreground/10 backdrop-blur-sm rounded-2xl border border-primary-foreground/20 p-4 sm:p-6 max-w-2xl animate-slide-up" style="animation-delay: 400ms">
                     <form id="bezirk-hero-form" class="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-3">
                         <!-- Wohnungsgröße -->
-                        <div class="relative">
-                            <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground pointer-events-none z-10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                            <select id="bezirk-room-size" class="w-full h-12 rounded-xl bg-white text-foreground pl-10 pr-4 border-2 border-border focus:ring-2 focus:ring-booking-orange focus:border-booking-orange outline-none appearance-none text-sm cursor-pointer">
-                                <option value="">Zimmeranzahl</option>
-                                <option value="1.5">1.5 Zimmer</option>
-                                <option value="2">2 Zimmer</option>
-                                <option value="2.5">2.5 Zimmer</option>
-                                <option value="3">3 Zimmer</option>
-                                <option value="3.5">3.5 Zimmer</option>
-                                <option value="4">4 Zimmer</option>
-                                <option value="4.5">4.5 Zimmer</option>
-                                <option value="5">5 Zimmer</option>
-                                <option value="5.5">5.5 Zimmer</option>
-                                <option value="6">6 Zimmer</option>
-                                <option value="6.5+">6.5+ Zimmer</option>
-                            </select>
-                        </div>
+                        @await Html.PartialAsync("_RoomSizeSelect", "bezirk-room-size", new Microsoft.AspNetCore.Mvc.ViewFeatures.ViewDataDictionary(ViewData) { ["RoomSelectCompact"] = true })
                         <!-- PLZ -->
                         <div class="relative">
                             <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -296,7 +286,7 @@
                     <strong>Umzugsreinigung im @badgeLabel</strong> zum Fixpreis inklusive Anfahrt, Material und Endabnahme. @localValueProp Wir sind bei der Wohnungsabgabe vor Ort dabei.
                 </div>
                 <ul class="mt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-2 text-sm text-swiss-blue-dark/85 font-light list-none">
-                    <li class="flex gap-2"><span class="mt-2 h-1 w-1 rounded-full bg-swiss-blue/60 shrink-0" aria-hidden="true"></span><span>Fixpreise ab CHF 550 für Umzugsreinigung im @badgeLabel</span></li>
+                    <li class="flex gap-2"><span class="mt-2 h-1 w-1 rounded-full bg-swiss-blue/60 shrink-0" aria-hidden="true"></span><span>Fixpreise ab CHF 499 für Umzugsreinigung im @badgeLabel</span></li>
                     <li class="flex gap-2"><span class="mt-2 h-1 w-1 rounded-full bg-swiss-blue/60 shrink-0" aria-hidden="true"></span><span>100% Abnahmegarantie – kostenlose Nachreinigung bei reinigungsbezogenen Beanstandungen</span></li>
                     <li class="flex gap-2"><span class="mt-2 h-1 w-1 rounded-full bg-swiss-blue/60 shrink-0" aria-hidden="true"></span><span>Versichert mit 5 Mio. CHF Haftpflichtdeckung</span></li>
                 </ul>
@@ -316,6 +306,14 @@
                     @Html.Raw($"<p>{para}</p>")
                 }
             </div>
+            @if (bezirkSlug == "affoltern")
+            {
+                <p class="mt-6">
+                    <a href="/umzugsreinigung-affoltern-am-albis" class="text-swiss-blue hover:text-swiss-blue/80 font-semibold underline underline-offset-4">
+                        Umzugsreinigung in Affoltern am Albis (8910) – unser Firmensitz vor Ort
+                    </a>
+                </p>
+            }
         </div>
     </section>
 
@@ -361,7 +359,7 @@
                 <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
                     @foreach (var g in gemeinden)
                     {
-                        <a href="@(bezirkSlug == "affoltern" && g.Name == "Affoltern am Albis" ? "/umzugsreinigung-affoltern-am-albis" : "/calculator?zip=" + g.Plz)"
+                        <a href="@(bezirkSlug == "affoltern" && g.Name == "Affoltern am Albis" ? "/umzugsreinigung-affoltern-am-albis" : bezirkSlug == "affoltern" && g.Name == "Hedingen" ? "/umzugsreinigung-hedingen" : "/calculator?zip=" + g.Plz)"
                            class="flex items-center justify-between p-4 rounded-xl border border-border bg-card hover:border-swiss-blue hover:shadow-md transition-all duration-200 text-left group">
                             <div>
                                 <span class="font-semibold text-foreground group-hover:text-swiss-blue transition-colors">@g.Name</span>
