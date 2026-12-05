@@ -21,6 +21,24 @@ namespace EndReinigung.Services
             { "7", 2399 }, { "7.5", 2899 }, { "8", 2599 }, { "8.5", 3099 },
         };
 
+        private static readonly string[] ApartmentRoomOrder = { "1", "1.5", "2", "2.5", "3", "3.5", "4", "4.5", "5", "5.5", "6", "6.5" };
+
+        /// <summary>Apartment base price per exact room count, smallest first (read-only view of the table above).</summary>
+        public static IReadOnlyList<(string Rooms, int Price)> ApartmentRoomPrices =>
+            ApartmentRoomOrder.Select(r => (r, (int)ApartmentPrices[r])).ToList();
+
+        /// <summary>Base price for an exact apartment room count, or null when the calculator has none.</summary>
+        public static int? ApartmentPrice(string rooms) =>
+            ApartmentPrices.TryGetValue(rooms, out var p) ? (int)p : null;
+
+        /// <summary>Lowest and highest house base price and the room counts the calculator offers for houses.</summary>
+        public static (int From, int To, string MinRooms, string MaxRooms) HouseRange =>
+            ((int)HousePrices.Values.Min(), (int)HousePrices.Values.Max(),
+             HousePrices.Keys.MinBy(RoomNumber)!, HousePrices.Keys.MaxBy(RoomNumber)!);
+
+        private static double RoomNumber(string rooms) =>
+            double.Parse(rooms, System.Globalization.CultureInfo.InvariantCulture);
+
         public const decimal PriceBasement = 50m;
         public const decimal PriceBalcony = 45m;
         public const decimal PriceUtilityBalcony = 35m;

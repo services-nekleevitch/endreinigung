@@ -282,6 +282,10 @@ namespace EndReinigung.Controllers
         [Route("umzugsreinigung-adliswil")]
         public IActionResult UmzugsreinigungAdliswil() => View();
 
+        // Town page for Mettmenstetten (Lovable UmzugsreinigungMettmenstetten.tsx, 2026-12-03).
+        [Route("umzugsreinigung-mettmenstetten")]
+        public IActionResult UmzugsreinigungMettmenstetten() => View();
+
         [Route("umzugsreinigung-stadt-zuerich")]
         public IActionResult UmzugsreinigungStadtZuerich() => View("Umzugsreinigung");
 
@@ -501,8 +505,9 @@ namespace EndReinigung.Controllers
         [Route("umzugsreinigung-bezirk-horgen")]
         public IActionResult UmzugsreinigungBezirkHorgen() => View("BezirkHorgen");
 
+        // Price hub (Lovable /preise); replaces the former 301 to /#pakete. English: /en/prices via the /en rewrite.
         [Route("preise")]
-        public IActionResult PreiseRedirect() => RedirectPermanent("/#pakete");
+        public IActionResult Preise() => View();
 
         [Route("einsatzgebiete")]
         public IActionResult EinsatzgebieteRedirect() => RedirectPermanent("/standorte");

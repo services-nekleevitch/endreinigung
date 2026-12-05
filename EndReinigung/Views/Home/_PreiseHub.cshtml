@@ -1,0 +1,588 @@
+@*
+    Shared body of the /preise price hub (German) and /en/prices (English).
+    1:1 port of rich-lease-shine/src/pages/Preise.tsx (commit 33a523a); copy, prices and structured data come from
+    Models/PreiseHubData.cs (apartment prices: Services/PriceCalculator, the calculator's own table).
+    Navigation/footer/head are not rendered here (layout / the two views). Rating, ProvenExpert and the floating
+    trust badge reuse the Standorte hub's data and markup, as Lovable reuses StandorteTrustBadge/hubCopy.
+
+    Tailwind v3 (Lovable) -> v4 (here) adjustments, so the page renders identically:
+    - Border colours carry "!" (e.g. border-[#F6A153]!): the layout's unlayered `*{border-color:...}` rule
+      would otherwise win over every layered v4 border-colour utility and turn them grey.
+    - shadow-sm (v3) is shadow-xs in v4.
+    - Explicit responsive leading-* where Lovable combines leading-* with a responsive text-* size
+      (in v3 the responsive text-* line height wins).
+    - The hero overlay gradient (Lovable: --gradient-preise-hero-overlay in index.css) is inlined as a page-scoped
+      arbitrary value, so no global token changes.
+    - The ?room= selection is rendered on the server and updated by the small script at the end.
+*@
+@using System.Globalization
+@using EndReinigung.Models
+@using Microsoft.AspNetCore.Html
+@using static EndReinigung.Models.PreiseHubData
+@{
+    var lang = LocalizedRoutes.IsEnglish ? "en" : "de";
+    var copy = PreiseHubData.CopyFor(lang);
+    var hub = StandorteHubData.CopyFor(lang);
+    var rating = StandorteHubData.VerifiedRating();
+    var selected = PreiseHubData.Selected(Context.Request.Query["room"].FirstOrDefault());
+    var calculatorPath = LocalizedRoutes.LocalizeHref("/calculator");
+    var starCounter = 0;
+
+    // Same page-scoped palette as the Standorte hub; global tokens stay untouched.
+    const string focusRing = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6A153] focus-visible:ring-offset-2";
+    const string primaryCta = "inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#F6A153] px-6 py-3 text-base font-semibold text-[#082B50] motion-safe:transition-colors hover:bg-[#f8b371] " + focusRing;
+    const string textLink = "inline-flex items-center gap-1 rounded text-sm font-semibold text-[#033F7C] underline underline-offset-4 hover:text-[#082B50] " + focusRing;
+    const string anchor = "scroll-mt-24 md:scroll-mt-32";
+    const string h2 = "text-2xl font-bold tracking-tight text-[#082B50] md:text-3xl";
+    const string rowHead = "block border-b border-border px-4 py-3 text-sm font-semibold text-[#082B50] sm:table-cell sm:px-5 sm:text-base";
+    const string priceCell = "block border-b border-border px-4 py-3 text-sm font-bold tabular-nums text-[#082B50] sm:table-cell sm:px-5 sm:text-base";
+
+    // Lucide icons (lucide-react 0.462.0), same paths as the React page.
+    HtmlString Icon(string name, string cls, string strokeWidth = "2")
+    {
+        var inner = name switch
+        {
+            "arrowright" => "<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>",
+            "check" => "<path d=\"M20 6 9 17l-5-5\"/>",
+            "filetext" => "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>",
+            "calculator" => "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\"/><line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\"/><path d=\"M16 10h.01\"/><path d=\"M12 10h.01\"/><path d=\"M8 10h.01\"/><path d=\"M12 14h.01\"/><path d=\"M8 14h.01\"/><path d=\"M12 18h.01\"/><path d=\"M8 18h.01\"/>",
+            "mousepointerclick" => "<path d=\"M14 4.1 12 6\"/><path d=\"m5.1 8-2.9-.8\"/><path d=\"m6 12-1.9 2\"/><path d=\"M7.2 2.2 8 5.1\"/><path d=\"M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z\"/>",
+            "mailcheck" => "<path d=\"M22 13V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h8\"/><path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\"/><path d=\"m16 19 2 2 4-4\"/>",
+            "chevronleft" => "<path d=\"m15 18-6-6 6-6\"/>",
+            "chevronright" => "<path d=\"m9 18 6-6-6-6\"/>",
+            "circlecheck" => "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>",
+            "star" => "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>",
+            _ => ""
+        };
+        return new HtmlString($"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"{strokeWidth}\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"{cls}\" aria-hidden=\"true\">{inner}</svg>");
+    }
+
+    // HubRatingStars: five decorative stars filled to the given rating, partial star included.
+    HtmlString Stars(double value, string cls)
+    {
+        var prefix = $"preise-star-{++starCounter}";
+        var sb = new System.Text.StringBuilder();
+        var fills = StandorteHubData.StarFills(value);
+        for (var i = 0; i < fills.Length; i++)
+        {
+            var fill = fills[i];
+            var partial = fill > 0 && fill < 1;
+            var gid = $"{prefix}-{i}";
+            sb.Append($"<svg class=\"{cls}\" viewBox=\"0 0 20 20\" aria-hidden=\"true\" data-fill=\"{StandorteHubData.Num(fill)}\">");
+            if (partial)
+            {
+                sb.Append($"<defs><linearGradient id=\"{gid}\"><stop offset=\"{StandorteHubData.Num(fill)}\" stop-color=\"currentColor\"/><stop offset=\"{StandorteHubData.Num(fill)}\" stop-color=\"currentColor\" stop-opacity=\"0.25\"/></linearGradient></defs>");
+            }
+            var fillAttr = partial ? "url(#" + gid + ")" : "currentColor";
+            var opacityAttr = fill == 0 ? " fill-opacity=\"0.25\"" : "";
+            sb.Append("<path d=\"" + StandorteHubData.StarPath + "\" fill=\"" + fillAttr + "\"" + opacityAttr + "/>");
+            sb.Append("</svg>");
+        }
+        return new HtmlString(sb.ToString());
+    }
+
+    string KindClass(Kind kind) => kind switch
+    {
+        Kind.Online => "bg-[#0B6B3A]/10 text-[#0B6B3A]",
+        Kind.Offer => "bg-[#033F7C]/10 text-[#033F7C]",
+        _ => "bg-[#082B50]/10 text-[#082B50]",
+    };
+    HtmlString KindBadge(Kind kind) => new($"<span class=\"inline-flex self-start rounded-full px-2.5 py-1 text-xs font-semibold leading-tight {KindClass(kind)}\">{System.Net.WebUtility.HtmlEncode(KindLabel[kind][lang])}</span>");
+
+    var stepIcons = new[] { "calculator", "mousepointerclick", "mailcheck" };
+}
+
+<div class="min-h-screen bg-background">
+
+    @* Floating trust badge (StandorteTrustBadge, shared by the location and price hubs): desktop only, open by default, collapsible; hidden without a verified rating.
+       Owner request 2026-12-05 (this page only, deviates from Lovable): 30% smaller (scale 70%, anchored top right) and on load placed
+       directly below the hero; while scrolling it moves up with the page until its usual resting place (centred at 40% of the viewport). *@
+    @if (rating != null)
+    {
+        <aside id="standorte-trust-badge" aria-label="@hub.FloatingTrustLabel" data-testid="hub-floating-trust" class="invisible fixed right-4 top-[40%] z-30 hidden origin-top-right -translate-y-1/2 scale-70 print:hidden min-[1360px]:block">
+            <div id="hub-badge-open">
+                <div class="relative w-[168px] rounded-2xl border border-[#033F7C]/15! bg-card p-3 pt-4 text-card-foreground shadow-[0_12px_35px_rgba(8,43,80,0.16)]">
+                    <button type="button" id="hub-badge-collapse" aria-label="@hub.FloatingTrustCollapse" aria-expanded="true" aria-controls="standorte-trust-badge" class="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full text-[#033F7C] transition-colors hover:bg-[#033F7C]/5 @focusRing">
+                        @Icon("chevronright", "h-4 w-4")
+                    </button>
+
+                    <p class="mb-1 px-6 text-center text-[15px] font-bold leading-tight text-[#082B50]">@hub.FloatingTopRated</p>
+
+                    <a href="@StandorteHubData.GoogleUrl" target="_blank" rel="noopener noreferrer" aria-label="@hub.GoogleLabel" data-testid="hub-floating-google" class="flex flex-col items-center rounded-lg px-1 py-2 text-center transition-colors hover:bg-[#033F7C]/5 @focusRing">
+                        <img src="/img/google-wordmark.svg" alt="Google" width="272" height="92" class="h-5 w-auto" />
+                        <span class="mt-2 flex items-baseline gap-1 text-[#082B50]">
+                            <span class="text-2xl font-bold leading-none">@rating.Value.ToString("0.0", CultureInfo.InvariantCulture)</span>
+                            <span class="text-xs font-medium text-muted-foreground">/5</span>
+                        </span>
+                        <span class="mt-1.5 flex gap-0.5" aria-hidden="true">@Stars(rating.Value, "h-4 w-4 text-[#F6A153]")</span>
+                    </a>
+
+                    <div class="mx-1 my-2 border-t border-border" aria-hidden="true"></div>
+                    <a href="@StandorteHubData.ProvenExpertUrl" target="_blank" rel="noopener noreferrer" aria-label="@hub.ProvenExpertLabel" data-testid="hub-floating-provenexpert" class="block rounded-lg px-1 pb-1 pt-3 transition-colors hover:bg-[#033F7C]/5 @focusRing">
+                        @Icon("circlecheck", "mx-auto h-9 w-9 text-provenexpert-gold", "1.5")
+                        <span class="mt-2 block text-center text-xl font-bold leading-6 text-card-foreground">ProvenExpert</span>
+                        <span class="mt-2 block text-center text-xl font-normal leading-6 text-provenexpert-gold">@hub.FloatingProfileLink</span>
+                        <span class="mt-2 flex justify-center gap-0.5" aria-hidden="true" data-testid="hub-floating-provenexpert-stars">@Stars(5, "h-4 w-4 text-provenexpert-gold")</span>
+                    </a>
+                </div>
+            </div>
+            <div id="hub-badge-closed" class="hidden">
+                <button type="button" id="hub-badge-expand" aria-label="@hub.FloatingTrustExpand" aria-expanded="false" aria-controls="standorte-trust-badge" class="flex h-16 w-12 flex-col items-center justify-center gap-1 rounded-xl border border-[#033F7C]/15! bg-card text-[#082B50] shadow-[0_8px_25px_rgba(8,43,80,0.14)] @focusRing">
+                    @Icon("star", "h-4 w-4 fill-[#F6A153] text-[#F6A153]")
+                    <span class="text-xs font-bold">@rating.Value.ToString("0.0", CultureInfo.InvariantCulture)</span>
+                    @Icon("chevronleft", "h-3.5 w-3.5 text-[#033F7C]")
+                </button>
+            </div>
+        </aside>
+    }
+
+    <div class="pt-[65px] md:pt-[101px]">
+        @* Hero with the apartment-size picker *@
+        <section class="relative isolate overflow-hidden bg-[#082B50] text-primary-foreground" data-preise-hero>
+            @* Decorative: the real Altstetten living room from the project gallery, under the brand gradient. *@
+            <img src="/img/projects/preise-hero-wohnzimmer.webp" alt="" aria-hidden="true" width="1600" height="646" decoding="async" class="absolute inset-0 -z-20 hidden h-full w-full object-cover md:block" />
+            <div class="absolute inset-0 -z-10 bg-[linear-gradient(115deg,hsl(211_82%_13%/0.93)_0%,hsl(211_88%_23%/0.82)_42%,hsl(209_92%_38%/0.55)_100%)]" aria-hidden="true"></div>
+            <div class="mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 sm:px-6 md:min-h-[42.875rem] md:py-14 lg:min-h-[41.5rem] lg:grid-cols-[55fr_45fr] lg:gap-12 lg:px-8 lg:py-0 xl:min-h-[32.125rem]">
+                <div>
+                    <nav aria-label="@copy.BreadcrumbLabel" class="mb-4 text-xs text-primary-foreground/70">
+                        @* no whitespace between the inline items: JSX renders none *@
+                        <a href="/" class="rounded underline-offset-4 hover:text-primary-foreground hover:underline @focusRing focus-visible:ring-offset-[#082B50]">@copy.BreadcrumbHome</a><span class="mx-2" aria-hidden="true">/</span><span aria-current="page" class="text-primary-foreground">@copy.BreadcrumbCurrent</span>
+                    </nav>
+                    @* sm:/lg: leading = Tailwind v3 line heights of text-4xl/text-5xl, which override leading-[1.1] in Lovable (v3) *@
+                    <h1 class="text-3xl font-bold leading-[1.1] tracking-tight sm:text-4xl sm:leading-[2.5rem] lg:text-5xl lg:leading-none">@copy.H1</h1>
+                    <p class="mt-4 max-w-xl text-lg font-medium leading-snug text-primary-foreground sm:text-xl sm:leading-7" data-testid="preise-hero-line">@copy.Tagline</p>
+                    <a href="#uebersicht" class="mt-6 inline-flex min-h-11 items-center gap-1.5 rounded text-base font-semibold text-primary-foreground underline underline-offset-4 hover:text-[#F6A153] @focusRing focus-visible:ring-offset-[#082B50]">@copy.HeroSecondary<span aria-hidden="true">↓</span></a>
+                    @* Match the Standorte hero: ProvenExpert profile plus the verified Google rating. *@
+                    <div class="mt-4 flex min-h-8 flex-wrap items-center gap-x-5 gap-y-3">
+                        <a href="@StandorteHubData.ProvenExpertUrl" target="_blank" rel="noopener noreferrer" aria-label="@hub.ProvenExpertLabel" class="inline-flex shrink-0 flex-col items-center rounded motion-safe:transition-opacity hover:opacity-80 @focusRing focus-visible:ring-offset-[#082B50]" data-testid="preise-hero-provenexpert">
+                            <img src="/img/provenexpert-logo.svg" alt="ProvenExpert" width="200" height="24" class="h-6 w-[200px]" />
+                            @* Decorative stars, matching the floating badge; not an independent rating. *@
+                            <span class="mt-2 flex justify-center gap-0.5" aria-hidden="true">@Stars(5, "h-4 w-4 text-provenexpert-gold")</span>
+                        </a>
+                        @if (rating != null)
+                        {
+                            <a href="@StandorteHubData.GoogleUrl" target="_blank" rel="noopener noreferrer" class="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded motion-safe:transition-opacity hover:opacity-80 @focusRing focus-visible:ring-offset-[#082B50]" data-testid="preise-hero-rating">
+                                <span class="flex shrink-0 items-center gap-1">@Stars(rating.Value, "h-5 w-5 text-trust-gold sm:h-[1.625rem] sm:w-[1.625rem]")</span>
+                                <span class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-base text-primary-foreground/80 sm:text-lg">@hub.RatingLabel(StandorteHubData.Num(rating.Value))<img src="/img/google-wordmark.svg" alt="Google" width="84" height="26" class="inline-block h-5 w-16 sm:h-[1.625rem] sm:w-[5.25rem]" /></span>
+                            </a>
+                        }
+                    </div>
+                </div>
+
+                <div class="rounded-2xl bg-background p-5 text-foreground shadow-xl sm:p-6" data-testid="preise-picker" id="preise-picker" data-calculator="@calculatorPath">
+                    <h2 id="preise-picker-title" class="text-lg font-bold tracking-tight text-[#082B50]">@copy.PickerTitle</h2>
+                    <fieldset class="mt-4" aria-labelledby="preise-picker-title">
+                        <div class="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-4 xl:grid-cols-6">
+                            @foreach (var room in RoomPrices)
+                            {
+                                <label class="relative">
+                                    <input type="radio" name="preise-room" value="@room.Rooms" checked="@(room.Rooms == selected.Rooms)" aria-label="@RoomsLabel(room.Rooms, lang)" data-label="@RoomsLabel(room.Rooms, lang)" data-price="@Chf(room.Price)" class="peer sr-only" />
+                                    <span class="flex min-h-11 cursor-pointer items-center justify-center rounded-lg border border-[#033F7C]/25! bg-background text-base font-semibold tabular-nums text-[#082B50] motion-safe:transition-colors hover:border-[#033F7C]! peer-checked:border-[#082B50]! peer-checked:bg-[#082B50] peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-[#F6A153] peer-focus-visible:ring-offset-2">@room.Rooms</span>
+                                </label>
+                            }
+                        </div>
+                    </fieldset>
+                    <div class="mt-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-t border-border pt-4">
+                        <p aria-live="polite">
+                            <span class="block text-xs font-semibold uppercase tracking-[0.14em] text-[#566676]">@copy.PickerPrice · <span data-preise-picker-label>@RoomsLabel(selected.Rooms, lang)</span></span>
+                            <span class="block text-4xl font-bold leading-tight tracking-tight text-[#082B50] tabular-nums" data-testid="preise-picker-price">@Chf(selected.Price)</span>
+                        </p>
+                        <p class="text-sm text-muted-foreground">@copy.PickerIncl</p>
+                    </div>
+                    <a href="/calculator?room=@selected.Rooms" class="@primaryCta mt-4 w-full" data-testid="preise-picker-cta">@copy.PickerCta @Icon("arrowright", "h-4 w-4 shrink-0")</a>
+                </div>
+            </div>
+        </section>
+
+        @* Labelled jump links *@
+        <nav aria-label="@copy.JumpLabel" class="border-b border-border bg-[#F4F7FA]">
+            <div class="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+                <p class="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#033F7C]">@copy.JumpLabel</p>
+                <ul class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+                    @foreach (var link in JumpLinks)
+                    {
+                        <li class="shrink-0">
+                            <a href="#@link.Id" class="inline-flex min-h-10 items-center whitespace-nowrap rounded-full border border-[#033F7C]/20! bg-background px-4 py-2 text-sm font-semibold text-[#082B50] motion-safe:transition-colors hover:border-[#033F7C]! hover:bg-[#033F7C]/5 @focusRing">@link.Label[lang]</a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </nav>
+
+        @* Move-out cleaning: every room count once, in one table *@
+        <section id="endreinigung" aria-labelledby="preise-end" class="@anchor py-10 md:py-14">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <h2 id="preise-end" class="@h2">@copy.EndHeading</h2>
+
+                @* One table: four columns from the sm width up, two columns (size, base price) on a phone. *@
+                <div id="@TableId" class="@anchor mt-6 max-w-3xl overflow-hidden rounded-2xl border border-border bg-background shadow-xs">
+                    <table role="table" class="-mb-px block w-full border-collapse text-left sm:table" data-testid="preise-room-table">
+                        <caption class="sr-only">@copy.TableCaption</caption>
+                        <thead role="rowgroup" class="block bg-[#082B50] text-xs font-semibold text-white sm:table-header-group sm:uppercase sm:tracking-[0.1em]">
+                            <tr role="row" class="grid grid-cols-2 sm:table-row">
+                                <th role="columnheader" scope="col" class="px-4 py-3 sm:px-5">
+                                    <span class="sm:hidden">@copy.ColSize</span>
+                                    <span class="hidden sm:inline">@copy.ColWhole</span>
+                                </th>
+                                <th role="columnheader" scope="col" class="px-4 py-3 sm:px-5">@copy.ColBase</th>
+                                <th role="columnheader" scope="col" class="hidden px-4 py-3 sm:table-cell sm:border-l sm:border-white/20! sm:px-5">@copy.ColHalf</th>
+                                <th role="columnheader" scope="col" class="hidden px-4 py-3 sm:table-cell sm:px-5">@copy.ColBase</th>
+                            </tr>
+                        </thead>
+                        <tbody role="rowgroup" class="grid grid-cols-2 sm:table-row-group">
+                            @foreach (var b in Bands)
+                            {
+                                <tr role="row" class="contents sm:table-row">
+                                    <th role="rowheader" scope="row" class="@rowHead">@RoomsLabel(b.Whole, lang)</th>
+                                    <td role="cell" class="@priceCell">@Chf(b.FromPrice)</td>
+                                    <th role="rowheader" scope="row" class="@rowHead sm:border-l">@RoomsLabel(b.Whole + ".5", lang)</th>
+                                    <td role="cell" class="@priceCell">@Chf(b.ToPrice)</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <p class="mt-3 text-sm font-medium text-[#082B50]" data-testid="preise-table-note">@copy.TableNote</p>
+                <p class="mt-3 max-w-3xl border-l-4 border-[#F6A153]! bg-muted/40 py-2.5 pl-4 pr-4 text-sm leading-relaxed text-foreground" data-testid="preise-addon-example">
+                    <strong class="font-semibold text-[#082B50]">@copy.AddonTitle</strong> @copy.AddonText
+                </p>
+            </div>
+        </section>
+
+        @* Compact overview of the other services; move-out prices are in the table above *@
+        <section id="uebersicht" aria-labelledby="preise-overview" class="@anchor border-y border-border bg-[#F4F7FA] py-10 md:py-14">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <h2 id="preise-overview" class="@h2">@copy.OverviewHeading</h2>
+                <p class="mt-2 max-w-3xl text-base text-muted-foreground">@copy.OverviewIntro</p>
+
+                <div class="mt-6 overflow-hidden rounded-2xl border border-border bg-background shadow-xs">
+                    <div class="hidden grid-cols-[2.2fr_2.4fr_1.6fr_2fr_1.2fr] gap-4 border-b border-border bg-[#082B50] px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white md:grid" aria-hidden="true">
+                        <span>@copy.ColService</span>
+                        <span>@copy.ColBasis</span>
+                        <span>@copy.ColTariff</span>
+                        <span>@copy.ColKind</span>
+                        <span></span>
+                    </div>
+                    <ul class="divide-y divide-border" data-testid="preise-overview-list" aria-label="@copy.OverviewCaption">
+                        @foreach (var s in Services)
+                        {
+                            <li class="grid gap-x-4 gap-y-1 px-5 py-4 md:grid-cols-[2.2fr_2.4fr_1.6fr_2fr_1.2fr] md:items-center md:py-3">
+                                <span class="text-base font-semibold text-[#082B50]">@s.Name[lang]</span>
+                                <span class="text-sm text-muted-foreground">@s.Basis[lang]</span>
+                                <span class="text-base font-bold tabular-nums text-[#082B50]">@s.Summary[lang]</span>
+                                <span>@KindBadge(s.Kind)</span>
+                                <a href="#@s.Id" aria-label="@(copy.DetailsLink + ": " + s.Name[lang])" class="@textLink mt-1 md:mt-0 md:justify-self-end">@copy.DetailsLink @Icon("arrowright", "h-3.5 w-3.5")</a>
+                            </li>
+                        }
+                        <li class="grid gap-x-4 gap-y-1 px-5 py-4 md:grid-cols-[2.2fr_2.4fr_1.6fr_2fr_1.2fr] md:items-center md:py-3">
+                            <span class="text-base font-semibold text-[#082B50] md:col-span-2">@string.Join(", ", QuoteOnlyServices.Select(q => q.Name[lang]))</span>
+                            <span class="text-base font-bold text-[#082B50]">@KindLabel[Kind.Quote][lang]</span>
+                            <span>@KindBadge(Kind.Quote)</span>
+                            <a href="#offerte" aria-label="@copy.QuoteHeading" class="@textLink mt-1 md:mt-0 md:justify-self-end">@copy.DetailsLink @Icon("arrowright", "h-3.5 w-3.5")</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        @* Move-out cleaning in detail: scope, extras, larger properties *@
+        <section id="endreinigung-details" aria-labelledby="preise-end-details" class="@anchor py-10 md:py-14">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <h2 id="preise-end-details" class="@h2">@copy.DetailsHeading</h2>
+                <div class="mt-6 grid gap-5 lg:grid-cols-2">
+                    <div class="rounded-2xl border border-border bg-background p-5 shadow-xs md:p-6">
+                        <h3 class="text-lg font-bold text-[#082B50]">@copy.IncludedHeading</h3>
+                        <ul class="mt-4 space-y-2.5">
+                            @foreach (var item in Included)
+                            {
+                                <li class="flex items-start gap-2.5 text-sm text-foreground">@Icon("check", "mt-0.5 h-4 w-4 shrink-0 text-[#0B6B3A]")@item[lang]</li>
+                            }
+                        </ul>
+                        <a href="/abnahmegarantie" class="@textLink mt-4">@copy.GuaranteeLink @Icon("arrowright", "h-3.5 w-3.5")</a>
+                        <p class="mt-4 border-t border-border pt-3 text-xs leading-relaxed text-muted-foreground">@NotIncluded[lang]</p>
+                    </div>
+
+                    <div class="rounded-2xl border border-border bg-background p-5 shadow-xs md:p-6">
+                        <h3 class="text-lg font-bold text-[#082B50]">@copy.ExtrasHeading</h3>
+                        <dl class="mt-4 divide-y divide-border text-sm" data-testid="preise-extras">
+                            @foreach (var extra in EndExtras)
+                            {
+                                <div class="flex items-baseline justify-between gap-4 py-1.5">
+                                    <dt class="text-foreground">@extra.Label[lang]</dt>
+                                    <dd class="shrink-0 font-semibold tabular-nums text-[#082B50]">+@Chf(extra.Price)</dd>
+                                </div>
+                            }
+                        </dl>
+                        <p class="mt-3 text-xs leading-relaxed text-muted-foreground">@copy.ExtrasNote</p>
+                    </div>
+                </div>
+
+                <div class="mt-5 grid gap-4 rounded-2xl border border-dashed border-[#033F7C]/40! bg-[#033F7C]/5 p-5 md:grid-cols-[1fr_auto] md:items-center md:p-6">
+                    <div>
+                        <h3 class="text-lg font-bold text-[#082B50]">@copy.LargerHeading</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-[#566676]">@copy.LargerHouse</p>
+                        <p class="mt-1 text-sm leading-relaxed text-[#566676]">@copy.LargerQuote</p>
+                    </div>
+                    <div class="flex flex-col gap-3 sm:flex-row md:flex-col">
+                        <a href="/calculator" class="@primaryCta">@copy.CalculatorCta @Icon("arrowright", "h-4 w-4")</a>
+                        <a href="#kontakt" class="inline-flex min-h-12 items-center justify-center rounded-lg border border-[#082B50]/40! px-6 py-3 text-base font-semibold text-[#082B50] motion-safe:transition-colors hover:bg-[#082B50]/5 @focusRing">@copy.QuoteCta</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        @* Three real, already published jobs: documented facts only *@
+        <section id="beispiele" aria-labelledby="preise-examples" class="@anchor border-t border-border py-10 md:py-14">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <h2 id="preise-examples" class="@h2">@copy.ExamplesHeading</h2>
+                <p class="mt-2 max-w-3xl text-base text-muted-foreground">@copy.ExamplesIntro</p>
+                <div class="mt-6 grid max-w-5xl gap-5 sm:grid-cols-2 lg:grid-cols-3" data-testid="preise-examples">
+                    @foreach (var example in Examples)
+                    {
+                        <article class="flex flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-xs">
+                            <img src="@example.Image" alt="@example.Alt[lang]" width="@example.Width" height="@example.Height" loading="lazy" decoding="async" class="h-40 w-full bg-[#082B50]/15 object-cover sm:h-44" />
+                            <div class="p-5">
+                                <h3 class="text-lg font-bold text-[#082B50]">@example.Place[lang]</h3>
+                                <dl class="mt-3 space-y-2 text-sm">
+                                    <div>
+                                        <dt class="text-xs font-semibold uppercase tracking-[0.14em] text-[#566676]">@copy.ExSize</dt>
+                                        <dd class="font-semibold text-[#082B50]">@RoomsLabel(example.Rooms, lang)</dd>
+                                    </div>
+                                    <div>
+                                        <dt class="text-xs font-semibold uppercase tracking-[0.14em] text-[#566676]">@copy.ExDocumented</dt>
+                                        <dd class="text-foreground">@example.Documented[lang]</dd>
+                                    </div>
+                                    <div>
+                                        <dt class="text-xs font-semibold uppercase tracking-[0.14em] text-[#566676]">@copy.ExListPrice</dt>
+                                        <dd class="font-semibold tabular-nums text-[#082B50]">@Chf(PriceOf(example.Rooms))</dd>
+                                    </div>
+                                </dl>
+                                @if (example.Href != null)
+                                {
+                                    <a href="@example.Href" class="@textLink mt-3">@copy.ExLink @Icon("arrowright", "h-3.5 w-3.5")</a>
+                                }
+                            </div>
+                        </article>
+                    }
+                </div>
+                <p class="mt-4 max-w-3xl text-xs leading-relaxed text-muted-foreground">@copy.ExamplesNote</p>
+            </div>
+        </section>
+
+        @* Estimate versus binding confirmation *@
+        <section id="verbindlichkeit" aria-labelledby="preise-binding" class="@anchor border-t border-border py-10 md:py-14">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <h2 id="preise-binding" class="@h2">@copy.BindingHeading</h2>
+                <p class="mt-2 max-w-3xl text-base text-muted-foreground">@copy.BindingIntro</p>
+                <ol class="mt-6 grid gap-4 md:grid-cols-3">
+                    @for (var idx = 0; idx < copy.BindingSteps.Length; idx++)
+                    {
+                        var step = copy.BindingSteps[idx];
+                        <li class="rounded-2xl border border-border bg-background p-5 shadow-xs">
+                            <span class="flex items-center gap-3">
+                                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#082B50] text-white">@Icon(stepIcons[idx], "h-5 w-5")</span>
+                                <span class="text-xs font-semibold uppercase tracking-[0.18em] text-[#033F7C]">@(idx + 1) / @copy.BindingSteps.Length</span>
+                            </span>
+                            <h3 class="mt-3 text-lg font-bold text-[#082B50]">@step.Title</h3>
+                            <p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">@step.Text</p>
+                        </li>
+                    }
+                </ol>
+                <div class="mt-4 flex items-start gap-3 border-l-4 border-[#F6A153]! bg-muted/40 py-3 pl-4 pr-4">
+                    @Icon("filetext", "mt-0.5 h-5 w-5 shrink-0 text-[#033F7C]")
+                    <p class="text-sm leading-relaxed text-foreground">@copy.BindingQuote <a href="/agb" class="@textLink">@copy.BindingTerms</a></p>
+                </div>
+            </div>
+        </section>
+
+        @* Each other service with its real tariff *@
+        <section aria-labelledby="preise-services" class="border-t border-border bg-[#F4F7FA] py-10 md:py-14">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <h2 id="preise-services" class="@h2">@copy.ServicesHeading</h2>
+                <div class="mt-6 space-y-5">
+                    @foreach (var service in Services)
+                    {
+                        var gridCols = (service.Groups.Count > 1 ? "sm:grid-cols-2" : "") + " " + (service.Groups.Count > 2 ? "xl:grid-cols-3" : "");
+                        <article id="@service.Id" aria-labelledby="preise-@service.Id" class="@anchor grid overflow-hidden rounded-2xl border border-border bg-background shadow-xs lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+                            <div class="flex flex-col">
+                                <div class="relative overflow-hidden">
+                                    <img src="@service.Image.Src" alt="" width="@service.Image.Width" height="@service.Image.Height" loading="lazy" decoding="async" class="aspect-[16/9] w-full bg-[#082B50]/15 object-cover" />
+                                    <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,43,80,0)_30%,rgba(8,43,80,0.9)_100%)]" aria-hidden="true"></div>
+                                    <h3 id="preise-@service.Id" class="absolute inset-x-4 bottom-3 text-2xl font-bold leading-tight tracking-tight text-white">@service.Name[lang]</h3>
+                                </div>
+                                <div class="flex flex-1 flex-col p-5">
+                                    @KindBadge(service.Kind)
+                                    <p class="mt-3 text-sm text-muted-foreground"><span class="font-semibold text-[#082B50]">@(copy.ColBasis):</span> @service.Basis[lang]</p>
+                                    <a href="@service.Url" class="@textLink mt-auto pt-4">@service.Cta[lang] @Icon("arrowright", "h-3.5 w-3.5")</a>
+                                </div>
+                            </div>
+                            <div class="border-t border-border p-5 lg:border-l lg:border-t-0 md:p-6">
+                                <div class="grid gap-x-8 gap-y-5 @gridCols.Trim()">
+                                    @foreach (var group in service.Groups)
+                                    {
+                                        var columns = service.Groups.Count == 1 && group.Rows.Count > 4 ? "sm:columns-2 sm:gap-x-8" : "";
+                                        <div>
+                                            @if (group.Title != null)
+                                            {
+                                                <h4 class="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#033F7C]">@group.Title[lang]</h4>
+                                            }
+                                            <dl class="text-sm @columns">
+                                                @foreach (var row in group.Rows)
+                                                {
+                                                    <div class="flex break-inside-avoid items-baseline justify-between gap-4 border-b border-border py-1.5">
+                                                        <dt class="text-foreground">@row.Label[lang]</dt>
+                                                        <dd class="shrink-0 text-right font-semibold tabular-nums text-[#082B50]">@row.Price[lang]</dd>
+                                                    </div>
+                                                }
+                                            </dl>
+                                        </div>
+                                    }
+                                </div>
+                                <ul class="mt-4 space-y-1.5 border-t border-border pt-3 text-xs leading-relaxed text-muted-foreground">
+                                    @foreach (var note in service.Notes)
+                                    {
+                                        <li>@note[lang]</li>
+                                    }
+                                </ul>
+                            </div>
+                        </article>
+                    }
+                </div>
+
+                @* Quote-only services *@
+                <div id="offerte" class="@anchor mt-10">
+                    <h2 class="text-xl font-bold tracking-tight text-[#082B50] md:text-2xl">@copy.QuoteHeading</h2>
+                    <p class="mt-2 max-w-3xl text-sm text-muted-foreground">@copy.QuoteIntro</p>
+                    <ul class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-testid="preise-quote-only">
+                        @foreach (var q in QuoteOnlyServices)
+                        {
+                            <li>
+                                <a href="@q.Url" class="group flex h-full items-center gap-3 rounded-xl border border-border bg-background p-4 motion-safe:transition-colors hover:border-[#033F7C]! @focusRing">
+                                    <span class="min-w-0 flex-1">
+                                        <span class="block font-semibold leading-snug text-[#082B50]">@q.Name[lang]</span>
+                                        <span class="block text-xs text-muted-foreground">@copy.QuoteBasis: @q.Basis[lang]</span>
+                                    </span>
+                                    @Icon("arrowright", "h-4 w-4 shrink-0 text-[#033F7C] motion-safe:transition-transform motion-safe:group-hover:translate-x-1")
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                    <a href="#kontakt" class="@textLink mt-4">@copy.QuoteCta @Icon("arrowright", "h-3.5 w-3.5")</a>
+                </div>
+            </div>
+        </section>
+
+        @* Four questions with direct answers *@
+        <section id="faq" aria-labelledby="preise-faq" class="@anchor border-t border-border py-10 md:py-14">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <h2 id="preise-faq" class="@h2">@copy.FaqHeading</h2>
+                <div class="mt-6 grid gap-5 md:grid-cols-2" data-testid="preise-faq">
+                    @foreach (var faq in Faqs(lang))
+                    {
+                        <div class="rounded-2xl border border-border bg-background p-5 shadow-xs md:p-6">
+                            <h3 class="text-lg font-bold leading-snug text-[#082B50]">@faq.Question</h3>
+                            <p class="mt-2 text-sm leading-relaxed text-foreground">@faq.Answer</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </section>
+
+        @* Calculator call to action *@
+        <section class="bg-[#082B50] text-primary-foreground">
+            <div class="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-8 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+                <div>
+                    <h2 class="text-xl font-bold tracking-tight md:text-2xl">@copy.CtaBandTitle</h2>
+                    <p class="mt-1 text-sm text-primary-foreground/85">@copy.CtaBandText</p>
+                </div>
+                <a href="/calculator" class="@primaryCta shrink-0 focus-visible:ring-offset-[#082B50]">@copy.CalculatorCta @Icon("arrowright", "h-4 w-4")</a>
+            </div>
+        </section>
+
+        <div id="kontakt" class="@anchor">
+            @await Html.PartialAsync("_Contact", null, new ViewDataDictionary(ViewData) {
+                ["Contact.Title"] = copy.ContactTitle,
+                ["Contact.Subtitle1"] = copy.ContactSubtitle
+            })
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+  // Apartment-size picker: the choice lives in the address (?room=), so it survives a reload and can be shared.
+  var picker = document.getElementById('preise-picker');
+  if (picker) {
+    var priceEl = picker.querySelector('[data-testid="preise-picker-price"]');
+    var labelEl = picker.querySelector('[data-preise-picker-label]');
+    var cta = picker.querySelector('[data-testid="preise-picker-cta"]');
+    var base = picker.getAttribute('data-calculator');
+    picker.querySelectorAll('input[name="preise-room"]').forEach(function (input) {
+      input.addEventListener('change', function () {
+        if (!input.checked) return;
+        priceEl.textContent = input.getAttribute('data-price');
+        labelEl.textContent = input.getAttribute('data-label');
+        cta.setAttribute('href', base + '?room=' + encodeURIComponent(input.value));
+        var u = new URL(window.location.href);
+        u.searchParams.set('room', input.value);
+        window.history.replaceState(window.history.state, '', u.pathname + u.search + u.hash);
+      });
+    });
+  }
+
+  // Arriving from another page with #section in the address: go to that section once the page is there,
+  // and once more after the page above has settled, so the section ends up at the top.
+  if (window.location.hash.length > 1) {
+    var go = function () {
+      var target;
+      try { target = document.getElementById(decodeURIComponent(window.location.hash.slice(1))); } catch (e) { target = null; }
+      if (target && target.scrollIntoView) target.scrollIntoView();
+    };
+    window.requestAnimationFrame(go);
+    window.setTimeout(go, 400);
+  }
+
+  // Floating trust badge: open by default, collapsible by the visitor.
+  var open = document.getElementById('hub-badge-open');
+  var closed = document.getElementById('hub-badge-closed');
+  var collapse = document.getElementById('hub-badge-collapse');
+  var expand = document.getElementById('hub-badge-expand');
+  // Placement (owner request): below the hero on load, then up with the page until the resting place (centred at 40%).
+  // The WhatsApp button (#wa-float, rendered by the layout after this script) floats 1 cm below the badge, centred under it;
+  // where the badge is not shown (below 1360 px) the button keeps its usual bottom-right corner.
+  var badge = document.getElementById('standorte-trust-badge');
+  var hero = document.querySelector('[data-preise-hero]');
+  var GAP_1CM = 38; // 1 cm = 37.8 CSS px
+  function placeWhatsApp(rect) {
+    var wa = document.getElementById('wa-float');
+    if (!wa) return;
+    if (!rect) { wa.style.top = wa.style.bottom = wa.style.right = wa.style.transitionProperty = ''; return; }
+    var waWidth = wa.getBoundingClientRect().width;
+    wa.style.transitionProperty = 'scale, background-color, box-shadow'; // no transition on position: both move together
+    wa.style.bottom = 'auto';
+    wa.style.top = (rect.bottom + GAP_1CM) + 'px';
+    wa.style.right = Math.max(16, (window.innerWidth - rect.right) + (rect.width - waWidth) / 2) + 'px';
+  }
+  function placeBadge() {
+    if (!badge || !hero) return;
+    if (getComputedStyle(badge).display === 'none') { placeWhatsApp(null); return; }
+    var height = badge.getBoundingClientRect().height;
+    var resting = window.innerHeight * 0.4 - height / 2;
+    var belowHero = hero.getBoundingClientRect().bottom + 16;
+    badge.style.top = Math.max(resting, belowHero) + 'px';
+    placeWhatsApp(badge.getBoundingClientRect());
+  }
+  if (badge) {
+    badge.style.translate = 'none';
+    placeBadge();
+    badge.classList.remove('invisible');
+    window.addEventListener('scroll', placeBadge, { passive: true });
+    window.addEventListener('resize', placeBadge);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', placeBadge); else window.setTimeout(placeBadge, 0);
+  }
+  if (open && closed && collapse && expand) {
+    collapse.addEventListener('click', function () { open.classList.add('hidden'); closed.classList.remove('hidden'); placeBadge(); expand.focus(); });
+    expand.addEventListener('click', function () { closed.classList.add('hidden'); open.classList.remove('hidden'); placeBadge(); collapse.focus(); });
+  }
+})();
+</script>

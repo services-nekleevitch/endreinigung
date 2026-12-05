@@ -1,0 +1,668 @@
+@*
+    Shared body of the /standorte hub (German) and /en/locations (English).
+    1:1 port of rich-lease-shine/src/pages/Standorte.tsx + components/standorte/* (commit da93070).
+    All copy, regions, map and structured data come from Models/StandorteHubData.cs and StandorteMapData.cs.
+    Navigation/footer/head are not rendered here (layout / the two views).
+
+    Tailwind v3 (Lovable) -> v4 (here) adjustments, so the page renders identically:
+    - Border colours carry "!" (e.g. border-[#F6A153]!): the layout's unlayered `*{border-color:...}` rule
+      would otherwise win over every layered v4 border-colour utility and turn them grey.
+    - Explicit responsive leading-* where Lovable combines leading-* with a responsive text-* size
+      (in v3 the responsive text-* line height wins), and leading-4 where v3 inherits text-xs' 16px.
+    - No whitespace between inline elements where JSX renders none.
+*@
+@using System.Net
+@using EndReinigung.Models
+@using Microsoft.AspNetCore.Html
+@using static EndReinigung.Models.StandorteHubData
+@{
+    var lang = LocalizedRoutes.IsEnglish ? "en" : "de";
+    var copy = StandorteHubData.CopyFor(lang);
+    var regions = StandorteHubData.Regions;
+    var city = regions[0];
+    var districts = regions.Skip(1).ToList();
+    var rating = StandorteHubData.VerifiedRating();
+    var starCounter = 0;
+
+    // Page-scoped palette for this hub only; global tokens stay untouched.
+    const string focusRing = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6A153] focus-visible:ring-offset-2";
+    const string primaryCta = "inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#F6A153] px-6 py-3 text-base font-semibold text-[#082B50] motion-safe:transition-colors hover:bg-[#f8b371] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6A153] focus-visible:ring-offset-2 focus-visible:ring-offset-[#082B50]";
+
+    // Lucide icons (lucide-react 0.462.0), same paths as the React page.
+    HtmlString Icon(string name, string cls, string strokeWidth = "2")
+    {
+        var inner = name switch
+        {
+            "arrowright" => "<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>",
+            "badgecheck" => "<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"/><path d=\"m9 12 2 2 4-4\"/>",
+            "mappin" => "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>",
+            "filecheck" => "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"m9 15 2 2 4-4\"/>",
+            "shieldcheck" => "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>",
+            "search" => "<circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/>",
+            "x" => "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>",
+            "chevrondown" => "<path d=\"m6 9 6 6 6-6\"/>",
+            "chevronleft" => "<path d=\"m15 18-6-6 6-6\"/>",
+            "chevronright" => "<path d=\"m9 18 6-6-6-6\"/>",
+            "circlecheck" => "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>",
+            "star" => "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>",
+            _ => ""
+        };
+        return new HtmlString($"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"{strokeWidth}\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"{cls}\" aria-hidden=\"true\">{inner}</svg>");
+    }
+
+    // HubRatingStars: five decorative stars filled to the actual rating, partial star included.
+    HtmlString Stars(double value, string cls)
+    {
+        var prefix = $"hub-star-{++starCounter}";
+        var sb = new System.Text.StringBuilder();
+        var fills = StandorteHubData.StarFills(value);
+        for (var i = 0; i < fills.Length; i++)
+        {
+            var fill = fills[i];
+            var partial = fill > 0 && fill < 1;
+            var gid = $"{prefix}-{i}";
+            sb.Append($"<svg class=\"{cls}\" viewBox=\"0 0 20 20\" aria-hidden=\"true\" data-fill=\"{StandorteHubData.Num(fill)}\">");
+            if (partial)
+            {
+                sb.Append($"<defs><linearGradient id=\"{gid}\"><stop offset=\"{StandorteHubData.Num(fill)}\" stop-color=\"currentColor\"/><stop offset=\"{StandorteHubData.Num(fill)}\" stop-color=\"currentColor\" stop-opacity=\"0.25\"/></linearGradient></defs>");
+            }
+            var fillAttr = partial ? "url(#" + gid + ")" : "currentColor";
+            var opacityAttr = fill == 0 ? " fill-opacity=\"0.25\"" : "";
+            sb.Append("<path d=\"" + StandorteHubData.StarPath + "\" fill=\"" + fillAttr + "\"" + opacityAttr + "/>");
+            sb.Append("</svg>");
+        }
+        return new HtmlString(sb.ToString());
+    }
+
+    // Map: the highlighted districts are exactly the regions listed on this hub.
+    var servedDistricts = StandorteMapData.Districts.Where(d => regions.Any(r => r.Slug == d.Slug)).ToList();
+    var otherDistricts = StandorteMapData.Districts.Where(d => !servedDistricts.Contains(d)).ToList();
+    var mapAlt = copy.MapAlt(string.Join(", ", servedDistricts.Select(d => d.Name)), string.Join(", ", otherDistricts.Select(d => d.Name)));
+    string E(string s) => WebUtility.HtmlEncode(s);
+    string N(double v) => StandorteHubData.Num(v);
+
+    // SVG <text> nodes are written as strings: Razor treats a literal <text> tag as its own pseudo-tag.
+    HtmlString MapText(double x, double y, string attrs, string content, string extra = "") =>
+        new HtmlString($"<text x=\"{N(x)}\" y=\"{N(y)}\" {attrs}{(extra.Length > 0 ? " " + extra : "")}>{E(content)}</text>");
+
+    // Hub-only project photos: the homepage's six projects, with Wiedikon replaced by the real Affoltern 5.5-room photo.
+    var projects = new (string Image, L Alt, int Width, int Height, L Caption, string? Href)[]
+    {
+        ("/img/projects/wohnkueche.webp",
+            new L("Endreinigung 5.5 Zimmer Wohnung Wollishofen", "End-of-lease cleaning of a 5.5-room apartment in Wollishofen"), 800, 533,
+            new L("Endreinigung 5.5 Zimmer Wohnung in Wollishofen, ZH. Wohnungsabgabe ohne Reinigungsbeanstandungen.", "End-of-lease cleaning 5.5-room apartment in Wollishofen, ZH. Handover without cleaning-related complaints."), null),
+        ("/img/projects/kueche.webp",
+            new L("Endreinigung 3.5 Zimmer Wohnung Oerlikon", "End-of-lease cleaning of a 3.5-room apartment in Oerlikon"), 800, 363,
+            new L("Endreinigung 3.5 Zimmer Wohnung in Oerlikon, Zürich. Abnahme ohne Reinigungsbeanstandungen.", "End-of-lease cleaning 3.5-room apartment in Oerlikon, Zürich. Handover without cleaning-related complaints."), null),
+        ("/img/projects/wohnzimmer.webp",
+            new L("Endreinigung 4.5 Zimmer Wohnung Altstetten", "End-of-lease cleaning of a 4.5-room apartment in Altstetten"), 800, 322,
+            new L("Endreinigung 4.5 Zimmer Wohnung in Altstetten, Zürich. Abnahme ohne Reinigungsbeanstandungen.", "End-of-lease cleaning 4.5-room apartment in Altstetten, Zürich. Handover without cleaning-related complaints."), null),
+        ("/img/affoltern/apartment-55-photo-1.webp",
+            new L("Küche der 5.5-Zimmer-Wohnung in Affoltern am Albis", "Kitchen of the 5.5-room apartment in Affoltern am Albis"), 1200, 675,
+            new L("Endreinigung einer 5.5-Zimmer-Wohnung in Affoltern am Albis, ZH.", "End-of-lease cleaning of a 5.5-room apartment in Affoltern am Albis, ZH."), "/umzugsreinigung-affoltern-am-albis"),
+        ("/img/projects/bad-wanne.webp",
+            new L("Endreinigung 3.5 Zimmer Wohnung Seefeld", "End-of-lease cleaning of a 3.5-room apartment in Seefeld"), 800, 603,
+            new L("Endreinigung 3.5 Zimmer Wohnung in Seefeld, Zürich. Abnahme ohne Reinigungsbeanstandungen.", "End-of-lease cleaning 3.5-room apartment in Seefeld, Zürich. Handover without cleaning-related complaints."), null),
+        ("/img/projects/balkon.webp",
+            new L("Endreinigung 4.5 Zimmer Wohnung Höngg", "End-of-lease cleaning of a 4.5-room apartment in Höngg"), 800, 533,
+            new L("Endreinigung 4.5 Zimmer Wohnung in Höngg, Zürich. Abnahme ohne Reinigungsbeanstandungen.", "End-of-lease cleaning 4.5-room apartment in Höngg, Zürich. Handover without cleaning-related complaints."), null),
+    };
+}
+
+<div class="min-h-screen bg-background">
+
+    @* Floating trust badge (StandorteTrustBadge): desktop only, open by default, collapsible; hidden without a verified rating. *@
+    @if (rating != null)
+    {
+        <aside id="standorte-trust-badge" aria-label="@copy.FloatingTrustLabel" data-testid="hub-floating-trust" class="fixed right-4 top-[40%] z-30 hidden -translate-y-1/2 print:hidden min-[1360px]:block">
+            <div id="hub-badge-open">
+                <div class="relative w-[168px] rounded-2xl border border-[#033F7C]/15! bg-card p-3 pt-4 text-card-foreground shadow-[0_12px_35px_rgba(8,43,80,0.16)]">
+                    <button type="button" id="hub-badge-collapse" aria-label="@copy.FloatingTrustCollapse" aria-expanded="true" aria-controls="standorte-trust-badge" class="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full text-[#033F7C] transition-colors hover:bg-[#033F7C]/5 @focusRing">
+                        @Icon("chevronright", "h-4 w-4")
+                    </button>
+
+                    <p class="mb-1 px-6 text-center text-[15px] font-bold leading-tight text-[#082B50]">@copy.FloatingTopRated</p>
+
+                    <a href="@GoogleUrl" target="_blank" rel="noopener noreferrer" aria-label="@copy.GoogleLabel" data-testid="hub-floating-google" class="flex flex-col items-center rounded-lg px-1 py-2 text-center transition-colors hover:bg-[#033F7C]/5 @focusRing">
+                        <img src="/img/google-wordmark.svg" alt="Google" width="272" height="92" class="h-5 w-auto" />
+                        <span class="mt-2 flex items-baseline gap-1 text-[#082B50]">
+                            <span class="text-2xl font-bold leading-none">@rating.Value.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)</span>
+                            <span class="text-xs font-medium text-muted-foreground">/5</span>
+                        </span>
+                        <span class="mt-1.5 flex gap-0.5" aria-hidden="true">@Stars(rating.Value, "h-4 w-4 text-[#F6A153]")</span>
+                    </a>
+
+                    <div class="mx-1 my-2 border-t border-border" aria-hidden="true"></div>
+                    <a href="@ProvenExpertUrl" target="_blank" rel="noopener noreferrer" aria-label="@copy.ProvenExpertLabel" data-testid="hub-floating-provenexpert" class="block rounded-lg px-1 pb-1 pt-3 transition-colors hover:bg-[#033F7C]/5 @focusRing">
+                        @Icon("circlecheck", "mx-auto h-9 w-9 text-provenexpert-gold", "1.5")
+                        <span class="mt-2 block text-center text-xl font-bold leading-6 text-card-foreground">ProvenExpert</span>
+                        <span class="mt-2 block text-center text-xl font-normal leading-6 text-provenexpert-gold">@copy.FloatingProfileLink</span>
+                        @* Decorative, owner's request: five stars in the "Sehr Gut" colour, same size as the Google row. *@
+                        <span class="mt-2 flex justify-center gap-0.5" aria-hidden="true" data-testid="hub-floating-provenexpert-stars">@Stars(5, "h-4 w-4 text-provenexpert-gold")</span>
+                    </a>
+                </div>
+            </div>
+            <div id="hub-badge-closed" class="hidden">
+                <button type="button" id="hub-badge-expand" aria-label="@copy.FloatingTrustExpand" aria-expanded="false" aria-controls="standorte-trust-badge" class="flex h-16 w-12 flex-col items-center justify-center gap-1 rounded-xl border border-[#033F7C]/15! bg-card text-[#082B50] shadow-[0_8px_25px_rgba(8,43,80,0.14)] @focusRing">
+                    @Icon("star", "h-4 w-4 fill-[#F6A153] text-[#F6A153]")
+                    <span class="text-xs font-bold">@rating.Value.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)</span>
+                    @Icon("chevronleft", "h-3.5 w-3.5 text-[#033F7C]")
+                </button>
+            </div>
+        </aside>
+    }
+
+    <div class="pt-20 md:pt-28">
+        <!-- Hero -->
+        <section id="standorte-hero" class="bg-[linear-gradient(120deg,#082B50_0%,#082B50_45%,#033F7C_100%)] text-primary-foreground">
+            <div class="mx-auto grid max-w-7xl items-center gap-8 px-4 py-8 sm:px-6 md:py-12 lg:grid-cols-[55fr_45fr] lg:gap-12 lg:px-8 lg:py-14">
+                <div>
+                    <nav aria-label="@copy.BreadcrumbLabel" class="mb-4 text-xs text-primary-foreground/70">
+                        @* no whitespace between the inline items: JSX renders none *@
+                        <a href="/" class="rounded underline-offset-4 hover:text-primary-foreground hover:underline @focusRing focus-visible:ring-offset-[#082B50]">@copy.BreadcrumbHome</a><span class="mx-2" aria-hidden="true">/</span><span aria-current="page" class="text-primary-foreground">@copy.BreadcrumbCurrent</span>
+                    </nav>
+                    <p class="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#F6A153]">@copy.Eyebrow</p>
+                    @* sm:/lg: leading = Tailwind v3 line heights of text-4xl/text-5xl, which override leading-[1.1] in Lovable (v3); v4 would keep 1.1 *@
+                    <h1 class="text-3xl font-bold leading-[1.1] tracking-tight sm:text-4xl sm:leading-[2.5rem] lg:text-5xl lg:leading-none">@copy.H1</h1>
+                    <p class="mt-4 text-xl font-medium text-primary-foreground sm:text-2xl">@copy.HeroTagline</p>
+                    <p class="mt-3 max-w-xl text-base leading-relaxed text-primary-foreground/85">@copy.HeroLead</p>
+
+                    <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+                        <a href="/calculator" class="@primaryCta">@copy.CalculatorCta @Icon("arrowright", "h-4 w-4")</a>
+                        <a href="#regionen" class="inline-flex min-h-12 items-center justify-center rounded-lg border border-primary-foreground/60! px-6 py-3 text-base font-semibold text-primary-foreground motion-safe:transition-colors hover:bg-primary-foreground/10 @focusRing focus-visible:ring-offset-[#082B50]">@copy.SecondaryCta</a>
+                    </div>
+
+                    <p class="mt-5 max-w-xl border-t border-primary-foreground/20! pt-4 text-sm leading-relaxed text-primary-foreground/85">
+                        @copy.MainPagesIntro
+                        @for (var i = 0; i < MainPages.Count; i++)
+                        {
+                            var mainPage = MainPages[i];
+                            <span>@if (i > 0) { <text> · </text> }<a href="@mainPage.Url" class="rounded font-semibold text-primary-foreground underline decoration-[#F6A153] decoration-2 underline-offset-4 hover:text-[#F6A153] @focusRing focus-visible:ring-offset-[#082B50]">@mainPage.Label[lang]</a></span>
+                        }
+                    </p>
+
+                    @* ProvenExpert is a profile badge only: its mirrored Google rating is not repeated. *@
+                    <div class="mt-4 flex min-h-8 flex-wrap items-center gap-x-5 gap-y-3">
+                        <a href="@ProvenExpertUrl" target="_blank" rel="noopener noreferrer" aria-label="@copy.ProvenExpertLabel" class="inline-flex shrink-0 items-center rounded motion-safe:transition-opacity hover:opacity-80 @focusRing focus-visible:ring-offset-[#082B50]" data-testid="hub-provenexpert">
+                            <img src="/img/provenexpert-logo.svg" alt="ProvenExpert" width="200" height="24" class="h-6 w-[200px]" />
+                        </a>
+                        @if (rating != null)
+                        {
+                            <a href="@GoogleUrl" target="_blank" rel="noopener noreferrer" class="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded motion-safe:transition-opacity hover:opacity-80 @focusRing focus-visible:ring-offset-[#082B50]" data-testid="hub-rating">
+                                @* Phones: smaller and never broken mid-phrase; from sm: the homepage sizes. *@
+                                <span class="flex shrink-0 items-center gap-1">@Stars(rating.Value, "h-5 w-5 text-trust-gold sm:h-[1.625rem] sm:w-[1.625rem]")</span>
+                                <span class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-base text-primary-foreground/80 sm:text-lg">@copy.RatingLabel(N(rating.Value))<img src="/img/google-wordmark.svg" alt="Google" width="84" height="26" class="inline-block h-5 w-16 sm:h-[1.625rem] sm:w-[5.25rem]" /></span>
+                            </a>
+                        }
+                    </div>
+                </div>
+
+                <figure class="mx-auto w-full max-w-sm lg:max-w-[27rem]">
+                    <svg viewBox="@StandorteMapData.ViewBox" role="group" aria-label="@mapAlt" class="h-auto w-full" data-testid="hub-map">
+                        <defs>
+                            <filter id="hub-map-glow" x="-20%" y="-20%" width="140%" height="140%">
+                                <feGaussianBlur stdDeviation="9" />
+                            </filter>
+                            <linearGradient id="hub-map-served" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#4FA8FF" />
+                                <stop offset="1" stop-color="#1D74D8" />
+                            </linearGradient>
+                        </defs>
+                        @foreach (var d in otherDistricts)
+                        {
+                            <path d="@d.D" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.28)" stroke-width="1" stroke-linejoin="round" class="motion-safe:transition-colors hover:fill-[rgba(255,255,255,0.18)] hover:stroke-[rgba(255,255,255,0.6)]" />
+                        }
+                        <g filter="url(#hub-map-glow)" opacity="0.7" pointer-events="none">
+                            @foreach (var d in servedDistricts)
+                            {
+                                <path d="@d.D" fill="#4FA8FF" />
+                            }
+                        </g>
+                        @* Served districts are real links to the same pages as the region cards below. *@
+                        @foreach (var d in servedDistricts)
+                        {
+                            var region = StandorteHubData.RegionBySlug(d.Slug);
+                            <a href="@region.Url" aria-label="@region.Label[lang]" class="group cursor-pointer outline-none">
+                                <path d="@d.D" data-served="@d.Slug" fill="url(#hub-map-served)" stroke="#082B50" stroke-width="1.6" stroke-linejoin="round" class="motion-safe:transition-colors group-hover:fill-[#A9D6FF] group-hover:stroke-white group-focus-visible:fill-[#A9D6FF] group-focus-visible:stroke-[#F6A153] group-focus-visible:[stroke-width:3]" />
+                            </a>
+                        }
+                        <path d="@StandorteMapData.Lakes" fill="#0B3560" stroke="rgba(255,255,255,0.25)" stroke-width="0.8" pointer-events="none" />
+                        <g font-family="inherit" text-anchor="middle" aria-hidden="true" pointer-events="none">
+                            @MapText(StandorteMapData.LakeLabelX, StandorteMapData.LakeLabelY, "font-size=\"9\" font-style=\"italic\" fill=\"rgba(255,255,255,0.6)\"", copy.MapLake, $"transform=\"rotate(38 {N(StandorteMapData.LakeLabelX)} {N(StandorteMapData.LakeLabelY)})\"")
+                            @foreach (var d in otherDistricts)
+                            {
+                                @MapText(d.X, d.Y, "font-size=\"11\" fill=\"rgba(255,255,255,0.5)\" dominant-baseline=\"middle\"", d.Name)
+                            }
+                            @foreach (var d in servedDistricts)
+                            {
+                                @MapText(d.X, d.Y, "font-size=\"14\" font-weight=\"700\" fill=\"#ffffff\" stroke=\"#0B4A8F\" stroke-width=\"3\" paint-order=\"stroke\" stroke-linejoin=\"round\" dominant-baseline=\"middle\"", d.Name)
+                            }
+                        </g>
+                    </svg>
+                    <figcaption class="mt-2 flex items-center justify-between gap-4 text-xs text-primary-foreground/80">
+                        <span class="flex items-center gap-2">
+                            <span class="h-3 w-3 rounded-sm bg-[#4FA8FF] shadow-[0_0_8px_2px_rgba(79,168,255,0.7)]" aria-hidden="true"></span>
+                            @copy.MapLegend
+                        </span>
+                        @* leading-4: in Tailwind v3 the parent's text-xs line height (1rem) is inherited as 16px *@
+                        <span class="text-[11px] leading-4 text-primary-foreground/60">@copy.MapCredit</span>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Trust strip -->
+        <section aria-labelledby="hub-trust" class="border-b border-border bg-background">
+            <h2 id="hub-trust" class="sr-only">@copy.TrustHeading</h2>
+            <ul class="mx-auto grid max-w-7xl gap-x-8 gap-y-5 px-4 py-6 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+                @foreach (var item in Trust)
+                {
+                    var iconName = item.Key switch { "guarantee" => "badgecheck", "travel" => "mappin", "price" => "filecheck", _ => "shieldcheck" };
+                    <li class="flex items-start gap-3">
+                        @if (item.Key == "insurance")
+                        {
+                            @* Official AXA mark, unaltered; shown only to name the insurer of the stated cover. *@
+                            <img src="/img/axa-logo.svg" alt="AXA" width="40" height="40" loading="lazy" decoding="async" class="h-10 w-10 shrink-0" data-testid="hub-axa-logo" />
+                        }
+                        else
+                        {
+                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#033F7C]/10 text-[#033F7C]">@Icon(iconName, "h-5 w-5")</span>
+                        }
+                        @if (item.Key == "insurance")
+                        {
+                            <span>
+                                <span class="sr-only">@item.Title[lang]</span>
+                                <span aria-hidden="true">
+                                    <span class="flex items-baseline gap-2">
+                                        <span class="text-xs font-bold uppercase tracking-[0.12em] text-[#033F7C]">@InsuranceProvider</span>
+                                        <span class="text-lg font-bold leading-none text-[#082B50]">@InsuranceAmount[lang]</span>
+                                    </span>
+                                    <span class="mt-1 block text-sm font-semibold leading-snug text-[#082B50]">@InsuranceLabel[lang]</span>
+                                </span>
+                                <span class="mt-1 block text-xs leading-relaxed text-muted-foreground">@item.Detail[lang]</span>
+                            </span>
+                        }
+                        else
+                        {
+                            <span>
+                                <span class="block text-sm font-semibold leading-snug text-[#082B50]">@item.Title[lang]</span>
+                                <span class="mt-0.5 block text-xs leading-relaxed text-muted-foreground">@item.Detail[lang]</span>
+                            </span>
+                        }
+                    </li>
+                }
+            </ul>
+        </section>
+
+        <!-- Primary location shortcut, directly after the hero and trust strip. -->
+        <section aria-labelledby="hub-search-title" class="border-b border-border bg-[#F4F7FA]">
+            <div class="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8">
+                <div class="grid gap-5 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:items-end lg:gap-10">
+                    <div>
+                        <h2 id="hub-search-title" class="text-xl font-bold tracking-tight text-[#082B50] md:text-2xl">@copy.SearchTitle</h2>
+                        <p class="mt-1 text-sm text-muted-foreground">@copy.SearchIntro</p>
+                    </div>
+                    <form role="search" id="hub-search-form" class="w-full">
+                        <label for="hub-search" class="mb-1.5 block text-sm font-semibold text-[#082B50]">@copy.SearchLabel</label>
+                        <div class="relative" id="hub-search-box">
+                            @Icon("search", "pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#033F7C]")
+                            <input id="hub-search" type="text" inputmode="search" autocomplete="off" value="" placeholder="@copy.SearchPlaceholder" aria-describedby="hub-search-hint" aria-controls="hub-search-results" class="h-14 w-full rounded-xl border border-[#033F7C]/25! bg-background pl-12 pr-12 text-base text-foreground shadow-sm placeholder:text-muted-foreground @focusRing" />
+                            <template id="hub-search-clear-template">
+                                <button type="button" aria-label="@copy.SearchClear" class="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground @focusRing">
+                                    @Icon("x", "h-4 w-4")
+                                </button>
+                            </template>
+                        </div>
+                        <p id="hub-search-hint" class="mt-1.5 text-xs text-muted-foreground">@copy.SearchHint</p>
+                    </form>
+                </div>
+
+                <div id="hub-search-results">
+                    <p role="status" aria-live="polite" class="sr-only"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kurz erklärt: plain text, always visible -->
+        <section aria-labelledby="hub-summary" class="bg-muted/40">
+            <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+                <div class="grid gap-4 border-l-4 border-[#F6A153]! pl-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-10">
+                    <div>
+                        <h2 id="hub-summary" class="text-xs font-semibold uppercase tracking-[0.18em] text-[#033F7C]">@copy.TldrTitle</h2>
+                        <p class="mt-1.5 text-sm leading-relaxed text-foreground">@copy.TldrBody</p>
+                    </div>
+                    <ul class="grid gap-x-6 gap-y-1.5 text-sm text-foreground sm:grid-cols-2">
+                        @foreach (var bullet in copy.TldrBullets)
+                        {
+                            <li class="flex items-center gap-2">
+                                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#F6A153]" aria-hidden="true"></span>
+                                @bullet
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Regions -->
+        <section id="regionen" class="scroll-mt-24 py-10 md:scroll-mt-32 md:py-14">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold tracking-tight text-[#082B50] md:text-3xl">@copy.RegionsHeading</h2>
+                </div>
+
+                <!-- Stadt Zürich: featured -->
+                <a href="@city.Url" class="group grid overflow-hidden rounded-2xl bg-[#082B50] text-primary-foreground shadow-lg lg:grid-cols-[3fr_2fr] @focusRing">
+                    <div class="overflow-hidden">
+                        <img src="@city.Image" alt="" width="1200" height="900" loading="lazy" decoding="async" class="aspect-[4/3] h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]" />
+                    </div>
+                    <div class="flex flex-col justify-center p-6 md:p-8">
+                        <h3 class="text-2xl font-bold tracking-tight md:text-3xl">@city.Label[lang]</h3>
+                        <dl class="mt-5 flex gap-8">
+                            @foreach (var fact in CityFacts)
+                            {
+                                <div class="flex flex-col-reverse">
+                                    <dt class="text-xs font-semibold uppercase tracking-[0.14em] text-primary-foreground/75">@fact.Label[lang]</dt>
+                                    <dd class="text-4xl font-bold leading-none text-[#F6A153] md:text-5xl">@fact.Value</dd>
+                                </div>
+                            }
+                        </dl>
+                        <p class="mt-5 text-sm leading-relaxed text-primary-foreground/85">@copy.CityNote</p>
+                        <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#F6A153]">
+                            @city.Cta[lang]
+                            @Icon("arrowright", "h-4 w-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-1")
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Stadtkreise: plain labels, no separate pages exist for them -->
+                <div class="mt-3 rounded-2xl border border-border bg-background p-5 shadow-sm md:p-6">
+                    <h3 class="flex items-center gap-2.5 text-sm font-semibold uppercase tracking-[0.14em] text-[#082B50]">
+                        @* Zürich flag colours, drawn here; not the city administration's logo. *@
+                        <svg viewBox="0 0 20 20" class="h-5 w-5 shrink-0 rounded-sm ring-1 ring-[#082B50]/25" aria-hidden="true">
+                            <rect width="20" height="20" fill="#ffffff" />
+                            <path d="M0 0L20 20H0Z" fill="#268BCC" />
+                        </svg>
+                        @CityDistrictsHeading[lang]
+                    </h3>
+                    <ul class="mt-4 flex flex-wrap gap-2" data-testid="hub-city-districts">
+                        @foreach (var d in CityDistricts)
+                        {
+                            <li class="rounded-full border border-[#033F7C]/20! bg-[#033F7C]/5 px-3.5 py-1.5 text-sm leading-tight"><span class="font-semibold text-[#082B50]">@d.Kreis</span> <span class="text-[#566676]">@d.Quarters</span></li>
+                        }
+                    </ul>
+                </div>
+
+                <!-- Districts, alphabetical -->
+                <ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                    @foreach (var region in districts)
+                    {
+                        <li>
+                            <a href="@region.Url" class="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-sm motion-safe:transition-shadow hover:shadow-lg @focusRing">
+                                <div class="relative overflow-hidden">
+                                    @* Decorative: the district is named in the heading on the photo. *@
+                                    <img src="@region.Image" alt="" width="1200" height="900" loading="lazy" decoding="async" class="aspect-[4/3] w-full bg-[#082B50]/15 object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.04]" />
+                                    <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,43,80,0)_35%,rgba(8,43,80,0.88)_100%)]" aria-hidden="true"></div>
+                                    <h3 class="absolute inset-x-4 bottom-3 text-white">
+                                        <span class="block text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F6A153]">@copy.DistrictEyebrow</span>
+                                        <span class="block text-2xl font-bold leading-tight tracking-tight text-white">@region.Name[lang]</span>
+                                    </h3>
+                                </div>
+                                <div class="flex flex-1 flex-col p-4">
+                                    <p class="text-sm leading-relaxed text-muted-foreground">@region.Description[lang]</p>
+                                    <span class="mt-auto flex items-center justify-between pt-4 text-sm font-semibold text-[#033F7C]">
+                                        @region.Cta[lang]
+                                        @Icon("arrowright", "h-4 w-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-1")
+                                    </span>
+                                </div>
+                            </a>
+                        </li>
+                    }
+                    <li>
+                        <a href="#kontakt" class="flex h-full min-h-40 flex-col justify-end rounded-2xl border border-dashed border-[#033F7C]/40! bg-[#033F7C]/5 p-5 motion-safe:transition-colors hover:bg-[#033F7C]/10 @focusRing">
+                            <span class="text-lg font-bold leading-tight text-[#082B50]">@copy.OtherTitle</span>
+                            <span class="mt-2 text-sm leading-relaxed text-[#566676]">@copy.OtherText</span>
+                            <span class="mt-4 flex items-center justify-between text-sm font-semibold text-[#033F7C]">
+                                @copy.ContactLink
+                                @Icon("arrowright", "h-4 w-4")
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+
+                <details class="mt-4 rounded-lg border border-border bg-muted/20 px-4 py-3 text-xs text-muted-foreground">
+                    <summary class="inline-flex cursor-pointer list-none rounded font-semibold text-[#033F7C] [&::-webkit-details-marker]:hidden @focusRing">@copy.ImageCredits</summary>
+                    <p class="mt-2">@copy.ImageCreditsNote</p>
+                    <ul class="mt-2 grid gap-x-5 gap-y-1.5 sm:grid-cols-2">
+                        @foreach (var region in regions)
+                        {
+                            if (!ImageCredits.TryGetValue(region.Slug, out var credit)) { continue; }
+                            <li>
+                                <a href="@credit.Source" target="_blank" rel="noopener noreferrer" class="rounded font-medium text-[#033F7C] underline underline-offset-2 @focusRing">@region.Name[lang]</a>: @credit.Author; <a href="@credit.LicenseUrl" target="_blank" rel="noopener noreferrer" class="rounded underline underline-offset-2 @focusRing">@credit.License</a>
+                            </li>
+                        }
+                    </ul>
+                </details>
+
+                <!-- Municipalities that already have a page of their own -->
+                <div class="mt-12">
+                    <h2 class="text-xl font-bold tracking-tight text-[#082B50] md:text-2xl">@copy.MunicipalitiesHeading</h2>
+                    <p class="mt-2 max-w-3xl text-sm text-muted-foreground">@copy.MunicipalitiesIntro</p>
+                    <ul class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                        @foreach (var m in Municipalities)
+                        {
+                            <li>
+                                <a href="@m.Url" class="group flex h-full items-center gap-3 rounded-xl border border-border bg-background p-4 motion-safe:transition-colors hover:border-[#033F7C]! @focusRing">
+                                    <span class="flex h-11 w-14 shrink-0 items-center justify-center rounded-lg bg-[#082B50] text-sm font-bold tabular-nums text-primary-foreground">@m.Plz</span>
+                                    <span class="min-w-0 flex-1">
+                                        <span class="block font-semibold leading-snug text-[#082B50]">@m.Name</span>
+                                        <span class="block text-xs text-muted-foreground">@(regions.FirstOrDefault(r => r.Slug == m.DistrictSlug)?.Label[lang])</span>
+                                    </span>
+                                    @Icon("arrowright", "h-4 w-4 shrink-0 text-[#033F7C] motion-safe:transition-transform motion-safe:group-hover:translate-x-1")
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects (StandorteProjects) -->
+        <section aria-labelledby="hub-projects" class="border-t border-border bg-[#F4F7FA] py-10 md:py-14" data-testid="hub-projects">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <h2 id="hub-projects" class="text-2xl font-bold tracking-tight text-[#082B50] md:text-3xl">@copy.ProjectsHeading</h2>
+                <ul class="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+                    @foreach (var project in projects)
+                    {
+                        var figure = new HtmlString(
+                            "<figure class=\"flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-sm\">" +
+                            $"<img src=\"{E(project.Image)}\" alt=\"{E(project.Alt[lang])}\" width=\"{project.Width}\" height=\"{project.Height}\" loading=\"lazy\" decoding=\"async\" class=\"aspect-[4/3] w-full bg-[#082B50]/10 object-cover\" />" +
+                            $"<figcaption lang=\"{lang}\" class=\"hyphens-auto p-3 text-xs leading-relaxed text-muted-foreground [overflow-wrap:anywhere] sm:p-4 sm:text-sm sm:leading-5\">{E(project.Caption[lang])}</figcaption>" +
+                            "</figure>");
+                        <li>
+                            @if (project.Href != null)
+                            {
+                                <a href="@project.Href" aria-label="@(project.Caption[lang] + " " + (lang == "de" ? "Reinigungsprojekt in Affoltern am Albis ansehen" : "View cleaning project in Affoltern am Albis"))" class="block h-full rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">@figure</a>
+                            }
+                            else
+                            {
+                                @figure
+                            }
+                        </li>
+                    }
+                </ul>
+            </div>
+        </section>
+
+        <!-- Calculator call to action -->
+        <section class="bg-[#082B50] text-primary-foreground">
+            <div class="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-8 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+                <div>
+                    <h2 class="text-xl font-bold tracking-tight md:text-2xl">@copy.CtaBandTitle</h2>
+                    <p class="mt-1 text-sm text-primary-foreground/85">@copy.CtaBandText</p>
+                </div>
+                <a href="/calculator" class="@primaryCta shrink-0">@copy.CalculatorCta @Icon("arrowright", "h-4 w-4")</a>
+            </div>
+        </section>
+
+        <!-- FAQ: native disclosure, answers stay in the page -->
+        <section class="py-10 md:py-14">
+            <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+                <h2 class="mb-5 text-2xl font-bold tracking-tight text-[#082B50] md:text-3xl">@copy.FaqHeading</h2>
+                <div class="divide-y divide-border border-y border-border">
+                    @foreach (var faq in Faqs[lang])
+                    {
+                        <details class="group">
+                            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded py-4 [&::-webkit-details-marker]:hidden @focusRing">
+                                <h3 class="text-base font-semibold text-[#082B50] md:text-lg">@faq.Question</h3>
+                                @Icon("chevrondown", "h-5 w-5 shrink-0 text-[#033F7C] motion-safe:transition-transform group-open:rotate-180")
+                            </summary>
+                            <p class="pb-5 pr-9 text-sm leading-relaxed text-muted-foreground md:text-base md:leading-6">@faq.Answer</p>
+                        </details>
+                    }
+                </div>
+            </div>
+        </section>
+
+        <div id="kontakt" class="scroll-mt-24 md:scroll-mt-32">
+            @await Html.PartialAsync("_Contact", null, new ViewDataDictionary(ViewData) {
+                ["Contact.Title"] = copy.ContactTitle,
+                ["Contact.Subtitle1"] = copy.ContactSubtitle
+            })
+        </div>
+    </div>
+</div>
+
+<script type="application/json" id="hub-search-data">@Html.Raw(StandorteHubData.SearchDataJson(lang))</script>
+<script>
+(function () {
+  var dataEl = document.getElementById('hub-search-data');
+  var input = document.getElementById('hub-search');
+  var box = document.getElementById('hub-search-box');
+  var resultsEl = document.getElementById('hub-search-results');
+  var tpl = document.getElementById('hub-search-clear-template');
+  var form = document.getElementById('hub-search-form');
+  if (!dataEl || !input || !box || !resultsEl || !tpl) return;
+  var D = JSON.parse(dataEl.textContent);
+
+  var norm = function (v) {
+    return v.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u')
+      .replace(/[^a-z0-9]+/g, ' ').trim();
+  };
+  var index = D.index.map(function (e) { e.nn = norm(e.name); e.nm = norm(e.municipality); return e; })
+    .sort(function (a, b) { return a.name.localeCompare(b.name, 'de', { numeric: true }); });
+  // Postcode searches list a shared postcode's localities in data order (main locality first).
+  var byPlz = index.slice().sort(function (a, b) { return a.plz.localeCompare(b.plz) || a.rank - b.rank; });
+
+  // Locality names first, then the other localities of a municipality named exactly (e.g. "Freienstein-Teufen",
+  // "Thalwil" -> Gattikon); a partial municipality name is only a fallback when no locality name matches.
+  var byName = function (pool, q) {
+    var hits = pool.filter(function (e) { return e.nn.indexOf(q) !== -1; });
+    if (hits.length === 0) hits = pool.filter(function (e) { return e.nm.indexOf(q) !== -1; });
+    var starts = hits.filter(function (e) { return e.nn.indexOf(q) === 0; });
+    var rest = hits.filter(function (e) { return starts.indexOf(e) === -1; });
+    var muni = pool.filter(function (e) { return e.nm === q && hits.indexOf(e) === -1; });
+    return starts.concat(rest, muni);
+  };
+
+  var searchHub = function (query) {
+    var q = norm(query);
+    if (q.length < 2) return [];
+    if (/^\d+$/.test(q)) return byPlz.filter(function (e) { return e.plz.indexOf(q) === 0; }).slice(0, D.limit);
+    // Postcode plus locality, in either order: "8134 Adliswil", "Adliswil 8134".
+    var m = q.match(/^(\d{4}) (.+)$/) || q.match(/^(.+) (\d{4})$/);
+    if (m) {
+      var plz = /^\d{4}$/.test(m[1]) ? m[1] : m[2];
+      var text = plz === m[1] ? m[2] : m[1];
+      return byName(byPlz.filter(function (e) { return e.plz === plz; }), text).slice(0, D.limit);
+    }
+    return byName(index, q).slice(0, D.limit);
+  };
+
+  var arrow = function (cls) {
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="' + cls + '" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+  };
+  var el = function (tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+
+  var clearBtn = null;
+  var setQuery = function (value) {
+    var u = new URL(window.location.href);
+    if (value) u.searchParams.set('q', value); else u.searchParams.delete('q');
+    window.history.replaceState(window.history.state, '', u.pathname + u.search + u.hash);
+  };
+
+  var render = function () {
+    var query = input.value;
+    var trimmed = query.trim();
+    var searched = trimmed.length >= 2;
+    var results = searchHub(trimmed);
+
+    if (query && !clearBtn) {
+      clearBtn = tpl.content.firstElementChild.cloneNode(true);
+      clearBtn.addEventListener('click', function () { input.value = ''; setQuery(''); render(); });
+      box.appendChild(clearBtn);
+    } else if (!query && clearBtn) {
+      clearBtn.remove();
+      clearBtn = null;
+    }
+
+    if (searched) resultsEl.className = 'mt-5 rounded-xl border border-border bg-background p-4 shadow-sm';
+    else resultsEl.removeAttribute('class');
+
+    resultsEl.textContent = '';
+    var status = el('p', searched ? 'text-sm font-semibold text-[#082B50]' : 'sr-only');
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+    if (searched && results.length > 0) status.textContent = results.length === 1 ? D.countOne : D.countMany.replace('{n}', String(results.length));
+    if (searched && results.length === 0) status.textContent = D.noMatch.replace('{q}', trimmed);
+    resultsEl.appendChild(status);
+
+    if (searched && results.length === 0) {
+      var contact = el('a', 'mt-2 inline-flex items-center gap-1 rounded text-sm font-semibold text-[#033F7C] underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6A153] focus-visible:ring-offset-2');
+      contact.setAttribute('href', '#kontakt');
+      contact.appendChild(document.createTextNode(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(copy.ContactLink, StandorteHubData.JsonOptions))));
+      contact.insertAdjacentHTML('beforeend', arrow('h-4 w-4'));
+      resultsEl.appendChild(contact);
+    }
+    if (results.length > 0) {
+      var ul = el('ul', 'mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4');
+      results.forEach(function (entry) {
+        var li = document.createElement('li');
+        var a = el('a', 'flex h-full flex-col rounded-lg border border-border bg-background px-3 py-2.5 motion-safe:transition-colors hover:border-[#033F7C]! focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6A153] focus-visible:ring-offset-2');
+        a.setAttribute('href', entry.url);
+        a.appendChild(el('span', 'text-sm font-semibold text-[#082B50]', entry.plz + ' ' + entry.name));
+        var sub = el('span', 'mt-0.5 flex items-center gap-1 text-xs text-[#033F7C]', entry.ownPage ? D.ownPage : D.regionPage.replace('{region}', entry.regionLabel));
+        sub.insertAdjacentHTML('beforeend', arrow('h-3 w-3'));
+        a.appendChild(sub);
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      resultsEl.appendChild(ul);
+    }
+  };
+
+  var readUrl = function () { input.value = new URLSearchParams(window.location.search).get('q') || ''; render(); };
+
+  input.addEventListener('input', function () { setQuery(input.value); render(); });
+  input.addEventListener('keydown', function (e) { if (e.key === 'Escape') { input.value = ''; setQuery(''); render(); } });
+  if (form) form.addEventListener('submit', function (e) { e.preventDefault(); });
+  window.addEventListener('popstate', readUrl);
+  readUrl();
+
+  // Floating trust badge: open by default, collapsible by the visitor.
+  var open = document.getElementById('hub-badge-open');
+  var closed = document.getElementById('hub-badge-closed');
+  var collapse = document.getElementById('hub-badge-collapse');
+  var expand = document.getElementById('hub-badge-expand');
+  if (open && closed && collapse && expand) {
+    collapse.addEventListener('click', function () { open.classList.add('hidden'); closed.classList.remove('hidden'); expand.focus(); });
+    expand.addEventListener('click', function () { closed.classList.add('hidden'); open.classList.remove('hidden'); collapse.focus(); });
+  }
+})();
+</script>

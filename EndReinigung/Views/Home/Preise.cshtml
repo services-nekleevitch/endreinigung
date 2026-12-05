@@ -1,0 +1,21 @@
+@*
+    /preise (German). 1:1 port of rich-lease-shine/src/pages/Preise.tsx; body in _PreiseHub, copy and prices in Models/PreiseHubData.cs.
+    Metadata is Lovable's PreiseHead (owner decision for this page only): no keywords, own Open Graph/Twitter set, one JSON-LD graph.
+*@
+@using EndReinigung.Models
+@{
+    var copy = PreiseHubData.CopyDe;
+    ViewData["Title"] = copy.MetaTitle;
+    ViewData["Description"] = copy.MetaDescription;
+    ViewData["Canonical"] = PreiseHubData.SiteUrl + PreiseHubData.PathDe;
+    ViewData["HtmlLang"] = copy.InLanguage;
+    ViewData["CustomSocialMeta"] = true;
+}
+
+@section Head {
+    @await Html.PartialAsync("_PreiseHead")
+}
+
+@await Html.PartialAsync("_PreiseHub")
+
+@await Html.PartialAsync("~/Views/Shared/_Footer.cshtml")

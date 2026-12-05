@@ -13,7 +13,7 @@
 - [Endreinigung & Umzugsreinigung (Hauptseite)](https://zurich-endreinigung.ch/): Zentrale Pillar-Seite für Endreinigung mit Abnahmegarantie.
 - [Spezialreinigung](https://zurich-endreinigung.ch/spezialreinigung): Hub für alle 10 Einzelservices (Fenster, Polster, Teppich, Matratzen, Hochdruck, Tapeten, Frühlingsputz, Event, Boot, Grundreinigung).
 - [Gewerbereinigung](https://zurich-endreinigung.ch/gewerbereinigung): Hub für B2B-Reinigung — Büro, Praxis, Bau und Airbnb.
-- [Standorte](https://zurich-endreinigung.ch/standorte): Hub für alle Einsatzgebiete — Stadt Zürich und weitere Bezirke.
+- [Standorte](https://zurich-endreinigung.ch/standorte): Geografische Übersicht der Einsatzgebiete im Kanton Zürich — Wegweiser zu Stadt Zürich, Bezirken und Gemeinden.
 
 ## Kernleistungen
 

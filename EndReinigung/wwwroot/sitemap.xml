@@ -59,7 +59,7 @@
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/standorte</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/standorte" />
@@ -68,12 +68,30 @@
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/en/locations</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/standorte" />
     <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/locations" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/standorte" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/preise</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/preise" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/prices" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/preise" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/prices</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/preise" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/prices" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/preise" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/hochdruckreinigung-zuerich</loc>
@@ -954,6 +972,24 @@
     <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/umzugsreinigung-adliswil" />
     <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/move-out-cleaning-adliswil" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/umzugsreinigung-adliswil" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/umzugsreinigung-mettmenstetten</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/umzugsreinigung-mettmenstetten" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/move-out-cleaning-mettmenstetten" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/umzugsreinigung-mettmenstetten" />
+  </url>
+  <url>
+    <loc>https://zurich-endreinigung.ch/en/move-out-cleaning-mettmenstetten</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://zurich-endreinigung.ch/umzugsreinigung-mettmenstetten" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://zurich-endreinigung.ch/en/move-out-cleaning-mettmenstetten" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zurich-endreinigung.ch/umzugsreinigung-mettmenstetten" />
   </url>
   <url>
     <loc>https://zurich-endreinigung.ch/umzugsreinigung-bezirk-buelach</loc>

@@ -6,10 +6,14 @@
     var waHref = $"https://wa.me/{waPhone}?text={Uri.EscapeDataString(waMessage)}";
     // Lovable: hidden on mobile on the compact city hero pages (German + English URLs)
     var waPath = ((Context.Items[EndReinigung.Models.LocalizedRoutes.OriginalPathKey] as string) ?? Context.Request.Path.Value ?? "").TrimEnd('/').ToLowerInvariant();
-    var waCompact = waPath == "/umzugsreinigung-affoltern-am-albis" || waPath == "/umzugsreinigung-hedingen" || waPath == "/umzugsreinigung-adliswil"
-        || waPath == "/en/move-out-cleaning-affoltern-am-albis" || waPath == "/en/move-out-cleaning-hedingen" || waPath == "/en/move-out-cleaning-adliswil";
+    var waCompact = waPath == "/umzugsreinigung-affoltern-am-albis" || waPath == "/umzugsreinigung-hedingen" || waPath == "/umzugsreinigung-adliswil" || waPath == "/umzugsreinigung-mettmenstetten"
+        || waPath == "/en/move-out-cleaning-affoltern-am-albis" || waPath == "/en/move-out-cleaning-hedingen" || waPath == "/en/move-out-cleaning-adliswil" || waPath == "/en/move-out-cleaning-mettmenstetten";
+    // Price page only (owner request 2026-12-05): where the floating rating badge is shown (desktop), the page script in
+    // _PreiseHub places this button 1 cm below the badge so both float together; elsewhere it keeps its corner.
+    var waFollowsBadge = waPath == "/preise" || waPath == "/en/prices";
 }
 <a href="@waHref"
+   id="@(waFollowsBadge ? "wa-float" : null)"
    target="_blank"
    rel="noopener noreferrer"
    aria-label="WhatsApp"

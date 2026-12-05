@@ -1,0 +1,29 @@
+@*
+    Head extras for /standorte and /en/locations. Mirrors rich-lease-shine StandorteHead.tsx:
+    one Open Graph + Twitter set and ONE JSON-LD graph, all from StandorteHubData.
+    Title, description, canonical and hreflang come from _Layout; the layout's own Open Graph block is
+    switched off with ViewData["CustomSocialMeta"].
+*@
+@using EndReinigung.Models
+@{
+    var lang = LocalizedRoutes.IsEnglish ? "en" : "de";
+    var copy = StandorteHubData.CopyFor(lang);
+    var url = StandorteHubData.PageUrl(lang);
+    var img = StandorteHubData.HubShareImage;
+}
+<meta property="og:title" content="@copy.MetaTitle" />
+<meta property="og:description" content="@copy.MetaDescription" />
+<meta property="og:url" content="@url" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="@StandorteHubData.SiteName" />
+<meta property="og:locale" content="@copy.OgLocale" />
+<meta property="og:image" content="@img.Url" />
+<meta property="og:image:width" content="@img.Width" />
+<meta property="og:image:height" content="@img.Height" />
+<meta property="og:image:alt" content="@img.Alt[lang]" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="@copy.MetaTitle" />
+<meta name="twitter:description" content="@copy.MetaDescription" />
+<meta name="twitter:image" content="@img.Url" />
+<meta name="twitter:image:alt" content="@img.Alt[lang]" />
+<script type="application/ld+json">@Html.Raw(StandorteHubData.BuildSchemaGraphJson(lang))</script>

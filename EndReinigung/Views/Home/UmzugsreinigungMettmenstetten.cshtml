@@ -1,0 +1,615 @@
+@using Microsoft.AspNetCore.Html
+@*
+    Town page for Mettmenstetten. Mirrors rich-lease-shine/src/pages/UmzugsreinigungMettmenstetten.tsx (German verbatim),
+    which Lovable cloned from the Adliswil page (no breadcrumbs, no confirmed local jobs: labelled photo placeholders).
+    Reviews: App_Data/google-reviews.json (snapshot of Lovable's google_reviews table).
+*@
+@{
+    ViewData["Title"] = "Umzugsreinigung & Endreinigung Mettmenstetten | Fixpreis";
+    ViewData["Description"] = "Umzugsreinigung und Endreinigung in 8932 Mettmenstetten. Fixpreis und Abnahmegarantie schriftlich bestätigt, Zahlung erst nach der Abnahme. Auch Fenster- und Hochdruckreinigung.";
+    ViewData["Keywords"] = "Umzugsreinigung Mettmenstetten, Endreinigung Mettmenstetten, Wohnungsreinigung Mettmenstetten, Reinigungsfirma Mettmenstetten, Zügelreinigung Mettmenstetten, Umzugsreinigung 8932, Umzugsreinigung Bezirk Affoltern";
+    ViewData["Canonical"] = "https://zurich-endreinigung.ch/umzugsreinigung-mettmenstetten";
+
+    var pageUrl = "https://zurich-endreinigung.ch/umzugsreinigung-mettmenstetten";
+    const string plz = "8932";
+
+    HtmlString Icon(string name, string cls)
+    {
+        var inner = name switch
+        {
+            "sofa" => "<path d=\"M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3\"/><path d=\"M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z\"/><path d=\"M4 18v2\"/><path d=\"M20 18v2\"/><path d=\"M12 4v9\"/>",
+            "cookingpot" => "<path d=\"M2 12h20\"/><path d=\"M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\"/><path d=\"m4 8 16-4\"/><path d=\"m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8\"/>",
+            "showerhead" => "<path d=\"m4 4 2.5 2.5\"/><path d=\"M13.5 6.5a4.95 4.95 0 0 0-7 7\"/><path d=\"M15 5 5 15\"/><path d=\"M14 17v.01\"/><path d=\"M10 16v.01\"/><path d=\"M13 13v.01\"/><path d=\"M16 10v.01\"/><path d=\"M11 20v.01\"/><path d=\"M17 14v.01\"/><path d=\"M20 11v.01\"/>",
+            "appwindow" => "<rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/><path d=\"M10 4v4\"/><path d=\"M2 8h20\"/><path d=\"M6 4v4\"/>",
+            "clipboard" => "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>",
+            "sparkles" => "<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"/><path d=\"M20 3v4\"/><path d=\"M22 5h-4\"/><path d=\"M4 17v2\"/><path d=\"M5 18H3\"/>",
+            "key" => "<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"/><circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>",
+            "blinds" => "<path d=\"M3 3h18\"/><path d=\"M20 7H8\"/><path d=\"M20 11H8\"/><path d=\"M10 19h10\"/><path d=\"M8 15h12\"/><path d=\"M4 3v14\"/><circle cx=\"4\" cy=\"19\" r=\"2\"/>",
+            "droplets" => "<path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z\"/><path d=\"M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\"/>",
+            "armchair" => "<path d=\"M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3\"/><path d=\"M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z\"/><path d=\"M5 18v2\"/><path d=\"M19 18v2\"/>",
+            "building" => "<path d=\"M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z\"/><path d=\"M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2\"/><path d=\"M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2\"/><path d=\"M10 6h4\"/><path d=\"M10 10h4\"/><path d=\"M10 14h4\"/><path d=\"M10 18h4\"/>",
+            "stethoscope" => "<path d=\"M11 2v2\"/><path d=\"M5 2v2\"/><path d=\"M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1\"/><path d=\"M8 15a6 6 0 0 0 12 0v-3\"/><circle cx=\"20\" cy=\"10\" r=\"2\"/>",
+            "mappin" => "<path d=\"M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>",
+            "home" => "<path d=\"m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><polyline points=\"9 22 9 12 15 12 15 22\"/>",
+            "arrow" => "<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>",
+            "chevron" => "<path d=\"m9 18 6-6-6-6\"/>",
+            "chevronleft" => "<path d=\"m15 18-6-6 6-6\"/>",
+            "shield" => "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/>",
+            "award" => "<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\"/><circle cx=\"12\" cy=\"8\" r=\"6\"/>",
+            "users" => "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>",
+            "clock" => "<circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/>",
+            "image" => "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\"/>",
+            "star" =>"<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>",
+            _ => ""
+        };
+        return new HtmlString($"<svg class=\"{cls}\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">{inner}</svg>");
+    }
+
+    // Owner-set visible starting prices for the Mettmenstetten cards only, keyed by first room number.
+    var priceLabels = new Dictionary<string, string> {
+        ["1"] = "ab CHF 499", ["2"] = "ab CHF 599", ["3"] = "ab CHF 799",
+        ["4"] = "ab CHF 919", ["5"] = "ab CHF 1’099", ["6"] = "ab CHF 1’299"
+    };
+
+    var included = new (string Icon, string Title, string Text)[] {
+        ("sofa", "Wohn- und Schlafräume", "Böden, Oberflächen und leere, zugängliche Einbauschränke. Das Ausfegen des Kellers und die Reinigung des Briefkastens sind im Fixpreis enthalten. Weitere Nebenräume reinigen wir gemäss Offerte."),
+        ("cookingpot", "Küche und Küchengeräte", "Kochfeld, Backofen, Kühlschrank, Dampfabzug mit zugänglichen Filtern, Fronten sowie leere Schränke und Schubladen."),
+        ("showerhead", "Badezimmer und WC", "Dusche, Wanne, Lavabo und WC; geeignete Armaturen entkalken wir, Duschwände und Plättli werden gereinigt. Ein separates WC bitte bei der Anfrage angeben."),
+        ("appwindow", "Fenster und Storen", "Vereinbarte, zugängliche Fenster mit Rahmen und Fensterbänken sowie Storen und Rollläden. Bei grossen oder schwer erreichbaren Glasflächen bitten wir um Fotos.")
+    };
+
+    var steps = new (string Icon, string Title, string Text)[] {
+        ("clipboard", "Schritt 1: Angaben eingeben", "Geben Sie Ihre Postleitzahl und Wohnungsgrösse in unseren Preisrechner ein."),
+        ("sparkles", "Schritt 2: Fixpreis sofort erhalten", "Erhalten Sie basierend auf Ihren Angaben sofort ein transparentes Angebot – ohne versteckte Kosten."),
+        ("key", "Schritt 3: Buchen, Schlüssel abgeben & entspannen", "Wir führen die Endreinigung durch und sind bei der Wohnungsübergabe persönlich für die Reinigungsabnahme vor Ort.")
+    };
+
+    var photos = new (string Src, string Alt)[] {
+        ("/img/projects/kueche.webp", "Gereinigte Küche mit Kochfeld und Arbeitsfläche"),
+        ("/img/projects/bad-dusche.webp", "Gereinigtes Badezimmer mit Dusche"),
+        ("/img/projects/wohnzimmer.webp", "Leeres, gereinigtes Wohnzimmer")
+    };
+
+    var services = new (string To, string Img, string Icon, string Title, string Text)[] {
+        ("/fensterreinigung", "/img/services/fensterreinigung.jpg", "appwindow", "Fensterreinigung in Mettmenstetten", "Fenster innen und aussen inklusive Rahmen und Fensterbänken – für Wohnungen, Häuser, Büros und Geschäftsräume. Separat buchbar; für die Offerte benötigen wir Anzahl, Zugänglichkeit und Fotos."),
+        ("/fensterreinigung", "/img/services/storenreinigung.jpg", "blinds", "Storenreinigung in Mettmenstetten", "Zugängliche Lamellenstoren und Rollläden reinigen wir materialgerecht. Mit der Fensterreinigung kombinierbar."),
+        ("/hochdruckreinigung-zuerich", "/img/services/hochdruckreinigung-zuerich.webp", "droplets", "Hochdruckreinigung in Mettmenstetten", "Für geeignete Terrassen, Balkone, Sitzplätze, Hauseingänge und Pflasterflächen. Die Methode richtet sich nach Material, Zustand und Fugen. Bitte Fotos und m² angeben; separat oder zusätzlich buchbar."),
+        ("/polsterreinigung", "/img/services/polsterreinigung.avif", "armchair", "Polsterreinigung in Mettmenstetten", "Sofas und Sessel. Für die Einschätzung benötigen wir Fotos und das Pflegeetikett.")
+    };
+
+    var business = new (string To, string Img, string Icon, string Title, string Text)[] {
+        ("/bueroreinigung", "/img/services/bueroreinigung-zuerich.webp", "building", "Büroreinigung in Mettmenstetten", "Arbeitsplätze, Sitzungsräume, Teeküchen und Sanitärflächen – regelmässig oder einmalig beim Büroumzug."),
+        ("/praxisreinigung-zuerich", "/img/services/praxisreinigung-zuerich.webp", "stethoscope", "Praxisreinigung in Mettmenstetten", "Empfang, Wartebereiche, Sanitäranlagen und vereinbarte Praxisräume – unter Berücksichtigung der vereinbarten Einsatzzeiten und Oberflächenvorgaben.")
+    };
+
+    var faqs = new (string Q, string A)[] {
+        ("Was kostet eine Endreinigung in Mettmenstetten?", "Der Basispreis beginnt bei CHF 499 für 1 Zimmer (1.5 Zimmer: CHF 549) und bei CHF 799 für 3 Zimmer (3.5 Zimmer: CHF 849), bei normalem Verschmutzungsgrad inklusive Anfahrt und Material. Den vereinbarten Fixpreis erhalten Sie nach der Buchung schriftlich in Ihrer Buchungsbestätigung. Sie zahlen erst, nachdem die Hausverwaltung die Reinigung abgenommen hat."),
+        ("Sind Endreinigung, Umzugsreinigung und Zügelreinigung dasselbe?", "Ja. Alle drei Begriffe bezeichnen die Reinigung des Mietobjekts vor der Rückgabe. Massgebend ist der Leistungsumfang gemäss Ihrer Offerte."),
+        ("Arbeiten Sie direkt in Mettmenstetten?", "Ja, 8932 Mettmenstetten gehört zu unserem Einsatzgebiet. Unser Firmensitz befindet sich an der Seewadelstrasse 5 in 8910 Affoltern am Albis; von dort aus organisieren wir die Einsätze in Mettmenstetten."),
+        ("Was deckt die Abnahmegarantie ab und muss ich bei der Abgabe dabei sein?", "Die Abnahmegarantie umfasst die kostenlose Nachreinigung bei reinigungsbezogenen Beanstandungen im vereinbarten Umfang. Die Bedingungen erhalten Sie schriftlich in Ihrer Buchungsbestätigung. Sie selbst müssen nicht zwingend anwesend sein. Unsere persönliche Anwesenheit bei der Wohnungsabgabe ist im Fixpreis enthalten. Die Schlüsselübergabe können wir vorab organisieren, falls Sie bei der Abgabe nicht selbst anwesend sind."),
+        ("Was muss ich vor der Umzugsreinigung vorbereiten?", "Die Wohnung sollte leer sein, Wasser und Strom müssen verfügbar sein. Kühlschrank und Gefrierfach bitte 24 Stunden vorher abtauen sowie Zugang und Schlüssel mit uns absprechen.")
+    };
+
+    var nearby = new (string To, string Label, bool Active)[] {
+        ("/umzugsreinigung-bezirk-affoltern", "Bezirk Affoltern", true),
+        ("/standorte", "Standorte", false)
+    };
+
+    var trustItems = new (string Icon, string Title, string Sub)[] {
+        ("shield", SharedLocalizer["trust.insured"].Value, SharedLocalizer["trust.insured_sub"].Value),
+        ("award", "100% Abnahmegarantie", "Schriftlich – kostenlose Nachreinigung bei reinigungsbezogenen Beanstandungen"),
+        ("users", SharedLocalizer["trust.expat"].Value, SharedLocalizer["trust.expat_sub"].Value),
+        ("clock", SharedLocalizer["trust.booking"].Value, SharedLocalizer["trust.booking_sub"].Value)
+    };
+
+
+    // No owner-confirmed Mettmenstetten jobs or photos yet: cards give enquiry hints and keep labelled reserved photo spaces.
+    var apartments = new (string Rooms, string Heading, string Text, string Accepted)[] {
+        ("1.5", "Umzugsreinigung einer 1.5-Zimmer-Wohnung in Mettmenstetten",
+            "Für die Umzugsreinigung einer 1.5-Zimmer-Wohnung in Mettmenstetten benötigen wir die Wohnfläche, den Abgabetermin und Fotos von Küche und Badezimmer.",
+            "Den vereinbarten Fixpreis erhalten Sie schriftlich in Ihrer Buchungsbestätigung."),
+        ("2.5", "Endreinigung einer 2.5-Zimmer-Wohnung in Mettmenstetten",
+            "Für die Endreinigung einer 2.5-Zimmer-Wohnung in Mettmenstetten nennen Sie uns zusätzlich Balkon, Storen und Nebenräume.",
+            "Die Bedingungen der Abnahmegarantie erhalten Sie schriftlich in Ihrer Buchungsbestätigung."),
+        ("3.5", "Wohnungsreinigung beim Auszug aus einer 3.5-Zimmer-Wohnung in Mettmenstetten",
+            "Für die Wohnungsreinigung beim Auszug aus einer 3.5-Zimmer-Wohnung in Mettmenstetten geben Sie bitte ein separates WC oder ein zweites Badezimmer an.",
+            "Sie zahlen erst, nachdem die Hausverwaltung die Reinigung abgenommen hat.")
+    };
+
+    // Highlighted review: an existing review whose original wording really mentions Mettmenstetten (none yet).
+    var localReview = GoogleReviewData.Reviews.FirstOrDefault(r => r.Text.Contains("Mettmenstetten"));
+
+    // Hero rating: only a finite value from 1 to 5 is shown.
+    double? ratingValue = GoogleReviewData.Snapshot.Rating >= 1 && GoogleReviewData.Snapshot.Rating <= 5 ? GoogleReviewData.Snapshot.Rating : null;
+    var rating = GoogleReviewData.Snapshot.Rating.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture);
+    var ratingShort = GoogleReviewData.Snapshot.Rating.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
+
+    var jsonOptions = new System.Text.Json.JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
+    var faqSchemaJson = System.Text.Json.JsonSerializer.Serialize(new Dictionary<string, object> {
+        ["@context"] = "https://schema.org",
+        ["@type"] = "FAQPage",
+        ["inLanguage"] = "de-CH",
+        ["mainEntity"] = faqs.Select(f => new Dictionary<string, object> {
+            ["@type"] = "Question",
+            ["name"] = f.Q,
+            ["acceptedAnswer"] = new Dictionary<string, object> { ["@type"] = "Answer", ["text"] = f.A }
+        }).ToList()
+    }, jsonOptions);
+    var offerCards = new (string Size, int Price)[] {
+        ("1-1.5 Zimmer", 499), ("2-2.5 Zimmer", 599), ("3-3.5 Zimmer", 799),
+        ("4-4.5 Zimmer", 919), ("5-5.5 Zimmer", 1099), ("6-6.5 Zimmer", 1299)
+    };
+    var serviceSchemaJson = System.Text.Json.JsonSerializer.Serialize(new Dictionary<string, object> {
+        ["@context"] = "https://schema.org",
+        ["@type"] = "Service",
+        ["name"] = "Umzugsreinigung & Endreinigung in Mettmenstetten",
+        ["serviceType"] = "Umzugsreinigung und Endreinigung",
+        ["description"] = "Umzugsreinigung und Endreinigung in 8932 Mettmenstetten für Privat und Gewerbe. Fixpreis und Bedingungen der Abnahmegarantie schriftlich in der Buchungsbestätigung, Zahlung erst nach der Abnahme durch die Hausverwaltung. Auch Fensterreinigung und Hochdruckreinigung.",
+        ["url"] = pageUrl,
+        ["inLanguage"] = "de-CH",
+        ["provider"] = new Dictionary<string, object> { ["@id"] = "https://zurich-endreinigung.ch/#business" },
+        ["areaServed"] = new Dictionary<string, object> { ["@type"] = "City", ["name"] = "Mettmenstetten", ["postalCode"] = plz },
+        ["offers"] = new Dictionary<string, object> {
+            ["@type"] = "AggregateOffer", ["priceCurrency"] = "CHF", ["lowPrice"] = 499, ["highPrice"] = 1349, ["offerCount"] = 6,
+            ["offers"] = offerCards.Select(o => new Dictionary<string, object> {
+                ["@type"] = "Offer", ["name"] = o.Size, ["price"] = o.Price, ["priceCurrency"] = "CHF", ["url"] = pageUrl + "#pakete"
+            }).ToList()
+        }
+    }, jsonOptions);
+
+    var goldStarPath = "M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z";
+    const string heroBtn = "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm h-11 px-8 bg-amber-500 text-white font-bold hover:bg-amber-600 shadow-button hover:shadow-hero transition-all duration-300 hover:scale-105";
+}
+
+@section Head {
+    <script type="application/ld+json">@Html.Raw(serviceSchemaJson)</script>
+    <script type="application/ld+json">@Html.Raw(faqSchemaJson)</script>
+}
+
+<div class="min-h-screen bg-background overflow-x-clip">
+
+    <!-- Hero -->
+    <section class="relative overflow-hidden bg-foreground">
+        <div class="absolute inset-0">
+            <img src="/img/mettmenstetten/mettmenstetten-hero.webp" alt="Blick auf Mettmenstetten im Knonaueramt mit den Alpen im Hintergrund" class="w-full h-full object-cover text-transparent" loading="eager" fetchpriority="high" />
+            <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/30 to-black/45"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-black/40 via-black/10 to-transparent"></div>
+        </div>
+        <a href="https://commons.wikimedia.org/wiki/File:Dorf_(116019609).jpeg" target="_blank" rel="noopener noreferrer" class="absolute bottom-1 right-2 z-20 text-[10px] text-primary-foreground/60 hover:text-primary-foreground">Foto: Serkan Yildiz · CC BY 3.0</a>
+        <div class="relative z-10 text-primary-foreground">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-10 sm:pt-32 sm:pb-16 w-full">
+                <div class="max-w-3xl mx-auto text-left">
+                    <div class="flex flex-wrap justify-start gap-2 mb-3 sm:mb-4">
+                        <div class="inline-flex items-center px-4 py-2 bg-primary-foreground/10 backdrop-blur-sm rounded-full border border-primary-foreground/20 animate-fade-in">
+                            <span class="text-primary-foreground/90 text-sm font-medium">🌍 Expat-freundlich</span>
+                        </div>
+                        <div class="inline-flex items-center px-4 py-2 bg-cleaning-green rounded-full border border-cleaning-green shadow-lg animate-fade-in">
+                            <span class="text-primary-foreground text-sm font-bold">Fixpreis</span>
+                        </div>
+                    </div>
+
+                    <h1 class="text-3xl md:text-5xl font-bold text-primary-foreground mb-3 md:mb-4 leading-tight font-heading drop-shadow-md">
+                        Umzugsreinigung &amp; Endreinigung in Mettmenstetten
+                    </h1>
+
+                    <ul class="space-y-1 md:space-y-2 mb-4 md:mb-6">
+                        <li class="flex items-start text-primary-foreground text-[15px] leading-snug md:text-xl drop-shadow-md">
+                            <span aria-hidden="true" class="mr-2 md:mr-3 text-sm md:text-lg flex-shrink-0">✅</span>
+                            <span class="font-medium">Fixpreis &amp; Abnahmegarantie schriftlich bestätigt</span>
+                        </li>
+                        <li class="flex items-start text-primary-foreground text-[15px] leading-snug md:text-xl drop-shadow-md">
+                            <span aria-hidden="true" class="mr-2 md:mr-3 text-sm md:text-lg flex-shrink-0">✅</span>
+                            <span class="font-medium">Persönliche Begleitung bei der Abgabe</span>
+                        </li>
+                        <li class="flex items-start text-primary-foreground text-[15px] leading-snug md:text-xl drop-shadow-md">
+                            <span aria-hidden="true" class="mr-2 md:mr-3 text-sm md:text-lg flex-shrink-0">✅</span>
+                            <span class="font-medium">Erst die Abnahme, dann die Zahlung</span>
+                        </li>
+                    </ul>
+
+                    <div class="flex items-center mb-12 sm:mb-16">
+                        <a href="#angebot-anfordern" class="@heroBtn">Offerte anfragen @Icon("arrow", "w-4 h-4")</a>
+                    </div>
+                </div>
+
+                <!-- Calculator Mini-Form -->
+                <div class="relative bg-white/40 backdrop-blur-sm rounded-2xl border border-white/20 p-3 sm:p-8 animate-slide-up [animation-delay:600ms] max-w-3xl mx-auto">
+                    <div class="absolute -top-[50px] -right-[0px] sm:-top-[60px] sm:-right-[45px] z-50">
+                        <a href="/calculator?zip=@plz" aria-label="Sofort Preis berechnen" class="relative w-[70px] h-[70px] sm:w-[120px] sm:h-[120px] flex items-center justify-center cursor-pointer">
+                            <span class="absolute inset-0 rounded-full bg-booking-orange/75 animate-ping [animation-duration:1.5s]"></span>
+                            <span class="absolute inset-0 rounded-full bg-booking-orange/50 animate-pulse [animation-duration:2s]"></span>
+                            <div class="relative w-[70px] h-[70px] sm:w-[120px] sm:h-[120px] rounded-full bg-gradient-to-br from-[hsl(25,95%,53%)] to-[hsl(21,90%,48%)] border-2 sm:border-4 border-white shadow-2xl flex flex-col items-center justify-center hover:scale-110 transition-transform duration-200">
+                                <span class="text-xl sm:text-4xl text-yellow-300 animate-pulse [animation-duration:2s] mb-0.5 sm:mb-1">⚡</span>
+                                <span class="text-[8px] sm:text-xs font-black text-white leading-tight text-center uppercase tracking-wide">SOFORT<br />PREIS!</span>
+                            </div>
+                        </a>
+                    </div>
+                    <form id="mettmenstetten-form" class="grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1fr] gap-4">
+                        <div class="relative space-y-2">
+                            <label for="mettmenstetten-room" class="text-white/90 text-sm font-medium">Wohnungsgrösse</label>
+                            @await Html.PartialAsync("_RoomSizeSelect", "mettmenstetten-room")
+                        </div>
+                        <div class="relative space-y-2">
+                            <label for="mettmenstetten-zip" class="text-white/90 text-sm font-medium">PLZ</label>
+                            <div class="relative">
+                                @Icon("mappin", "absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground pointer-events-none")
+                                <input id="mettmenstetten-zip" type="text" placeholder="z.B. 8932" value="@plz" maxlength="4" class="w-full h-14 rounded-2xl border-2 bg-white text-foreground pl-12 pr-4 placeholder:text-muted-foreground focus:ring-2 focus:ring-booking-orange focus:border-booking-orange hover:border-booking-orange/50 transition-all duration-200 outline-none text-base" />
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-white/90 text-sm font-medium opacity-0 hidden md:block">Action</label>
+                            <button type="submit" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl font-bold hover:bg-amber-600 shadow-button hover:shadow-hero transition-all duration-300 hover:scale-105 bg-amber-500 text-white w-full h-14 px-8 text-base">Jetzt Fixpreis sehen</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Google Rating -->
+                <div class="mt-4 sm:mt-8 pt-4 sm:pt-8 border-t border-primary-foreground/20 animate-slide-up [animation-delay:600ms] max-w-3xl mx-auto flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-6">
+                    <a href="https://share.google/f60Gr7soQQux5lExT" target="_blank" rel="noopener noreferrer" class="flex flex-wrap items-center justify-start gap-x-3 gap-y-2 hover:opacity-80 transition-opacity">
+                        @if (ratingValue is double rv)
+                        {
+                            <span class="inline-flex items-center gap-1 shrink-0" aria-hidden="true">
+                                @for (var i = 0; i < 5; i++)
+                                {
+                                    var fill = (20 * Math.Max(0, Math.Min(1, rv - i))).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+                                    <svg class="w-5 h-5 text-trust-gold" viewBox="0 0 20 20" fill="currentColor">
+                                        <defs><clipPath id="mettmenstetten-rating-@i"><rect width="@fill" height="20" /></clipPath></defs>
+                                        <path class="opacity-25" d="@goldStarPath" />
+                                        <path clip-path="url(#mettmenstetten-rating-@i)" d="@goldStarPath" />
+                                    </svg>
+                                }
+                            </span>
+                            <span class="text-primary-foreground/80 text-sm inline-flex flex-wrap items-center gap-1.5">@ratingShort/5 Bewertung auf <img src="/img/google-wordmark.svg" alt="Google" class="w-16 h-5 shrink-0" /></span>
+                        }
+                        else
+                        {
+                            <span class="text-primary-foreground/80 text-sm inline-flex flex-wrap items-center gap-1.5">Google-Bewertungen ansehen</span>
+                        }
+                    </a>
+                    <div class="shrink-0 md:text-right">
+                        <p class="flex items-center gap-2 md:justify-end text-primary-foreground text-sm font-semibold mb-1">@Icon("mappin", "w-4 h-4 shrink-0")Einsatzgebiet: 8932 Mettmenstetten</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust bar (page-specific guarantee text) -->
+    <section class="py-6 md:py-12 bg-background border-y border-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
+                @foreach (var t in trustItems)
+                {
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-10 h-10 md:w-14 md:h-14 bg-primary/10 rounded-full flex items-center justify-center mb-3 md:mb-4">
+                            @Icon(t.Icon, "w-5 h-5 md:w-7 md:h-7 text-primary")
+                        </div>
+                        <p class="text-sm md:text-base font-semibold text-foreground">@t.Title</p>
+                        <p class="text-xs md:text-sm text-muted-foreground mt-1">@t.Sub</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- Local -->
+    <section class="bg-black/50 py-14">
+        <div class="w-full px-4 sm:px-6 lg:px-8">
+            <div class="w-full flex gap-5">
+                <div class="hidden sm:flex shrink-0 w-14 h-14 rounded-xl bg-white/10 items-center justify-center">@Icon("home", "w-7 h-7 text-white")</div>
+                <div>
+                    <h2 class="text-2xl font-bold text-white mb-3">Ihre Reinigungsfirma für Privat und Gewerbe in Mettmenstetten</h2>
+                    <p class="text-blue-100 mb-3">Zürich Endreinigung übernimmt Ihre Umzugsreinigung und Endreinigung in 8932 Mettmenstetten. Wir übernehmen die Wohnungsreinigung beim Auszug in 8932 Mettmenstetten und reinigen auch Häuser, Büros und Geschäftsräume vor der Rückgabe. Für Privat- und Gewerbekunden bieten wir auch Fensterreinigung und Hochdruckreinigung in Mettmenstetten an. Nach der Buchung erhalten Sie den vereinbarten Fixpreis und die Bedingungen der Abnahmegarantie schriftlich in Ihrer Buchungsbestätigung. Bei reinigungsbezogenen Beanstandungen reinigen wir kostenlos nach. Sie zahlen erst, nachdem die Hausverwaltung die Reinigung abgenommen hat.</p>
+                    <p class="text-blue-100 mb-3">Sie geben eine Mietwohnung im Dorfzentrum, ein Haus in Rossau oder Geschäftsräume an der Bahnhofstrasse zurück? Wir stimmen die Reinigung auf das Objekt und den vereinbarten Übergabetermin ab. Unser Einsatzgebiet umfasst auch Dachlissen, Herferswil, Grossholz und Wissenbach. Die Einsätze organisieren wir von unserem Firmensitz in Affoltern am Albis aus.</p>
+                    <p class="text-blue-100 mb-3">Bei Privathaushalten klären wir Nebenflächen, zusätzliche Storen, Balkon und Estrich vor der Buchung. Die Schlüsselübergabe kann vorab vereinbart werden.</p>
+                    <p class="text-blue-100">Bei Büros, Praxen und Läden erfassen wir Arbeitsräume, Sanitäranlagen, Teeküchen, Glasflächen und Nebenräume anhand der Übergabecheckliste und allfälliger Vorgaben der Verwaltung.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prices – same cards as homepage -->
+    @await Html.PartialAsync("_FixedPricing", null, new Microsoft.AspNetCore.Mvc.ViewFeatures.ViewDataDictionary(ViewData)
+    {
+        ["PricingTitle"] = "Was kostet eine Umzugsreinigung in Mettmenstetten?",
+        ["PricingSubtitle"] = "Die Basispreise gelten bei normalem Verschmutzungsgrad inklusive Anfahrt und Material. Die definitive Offerte richtet sich nach Fläche, Zustand und Zusatzleistungen. Für Häuser, Gewerberäume und besondere Anforderungen erstellen wir eine individuelle Offerte.",
+        ["PricingServiceLabel"] = "Umzugsreinigung in Mettmenstetten",
+        ["PricingHideIncluded"] = true,
+        ["PricingBasementBroomClean"] = true,
+        ["PricingPriceLabels"] = priceLabels
+    })
+
+    <!-- Included + steps -->
+    <section class="py-14">
+        <div class="container mx-auto px-4 grid lg:grid-cols-2 gap-10">
+            <div>
+                <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6">Was beinhaltet unsere Endreinigung in Mettmenstetten?</h2>
+                <div class="grid sm:grid-cols-2 gap-4">
+                    @foreach (var item in included)
+                    {
+                        <div class="flex gap-3 rounded-xl border border-border bg-card p-4">
+                            @Icon(item.Icon, "w-8 h-8 text-swiss-blue shrink-0")
+                            <div><h3 class="font-semibold text-foreground">@item.Title</h3><p class="text-sm text-muted-foreground">@item.Text</p></div>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div>
+                <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6">So funktioniert die Wohnungsübergabe in Mettmenstetten</h2>
+                <ol class="grid sm:grid-cols-3 gap-6">
+                    @for (var i = 0; i < steps.Length; i++)
+                    {
+                        var step = steps[i];
+                        <li class="text-center">
+                            <span class="inline-flex w-7 h-7 rounded-full bg-cleaning-green text-primary-foreground text-sm font-bold items-center justify-center mb-2">@(i + 1)</span>
+                            <div class="mx-auto w-16 h-16 rounded-full bg-swiss-blue/10 flex items-center justify-center mb-3">@Icon(step.Icon, "w-8 h-8 text-swiss-blue")</div>
+                            <h3 class="font-semibold text-foreground">@step.Title</h3>
+                            <p class="text-sm text-muted-foreground">@step.Text</p>
+                        </li>
+                    }
+                </ol>
+                <p class="text-sm text-muted-foreground mt-6">Für die Vorbereitung von Unterlagen, Schlüsseln und Übergabeprotokoll hilft Ihnen unsere <a href="/ratgeber/wohnungsuebergabe-checkliste-zuerich-2026" class="text-swiss-blue underline underline-offset-4 hover:text-swiss-blue/80">Checkliste zur Wohnungsübergabe in Zürich</a>.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photos -->
+    <section class="pb-14">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6">Einblicke in unsere Reinigungsarbeiten</h2>
+            <div class="grid sm:grid-cols-3 gap-4">
+                @foreach (var ph in photos)
+                {
+                    <img src="@ph.Src" alt="@ph.Alt" loading="lazy" class="w-full aspect-[4/3] object-cover rounded-xl shadow-sm" />
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- No owner-confirmed Mettmenstetten jobs or photos yet: cards give enquiry hints and keep labelled reserved photo spaces. -->
+    <section class="pb-14" aria-labelledby="mettmenstetten-apartments-heading">
+        <div class="container mx-auto px-4">
+            <h2 id="mettmenstetten-apartments-heading" class="text-2xl md:text-3xl font-bold text-foreground mb-3">Reinigungsobjekte in <span class="text-swiss-blue">Mettmenstetten</span></h2>
+            <p class="text-muted-foreground mb-6">1.5-, 2.5- und 3.5-Zimmer-Wohnungen: Hinweise für Ihre Reinigungsanfrage.</p>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                @foreach (var ap in apartments)
+                {
+                    <article class="overflow-hidden rounded-lg border border-border bg-card">
+                        <div class="aspect-[4/3] bg-muted border-b border-border flex flex-col items-center justify-center gap-3 p-5 text-muted-foreground">
+                            @Icon("image", "w-12 h-12 text-swiss-blue/60")
+                            <span class="text-sm font-medium text-center">Bildplatz · @ap.Rooms-Zimmer-Wohnung</span>
+                            <span class="text-xs text-center">Projektfotos noch nicht hinterlegt</span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-lg font-semibold text-foreground leading-relaxed mb-3">@ap.Heading</h3>
+                            <p class="text-sm text-muted-foreground leading-relaxed">@ap.Text <strong class="font-semibold text-foreground">@ap.Accepted</strong></p>
+                        </div>
+                    </article>
+                }
+            </div>
+            <div class="mt-6">
+                <h3 class="text-lg font-semibold text-foreground mb-3">Welche Angaben brauchen wir für Ihre Wohnungsreinigung in 8932 Mettmenstetten?</h3>
+                <p class="text-sm text-muted-foreground leading-relaxed mb-3">Nennen Sie die Adresse in Mettmenstetten, die Wohnfläche in m², die Zimmerzahl und den gewünschten Abgabetermin. Ergänzen Sie Fotos von Küche, Badezimmern, Fenstern und Storen sowie Angaben zu Balkon und Nebenräumen. Teilen Sie uns auch das Stockwerk, den Liftzugang und die Park- oder Zugangsmöglichkeiten mit, damit wir die Schlüsselübergabe und den Zugang zum geräumten Objekt mit Ihnen abstimmen können. Anfahrt und Material sind im Fixpreis enthalten; Zusatzflächen und besondere Anforderungen werden in der Offerte festgehalten.</p>
+                <p class="text-sm text-muted-foreground leading-relaxed">Nach der Buchung erhalten Sie den vereinbarten Fixpreis und die Bedingungen der Abnahmegarantie schriftlich in Ihrer Buchungsbestätigung. Bei reinigungsbezogenen Beanstandungen reinigen wir kostenlos nach. Sie zahlen erst, nachdem die Hausverwaltung die Reinigung abgenommen hat.</p>
+            </div>
+            <a href="#angebot-anfordern" class="mt-4 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium h-10 py-2 px-0 text-swiss-blue underline-offset-4 hover:underline">Offerte für Ihre Wohnung in Mettmenstetten anfragen @Icon("arrow", "w-4 h-4")</a>
+        </div>
+    </section>
+
+    <!-- Google Reviews — mirrors GoogleReviewsWidget.tsx -->
+    <section class="pb-14">
+        <div class="container mx-auto px-4">
+            @if (localReview != null)
+            {
+                <figure class="max-w-3xl mx-auto mb-10 rounded-md bg-card p-5 md:p-6 shadow-sm">
+                    <figcaption class="flex items-start justify-between gap-3 mb-3">
+                        <div class="flex items-start gap-3 min-w-0">
+                            @if (!string.IsNullOrEmpty(localReview.ProfilePhotoUrl))
+                            {
+                                <img src="@localReview.ProfilePhotoUrl" alt="@localReview.AuthorName" loading="lazy" referrerpolicy="no-referrer" onerror="var s=document.createElement('span');s.className='w-11 h-11 rounded-full flex items-center justify-center bg-swiss-blue text-primary-foreground font-medium text-lg shrink-0';s.setAttribute('aria-hidden','true');s.textContent='@localReview.Initial';this.replaceWith(s)" class="w-11 h-11 rounded-full object-cover shrink-0" />
+                            }
+                            else
+                            {
+                                <span class="w-11 h-11 rounded-full flex items-center justify-center bg-swiss-blue text-primary-foreground font-medium text-lg shrink-0" aria-hidden="true">@localReview.Initial</span>
+                            }
+                            <div class="min-w-0">
+                                <span class="block font-semibold text-foreground">@localReview.AuthorName</span>
+                                <span class="block text-xs text-muted-foreground mt-0.5">@localReview.RelativeTimeDe</span>
+                            </div>
+                        </div>
+                        <img src="/img/google-wordmark.svg" alt="Google" class="w-16 h-6 object-contain shrink-0" />
+                    </figcaption>
+                    <div class="flex items-center gap-0.5 mb-3 text-gold-rating" aria-label="@localReview.Rating/5 auf Google">
+                        @for (var s = 0; s < localReview.Rating; s++)
+                        {
+                            @Icon("star", "w-5 h-5 fill-current")
+                        }
+                    </div>
+                    <blockquote class="text-sm md:text-[15px] text-foreground leading-relaxed">«@localReview.Text»</blockquote>
+                    <a href="https://share.google/f60Gr7soQQux5lExT" target="_blank" rel="noopener noreferrer" class="inline-block mt-3 text-sm text-swiss-blue hover:underline">Alle Bewertungen ansehen</a>
+                </figure>
+            }
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10 md:mb-14">
+                    <h2 class="text-3xl md:text-5xl font-medium tracking-wide text-foreground uppercase">Kundenbewertungen</h2>
+                    <div class="w-16 h-1 bg-foreground mx-auto mt-4"></div>
+                </div>
+
+                <div class="bg-muted/50 rounded-lg px-6 md:px-10 py-6 md:py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                    <div>
+                        <div class="flex items-center gap-1.5 text-2xl md:text-3xl font-semibold text-foreground">
+                            <span class="font-medium"><span class="text-[#4285F4]">G</span><span class="text-[#EA4335]">o</span><span class="text-[#FBBC05]">o</span><span class="text-[#4285F4]">g</span><span class="text-[#34A853]">l</span><span class="text-[#EA4335]">e</span></span>
+                            <span>Reviews</span>
+                        </div>
+                        <div class="flex items-center gap-2 mt-2">
+                            <span class="text-xl md:text-2xl font-bold text-foreground">@rating</span>
+                            <span class="flex items-center">
+                                @for (var s = 0; s < 5; s++) {
+                                    <span class="relative inline-block w-5 h-5"><svg class="w-5 h-5 text-[#fbbc04]" fill="currentColor" viewBox="0 0 20 20"><path d="@goldStarPath"/></svg></span>
+                                }
+                            </span>
+                        </div>
+                    </div>
+                    <a href="https://share.google/f60Gr7soQQux5lExT" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-[#1a73e8] hover:bg-[#1765cc] text-white font-medium text-sm md:text-base px-6 py-3 rounded-full transition-colors whitespace-nowrap">Bewerten Sie uns auf Google</a>
+                </div>
+
+                <div id="google-reviews-widget" class="relative">
+                    <div class="overflow-hidden -ml-4">
+                        <div class="carousel-track flex">
+                            @foreach (var review in GoogleReviewData.Reviews)
+                            {
+                                <div class="carousel-slide pl-4 flex-shrink-0">
+                                    <div onclick="window.open('@GoogleReviewData.ReviewsUrl', '_blank', 'noopener,noreferrer')" title="Bewertung auf Google öffnen" class="bg-white rounded-md p-5 md:p-6 h-full flex flex-col shadow-[0_1px_3px_rgba(0,0,0,0.06)] hover:shadow-[0_4px_12px_rgba(0,0,0,0.1)] transition-shadow cursor-pointer">
+                                        <div class="flex items-start gap-3 mb-3">
+                                            <div class="relative flex-shrink-0">
+                                                <div class="w-11 h-11 rounded-full flex items-center justify-center text-white font-medium text-lg" style="background-color: @review.AvatarColor">@review.Initial</div>
+                                                @if (!string.IsNullOrEmpty(review.ProfilePhotoUrl))
+                                                {
+                                                    <img src="@review.ProfilePhotoUrl" alt="@review.AuthorName" class="absolute inset-0 w-11 h-11 rounded-full object-cover" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" />
+                                                }
+                                                <span class="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full bg-white shadow flex items-center justify-center">
+                                                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                                                </span>
+                                            </div>
+                                            <div class="min-w-0">
+                                                <div class="flex items-center gap-1">
+                                                    <span class="font-semibold text-foreground truncate">@review.AuthorName</span>
+                                                    <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="#1a73e8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>
+                                                </div>
+                                                <div class="text-xs text-muted-foreground mt-0.5">@review.RelativeTimeDe</div>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center gap-0.5 mb-3">
+                                            @for (var s = 0; s < review.Rating; s++) {
+                                                <span class="relative inline-block w-5 h-5"><svg class="w-5 h-5 text-[#fbbc04]" fill="currentColor" viewBox="0 0 20 20"><path d="@goldStarPath"/></svg></span>
+                                            }
+                                        </div>
+                                        <p class="text-sm md:text-[15px] text-foreground leading-relaxed line-clamp-3">@review.Text</p>
+                                        <button type="button" onclick="event.stopPropagation(); var p = this.previousElementSibling; var open = p.classList.toggle('line-clamp-3'); this.textContent = open ? 'Mehr lesen' : 'Weniger anzeigen';" class="text-sm text-[#1a73e8] hover:underline mt-1 self-start">Mehr lesen</button>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <button type="button" aria-label="Vorherige Bewertungen" class="carousel-prev absolute top-1/2 -translate-y-1/2 -left-2 md:-left-5 w-10 h-10 rounded-full bg-muted/90 hover:bg-muted shadow-md flex items-center justify-center text-muted-foreground transition-colors z-10">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                    </button>
+                    <button type="button" aria-label="Nächste Bewertungen" class="carousel-next absolute top-1/2 -translate-y-1/2 -right-2 md:-right-5 w-10 h-10 rounded-full bg-muted/90 hover:bg-muted shadow-md flex items-center justify-center text-muted-foreground transition-colors z-10">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+                </div>
+                <div id="google-reviews-widget-dots" class="flex items-center justify-center gap-2 mt-6"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="pb-14">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6">Weitere Reinigungsservices in Mettmenstetten</h2>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                @foreach (var sv in services)
+                {
+                    <a href="@sv.To" class="group rounded-xl border border-border bg-card overflow-hidden hover:shadow-md transition-shadow">
+                        <img src="@sv.Img" alt="@sv.Title" loading="lazy" class="w-full aspect-[16/10] object-cover" />
+                        <div class="p-4">
+                            <div class="flex items-center gap-2 mb-1">@Icon(sv.Icon, "w-5 h-5 text-swiss-blue")<h3 class="font-semibold text-foreground">@sv.Title</h3></div>
+                            <p class="text-sm text-muted-foreground mb-2">@sv.Text</p>
+                            <span class="text-sm font-semibold text-booking-orange inline-flex items-center gap-1">Mehr erfahren @Icon("arrow", "w-4 h-4")</span>
+                        </div>
+                    </a>
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-muted py-14">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6">Reinigung für Unternehmen</h2>
+            <div class="grid md:grid-cols-2 gap-5">
+                @foreach (var b in business)
+                {
+                    <a href="@b.To" class="flex flex-col sm:flex-row rounded-xl border border-border bg-card overflow-hidden hover:shadow-md transition-shadow">
+                        <img src="@b.Img" alt="@b.Title" loading="lazy" class="w-full h-48 sm:h-auto sm:w-56 md:w-64 object-cover" />
+                        <div class="p-6 flex gap-4">
+                            @Icon(b.Icon, "w-9 h-9 text-swiss-blue shrink-0")
+                            <div>
+                                <h3 class="text-lg font-semibold text-foreground mb-1">@b.Title</h3>
+                                <p class="text-muted-foreground mb-3">@b.Text</p>
+                                <span class="font-semibold text-booking-orange inline-flex items-center gap-1">Mehr erfahren @Icon("arrow", "w-4 h-4")</span>
+                            </div>
+                        </div>
+                    </a>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-14">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6">Häufige Fragen zur Endreinigung in Mettmenstetten</h2>
+            <div class="space-y-2">
+                @foreach (var f in faqs)
+                {
+                    <div class="faq-item rounded-xl border border-border bg-card px-4">
+                        <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left font-semibold py-4">
+                            <span>@f.Q</span>
+                            <svg class="faq-chevron w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div class="faq-answer text-muted-foreground">
+                            <div class="pb-4">@f.A</div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- Nearby -->
+    <section class="pb-14">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6">Weitere Standorte in der Umgebung</h2>
+            <nav aria-label="Weitere Standorte" class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                @foreach (var n in nearby)
+                {
+                    <a href="@n.To" class="flex items-center gap-2 rounded-lg border p-3 text-sm font-semibold transition-colors @(n.Active ? "bg-swiss-blue/10 border-swiss-blue text-swiss-blue" : "border-border bg-card text-foreground hover:border-swiss-blue")">
+                        @Icon("mappin", "w-4 h-4 text-swiss-blue")@n.Label
+                    </a>
+                }
+            </nav>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="pb-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-4">Jetzt Offerte für Mettmenstetten anfragen</h2>
+            <p class="text-muted-foreground max-w-3xl">Teilen Sie uns mit, ob Sie eine Umzugsreinigung, Fensterreinigung, Hochdruckreinigung oder Gewerbereinigung in Mettmenstetten benötigen. Senden Sie uns die Adresse, den gewünschten Termin und ein paar Fotos. Nach der Buchung erhalten Sie den vereinbarten Fixpreis und die Bedingungen der Abnahmegarantie schriftlich in Ihrer Buchungsbestätigung. Bei reinigungsbezogenen Beanstandungen reinigen wir kostenlos nach. Sie zahlen erst, nachdem die Hausverwaltung die Reinigung abgenommen hat.</p>
+        </div>
+    </section>
+
+    <div id="angebot-anfordern" class="scroll-mt-24">
+        @await Html.PartialAsync("_AngebotForm", "Umzugsreinigung Mettmenstetten")
+    </div>
+
+</div>
+
+@await Html.PartialAsync("~/Views/Shared/_Footer.cshtml")
+
+<script>
+    (function () {
+        var form = document.getElementById('mettmenstetten-form');
+        if (form) {
+            var zipInput = document.getElementById('mettmenstetten-zip');
+            zipInput.addEventListener('input', function () { this.value = this.value.replace(/\D/g, '').slice(0, 4); });
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                var room = document.getElementById('mettmenstetten-room').value;
+                window.location.href = '/calculator?zip=' + encodeURIComponent(zipInput.value) + (room ? '&room=' + room : '');
+            });
+        }
+    })();
+</script>

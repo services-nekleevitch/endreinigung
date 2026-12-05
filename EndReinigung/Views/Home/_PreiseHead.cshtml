@@ -1,0 +1,25 @@
+@*
+    Head extras for /preise and /en/prices. Mirrors rich-lease-shine PreiseHead.tsx (commit 33a523a):
+    one Open Graph + Twitter set and ONE JSON-LD graph, all from PreiseHubData.
+    Title, description, canonical (never with ?room=) and hreflang come from _Layout; the layout's own
+    Open Graph block is switched off with ViewData["CustomSocialMeta"]. No keywords, as in Lovable.
+*@
+@using EndReinigung.Models
+@{
+    var lang = LocalizedRoutes.IsEnglish ? "en" : "de";
+    var copy = PreiseHubData.CopyFor(lang);
+    var url = PreiseHubData.PageUrl(lang);
+    const string shareImage = "https://zurich-endreinigung.ch/og-image.png";
+}
+<meta property="og:title" content="@copy.MetaTitle" />
+<meta property="og:description" content="@copy.MetaDescription" />
+<meta property="og:url" content="@url" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Zürich Endreinigung" />
+<meta property="og:locale" content="@copy.OgLocale" />
+<meta property="og:image" content="@shareImage" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="@copy.MetaTitle" />
+<meta name="twitter:description" content="@copy.MetaDescription" />
+<meta name="twitter:image" content="@shareImage" />
+<script type="application/ld+json">@Html.Raw(PreiseHubData.BuildSchemaGraphJson(lang))</script>
