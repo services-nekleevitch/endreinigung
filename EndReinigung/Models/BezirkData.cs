@@ -89,7 +89,7 @@ namespace EndReinigung.Models
                 new Gemeinde("Hütten", "8825"),
                 new Gemeinde("Kilchberg", "8802"),
                 new Gemeinde("Langnau am Albis", "8135"),
-                new Gemeinde("Oberrieden", "8824"),
+                new Gemeinde("Oberrieden", "8942"),
                 new Gemeinde("Richterswil", "8805"),
                 new Gemeinde("Rüschlikon", "8803"),
                 new Gemeinde("Thalwil", "8800"),
