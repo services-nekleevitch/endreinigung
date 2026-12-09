@@ -1,0 +1,25 @@
+@*
+    Head extras for /reinigungsfirma-zuerich and /en/cleaning-company-zurich. Mirrors the Helmet block of
+    rich-lease-shine ReinigungsfirmaZuerich.tsx: one Open Graph + Twitter set, the AboutPage/OfferCatalog/BreadcrumbList
+    graph and the FAQPage. Title, description, canonical and hreflang come from _Layout; the layout's own Open Graph
+    block is switched off with ViewData["CustomSocialMeta"].
+*@
+@using EndReinigung.Models
+@{
+    var lang = LocalizedRoutes.IsEnglish ? "en" : "de";
+    var c = ReinigungsfirmaData.CopyFor(lang);
+    var url = ReinigungsfirmaData.PageUrl(lang);
+}
+<meta property="og:title" content="@c.Title" />
+<meta property="og:description" content="@c.Description" />
+<meta property="og:url" content="@url" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Zürich Endreinigung" />
+<meta property="og:locale" content="@c.OgLocale" />
+<meta property="og:image" content="@ReinigungsfirmaData.ShareImage" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="@c.Title" />
+<meta name="twitter:description" content="@c.Description" />
+<meta name="twitter:image" content="@ReinigungsfirmaData.ShareImage" />
+<script type="application/ld+json">@Html.Raw(ReinigungsfirmaData.BuildSchemaGraphJson(lang))</script>
+<script type="application/ld+json">@Html.Raw(ReinigungsfirmaData.BuildFaqJson(lang))</script>

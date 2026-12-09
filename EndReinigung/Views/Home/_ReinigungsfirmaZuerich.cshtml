@@ -1,0 +1,495 @@
+@*
+    Shared body of /reinigungsfirma-zuerich (German) and /en/cleaning-company-zurich (English).
+    1:1 port of rich-lease-shine/src/pages/ReinigungsfirmaZuerich.tsx + components/MobileContactBar.tsx (commit 154c62f).
+    Copy, cards, FAQs and schema come from Models/ReinigungsfirmaData.cs. Navigation/footer/head are not rendered here.
+
+    Production integrations instead of Lovable's Supabase reads:
+    - Google rating and reviews: App_Data/google-reviews.json via GoogleReviewData / StandorteHubData.VerifiedRating()
+      (the same snapshot the other pages use). Nothing is shown without a valid rating; no fallback testimonials.
+    - Quote buttons: the working enquiry form on /kontakt (#contact-form, ContactController.Send), not a new form.
+
+    Tailwind v3 (Lovable) -> v4 (here) adjustments, so the page renders identically:
+    - Border colours other than the default carry "!" (e.g. border-swiss-blue!): the layout's unlayered
+      `*{border-color:...}` rule would otherwise win over layered v4 border-colour utilities.
+    - Explicit responsive leading-* where Lovable combines leading-* with a responsive text-* size
+      (in v3 the responsive text-* line height wins).
+    - Gradients use bg-linear-to-r/srgb (v3 interpolates in sRGB, v4's bg-gradient-to-* in oklab).
+*@
+@using EndReinigung.Models
+@using Microsoft.AspNetCore.Html
+@{
+    var lang = LocalizedRoutes.IsEnglish ? "en" : "de";
+    var c = ReinigungsfirmaData.CopyFor(lang);
+    var faqs = ReinigungsfirmaData.FaqsFor(lang);
+    var insurance = ReinigungsfirmaData.Insurance(lang);
+    var hubCopy = StandorteHubData.CopyFor(lang);
+    var rating = StandorteHubData.VerifiedRating();
+    var totalReviews = GoogleReviewData.Reviews.Count;
+    var reviews = GoogleReviewData.Reviews
+        .Where(r => r.Rating >= 1 && r.Rating <= 5 && !string.IsNullOrWhiteSpace(r.Text))
+        .ToList();
+    var starCounter = 0;
+    var quoteHref = ReinigungsfirmaData.QuoteHref;
+    TimeZoneInfo zurich;
+    try { zurich = TimeZoneInfo.FindSystemTimeZoneById("Europe/Zurich"); } catch { zurich = TimeZoneInfo.Utc; }
+
+    // shadcn Button base classes (Lovable components/ui/button.tsx), merged per use like tailwind-merge does:
+    // radius, font size and weight are added per button (as resolved by tailwind-merge) so no two utilities clash.
+    const string btnBase = "inline-flex items-center justify-center gap-2 ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0";
+    const string focusRing = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+
+    // Lucide icons (lucide-react as installed in rich-lease-shine), same paths as the React page.
+    HtmlString Icon(string name, string cls)
+    {
+        var inner = name switch
+        {
+            "arrowright" => "<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>",
+            "arrowleft" => "<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>",
+            "award" => "<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\"/><circle cx=\"12\" cy=\"8\" r=\"6\"/>",
+            "badgecheck" => "<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"/><path d=\"m9 12 2 2 4-4\"/>",
+            "filecheck" => "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"m9 15 2 2 4-4\"/>",
+            "headset" => "<path d=\"M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z\"/><path d=\"M21 16v2a4 4 0 0 1-4 4h-5\"/>",
+            "mappin" => "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>",
+            "phone" => "<path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/>",
+            "send" => "<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\"/><path d=\"m21.854 2.147-10.94 10.939\"/>",
+            "sparkles" => "<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"/><path d=\"M20 3v4\"/><path d=\"M22 5h-4\"/><path d=\"M4 17v2\"/><path d=\"M5 18H3\"/>",
+            "tag" => "<path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>",
+            "users" => "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>",
+            "wrench" => "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z\"/>",
+            "chevrondown" => "<path d=\"m6 9 6 6 6-6\"/>",
+            "mail" => "<rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"/><path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\"/>",
+            "messagecircle" => "<path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"/>",
+            _ => ""
+        };
+        return new HtmlString($"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"{cls}\" aria-hidden=\"true\">{inner}</svg>");
+    }
+
+    // HubRatingStars: five decorative stars filled to the actual rating, partial star included.
+    HtmlString Stars(double value, string cls)
+    {
+        var prefix = $"rf-star-{++starCounter}";
+        var sb = new System.Text.StringBuilder();
+        var fills = StandorteHubData.StarFills(value);
+        for (var i = 0; i < fills.Length; i++)
+        {
+            var fill = fills[i];
+            var partial = fill > 0 && fill < 1;
+            var gid = $"{prefix}-{i}";
+            sb.Append($"<svg class=\"{cls}\" viewBox=\"0 0 20 20\" aria-hidden=\"true\">");
+            if (partial)
+            {
+                sb.Append($"<defs><linearGradient id=\"{gid}\"><stop offset=\"{StandorteHubData.Num(fill)}\" stop-color=\"currentColor\"/><stop offset=\"{StandorteHubData.Num(fill)}\" stop-color=\"currentColor\" stop-opacity=\"0.25\"/></linearGradient></defs>");
+            }
+            var fillAttr = partial ? "url(#" + gid + ")" : "currentColor";
+            var opacityAttr = fill == 0 ? " fill-opacity=\"0.25\"" : "";
+            sb.Append("<path d=\"" + StandorteHubData.StarPath + "\" fill=\"" + fillAttr + "\"" + opacityAttr + "/>");
+            sb.Append("</svg>");
+        }
+        return new HtmlString(sb.ToString());
+    }
+
+    string Initials(string name) => string.Concat(name.Trim().Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Take(2).Select(p => p[0]));
+    string ReviewText(string text) => text.Split("(Translated by Google)")[0].Trim();
+    // Same output as the browser's Intl.DateTimeFormat(de-CH / en-GB, { month: "short", year: "numeric" }) in Lovable.
+    string[] monthsDe = { "Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sept.", "Okt.", "Nov.", "Dez." };
+    string[] monthsEn = { "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sept", "Oct", "Nov", "Dec" };
+    string ReviewDate(long unix)
+    {
+        var d = TimeZoneInfo.ConvertTimeFromUtc(DateTimeOffset.FromUnixTimeSeconds(unix).UtcDateTime, zurich);
+        return (lang == "de" ? monthsDe : monthsEn)[d.Month - 1] + " " + d.Year;
+    }
+}
+
+<div class="min-h-screen bg-background">
+
+    @* Owner-supplied hero image under the existing dark-to-transparent gradient. *@
+    <section class="relative overflow-hidden bg-secondary pt-16 md:pt-[6.25rem]" data-testid="rf-hero">
+        @* The photo covers a tall hero on phones, so `sizes` names a width that keeps phones on the middle file;
+           the full file is for tablets and desktop. *@
+        <img srcset="/img/reinigungsfirma-zuerich-firmenfahrzeug-768.webp 768w, /img/reinigungsfirma-zuerich-firmenfahrzeug-1024.webp 1024w, /img/reinigungsfirma-zuerich-firmenfahrzeug.webp 1376w"
+             sizes="(max-width: 767px) 340px, 100vw"
+             src="/img/reinigungsfirma-zuerich-firmenfahrzeug.webp"
+             alt="@c.HeroAlt"
+             class="absolute inset-0 h-full w-full object-cover object-[65%_bottom] md:object-right-bottom"
+             width="1376" height="768" loading="eager" fetchpriority="high" decoding="async"
+             data-testid="rf-hero-image" />
+        <div class="absolute inset-0 bg-linear-to-r/srgb from-navy/90 via-navy/70 to-navy/30 md:to-transparent" aria-hidden="true"></div>
+        <div class="relative mx-auto grid max-w-7xl px-4 pb-10 pt-7 sm:px-6 md:min-h-[24rem] md:grid-cols-2 md:items-center md:py-12 lg:px-8">
+            <div class="min-w-0 md:col-start-1">
+                <p class="mb-3 text-xs font-bold text-primary-foreground/85">@c.Eyebrow</p>
+                <h1 class="text-3xl font-extrabold leading-[1.1] tracking-tight text-primary-foreground sm:text-4xl sm:leading-10 lg:text-5xl lg:leading-none">@c.H1</h1>
+                <p class="mt-3 text-xl font-semibold leading-snug text-primary-foreground md:text-2xl md:leading-8">@c.Subtitle</p>
+                <p class="mt-4 max-w-xl break-words text-base leading-relaxed text-primary-foreground/90 [hyphens:auto]">@c.Intro</p>
+            </div>
+            <div class="mt-5 flex flex-col gap-3 md:col-span-2 md:mt-6 md:flex-row md:flex-wrap">
+                <a href="@quoteHref" data-testid="rf-hero-quote" class="@btnBase rounded-md bg-primary text-primary-foreground hover:bg-primary/90 h-auto min-h-12 w-full whitespace-normal px-4 py-3 text-base font-semibold md:w-auto">@(c.Quote)@Icon("arrowright", "")</a>
+                <a href="/preise" data-testid="rf-hero-prices" class="@btnBase rounded-md whitespace-nowrap h-11 px-8 min-h-12 w-full bg-cleaning-green text-base font-semibold text-navy hover:bg-cleaning-green/90 md:w-auto">@c.Prices</a>
+                <a href="@ReinigungsfirmaData.PhoneHref" class="@btnBase rounded-md whitespace-nowrap border h-11 px-8 min-h-12 w-full border-swiss-blue! bg-background text-base font-semibold text-swiss-blue hover:bg-secondary hover:text-swiss-blue md:w-auto">@Icon("phone", "")@ReinigungsfirmaData.PhoneLabel</a>
+            </div>
+            <div class="mt-4 flex min-h-8 w-fit max-w-full flex-col items-start gap-x-5 gap-y-4 rounded p-3 md:col-span-2 md:flex-row md:flex-wrap md:items-center md:gap-y-3" data-testid="rf-hero-trust">
+                <a href="@StandorteHubData.ProvenExpertUrl" target="_blank" rel="noopener noreferrer" aria-label="@c.ProvenExpertLabel" class="order-2 inline-flex shrink-0 flex-col items-start rounded md:order-none md:items-center motion-safe:transition-opacity hover:opacity-80 @focusRing" data-testid="rf-provenexpert">
+                    <img src="/img/provenexpert-logo.svg" alt="ProvenExpert" width="200" height="24" class="h-6 w-[200px]" />
+                </a>
+                @if (rating != null)
+                {
+                    <a href="@StandorteHubData.GoogleUrl" target="_blank" rel="noopener noreferrer" aria-label="@c.GoogleLabel" class="order-1 flex flex-wrap md:order-none items-center gap-x-3 gap-y-1.5 rounded motion-safe:transition-opacity hover:opacity-80 @focusRing" data-testid="rf-google-rating">
+                        <span class="flex shrink-0 items-center gap-1">@Stars(rating.Value, "h-5 w-5 text-trust-gold sm:h-[1.625rem] sm:w-[1.625rem]")</span>
+                        <span class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-base text-primary-foreground sm:text-lg">@hubCopy.RatingLabel(StandorteHubData.Num(rating.Value))<img src="/img/google-wordmark.svg" alt="Google" width="84" height="26" class="inline-block h-5 w-16 sm:h-[1.625rem] sm:w-[5.25rem]" /></span>
+                        <span class="sr-only">@rating.Value.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) @c.Reviews(totalReviews)</span>
+                    </a>
+                }
+            </div>
+        </div>
+    </section>
+
+    @* Trust band: this page's own three statements and the official insurer logo. *@
+    <section aria-labelledby="rf-trust" class="border-b border-border bg-background" data-testid="rf-trust">
+        <h2 id="rf-trust" class="sr-only">@c.TrustHeading</h2>
+        <style>[data-testid="rf-trust"] { --rf-trust-blue: 210 95.28% 24.9%; --rf-trust-heading: 210.83 81.82% 17.25%; }</style>
+        <ul class="mx-auto grid max-w-7xl gap-x-8 gap-y-5 px-4 py-6 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+            @foreach (var item in ReinigungsfirmaData.TrustItems)
+            {
+                <li class="flex items-start gap-3">
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[hsl(var(--rf-trust-blue)/0.1)] text-[hsl(var(--rf-trust-blue))]">
+                        @Icon(item.Icon, "h-5 w-5")
+                    </span>
+                    <span>
+                        <span class="block text-sm font-semibold leading-snug text-[hsl(var(--rf-trust-heading))]">@item.For(lang).Title</span>
+                        <span class="mt-0.5 block text-xs leading-relaxed text-muted-foreground">@item.For(lang).Detail</span>
+                    </span>
+                </li>
+            }
+            <li class="flex items-start gap-3" data-testid="rf-insurance">
+                @* Official AXA mark, unaltered; shown only to name the insurer of the stated cover. *@
+                <img src="/img/axa-logo.svg" alt="AXA" width="40" height="40" loading="lazy" decoding="async" class="shrink-0 object-contain h-10 w-10" />
+                <span>
+                    <span class="sr-only">@insurance.Title</span>
+                    <span aria-hidden="true">
+                        <span class="flex items-baseline gap-2">
+                            <span class="text-xs font-bold uppercase tracking-[0.12em] text-[hsl(var(--rf-trust-blue))]">AXA</span>
+                            <span class="text-lg font-bold leading-none text-[hsl(var(--rf-trust-heading))]">@insurance.Amount</span>
+                        </span>
+                        <span class="mt-1 block text-sm font-semibold leading-snug text-[hsl(var(--rf-trust-heading))]">@insurance.Label</span>
+                    </span>
+                    <span class="mt-1 block text-xs leading-relaxed text-muted-foreground">@insurance.Detail</span>
+                </span>
+            </li>
+        </ul>
+    </section>
+
+    @* Services: seven photo cards — phones: one wide card then pairs; tablets: four then three centred; wide screens: one row. *@
+    <section aria-labelledby="rf-services" class="pb-10 pt-9 md:pb-12 md:pt-10">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 id="rf-services" class="break-words text-2xl font-bold text-foreground [hyphens:auto] sm:text-3xl">@c.ServicesHeading</h2>
+            <p class="mt-2 text-sm leading-relaxed text-muted-foreground">@c.ServicesIntro</p>
+            <ul class="mt-6 grid grid-cols-2 gap-3 md:grid-cols-8 md:gap-4 xl:grid-cols-7" data-testid="rf-service-cards">
+                @for (var i = 0; i < ReinigungsfirmaData.ServiceCards.Length; i++)
+                {
+                    var s = ReinigungsfirmaData.ServiceCards[i];
+                    var t = s.For(lang);
+                    <li class="md:col-span-2 xl:col-span-1 @(i == 0 ? "col-span-2" : "") @(i == 4 ? "md:col-start-2 xl:col-start-auto" : "")">
+                        <a href="@s.To" class="group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card shadow-card transition-shadow hover:shadow-md @focusRing">
+                            <div class="overflow-hidden @(i == 0 ? "aspect-[2/1] md:aspect-[4/3]" : "aspect-[4/3]")">
+                                <img src="@s.Image" alt="@t.Alt" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                            </div>
+                            <div class="flex flex-1 flex-col p-3 xl:px-2.5">
+                                <h3 class="break-words text-sm font-bold leading-snug text-foreground [hyphens:auto] group-hover:text-swiss-blue sm:text-base sm:leading-6 xl:text-[0.8125rem]">@t.Name</h3>
+                                <p class="mt-2 hidden text-xs leading-relaxed text-muted-foreground md:block">@t.Body</p>
+                                <span class="mt-auto flex items-center justify-end pt-3 text-swiss-blue">
+                                    @Icon("arrowright", "h-4 w-4")
+                                </span>
+                            </div>
+                        </a>
+                    </li>
+                }
+            </ul>
+            <p class="mx-auto mt-8 max-w-4xl text-center text-sm leading-loose text-muted-foreground" data-testid="rf-more-services"><span class="font-semibold text-foreground">@c.More</span> @foreach (var m in ReinigungsfirmaData.MoreServices){<span><a href="@m.To" class="text-swiss-blue underline-offset-4 hover:underline">@m.For(lang)</a><span aria-hidden="true"> | </span></span>}<a href="/dienstleistungen" class="font-semibold text-swiss-blue underline-offset-4 hover:underline">@c.AllServices</a></p>
+        </div>
+    </section>
+
+    @* Benefits remain a full-width band, with no extra framed section. *@
+    <section aria-labelledby="rf-why" class="bg-linear-to-r/srgb from-secondary to-swiss-blue/10 py-8 md:py-10">
+        <div class="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 md:grid-cols-[1.2fr_2fr] md:items-center lg:px-8">
+            <div>
+                <h2 id="rf-why" class="text-2xl font-bold text-foreground">@c.WhyHeading</h2>
+                <p class="mt-3 text-sm leading-relaxed text-muted-foreground">@c.WhyIntro</p>
+            </div>
+            <ul class="grid gap-6 sm:grid-cols-3">
+                @foreach (var b in ReinigungsfirmaData.Benefits)
+                {
+                    <li>
+                        @Icon(b.Icon, "mb-3 h-7 w-7 text-swiss-blue")
+                        <h3 class="text-base font-bold text-foreground">@b.For(lang).Title</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-muted-foreground">@b.For(lang).Detail</p>
+                    </li>
+                }
+            </ul>
+            @* Company facts: who is behind the brand, where it is based and whom it serves. *@
+            <div class="border-t border-border pt-6 md:col-span-2" data-testid="rf-company">
+                <h3 class="text-lg font-bold text-foreground">@c.CompanyHeading</h3>
+                <p class="mt-2 max-w-4xl text-sm leading-relaxed text-muted-foreground">@c.CompanyText</p>
+                <p class="mt-3 max-w-4xl text-sm leading-relaxed text-muted-foreground [&_a]:font-semibold [&_a]:text-swiss-blue [&_a]:underline-offset-4 hover:[&_a]:underline">
+                    @if (lang == "de")
+                    {
+                        <text>Für Wohnungsübergaben bieten wir die <a href="/">Endreinigung Zürich</a> und die <a href="/umzugsreinigung-stadt-zuerich">Umzugsreinigung in der Stadt Zürich</a> an. Wo wir im Einsatz sind, zeigt die Seite <a href="/standorte">Standorte</a>; Einblicke in unsere Arbeit finden Sie unter <a href="/referenzen">Referenzen</a>.</text>
+                    }
+                    else
+                    {
+                        <text>For apartment handovers we offer <a href="/">end-of-lease cleaning in Zurich</a> and <a href="/umzugsreinigung-stadt-zuerich">move-out cleaning in the city of Zurich</a>. Our <a href="/standorte">locations</a> page shows where we work, and you can see examples of our work under <a href="/referenzen">references</a>.</text>
+                    }
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section aria-labelledby="rf-reviews" class="bg-background py-10 md:py-12">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 id="rf-reviews" class="break-words text-center text-2xl font-bold text-foreground [hyphens:auto] sm:text-3xl md:text-4xl">@c.ReviewsHeading</h2>
+            <div aria-hidden="true" class="mx-auto mb-8 mt-4 h-1 w-12 bg-foreground sm:mb-10"></div>
+            @if (reviews.Count == 0)
+            {
+                <a href="@StandorteHubData.GoogleUrl" target="_blank" rel="noopener noreferrer" class="block text-center font-semibold text-swiss-blue underline">@c.GoogleLabel</a>
+            }
+            else
+            {
+                <div class="mb-8 rounded-lg bg-muted px-5 py-6 sm:mb-10 sm:px-8" data-testid="rf-reviews-summary">
+                    <p class="flex items-center gap-2 text-2xl font-bold text-foreground"><img src="/img/google-wordmark.svg" alt="Google" width="100" height="31" class="h-7 w-[90px]" />Reviews</p>
+                    @if (rating != null)
+                    {
+                        <div class="mt-3 flex items-center gap-2" aria-label="@StandorteHubData.Num(rating.Value)/5"><span class="text-xl font-bold text-foreground">@rating.Value.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)</span>@Stars(rating.Value, "h-5 w-5 text-trust-gold")</div>
+                    }
+                </div>
+                <div id="rf-reviews-carousel" class="relative mx-6 sm:mx-8" role="region" aria-roledescription="carousel" data-testid="rf-reviews-carousel" data-read-more="@c.ReadMore" data-read-less="@c.ReadLess">
+                    <div class="overflow-hidden">
+                        <div class="rf-track -ml-4 flex" style="transition: transform 0.4s ease;">
+                            @* Second set: copies that let the row wrap around like Lovable's looping carousel; hidden from assistive tech. *@
+                            @for (var copyIndex = 0; copyIndex < 2; copyIndex++)
+                            {
+                                var isClone = copyIndex == 1;
+                                foreach (var review in reviews)
+                                {
+                                    <div role="group" aria-roledescription="slide" class="rf-slide min-w-0 shrink-0 grow-0 basis-full pl-4 md:basis-1/2 xl:basis-1/4" aria-hidden="@(isClone ? "true" : null)" inert="@(isClone ? "inert" : null)">
+                                        <article class="flex h-full flex-col rounded-lg border-border bg-card p-4 sm:p-5 md:border-r">
+                                            <div class="mb-4 flex items-center gap-3">
+                                                <span aria-hidden="true" class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-secondary text-lg font-semibold text-swiss-blue">@Initials(review.AuthorName)<span class="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border border-border bg-background text-xs font-bold text-swiss-blue">G</span>
+                                                </span>
+                                                <div class="min-w-0">
+                                                    <p class="break-words text-sm font-semibold text-foreground">@review.AuthorName</p>
+                                                    @if (review.ReviewTime > 0)
+                                                    {
+                                                        <time datetime="@DateTimeOffset.FromUnixTimeSeconds(review.ReviewTime).UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'")" class="mt-0.5 block text-xs text-muted-foreground">@ReviewDate(review.ReviewTime)</time>
+                                                    }
+                                                </div>
+                                            </div>
+                                            <div class="mb-3 flex gap-1" aria-label="@review.Rating/5">@Stars(review.Rating, "h-5 w-5 text-trust-gold")</div>
+                                            <p class="rf-review-text whitespace-pre-line text-sm leading-relaxed text-foreground line-clamp-3" data-review="@review.Id">@ReviewText(review.Text)</p>
+                                            <button type="button" class="rf-read-more @btnBase rounded-md whitespace-nowrap mt-1 h-auto self-start px-0 py-1 text-sm font-normal text-swiss-blue underline-offset-4 hover:underline" aria-expanded="false" data-review="@review.Id">@c.ReadMore</button>
+                                        </article>
+                                    </div>
+                                }
+                            }
+                        </div>
+                    </div>
+                    <button type="button" class="rf-prev @btnBase text-sm font-medium whitespace-nowrap absolute h-8 w-8 rounded-full top-1/2 -translate-y-1/2 border -left-7 border-border bg-muted text-muted-foreground shadow-card hover:bg-accent hover:text-accent-foreground sm:-left-10" aria-label="@c.PrevReviews">@Icon("arrowleft", "h-4 w-4")<span class="sr-only">Previous slide</span></button>
+                    <button type="button" class="rf-next @btnBase text-sm font-medium whitespace-nowrap absolute h-8 w-8 rounded-full top-1/2 -translate-y-1/2 border -right-7 border-border bg-muted text-muted-foreground shadow-card hover:bg-accent hover:text-accent-foreground sm:-right-10" aria-label="@c.NextReviews">@Icon("arrowright", "h-4 w-4")<span class="sr-only">Next slide</span></button>
+                    <div class="mt-5 flex flex-wrap justify-center gap-1">
+                        @for (var d = 0; d < reviews.Count; d++)
+                        {
+                            <button type="button" class="rf-dot @btnBase text-sm font-medium whitespace-nowrap hover:bg-accent hover:text-accent-foreground h-6 w-6 rounded-full" aria-label="@c.ReviewsDot @(d + 1)" aria-current="@(d == 0 ? "true" : null)" data-index="@d"><span class="h-2 w-2 rounded-full @(d == 0 ? "bg-foreground" : "bg-border")"></span></button>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+
+    <section aria-labelledby="rf-area" class="bg-swiss-blue/10" data-testid="rf-area">
+        <div class="mx-auto grid max-w-7xl items-center md:grid-cols-2">
+            <img src="/img/zurich-altstadt-limmat.jpg" alt="@c.AreaAlt" width="1422" height="800" loading="lazy" decoding="async" class="h-44 w-full object-cover md:h-60" />
+            <div class="px-4 py-7 sm:px-6 lg:px-10">
+                <h2 id="rf-area" class="text-2xl font-bold text-foreground sm:text-3xl">@c.AreaHeading</h2>
+                <p class="mt-3 text-sm leading-relaxed text-muted-foreground">@c.AreaText</p>
+                <a href="/standorte" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-swiss-blue underline-offset-4 hover:underline">
+                    @Icon("mappin", "h-4 w-4 shrink-0")@(c.AreaLink)@Icon("arrowright", "h-4 w-4 shrink-0")
+                </a>
+            </div>
+        </div>
+    </section>
+
+    @* FAQ: kept so the questions in the structured data stay visible on the page. Single-open, collapsible (Radix type="single"). *@
+    <section aria-labelledby="rf-faq" class="py-10 md:py-12">
+        <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+            <h2 id="rf-faq" class="mb-8 text-center text-2xl font-bold text-foreground sm:text-3xl">@c.FaqHeading</h2>
+            <div class="w-full" id="rf-faq-list">
+                @for (var i = 0; i < faqs.Length; i++)
+                {
+                    <div class="border-b">
+                        <h3 class="flex">
+                            <button type="button" id="rf-faq-trigger-@i" aria-controls="rf-faq-panel-@i" aria-expanded="false" class="rf-faq-trigger flex flex-1 items-center justify-between py-4 transition-all hover:underline [&[aria-expanded=true]_svg]:rotate-180 text-left font-semibold">
+                                @faqs[i].Question
+                                @Icon("chevrondown", "h-4 w-4 shrink-0 transition-transform duration-200")
+                            </button>
+                        </h3>
+                        <div id="rf-faq-panel-@i" role="region" aria-labelledby="rf-faq-trigger-@i" class="overflow-hidden text-sm" hidden>
+                            <div class="pb-4 pt-0 leading-relaxed text-muted-foreground">@faqs[i].Answer</div>
+                        </div>
+                    </div>
+                }
+            </div>
+            <p class="mt-6 text-center text-sm text-muted-foreground" data-testid="rf-faq-links">@c.FaqPrices <a href="/preise" class="font-semibold text-swiss-blue underline-offset-4 hover:underline">@c.FaqPricesLink</a>.</p>
+        </div>
+    </section>
+
+    <section aria-labelledby="rf-cta" class="bg-gradient-hero py-8 md:py-9">
+        <div class="mx-auto flex max-w-7xl flex-col items-start gap-5 px-4 sm:px-6 md:flex-row md:items-center lg:px-8">
+            @Icon("sparkles", "hidden h-12 w-12 shrink-0 text-primary-foreground md:block")
+            <div class="flex-1">
+                <h2 id="rf-cta" class="text-2xl font-bold text-primary-foreground">@c.CtaHeading</h2>
+                <p class="mt-2 text-sm leading-relaxed text-primary-foreground/90">@c.CtaText</p>
+            </div>
+            <a href="@quoteHref" data-testid="rf-cta-quote" class="@btnBase rounded-md text-sm border h-auto min-h-12 w-full whitespace-normal border-background! bg-background px-6 py-3 font-semibold text-swiss-blue hover:bg-secondary hover:text-swiss-blue md:w-auto">@Icon("send", "")@(c.QuoteShort)@Icon("arrowright", "")</a>
+        </div>
+    </section>
+</div>
+
+@* Phones only: call, WhatsApp or quote request, plus the prices page (Lovable MobileContactBar). It steps aside while a
+   form field has focus, and lifts the cookie notice and the floating WhatsApp button above itself on phones. *@
+<style>
+@@media (max-width:767px){
+footer{padding-bottom:calc(4.5rem + env(safe-area-inset-bottom))}
+#cookie-consent{bottom:calc(4rem + env(safe-area-inset-bottom)) !important}
+a[aria-label="WhatsApp"].fixed{bottom:calc(5.25rem + env(safe-area-inset-bottom)) !important}
+}
+</style>
+<div id="rf-mobile-bar" data-testid="rf-mobile-bar" class="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-white px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-[0_-4px_12px_rgba(0,0,0,0.08)] md:hidden">
+    <ul id="rf-mobile-bar-options" aria-label="@c.BarOptions" class="absolute inset-x-3 bottom-full mb-2 space-y-1 rounded-xl border border-border bg-white p-2 shadow-xl" hidden>
+        <li><a href="@ReinigungsfirmaData.PhoneHref" class="rf-bar-option flex min-h-12 items-center gap-3 rounded-lg px-3 text-[15px] font-semibold text-foreground hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-swiss-blue">@Icon("phone", "h-5 w-5 shrink-0 text-swiss-blue")<span class="min-w-0">@c.BarCall: @ReinigungsfirmaData.PhoneLabel</span></a></li>
+        <li><a href="@ReinigungsfirmaData.WhatsAppHref" target="_blank" rel="noopener noreferrer" class="rf-bar-option flex min-h-12 items-center gap-3 rounded-lg px-3 text-[15px] font-semibold text-foreground hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-swiss-blue">@Icon("messagecircle", "h-5 w-5 shrink-0 text-swiss-blue")@c.BarWhatsApp</a></li>
+        <li><a href="@quoteHref" class="rf-bar-option flex min-h-12 items-center gap-3 rounded-lg px-3 text-[15px] font-semibold text-foreground hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-swiss-blue">@Icon("mail", "h-5 w-5 shrink-0 text-swiss-blue")@c.QuoteShort</a></li>
+    </ul>
+    <div class="flex gap-2">
+        <button type="button" id="rf-mobile-bar-toggle" aria-expanded="false" aria-controls="rf-mobile-bar-options" class="flex min-h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-xl border-2 border-swiss-blue! bg-white px-2 text-[15px] font-semibold text-swiss-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-swiss-blue">
+            @Icon("phone", "h-4 w-4 shrink-0")@c.BarContact
+            @Icon("chevrondown", "rf-bar-chevron h-4 w-4 shrink-0 transition-transform rotate-180")
+        </button>
+        <a href="/preise" class="flex min-h-12 min-w-0 flex-[1.4] items-center justify-center gap-2 rounded-xl bg-booking-orange px-2 text-center text-[15px] font-bold leading-tight text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+            @Icon("tag", "h-4 w-4 shrink-0")@c.Prices
+        </a>
+    </div>
+</div>
+
+<script>
+(function () {
+    // FAQ: one answer open at a time, collapsible (Radix Accordion type="single" collapsible).
+    var triggers = document.querySelectorAll('#rf-faq-list .rf-faq-trigger');
+    triggers.forEach(function (t) {
+        t.addEventListener('click', function () {
+            var open = t.getAttribute('aria-expanded') === 'true';
+            triggers.forEach(function (o) {
+                o.setAttribute('aria-expanded', 'false');
+                document.getElementById(o.getAttribute('aria-controls')).hidden = true;
+            });
+            if (!open) {
+                t.setAttribute('aria-expanded', 'true');
+                document.getElementById(t.getAttribute('aria-controls')).hidden = false;
+            }
+        });
+    });
+
+    // Reviews carousel: looping, one card per step, 1 / 2 / 4 cards visible (Embla loop, align start).
+    var root = document.getElementById('rf-reviews-carousel');
+    if (root) {
+        var track = root.querySelector('.rf-track');
+        var slides = root.querySelectorAll('.rf-slide');
+        var count = slides.length / 2;
+        var dots = root.querySelectorAll('.rf-dot');
+        var index = 0;
+        var step = function () { return slides[0].getBoundingClientRect().width; };
+        var place = function (animate) {
+            track.style.transition = animate ? 'transform 0.4s ease' : 'none';
+            track.style.transform = 'translate3d(' + (-index * step()) + 'px,0,0)';
+        };
+        var mark = function () {
+            var current = ((index % count) + count) % count;
+            dots.forEach(function (d, i) {
+                if (i === current) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+                d.firstElementChild.className = 'h-2 w-2 rounded-full ' + (i === current ? 'bg-foreground' : 'bg-border');
+            });
+        };
+        var go = function (to) {
+            if (to < 0) { index = count; place(false); track.getBoundingClientRect(); to = count - 1; }
+            index = to;
+            place(true);
+            mark();
+        };
+        track.addEventListener('transitionend', function () {
+            if (index >= count) { index -= count; place(false); }
+        });
+        root.querySelector('.rf-prev').addEventListener('click', function () { go(index - 1); });
+        root.querySelector('.rf-next').addEventListener('click', function () { go(index + 1); });
+        dots.forEach(function (d) { d.addEventListener('click', function () { go(Number(d.getAttribute('data-index'))); }); });
+        root.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1); }
+            else if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1); }
+        });
+        var startX = null;
+        track.addEventListener('pointerdown', function (e) { startX = e.clientX; });
+        track.addEventListener('pointerup', function (e) {
+            if (startX === null) return;
+            var dx = e.clientX - startX;
+            startX = null;
+            if (Math.abs(dx) > 40) go(dx < 0 ? index + 1 : index - 1);
+        });
+        window.addEventListener('resize', function () { place(false); });
+
+        // "Mehr lesen" / "Weniger lesen": expands one review (both the card and its loop copy).
+        var more = root.getAttribute('data-read-more'), less = root.getAttribute('data-read-less');
+        root.querySelectorAll('.rf-read-more').forEach(function (b) {
+            b.addEventListener('click', function () {
+                var id = b.getAttribute('data-review');
+                var expand = b.getAttribute('aria-expanded') !== 'true';
+                root.querySelectorAll('.rf-review-text[data-review="' + id + '"]').forEach(function (p) { p.classList.toggle('line-clamp-3', !expand); });
+                root.querySelectorAll('.rf-read-more[data-review="' + id + '"]').forEach(function (x) {
+                    x.setAttribute('aria-expanded', expand ? 'true' : 'false');
+                    x.textContent = expand ? less : more;
+                });
+            });
+        });
+    }
+
+    // Phone contact bar (Lovable MobileContactBar).
+    var bar = document.getElementById('rf-mobile-bar');
+    if (bar) {
+        var toggle = document.getElementById('rf-mobile-bar-toggle');
+        var menu = document.getElementById('rf-mobile-bar-options');
+        var chevron = toggle.querySelector('.rf-bar-chevron');
+        var setOpen = function (open) {
+            menu.hidden = !open;
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            bar.classList.toggle('z-40', !open);
+            bar.classList.toggle('z-[60]', open);
+            chevron.classList.toggle('rotate-180', !open);
+            if (open) { var first = menu.querySelector('a'); if (first) first.focus(); }
+        };
+        toggle.addEventListener('click', function () { setOpen(menu.hidden); });
+        menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !menu.hidden) { setOpen(false); toggle.focus(); }
+        });
+        document.addEventListener('pointerdown', function (e) {
+            if (!menu.hidden && !bar.contains(e.target)) setOpen(false);
+        });
+        var isTextField = function (el) {
+            return !!el && (el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' ||
+                (el.tagName === 'INPUT' && ['checkbox', 'radio', 'button', 'submit'].indexOf(el.type) < 0));
+        };
+        var sync = function () {
+            var typing = isTextField(document.activeElement);
+            bar.hidden = typing;
+            if (typing) setOpen(false);
+        };
+        document.addEventListener('focusin', sync);
+        document.addEventListener('focusout', function () { setTimeout(sync, 0); });
+    }
+})();
+</script>
