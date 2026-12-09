@@ -1,7 +1,11 @@
 @*
     Shared body of the /standorte hub (German) and /en/locations (English).
-    1:1 port of rich-lease-shine/src/pages/Standorte.tsx + components/standorte/* (commit da93070).
-    All copy, regions, map and structured data come from Models/StandorteHubData.cs and StandorteMapData.cs.
+    1:1 port of rich-lease-shine/src/pages/Standorte.tsx + components/standorte/* (commit 5dfef61).
+    All copy, regions, map and structured data come from Models/StandorteHubData.cs, StandorteMapData.cs,
+    StandorteNearbyData.cs (Aargau/Zug service areas) and StandorteSearchData.cs (official postcode rows).
+    Deviation from Lovable (owner rule "prefill only postcodes the calculator accepts"): a canton pill links to
+    /calculator?zip= only when this site's calculator accepts that postcode (StandorteNearbyData.CalculatorAccepts);
+    otherwise it opens the contact enquiry (#kontakt), like the card's call to action.
     Navigation/footer/head are not rendered here (layout / the two views).
 
     Tailwind v3 (Lovable) -> v4 (here) adjustments, so the page renders identically:
@@ -77,35 +81,62 @@
     // Map: the highlighted districts are exactly the regions listed on this hub.
     var servedDistricts = StandorteMapData.Districts.Where(d => regions.Any(r => r.Slug == d.Slug)).ToList();
     var otherDistricts = StandorteMapData.Districts.Where(d => !servedDistricts.Contains(d)).ToList();
-    var mapAlt = copy.MapAlt(string.Join(", ", servedDistricts.Select(d => d.Name)), string.Join(", ", otherDistricts.Select(d => d.Name)));
+    var nearbyGroups = StandorteNearbyData.Groups;
+    var nearbyPlaces = StandorteNearbyData.Places;
+    var nearbyAreas = StandorteNearbyData.Areas;
+    var mapAlt = copy.MapAlt(string.Join(", ", servedDistricts.Select(d => d.Name)), string.Join(", ", otherDistricts.Select(d => d.Name)))
+        + " " + string.Join(". ", nearbyGroups.Select(g => g.Label[lang] + ": " + string.Join(", ", nearbyPlaces.Where(p => p.Canton == g.Canton).Select(p => p.Name)))) + ".";
+    var affolternDistrict = StandorteMapData.Districts.FirstOrDefault(d => d.Slug == "affoltern");
+    var baseMarker = StandorteMapData.Position(StandorteNearbyData.Base.Easting, StandorteNearbyData.Base.Northing);
+    var shownPlaces = nearbyPlaces.Where(p => StandorteNearbyData.OverviewLabels.Contains(p.Name)).ToList();
+    const string pillNormal = "border-[#033F7C]/20! bg-[#033F7C]/5 text-[#082B50] hover:bg-[#033F7C]/10";
     string E(string s) => WebUtility.HtmlEncode(s);
     string N(double v) => StandorteHubData.Num(v);
+    // Plain invariant formatting for SVG geometry (JS prints numbers the same way).
+    string F(double v) => v.ToString("0.########", System.Globalization.CultureInfo.InvariantCulture);
+
+    // 4:3 frame around the given outlines in the hub map's SVG units, set slightly high to clear the card heading
+    // (StandorteCantonCards.frame).
+    (string ViewBox, double Unit) Frame(IEnumerable<string> paths)
+    {
+        var pairs = System.Text.RegularExpressions.Regex.Matches(string.Join(" ", paths), @"-?\d+(\.\d+)?,-?\d+(\.\d+)?")
+            .Select(m => m.Value.Split(',')).ToList();
+        var xs = pairs.Select(p => double.Parse(p[0], System.Globalization.CultureInfo.InvariantCulture)).ToList();
+        var ys = pairs.Select(p => double.Parse(p[1], System.Globalization.CultureInfo.InvariantCulture)).ToList();
+        var cx = (xs.Min() + xs.Max()) / 2;
+        var cy = (ys.Min() + ys.Max()) / 2;
+        var height = Math.Max((ys.Max() - ys.Min()) * 1.3, ((xs.Max() - xs.Min()) * 1.3 * 3) / 4);
+        var width = height * 4 / 3;
+        string T(double v) => v.ToString("F1", System.Globalization.CultureInfo.InvariantCulture);
+        return ($"{T(cx - width / 2)} {T(cy - height / 2 + height * 0.09)} {T(width)} {T(height)}", height / 100);
+    }
 
     // SVG <text> nodes are written as strings: Razor treats a literal <text> tag as its own pseudo-tag.
     HtmlString MapText(double x, double y, string attrs, string content, string extra = "") =>
         new HtmlString($"<text x=\"{N(x)}\" y=\"{N(y)}\" {attrs}{(extra.Length > 0 ? " " + extra : "")}>{E(content)}</text>");
 
     // Hub-only project photos: the homepage's six projects, with Wiedikon replaced by the real Affoltern 5.5-room photo.
+    // Apartment projects link to the homepage, except the Affoltern project (its own page).
     var projects = new (string Image, L Alt, int Width, int Height, L Caption, string? Href)[]
     {
         ("/img/projects/wohnkueche.webp",
             new L("Endreinigung 5.5 Zimmer Wohnung Wollishofen", "End-of-lease cleaning of a 5.5-room apartment in Wollishofen"), 800, 533,
-            new L("Endreinigung 5.5 Zimmer Wohnung in Wollishofen, ZH. Wohnungsabgabe ohne Reinigungsbeanstandungen.", "End-of-lease cleaning 5.5-room apartment in Wollishofen, ZH. Handover without cleaning-related complaints."), null),
+            new L("Endreinigung 5.5 Zimmer Wohnung in Wollishofen, ZH. Wohnungsabgabe ohne Reinigungsbeanstandungen.", "End-of-lease cleaning 5.5-room apartment in Wollishofen, ZH. Handover without cleaning-related complaints."), "/"),
         ("/img/projects/kueche.webp",
             new L("Endreinigung 3.5 Zimmer Wohnung Oerlikon", "End-of-lease cleaning of a 3.5-room apartment in Oerlikon"), 800, 363,
-            new L("Endreinigung 3.5 Zimmer Wohnung in Oerlikon, Zürich. Abnahme ohne Reinigungsbeanstandungen.", "End-of-lease cleaning 3.5-room apartment in Oerlikon, Zürich. Handover without cleaning-related complaints."), null),
+            new L("Endreinigung 3.5 Zimmer Wohnung in Oerlikon, Zürich. Abnahme ohne Reinigungsbeanstandungen.", "End-of-lease cleaning 3.5-room apartment in Oerlikon, Zürich. Handover without cleaning-related complaints."), "/"),
         ("/img/projects/wohnzimmer.webp",
             new L("Endreinigung 4.5 Zimmer Wohnung Altstetten", "End-of-lease cleaning of a 4.5-room apartment in Altstetten"), 800, 322,
-            new L("Endreinigung 4.5 Zimmer Wohnung in Altstetten, Zürich. Abnahme ohne Reinigungsbeanstandungen.", "End-of-lease cleaning 4.5-room apartment in Altstetten, Zürich. Handover without cleaning-related complaints."), null),
+            new L("Endreinigung 4.5 Zimmer Wohnung in Altstetten, Zürich. Abnahme ohne Reinigungsbeanstandungen.", "End-of-lease cleaning 4.5-room apartment in Altstetten, Zürich. Handover without cleaning-related complaints."), "/"),
         ("/img/affoltern/apartment-55-photo-1.webp",
             new L("Küche der 5.5-Zimmer-Wohnung in Affoltern am Albis", "Kitchen of the 5.5-room apartment in Affoltern am Albis"), 1200, 675,
             new L("Endreinigung einer 5.5-Zimmer-Wohnung in Affoltern am Albis, ZH.", "End-of-lease cleaning of a 5.5-room apartment in Affoltern am Albis, ZH."), "/umzugsreinigung-affoltern-am-albis"),
         ("/img/projects/bad-wanne.webp",
             new L("Endreinigung 3.5 Zimmer Wohnung Seefeld", "End-of-lease cleaning of a 3.5-room apartment in Seefeld"), 800, 603,
-            new L("Endreinigung 3.5 Zimmer Wohnung in Seefeld, Zürich. Abnahme ohne Reinigungsbeanstandungen.", "End-of-lease cleaning 3.5-room apartment in Seefeld, Zürich. Handover without cleaning-related complaints."), null),
+            new L("Endreinigung 3.5 Zimmer Wohnung in Seefeld, Zürich. Abnahme ohne Reinigungsbeanstandungen.", "End-of-lease cleaning 3.5-room apartment in Seefeld, Zürich. Handover without cleaning-related complaints."), "/"),
         ("/img/projects/balkon.webp",
             new L("Endreinigung 4.5 Zimmer Wohnung Höngg", "End-of-lease cleaning of a 4.5-room apartment in Höngg"), 800, 533,
-            new L("Endreinigung 4.5 Zimmer Wohnung in Höngg, Zürich. Abnahme ohne Reinigungsbeanstandungen.", "End-of-lease cleaning 4.5-room apartment in Höngg, Zürich. Handover without cleaning-related complaints."), null),
+            new L("Endreinigung 4.5 Zimmer Wohnung in Höngg, Zürich. Abnahme ohne Reinigungsbeanstandungen.", "End-of-lease cleaning 4.5-room apartment in Höngg, Zürich. Handover without cleaning-related complaints."), "/"),
     };
 }
 
@@ -114,7 +145,7 @@
     @* Floating trust badge (StandorteTrustBadge): desktop only, open by default, collapsible; hidden without a verified rating. *@
     @if (rating != null)
     {
-        <aside id="standorte-trust-badge" aria-label="@copy.FloatingTrustLabel" data-testid="hub-floating-trust" class="fixed right-4 top-[40%] z-30 hidden -translate-y-1/2 print:hidden min-[1360px]:block">
+        <aside id="standorte-trust-badge" aria-label="@copy.FloatingTrustLabel" data-testid="hub-floating-trust" class="fixed right-4 top-[40%] z-30 hidden origin-right -translate-y-1/2 scale-[0.47775] print:hidden min-[1360px]:block">
             <div id="hub-badge-open">
                 <div class="relative w-[168px] rounded-2xl border border-[#033F7C]/15! bg-card p-3 pt-4 text-card-foreground shadow-[0_12px_35px_rgba(8,43,80,0.16)]">
                     <button type="button" id="hub-badge-collapse" aria-label="@copy.FloatingTrustCollapse" aria-expanded="true" aria-controls="standorte-trust-badge" class="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full text-[#033F7C] transition-colors hover:bg-[#033F7C]/5 @focusRing">
@@ -152,10 +183,10 @@
         </aside>
     }
 
-    <div class="pt-20 md:pt-28">
+    <div class="pt-[65px] md:pt-[101px]">
         <!-- Hero -->
         <section id="standorte-hero" class="bg-[linear-gradient(120deg,#082B50_0%,#082B50_45%,#033F7C_100%)] text-primary-foreground">
-            <div class="mx-auto grid max-w-7xl items-center gap-8 px-4 py-8 sm:px-6 md:py-12 lg:grid-cols-[55fr_45fr] lg:gap-12 lg:px-8 lg:py-14">
+            <div class="mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 sm:px-6 md:min-h-[42.875rem] md:py-14 lg:min-h-[42rem] lg:grid-cols-[55fr_45fr] lg:gap-12 lg:px-8 lg:py-14">
                 <div>
                     <nav aria-label="@copy.BreadcrumbLabel" class="mb-4 text-xs text-primary-foreground/70">
                         @* no whitespace between the inline items: JSX renders none *@
@@ -197,12 +228,19 @@
                     </div>
                 </div>
 
+                <div id="hub-map-wrap">
                 <figure class="mx-auto w-full max-w-sm lg:max-w-[27rem]">
                     <svg viewBox="@StandorteMapData.ViewBox" role="group" aria-label="@mapAlt" class="h-auto w-full" data-testid="hub-map">
                         <defs>
                             <filter id="hub-map-glow" x="-20%" y="-20%" width="140%" height="140%">
                                 <feGaussianBlur stdDeviation="9" />
                             </filter>
+                            <filter id="hub-map-fade" filterUnits="userSpaceOnUse" x="-140" y="280" width="460" height="480">
+                                <feGaussianBlur stdDeviation="17" />
+                            </filter>
+                            <clipPath id="hub-map-nearby-clip">
+                                <path d="@StandorteNearbyData.Outline" />
+                            </clipPath>
                             <linearGradient id="hub-map-served" x1="0" y1="0" x2="1" y2="1">
                                 <stop offset="0" stop-color="#4FA8FF" />
                                 <stop offset="1" stop-color="#1D74D8" />
@@ -212,6 +250,32 @@
                         {
                             <path d="@d.D" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.28)" stroke-width="1" stroke-linejoin="round" class="motion-safe:transition-colors hover:fill-[rgba(255,255,255,0.18)] hover:stroke-[rgba(255,255,255,0.6)]" />
                         }
+
+                        @* Neighbouring service areas: real municipal land, strongest along the Bezirk Affoltern border. *@
+                        <g clip-path="url(#hub-map-nearby-clip)" pointer-events="none" data-testid="hub-map-nearby-shade">
+                            <path d="@StandorteNearbyData.Outline" fill="#4FA8FF" fill-opacity="0.22" />
+                            @* The City of Zug is served throughout, so it keeps a fuller tone than the fading edge. *@
+                            @foreach (var a in nearbyAreas.Where(a => a.Municipality == "Zug"))
+                            {
+                                <path d="@a.D" fill="#4FA8FF" fill-opacity="0.38" />
+                            }
+                            @if (affolternDistrict != null)
+                            {
+                                <path d="@affolternDistrict.D" fill="#4FA8FF" stroke="#4FA8FF" stroke-width="96" stroke-linejoin="round" opacity="0.8" filter="url(#hub-map-fade)" />
+                            }
+                        </g>
+                        @foreach (var area in nearbyAreas)
+                        {
+                            var place = nearbyPlaces.FirstOrDefault(p => p.Municipality == area.Municipality);
+                            if (place == null) { continue; }
+                            var areaLabel = $"{place.Plz} {place.Name}, {place.Canton}";
+                            <g role="button" tabindex="0" aria-label="@areaLabel" aria-pressed="false" aria-controls="hub-nearby-selection" data-area="@area.Municipality" data-plz="@place.Plz" data-name="@place.Name" class="group cursor-pointer outline-none">
+                                <title>@areaLabel</title>
+                                <path d="@area.D" fill="rgba(169,214,255,0)" stroke="rgba(169,214,255,0.3)" stroke-width="0.5" stroke-linejoin="round" class="motion-safe:transition-colors group-hover:fill-[rgba(169,214,255,0.35)] group-focus-visible:fill-[rgba(169,214,255,0.35)] group-focus-visible:stroke-[#F6A153] group-focus-visible:[stroke-width:2]" />
+                            </g>
+                        }
+                        <path d="@StandorteNearbyData.Outline" fill="none" stroke="#8CC6FF" stroke-width="1.4" stroke-linejoin="round" pointer-events="none" data-testid="hub-map-nearby-outline" />
+
                         <g filter="url(#hub-map-glow)" opacity="0.7" pointer-events="none">
                             @foreach (var d in servedDistricts)
                             {
@@ -227,27 +291,40 @@
                             </a>
                         }
                         <path d="@StandorteMapData.Lakes" fill="#0B3560" stroke="rgba(255,255,255,0.25)" stroke-width="0.8" pointer-events="none" />
+                        @* Ring around the place picked on the map or found by the search (moved by the page script). *@
+                        <circle id="hub-map-selected-ring" cx="0" cy="0" r="11" fill="none" stroke="#F6A153" stroke-width="2" pointer-events="none" display="none" data-testid="hub-map-selected-ring" />
                         <g font-family="inherit" text-anchor="middle" aria-hidden="true" pointer-events="none">
                             @MapText(StandorteMapData.LakeLabelX, StandorteMapData.LakeLabelY, "font-size=\"9\" font-style=\"italic\" fill=\"rgba(255,255,255,0.6)\"", copy.MapLake, $"transform=\"rotate(38 {N(StandorteMapData.LakeLabelX)} {N(StandorteMapData.LakeLabelY)})\"")
                             @foreach (var d in otherDistricts)
                             {
                                 @MapText(d.X, d.Y, "font-size=\"11\" fill=\"rgba(255,255,255,0.5)\" dominant-baseline=\"middle\"", d.Name)
                             }
-                            @foreach (var d in servedDistricts)
+                            @* The Affoltern district is named by its town label and base marker below. *@
+                            @foreach (var d in servedDistricts.Where(d => d.Slug != "affoltern"))
                             {
                                 @MapText(d.X, d.Y, "font-size=\"14\" font-weight=\"700\" fill=\"#ffffff\" stroke=\"#0B4A8F\" stroke-width=\"3\" paint-order=\"stroke\" stroke-linejoin=\"round\" dominant-baseline=\"middle\"", d.Name)
                             }
+                            @foreach (var place in shownPlaces)
+                            {
+                                var p = StandorteMapData.Position(place.Easting, place.Northing);
+                                @MapText(p.X, p.Y, "font-size=\"11\" font-weight=\"600\" fill=\"#ffffff\" stroke=\"#082B50\" stroke-width=\"3.142857142857143\" paint-order=\"stroke\" stroke-linejoin=\"round\" dominant-baseline=\"middle\"", place.Name, $"data-place-label=\"{E(place.Name)}\"")
+                            }
+                        </g>
+                        @* The company base is the only point marker; service areas are shown as land, not points. *@
+                        <g data-testid="hub-map-base" pointer-events="none">
+                            <title>@copy.MapBase</title>
+                            <circle cx="@F(baseMarker.X)" cy="@F(baseMarker.Y)" r="4.5" fill="#F6A153" stroke="#ffffff" stroke-width="1.6" />
+                            @MapText(baseMarker.X, baseMarker.Y - 11, "text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" stroke=\"#0B4A8F\" stroke-width=\"3\" paint-order=\"stroke\" stroke-linejoin=\"round\" dominant-baseline=\"middle\"", StandorteNearbyData.Base.Name, "aria-hidden=\"true\"")
                         </g>
                     </svg>
                     <figcaption class="mt-2 flex items-center justify-between gap-4 text-xs text-primary-foreground/80">
-                        <span class="flex items-center gap-2">
-                            <span class="h-3 w-3 rounded-sm bg-[#4FA8FF] shadow-[0_0_8px_2px_rgba(79,168,255,0.7)]" aria-hidden="true"></span>
-                            @copy.MapLegend
+                        <span class="flex items-center gap-2" data-testid="hub-map-legend">
+                            <span class="h-3 w-3 rounded-sm bg-[#4FA8FF] shadow-[0_0_8px_2px_rgba(79,168,255,0.7)]" aria-hidden="true"></span>@copy.MapLegend
                         </span>
-                        @* leading-4: in Tailwind v3 the parent's text-xs line height (1rem) is inherited as 16px *@
-                        <span class="text-[11px] leading-4 text-primary-foreground/60">@copy.MapCredit</span>
                     </figcaption>
+                    <div id="hub-nearby-selection" aria-live="polite"></div>
                 </figure>
+                </div>
             </div>
         </section>
 
@@ -430,6 +507,61 @@
                     </li>
                 </ul>
 
+                @* Neighbouring cantons: covered municipalities only, shown on the map above; no local pages. *@
+                <ul class="mt-5 grid gap-5 lg:grid-cols-2" data-testid="hub-canton-cards">
+                    @foreach (var group in nearbyGroups)
+                    {
+                        var groupAreas = nearbyAreas.Where(a => a.Canton == group.Canton).ToList();
+                        var frame = Frame(groupAreas.Select(a => a.D));
+                        <li data-canton="@group.Canton">
+                            <article class="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-sm sm:flex-row">
+                                <div class="relative overflow-hidden bg-[#082B50] sm:w-2/5 sm:shrink-0">
+                                    <svg viewBox="@frame.ViewBox" role="img" aria-label="@copy.CantonMapAlt(group.Name)" class="aspect-[4/3] h-full w-full" preserveAspectRatio="xMidYMid slice">
+                                        <defs>
+                                            <linearGradient id="hub-canton-@group.Slug" x1="0" y1="0" x2="1" y2="1">
+                                                <stop offset="0" stop-color="#4FA8FF" />
+                                                <stop offset="1" stop-color="#1D74D8" />
+                                            </linearGradient>
+                                        </defs>
+                                        @foreach (var area in groupAreas)
+                                        {
+                                            <path d="@area.D" data-canton-area="@area.Municipality" data-gradient="hub-canton-@group.Slug" fill="url(#hub-canton-@group.Slug)" stroke="#082B50" stroke-width="@F(frame.Unit * 0.9)" stroke-linejoin="round" />
+                                        }
+                                        <path d="@StandorteMapData.Lakes" fill="#0B3560" stroke="rgba(255,255,255,0.25)" stroke-width="@F(frame.Unit * 0.5)" />
+                                    </svg>
+                                    <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,43,80,0)_45%,rgba(8,43,80,0.9)_100%)]" aria-hidden="true"></div>
+                                    <h3 class="absolute inset-x-4 bottom-3 text-white">
+                                        <span class="block text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F6A153]">@copy.CantonEyebrow</span>
+                                        <span class="block text-2xl font-bold leading-tight tracking-tight text-white">@group.Name</span>
+                                    </h3>
+                                </div>
+                                <div class="flex flex-1 flex-col p-4">
+                                    <p class="text-sm leading-relaxed text-muted-foreground">@copy.CantonIntro(group.Name)</p>
+                                    <ul class="mt-3 flex flex-wrap gap-2">
+                                        @foreach (var item in group.Card)
+                                        {
+                                            var cardPlace = nearbyPlaces.FirstOrDefault(p => p.Name == item.Place);
+                                            if (cardPlace == null) { continue; }
+                                            var pillLabel = item.Label != null ? item.Label[lang] : cardPlace.Name;
+                                            var pillNames = new List<string> { cardPlace.Name };
+                                            if (item.Includes != null) { pillNames.AddRange(item.Includes); }
+                                            @* Prefill the calculator only with a postcode it accepts; otherwise open the contact enquiry. *@
+                                            var pillHref = StandorteNearbyData.CalculatorAccepts(cardPlace.Plz) ? "/calculator?zip=" + cardPlace.Plz : "#kontakt";
+                                            <li>
+                                                <a href="@pillHref" data-pill-municipality="@cardPlace.Municipality" data-pill-names="@(string.Join("|", pillNames))" class="inline-flex min-h-9 items-center rounded-full border px-3.5 py-1.5 text-sm font-semibold leading-tight motion-safe:transition-colors @pillNormal @focusRing">@pillLabel</a>
+                                            </li>
+                                        }
+                                    </ul>
+                                    <a href="#kontakt" class="mt-auto flex items-center justify-between rounded pt-4 text-sm font-semibold text-[#033F7C] @focusRing">
+                                        @copy.CantonCta(group.Name)
+                                        @Icon("arrowright", "h-4 w-4")
+                                    </a>
+                                </div>
+                            </article>
+                        </li>
+                    }
+                </ul>
+
                 <details class="mt-4 rounded-lg border border-border bg-muted/20 px-4 py-3 text-xs text-muted-foreground">
                     <summary class="inline-flex cursor-pointer list-none rounded font-semibold text-[#033F7C] [&::-webkit-details-marker]:hidden @focusRing">@copy.ImageCredits</summary>
                     <p class="mt-2">@copy.ImageCreditsNote</p>
@@ -482,7 +614,7 @@
                         <li>
                             @if (project.Href != null)
                             {
-                                <a href="@project.Href" aria-label="@(project.Caption[lang] + " " + (lang == "de" ? "Reinigungsprojekt in Affoltern am Albis ansehen" : "View cleaning project in Affoltern am Albis"))" class="block h-full rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">@figure</a>
+                                <a href="@project.Href" aria-label="@(project.Caption[lang] + " " + (project.Href == "/" ? (lang == "de" ? "Zur Startseite" : "View homepage") : (lang == "de" ? "Reinigungsprojekt in Affoltern am Albis ansehen" : "View cleaning project in Affoltern am Albis")))" class="block h-full rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">@figure</a>
                             }
                             else
                             {
@@ -545,43 +677,142 @@
   if (!dataEl || !input || !box || !resultsEl || !tpl) return;
   var D = JSON.parse(dataEl.textContent);
 
-  var norm = function (v) {
-    return v.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+  // ---- Search index: port of hubSearchIndex / searchHub (standorteHubData.ts) ----
+  var normalize = function (value) {
+    return value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
       .replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u')
       .replace(/[^a-z0-9]+/g, ' ').trim();
   };
-  var index = D.index.map(function (e) { e.nn = norm(e.name); e.nm = norm(e.municipality); return e; })
-    .sort(function (a, b) { return a.name.localeCompare(b.name, 'de', { numeric: true }); });
-  // Postcode searches list a shared postcode's localities in data order (main locality first).
-  var byPlz = index.slice().sort(function (a, b) { return a.plz.localeCompare(b.plz) || a.rank - b.rank; });
+  // "Buchs ZH", "Aesch (Neftenbach)" -> the bare place name, for comparing with the municipality.
+  var bareLocality = function (name) { return normalize(name.replace(/\s*\(.*\)$/, '').replace(/\s+ZH$/, '')); };
+  var isTown = function (entry) { return bareLocality(entry.locality.replace(/\s+AG$/, '')) === bareLocality(entry.municipalities[0]); };
 
-  // Locality names first, then the other localities of a municipality named exactly (e.g. "Freienstein-Teufen",
-  // "Thalwil" -> Gattikon); a partial municipality name is only a fallback when no locality name matches.
-  var byName = function (pool, q) {
-    var hits = pool.filter(function (e) { return e.nn.indexOf(q) !== -1; });
-    if (hits.length === 0) hits = pool.filter(function (e) { return e.nm.indexOf(q) !== -1; });
-    var starts = hits.filter(function (e) { return e.nn.indexOf(q) === 0; });
-    var rest = hits.filter(function (e) { return starts.indexOf(e) === -1; });
-    var muni = pool.filter(function (e) { return e.nm === q && hits.indexOf(e) === -1; });
-    return starts.concat(rest, muni);
+  var index = (function () {
+    var groups = new Map();
+    D.rows.forEach(function (row) {
+      var plz = row[0], locality = row[1], municipality = row[2], slug = row[3], share = row[4], shared = row[5];
+      var region = D.regions[slug];
+      var nearby = D.nearby[slug];
+      if (!region && !nearby) return;
+      var own = null;
+      for (var i = 0; i < D.own.length; i++) {
+        if (D.own[i].slug === slug && D.own[i].name === municipality) { own = D.own[i]; break; }
+      }
+      var url = own ? own.url : (region ? region.url : '/standorte#kontakt');
+      var key = plz + '|' + locality + '|' + url;
+      var existing = groups.get(key);
+      if (existing) {
+        if (existing.municipalities.indexOf(municipality) === -1) existing.municipalities.push(municipality);
+        existing.share += share;
+        return;
+      }
+      var kreis = slug === 'zuerich' && locality === 'Zürich' ? D.kreis[plz] : undefined;
+      groups.set(key, {
+        name: kreis ? 'Zürich, ' + kreis : locality,
+        locality: locality,
+        plz: plz,
+        url: url,
+        ownPage: Boolean(own),
+        serviceArea: Boolean(nearby),
+        ownPageName: own && bareLocality(locality) !== normalize(own.name) ? own.name : undefined,
+        regionLabel: region ? region.label : (nearby ? nearby.label : ''),
+        regionName: nearby ? nearby.name : undefined,
+        municipalities: [municipality],
+        partial: shared,
+        showMunicipalities: false,
+        share: share
+      });
+    });
+    var entries = Array.from(groups.entries());
+    var placeOf = function (key) { return key.slice(0, key.lastIndexOf('|')); };
+    var splitCount = new Map();
+    entries.forEach(function (pair) {
+      var place = placeOf(pair[0]);
+      splitCount.set(place, (splitCount.get(place) || 0) + 1);
+    });
+    return entries
+      .map(function (pair) {
+        var entry = pair[1];
+        var split = (splitCount.get(placeOf(pair[0])) || 0) > 1;
+        entry.showMunicipalities = entry.partial || split || bareLocality(entry.locality) !== normalize(entry.municipalities[0]);
+        return entry;
+      })
+      .sort(function (a, b) {
+        return a.plz.localeCompare(b.plz) ||
+          // Within a neighbouring service area, the town itself comes before its hamlets (6300 Zug before Zugerberg).
+          (a.serviceArea && b.serviceArea ? Number(isTown(b)) - Number(isTown(a)) : 0) ||
+          b.share - a.share ||
+          a.name.localeCompare(b.name, 'de');
+      });
+  })();
+
+  // Names an entry answers to: its locality, its municipalities and "b." written out as "bei".
+  var entryNames = function (entry) {
+    var names = [entry.locality].concat(entry.municipalities);
+    if (entry.name !== entry.locality) names.push(entry.name);
+    if (/\bb\.\s/.test(entry.locality)) names.push(entry.locality.replace(/\bb\.\s/, 'bei '));
+    return names.map(normalize);
+  };
+  var nameRank = function (entry, text) {
+    var names = entryNames(entry);
+    var own = names[0];
+    var others = names.slice(1);
+    if (own === text || bareLocality(entry.locality) === text) return 0;
+    if (own.indexOf(text) === 0) return 1;
+    if (others.some(function (n) { return n === text; })) return 2;
+    if (others.some(function (n) { return n.indexOf(text) === 0; })) return 3;
+    if (names.some(function (n) { return n.indexOf(text) !== -1; })) return 4;
+    return -1;
   };
 
+  // A full postcode matches exactly and lists every locality under it; shorter digits match the leading digits.
+  // An unknown postcode or name returns nothing: there is no nearest-number fallback.
   var searchHub = function (query) {
-    var q = norm(query);
+    var q = normalize(query);
     if (q.length < 2) return [];
-    if (/^\d+$/.test(q)) return byPlz.filter(function (e) { return e.plz.indexOf(q) === 0; }).slice(0, D.limit);
-    // Postcode plus locality, in either order: "8134 Adliswil", "Adliswil 8134".
-    var m = q.match(/^(\d{4}) (.+)$/) || q.match(/^(.+) (\d{4})$/);
-    if (m) {
-      var plz = /^\d{4}$/.test(m[1]) ? m[1] : m[2];
-      var text = plz === m[1] ? m[2] : m[1];
-      return byName(byPlz.filter(function (e) { return e.plz === plz; }), text).slice(0, D.limit);
-    }
-    return byName(index, q).slice(0, D.limit);
+    var tokens = q.split(' ');
+    // Two to four digits are a postcode; a single digit belongs to a name such as "Kreis 3".
+    var isPostcode = function (t) { return /^\d{2,}$/.test(t); };
+    var digitTokens = tokens.filter(isPostcode);
+    if (digitTokens.length > 1 || (digitTokens.length ? digitTokens[0].length : 0) > 4) return [];
+    var digits = digitTokens.length ? digitTokens[0] : '';
+    var text = tokens.filter(function (t) { return !isPostcode(t); }).join(' ');
+
+    var hits = index;
+    if (digits) hits = hits.filter(function (e) { return digits.length === 4 ? e.plz === digits : e.plz.indexOf(digits) === 0; });
+    if (!text) return digits.length === 4 ? hits : hits.slice(0, D.limit);
+
+    var ranked = hits
+      .map(function (entry) { return { entry: entry, rank: nameRank(entry, text) }; })
+      .filter(function (r) { return r.rank >= 0; })
+      .sort(function (a, b) {
+        return a.rank - b.rank ||
+          Number(a.entry.partial) - Number(b.entry.partial) ||
+          b.entry.share - a.entry.share ||
+          a.entry.plz.localeCompare(b.entry.plz);
+      })
+      .map(function (r) { return r.entry; });
+    return digits.length === 4 ? ranked : ranked.slice(0, D.limit);
   };
 
-  var arrow = function (cls) {
-    return '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="' + cls + '" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+  var municipalitiesText = function (names, partial) {
+    return (partial ? D.munPartial : '') + (names.length === 1 ? D.munOne : D.munMany) + D.munLink + names.join(', ');
+  };
+  var confirmText = function (place, canton) {
+    return D.mapConfirm.replace('{place}', function () { return place; }).replace('{canton}', function () { return canton; });
+  };
+
+  // ---- DOM helpers ----
+  var ring = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6A153] focus-visible:ring-offset-2';
+  var icon = function (inner, cls) {
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="' + cls + '" aria-hidden="true">' + inner + '</svg>';
+  };
+  var arrow = function (cls) { return icon('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>', cls); };
+  var badgeCheck = function (cls) {
+    return icon('<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/>', cls);
+  };
+  var mapPin = function (cls) {
+    return icon('<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>', cls);
   };
   var el = function (tag, cls, text) {
     var n = document.createElement(tag);
@@ -590,8 +821,94 @@
     return n;
   };
 
+  // ---- Map selection (StandorteMap / StandorteCantonCards) ----
+  var mapWrap = document.getElementById('hub-map-wrap');
+  var areaEls = Array.prototype.slice.call(document.querySelectorAll('[data-area]'));
+  var selRing = document.getElementById('hub-map-selected-ring');
+  var panel = document.getElementById('hub-nearby-selection');
+  var cantonPaths = Array.prototype.slice.call(document.querySelectorAll('[data-canton-area]'));
+  var pills = Array.prototype.slice.call(document.querySelectorAll('[data-pill-municipality]'));
+  var pillOn = ['border-[#033F7C]!', 'bg-[#033F7C]', 'text-white'];
+  var pillOff = ['border-[#033F7C]/20!', 'bg-[#033F7C]/5', 'text-[#082B50]', 'hover:bg-[#033F7C]/10'];
+  var picked = null; // a place chosen on the map or with "Show on the map"
+
+  var placeByName = function (name) {
+    for (var i = 0; i < D.places.length; i++) if (D.places[i].name === name) return D.places[i];
+    return null;
+  };
+  var groupOfMunicipality = function (municipality) {
+    var area = null;
+    for (var i = 0; i < D.places.length; i++) if (D.places[i].municipality === municipality) { area = D.places[i]; break; }
+    if (!area) return null;
+    for (var slug in D.nearby) if (D.nearby[slug].canton === area.canton) return D.nearby[slug];
+    return null;
+  };
+  var toSelection = function (entry) { return { plz: entry.plz, name: entry.locality, municipality: entry.municipalities[0] }; };
+
+  var applySelection = function (sel) {
+    areaEls.forEach(function (g) {
+      var on = !!sel && g.getAttribute('data-area') === sel.municipality;
+      g.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var p = g.querySelector('path');
+      p.setAttribute('fill', on ? 'rgba(169,214,255,0.6)' : 'rgba(169,214,255,0)');
+      p.setAttribute('stroke', on ? '#ffffff' : 'rgba(169,214,255,0.3)');
+      p.setAttribute('stroke-width', on ? '1.8' : '0.5');
+    });
+    var sp = sel ? placeByName(sel.name) : null;
+    if (selRing) {
+      if (sp) { selRing.setAttribute('cx', sp.x); selRing.setAttribute('cy', sp.y); selRing.removeAttribute('display'); }
+      else selRing.setAttribute('display', 'none');
+    }
+    if (panel) {
+      var group = sel ? groupOfMunicipality(sel.municipality) : null;
+      panel.textContent = '';
+      if (sel && group) {
+        panel.className = 'pt-2 text-sm text-primary-foreground';
+        var p1 = document.createElement('p');
+        p1.appendChild(el('span', 'font-semibold', confirmText(sel.plz + ' ' + sel.name, group.name)));
+        p1.appendChild(document.createTextNode(' '));
+        var link = el('a', 'inline-flex items-center gap-1 rounded underline underline-offset-4 focus-visible:ring-trust-gold');
+        link.setAttribute('href', '#kontakt');
+        link.appendChild(document.createTextNode(D.serviceArea));
+        link.insertAdjacentHTML('beforeend', arrow('h-3 w-3'));
+        p1.appendChild(link);
+        panel.appendChild(p1);
+      } else {
+        panel.removeAttribute('class');
+      }
+    }
+    cantonPaths.forEach(function (path) {
+      var on = !!sel && path.getAttribute('data-canton-area') === sel.municipality;
+      path.setAttribute('fill', on ? '#A9D6FF' : 'url(#' + path.getAttribute('data-gradient') + ')');
+    });
+    pills.forEach(function (pill) {
+      var on = !!sel && pill.getAttribute('data-pill-municipality') === sel.municipality &&
+        pill.getAttribute('data-pill-names').split('|').indexOf(sel.name) !== -1;
+      pillOn.forEach(function (c) { pill.classList.toggle(c, on); });
+      pillOff.forEach(function (c) { pill.classList.toggle(c, !on); });
+    });
+  };
+
+  var pickPlace = function (sel, scroll) {
+    picked = sel;
+    applySelection(sel);
+    if (scroll && mapWrap && mapWrap.scrollIntoView) mapWrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+  areaEls.forEach(function (g) {
+    var choose = function () {
+      pickPlace({ plz: g.getAttribute('data-plz'), name: g.getAttribute('data-name'), municipality: g.getAttribute('data-area') }, false);
+    };
+    g.addEventListener('click', choose);
+    g.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(); }
+    });
+  });
+
+  // ---- Search ----
   var clearBtn = null;
   var setQuery = function (value) {
+    // A new search replaces a place picked earlier on the map.
+    picked = null;
     var u = new URL(window.location.href);
     if (value) u.searchParams.set('q', value); else u.searchParams.delete('q');
     window.history.replaceState(window.history.state, '', u.pathname + u.search + u.hash);
@@ -620,11 +937,11 @@
     status.setAttribute('role', 'status');
     status.setAttribute('aria-live', 'polite');
     if (searched && results.length > 0) status.textContent = results.length === 1 ? D.countOne : D.countMany.replace('{n}', String(results.length));
-    if (searched && results.length === 0) status.textContent = D.noMatch.replace('{q}', trimmed);
+    if (searched && results.length === 0) status.textContent = D.noMatch.replace('{q}', function () { return trimmed; });
     resultsEl.appendChild(status);
 
     if (searched && results.length === 0) {
-      var contact = el('a', 'mt-2 inline-flex items-center gap-1 rounded text-sm font-semibold text-[#033F7C] underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6A153] focus-visible:ring-offset-2');
+      var contact = el('a', 'mt-2 inline-flex items-center gap-1 rounded text-sm font-semibold text-[#033F7C] underline underline-offset-4 ' + ring);
       contact.setAttribute('href', '#kontakt');
       contact.appendChild(document.createTextNode(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(copy.ContactLink, StandorteHubData.JsonOptions))));
       contact.insertAdjacentHTML('beforeend', arrow('h-4 w-4'));
@@ -634,20 +951,51 @@
       var ul = el('ul', 'mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4');
       results.forEach(function (entry) {
         var li = document.createElement('li');
-        var a = el('a', 'flex h-full flex-col rounded-lg border border-border bg-background px-3 py-2.5 motion-safe:transition-colors hover:border-[#033F7C]! focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6A153] focus-visible:ring-offset-2');
-        a.setAttribute('href', entry.url);
-        a.appendChild(el('span', 'text-sm font-semibold text-[#082B50]', entry.plz + ' ' + entry.name));
-        var sub = el('span', 'mt-0.5 flex items-center gap-1 text-xs text-[#033F7C]', entry.ownPage ? D.ownPage : D.regionPage.replace('{region}', entry.regionLabel));
-        sub.insertAdjacentHTML('beforeend', arrow('h-3 w-3'));
-        a.appendChild(sub);
-        li.appendChild(a);
+        if (entry.serviceArea) {
+          // A neighbouring service area has no page of its own: confirm the service, show it on the map, offer the enquiry.
+          var card = el('div', 'flex h-full flex-col rounded-lg border border-[#033F7C]/40! bg-[#F4F7FA] px-3 py-2.5');
+          card.setAttribute('data-service-area', entry.locality);
+          card.appendChild(el('span', 'text-sm font-semibold text-[#082B50]', entry.plz + ' ' + entry.name));
+          var ok = el('span', 'mt-0.5 flex items-start gap-1 text-xs font-medium text-[#0B6B3A]');
+          ok.insertAdjacentHTML('beforeend', badgeCheck('mt-0.5 h-3.5 w-3.5 shrink-0'));
+          ok.appendChild(document.createTextNode(confirmText(entry.name, entry.regionName || '')));
+          card.appendChild(ok);
+          if (entry.showMunicipalities) card.appendChild(el('span', 'mt-0.5 text-xs text-muted-foreground', municipalitiesText(entry.municipalities, entry.partial)));
+          var actions = el('span', 'mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-1.5 text-xs text-[#033F7C]');
+          var show = el('button', 'inline-flex min-h-6 items-center gap-1 rounded font-semibold underline underline-offset-4 ' + ring);
+          show.setAttribute('type', 'button');
+          show.insertAdjacentHTML('beforeend', mapPin('h-3 w-3'));
+          show.appendChild(document.createTextNode(D.mapShow));
+          show.addEventListener('click', function () { pickPlace(toSelection(entry), true); });
+          actions.appendChild(show);
+          var enquiry = el('a', 'inline-flex min-h-6 items-center gap-1 rounded underline underline-offset-4 ' + ring);
+          enquiry.setAttribute('href', '#kontakt');
+          enquiry.appendChild(document.createTextNode(D.serviceArea));
+          enquiry.insertAdjacentHTML('beforeend', arrow('h-3 w-3'));
+          actions.appendChild(enquiry);
+          card.appendChild(actions);
+          li.appendChild(card);
+        } else {
+          var a = el('a', 'flex h-full flex-col rounded-lg border border-border bg-background px-3 py-2.5 motion-safe:transition-colors hover:border-[#033F7C]! ' + ring);
+          a.setAttribute('href', entry.url);
+          a.appendChild(el('span', 'text-sm font-semibold text-[#082B50]', entry.plz + ' ' + entry.name));
+          if (entry.showMunicipalities) a.appendChild(el('span', 'mt-0.5 text-xs text-muted-foreground', municipalitiesText(entry.municipalities, entry.partial)));
+          var sub = el('span', 'mt-auto flex items-center gap-1 pt-0.5 text-xs text-[#033F7C]',
+            entry.ownPage && !entry.ownPageName ? D.ownPage : D.regionPage.replace('{region}', function () { return entry.ownPageName || entry.regionLabel; }));
+          sub.insertAdjacentHTML('beforeend', arrow('h-3 w-3'));
+          a.appendChild(sub);
+          li.appendChild(a);
+        }
         ul.appendChild(li);
       });
       resultsEl.appendChild(ul);
     }
+
+    // The map follows the search: its best hit is highlighted when it is a neighbouring service area.
+    applySelection(picked || (results.length > 0 && results[0].serviceArea ? toSelection(results[0]) : null));
   };
 
-  var readUrl = function () { input.value = new URLSearchParams(window.location.search).get('q') || ''; render(); };
+  var readUrl = function () { picked = null; input.value = new URLSearchParams(window.location.search).get('q') || ''; render(); };
 
   input.addEventListener('input', function () { setQuery(input.value); render(); });
   input.addEventListener('keydown', function (e) { if (e.key === 'Escape') { input.value = ''; setQuery(''); render(); } });

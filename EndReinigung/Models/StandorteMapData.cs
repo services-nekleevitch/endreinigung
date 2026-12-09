@@ -2,13 +2,23 @@ namespace EndReinigung.Models
 {
     /// <summary>
     /// Generated from rich-lease-shine/src/lib/standorteMapData.ts (swisstopo swissBOUNDARIES3D, © swisstopo).
-    /// District outlines, lakes and label positions are copied verbatim.
+    /// District outlines, lakes and label positions are copied verbatim (Lovable 5dfef61).
     /// </summary>
     public static class StandorteMapData
     {
         public sealed record MapDistrict(string Slug, string Name, string D, double X, double Y);
 
-        public const string ViewBox = "0 0 489 606";
+        public const string ViewBox = "-40 0 529 660";
+        /// <summary>Enlarged view of Bezirk Affoltern with the neighbouring Aargau and Zug service areas (same aspect ratio).</summary>
+        public const string ZoomViewBox = "-42 380 224.4 280";
+
+        /// <summary>
+        /// Existing Zürich outline projection: 100 m per SVG unit with 600 m padding.
+        /// Origin derived from swissBOUNDARIES3D 2026 Zürich canton bounds (LV95).
+        /// </summary>
+        public static (double X, double Y) Position(double easting, double northing) =>
+            ((easting - 2668644.906) / 100, (1283942.861 - northing) / 100);
+
         public const double LakeLabelX = 194.1;
         public const double LakeLabelY = 472.9;
         public const string Lakes = "M148.4,406.3L164.3,394.4L165.9,397.9L166.7,402.7L170.3,410.8L170.7,414.2L173.1,417.8L175.2,423.4L173.9,425.8L175.2,427.4L176.1,430.5L179.9,436.0L183.0,438.8L184.2,442.7L186.3,445.3L188.9,447.0L190.9,452.4L196.5,458.8L203.1,468.8L213.8,476.6L219.3,477.5L221.5,480.6L225.2,481.4L228.5,480.7L231.5,483.8L234.6,484.6L238.1,484.3L240.2,486.8L242.7,486.6L247.7,489.6L253.4,491.3L254.5,493.1L256.8,493.1L259.5,494.7L260.0,496.6L263.1,497.9L265.9,500.7L269.5,502.7L272.9,503.3L273.2,504.1L275.9,505.3L277.5,508.8L280.7,511.3L284.7,512.8L288.1,512.8L295.3,517.5L300.4,516.0L303.8,517.1L308.3,515.8L312.9,517.2L312.9,516.7L321.5,515.7L328.1,516.7L330.9,515.0L333.8,516.2L337.6,513.7L339.1,511.0L341.2,510.6L351.1,531.2L339.6,528.8L299.8,541.7L282.4,550.7L282.3,550.2L281.9,550.9L279.4,551.4L278.0,549.0L278.0,547.5L276.3,546.6L273.9,544.0L274.2,541.5L271.7,541.1L269.4,536.5L259.5,531.2L257.6,528.1L256.3,528.6L253.1,526.6L251.2,524.4L249.5,520.7L239.9,514.0L238.8,512.7L238.9,510.6L236.4,507.6L236.5,506.2L232.9,504.5L231.7,500.8L225.0,497.9L222.6,498.2L221.8,499.8L219.3,500.7L216.0,499.6L215.0,498.5L210.0,497.6L206.3,494.4L200.9,493.0L194.0,489.5L192.8,487.9L189.3,487.0L186.7,485.1L185.1,481.0L183.3,479.1L183.2,477.6L182.5,478.0L180.3,475.7L179.4,473.5L179.4,471.5L178.5,470.3L178.3,467.6L173.2,458.9L172.0,455.2L161.7,441.1L160.4,434.7L159.3,433.4L158.7,428.2L155.1,422.0L155.2,420.4L153.7,418.6L151.9,412.5L150.6,411.0L150.1,409.0L148.8,408.0ZM230.5,374.4L231.0,370.2L230.3,369.2L232.0,368.7L231.1,365.2L232.6,363.7L237.1,362.5L242.3,366.4L247.8,373.5L251.5,374.5L252.5,375.7L252.3,376.8L254.6,378.3L255.4,381.0L258.6,386.0L258.1,386.9L259.2,389.6L258.9,393.8L260.1,398.5L263.5,402.1L265.3,402.4L271.4,405.9L272.5,407.4L272.6,411.4L271.3,414.1L269.8,415.1L267.3,414.2L267.1,415.7L265.2,417.3L265.7,419.3L264.7,420.2L261.6,420.1L259.7,418.8L260.5,417.6L259.4,417.0L259.2,414.0L257.8,410.1L256.1,408.3L256.0,405.6L254.5,404.4L252.7,400.8L250.7,399.3L248.2,393.2L244.5,392.5L242.6,391.2L240.0,386.9L239.3,384.4L236.8,383.7L232.3,377.9Z";

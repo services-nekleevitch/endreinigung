@@ -14,8 +14,14 @@ last_migrated_commit=c4dd6c4f7bf65910d6dc48a629fa31682fd7d3ee
 # 2026-12-05: PARTIAL migration of /preise up to 33a523a (baseline still NOT moved): price hub DE /preise + EN /en/prices,
 #   Lovable metadata/English for this page (owner decision); owner deviations: rating badge 30% smaller, placed below the hero,
 #   WhatsApp button floats 1 cm below it (desktop). Praxis CHF 120 shown on /preise only (Praxisreinigung page still 180, owner decision).
-#   pending: menu/footer "Preise" link to /preise (ac0a2d6), Praxis 120 on its own page (d4c354d), Standorte hero tweaks of 2026-12-05,
-#            AXA logo on Airbnb/Büro/Praxis pages
+#   pending: Praxis 120 on its own page (d4c354d), AXA logo on Airbnb/Büro/Praxis pages
+#   (menu/footer "Preise" -> /preise done 2026-12-05 in 41cb084)
+# 2026-12-09: PARTIAL migration of /standorte up to 5dfef61 (incl. approved German meta description 0b6ab93; baseline still NOT moved):
+#   Aargau/Zug neighbouring areas on map + search + canton cards, official PLZ directory search, hero/badge/project-link updates.
+#   Production-specific: EN page URLs/@ids /en/locations, canton pills link to #kontakt because our calculator (site.js ZURICH_PLZ)
+#   rejects the 15 AG/ZG postcodes; "Umzugsreinigung Zürich" -> /umzugsreinigung-stadt-zuerich (owner confirmed).
+#   pending: calculator does not accept 8932 (Mettmenstetten) nor AG/ZG postcodes (Lovable 2ff3147 / moveOutServiceArea.ts),
+#            Reinigungsfirma Zürich redesign (c27033d), Mettmenstetten + Adliswil mobile redesigns (2026-12-07/08)
 lovable_repo=https://github.com/services-nekleevitch/rich-lease-shine.git
 
 # Previous baselines:

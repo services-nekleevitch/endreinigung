@@ -6,7 +6,7 @@ using System.Text.RegularExpressions;
 namespace EndReinigung.Models
 {
     /// <summary>
-    /// C# port of rich-lease-shine/src/lib/standorteHubData.ts (commit da93070) for the /standorte hub.
+    /// C# port of rich-lease-shine/src/lib/standorteHubData.ts (commit 5dfef61) for the /standorte hub.
     /// All German/English copy, regions, municipalities, FAQ, image credits and the JSON-LD graph
     /// come from here, so the page and its structured data cannot drift apart (same idea as Lovable).
     /// Map geometry lives in StandorteMapData.
@@ -52,10 +52,6 @@ namespace EndReinigung.Models
         public sealed record CityFact(string Value, L Label);
 
         public sealed record CityDistrict(string Kreis, string Quarters);
-
-        /// <param name="Municipality">Political municipality, matched only when no locality name matches.</param>
-        /// <param name="Rank">Order of entries that share a postcode (data order of StandorteSearchData).</param>
-        public sealed record SearchEntry(string Name, string Plz, string Url, bool OwnPage, L RegionLabel, string Municipality, int Rank);
 
         // ---- Regions -----------------------------------------------------------------------
 
@@ -176,6 +172,22 @@ namespace EndReinigung.Models
             public string MapLegend { get; init; } = "";
             public string MapLake { get; init; } = "";
             public string MapCredit { get; init; } = "";
+            public string MapNearbyLabel { get; init; } = "";
+            public string MapSelect { get; init; } = "";
+            public string MapConfirmTemplate { get; init; } = "";
+            public string MapShow { get; init; } = "";
+            public string CantonEyebrow { get; init; } = "";
+            public string CantonIntroTemplate { get; init; } = "";
+            public string CantonCtaTemplate { get; init; } = "";
+            public string CantonMapAltTemplate { get; init; } = "";
+            public string MapZoomIn { get; init; } = "";
+            public string MapZoomOut { get; init; } = "";
+            public string MapBase { get; init; } = "";
+            public string SearchServiceArea { get; init; } = "";
+            public string SearchMunicipalitiesPartial { get; init; } = "";
+            public string SearchMunicipalitiesOne { get; init; } = "";
+            public string SearchMunicipalitiesMany { get; init; } = "";
+            public string SearchMunicipalitiesLink { get; init; } = "";
             public string TrustHeading { get; init; } = "";
             public string RatingLabelTemplate { get; init; } = "";
             public string GoogleLabel { get; init; } = "";
@@ -218,12 +230,21 @@ namespace EndReinigung.Models
                 MapAltTemplate.Replace("{served}", served).Replace("{other}", other);
 
             public string RatingLabel(string rating) => RatingLabelTemplate.Replace("{rating}", rating);
+
+            public string MapConfirm(string place, string canton) =>
+                MapConfirmTemplate.Replace("{place}", place).Replace("{canton}", canton);
+
+            public string CantonIntro(string canton) => CantonIntroTemplate.Replace("{canton}", canton);
+
+            public string CantonCta(string canton) => CantonCtaTemplate.Replace("{canton}", canton);
+
+            public string CantonMapAlt(string canton) => CantonMapAltTemplate.Replace("{canton}", canton);
         }
 
         public static readonly Copy CopyDe = new()
         {
             MetaTitle = "Standorte & Einsatzgebiete im Kanton Zürich",
-            MetaDescription = "Entdecken Sie unsere Einsatzgebiete im Kanton Zürich. Finden Sie Ihren Stadtkreis, Bezirk oder Ihre Gemeinde und informieren Sie sich über unsere lokalen Reinigungsservices.",
+            MetaDescription = "Wir reinigen in allen 12 Zürcher Stadtkreisen und in sieben weiteren Bezirken. Finden Sie Ihre Gemeinde über die PLZ-Suche. Die Anfahrt ist im Fixpreis inbegriffen.",
             InLanguage = "de-CH",
             OgLocale = "de_CH",
             BreadcrumbLabel = "Brotkrümelnavigation",
@@ -249,6 +270,22 @@ namespace EndReinigung.Models
             MapLegend = "Unsere Einsatzgebiete",
             MapLake = "Zürichsee",
             MapCredit = "Geodaten © swisstopo",
+            MapNearbyLabel = "Weitere Einsatzgebiete nach Kanton",
+            MapSelect = "Ort wählen",
+            MapConfirmTemplate = "Ja, wir reinigen in {place} (Kanton {canton}).",
+            MapShow = "Auf der Karte zeigen",
+            CantonEyebrow = "Kanton",
+            CantonIntroTemplate = "In diesen Orten im Kanton {canton} reinigen wir.",
+            CantonCtaTemplate = "Anfrage für den Kanton {canton}",
+            CantonMapAltTemplate = "Karte unseres Einsatzgebiets im Kanton {canton}",
+            MapZoomIn = "Säuliamt, Freiamt und Zug vergrössern",
+            MapZoomOut = "Ganzen Kanton zeigen",
+            MapBase = "Unser Standort: Affoltern am Albis",
+            SearchServiceArea = "Anfrage für diesen Ort",
+            SearchMunicipalitiesPartial = "nur Gebiet der ",
+            SearchMunicipalitiesOne = "Gemeinde",
+            SearchMunicipalitiesMany = "Gemeinden",
+            SearchMunicipalitiesLink = " ",
             TrustHeading = "Darauf können Sie sich verlassen",
             RatingLabelTemplate = "{rating}/5 Bewertung auf",
             GoogleLabel = "Google-Bewertungen ansehen",
@@ -317,6 +354,22 @@ namespace EndReinigung.Models
             MapLegend = "Our service areas",
             MapLake = "Lake Zurich",
             MapCredit = "Geodata © swisstopo",
+            MapNearbyLabel = "Additional service areas by canton",
+            MapSelect = "Choose a locality",
+            MapConfirmTemplate = "Yes, we clean in {place} (canton of {canton}).",
+            MapShow = "Show on the map",
+            CantonEyebrow = "Canton of",
+            CantonIntroTemplate = "We clean in these places in the canton of {canton}.",
+            CantonCtaTemplate = "Enquire for the canton of {canton}",
+            CantonMapAltTemplate = "Map of our service area in the canton of {canton}",
+            MapZoomIn = "Zoom in on Säuliamt, Freiamt and Zug",
+            MapZoomOut = "Show the whole canton",
+            MapBase = "Our base: Affoltern am Albis",
+            SearchServiceArea = "Enquire for this locality",
+            SearchMunicipalitiesPartial = "only the part in the ",
+            SearchMunicipalitiesOne = "municipality",
+            SearchMunicipalitiesMany = "municipalities",
+            SearchMunicipalitiesLink = " of ",
             TrustHeading = "What you can rely on",
             RatingLabelTemplate = "{rating}/5 Rating on",
             GoogleLabel = "View Google reviews",
@@ -457,30 +510,9 @@ namespace EndReinigung.Models
 
         public static Region RegionBySlug(string slug) => Regions.First(r => r.Slug == slug);
 
-        /// <summary>
-        /// Search entries for the Standorte hub only (unsorted; the page sorts like Lovable): the city's Kreis entries
-        /// from the shared city data, then the officially verified postal localities of StandorteSearchData. Each entry
-        /// leads to an existing page: the municipality's own page, otherwise the city or district page.
-        /// </summary>
-        public static IReadOnlyList<SearchEntry> SearchIndex()
-        {
-            var city = RegionBySlug("zuerich");
-            var list = Gemeinden["zuerich"]
-                .Select(g => new SearchEntry($"Zürich, {g.Name}", g.Plz, city.Url, false, city.Label, "Zürich", 0))
-                .ToList();
-
-            var rank = 0;
-            foreach (var loc in StandorteSearchData.Localities)
-            {
-                var region = RegionBySlug(loc.RegionSlug);
-                // "Own page" only where the locality is the municipality itself (e.g. 8910 Affoltern am Albis); other
-                // localities of that municipality (e.g. 8909 Zwillikon) name the municipality whose page they open.
-                var ownPage = loc.OwnPageUrl != null && loc.Name == loc.Municipality;
-                var label = loc.OwnPageUrl != null && !ownPage ? new L(loc.Municipality, loc.Municipality) : region.Label;
-                list.Add(new SearchEntry(loc.Name, loc.Plz, loc.OwnPageUrl ?? region.Url, ownPage, label, loc.Municipality, ++rank));
-            }
-            return list;
-        }
+        /// <summary>The city's Kreis names by postcode ("Kreis 1 (Altstadt)"), from the shared city data.</summary>
+        public static IReadOnlyDictionary<string, string> CityKreisByPlz() =>
+            Gemeinden["zuerich"].ToDictionary(g => g.Plz, g => g.Name);
 
         // ---- Rating --------------------------------------------------------------------------
 
@@ -607,15 +639,40 @@ namespace EndReinigung.Models
             var copy = CopyFor(lang);
             return JsonSerializer.Serialize(new Dictionary<string, object>
             {
-                ["index"] = SearchIndex().Select(e => new Dictionary<string, object>
+                // [postcode, official locality, municipality, hub region, share %, partial]: the page script builds the
+                // index from these rows exactly like hubSearchIndex in standorteHubData.ts.
+                ["rows"] = StandorteSearchData.Rows.Concat(StandorteNearbyData.PlzRows)
+                    .Select(r => new object[] { r.Plz, r.Locality, r.Municipality, r.Slug, r.Share, r.Partial }).ToList(),
+                ["regions"] = Regions.ToDictionary(r => r.Slug, r => new Dictionary<string, object>
                 {
-                    ["name"] = e.Name,
-                    ["plz"] = e.Plz,
-                    ["url"] = LocalPath(e.Url, lang),
-                    ["ownPage"] = e.OwnPage,
-                    ["regionLabel"] = e.RegionLabel[lang],
-                    ["municipality"] = e.Municipality,
-                    ["rank"] = e.Rank,
+                    ["label"] = r.Label[lang],
+                    ["url"] = LocalPath(r.Url, lang),
+                }),
+                ["own"] = Municipalities.Select(m => new Dictionary<string, object>
+                {
+                    ["name"] = m.Name,
+                    ["slug"] = m.DistrictSlug,
+                    ["url"] = LocalPath(m.Url, lang),
+                }).ToList(),
+                ["nearby"] = StandorteNearbyData.Groups.ToDictionary(g => g.Slug, g => new Dictionary<string, object>
+                {
+                    ["label"] = g.Label[lang],
+                    ["name"] = g.Name,
+                    ["canton"] = g.Canton,
+                }),
+                ["kreis"] = CityKreisByPlz(),
+                ["places"] = StandorteNearbyData.Places.Select(p =>
+                {
+                    var pos = StandorteMapData.Position(p.Easting, p.Northing);
+                    return new Dictionary<string, object>
+                    {
+                        ["name"] = p.Name,
+                        ["plz"] = p.Plz,
+                        ["municipality"] = p.Municipality,
+                        ["canton"] = p.Canton,
+                        ["x"] = Math.Round(pos.X, 4),
+                        ["y"] = Math.Round(pos.Y, 4),
+                    };
                 }).ToList(),
                 ["limit"] = 8,
                 ["countOne"] = copy.SearchCountOne,
@@ -623,6 +680,13 @@ namespace EndReinigung.Models
                 ["ownPage"] = copy.SearchOwnPage,
                 ["regionPage"] = copy.SearchRegionPageTemplate,
                 ["noMatch"] = copy.SearchNoMatchTemplate,
+                ["mapConfirm"] = copy.MapConfirmTemplate,
+                ["mapShow"] = copy.MapShow,
+                ["serviceArea"] = copy.SearchServiceArea,
+                ["munPartial"] = copy.SearchMunicipalitiesPartial,
+                ["munOne"] = copy.SearchMunicipalitiesOne,
+                ["munMany"] = copy.SearchMunicipalitiesMany,
+                ["munLink"] = copy.SearchMunicipalitiesLink,
             }, JsonOptions);
         }
 
