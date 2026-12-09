@@ -224,21 +224,7 @@
                     </li>
                 }
             </ul>
-            @* Company facts: who is behind the brand, where it is based and whom it serves. *@
-            <div class="border-t border-border pt-6 md:col-span-2" data-testid="rf-company">
-                <h3 class="text-lg font-bold text-foreground">@c.CompanyHeading</h3>
-                <p class="mt-2 max-w-4xl text-sm leading-relaxed text-muted-foreground">@c.CompanyText</p>
-                <p class="mt-3 max-w-4xl text-sm leading-relaxed text-muted-foreground [&_a]:font-semibold [&_a]:text-swiss-blue [&_a]:underline-offset-4 hover:[&_a]:underline">
-                    @if (lang == "de")
-                    {
-                        <text>Für Wohnungsübergaben bieten wir die <a href="/">Endreinigung Zürich</a> und die <a href="/umzugsreinigung-stadt-zuerich">Umzugsreinigung in der Stadt Zürich</a> an. Wo wir im Einsatz sind, zeigt die Seite <a href="/standorte">Standorte</a>; Einblicke in unsere Arbeit finden Sie unter <a href="/referenzen">Referenzen</a>.</text>
-                    }
-                    else
-                    {
-                        <text>For apartment handovers we offer <a href="/">end-of-lease cleaning in Zurich</a> and <a href="/umzugsreinigung-stadt-zuerich">move-out cleaning in the city of Zurich</a>. Our <a href="/standorte">locations</a> page shows where we work, and you can see examples of our work under <a href="/referenzen">references</a>.</text>
-                    }
-                </p>
-            </div>
+            @* Lovable's "Über Nekleevitch Services" company block is removed here (owner request 2026-12-09). *@
         </div>
     </section>
 

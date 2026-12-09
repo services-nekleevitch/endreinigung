@@ -116,8 +116,6 @@ namespace EndReinigung.Models
             public string OgLocale { get; init; } = "";
             public string InLanguage { get; init; } = "";
             public string CatalogName { get; init; } = "";
-            public string CompanyHeading { get; init; } = "";
-            public string CompanyText { get; init; } = "";
             public string FaqPrices { get; init; } = "";
             public string FaqPricesLink { get; init; } = "";
             public string Eyebrow { get; init; } = "";
@@ -168,8 +166,6 @@ namespace EndReinigung.Models
             OgLocale = "de_CH",
             InLanguage = "de-CH",
             CatalogName = "Reinigungsdienstleistungen von Zürich Endreinigung",
-            CompanyHeading = "Über Nekleevitch Services",
-            CompanyText = "Hinter Zürich Endreinigung steht Nekleevitch Services, ein Einzelunternehmen mit Sitz in Affoltern am Albis. Von dort aus reinigen wir in der Stadt Zürich und im Kanton Zürich – für Privatkunden ebenso wie für Unternehmen und Verwaltungen. Sie haben einen persönlichen Kontakt, wir arbeiten mit moderner Ausrüstung und erstellen für jeden Auftrag eine individuelle, verlässliche Offerte.",
             FaqPrices = "Fixpreise und weitere Angaben finden Sie in unserer",
             FaqPricesLink = "Preisübersicht",
             Eyebrow = "IHRE REINIGUNGSFIRMA IN ZÜRICH",
@@ -217,8 +213,6 @@ namespace EndReinigung.Models
             OgLocale = "en_GB",
             InLanguage = "en",
             CatalogName = "Cleaning services by Zürich Endreinigung",
-            CompanyHeading = "About Nekleevitch Services",
-            CompanyText = "Zürich Endreinigung is run by Nekleevitch Services, a sole proprietorship based in Affoltern am Albis. From there we clean throughout the city and canton of Zurich – for private clients as well as businesses and property managers. You deal with one personal contact, we work with modern equipment and prepare an individual, dependable quote for every job.",
             FaqPrices = "Fixed prices and further details are in our",
             FaqPricesLink = "price overview",
             Eyebrow = "YOUR CLEANING COMPANY IN ZURICH",
