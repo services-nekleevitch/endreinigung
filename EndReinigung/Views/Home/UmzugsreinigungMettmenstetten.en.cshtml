@@ -1,7 +1,7 @@
 @using Microsoft.AspNetCore.Html
 @*
-    English town page for Mettmenstetten (Lovable has no English version; translated from UmzugsreinigungMettmenstetten.cshtml).
-    Reviews: App_Data/google-reviews.json (snapshot of Lovable's google_reviews table); review wording stays original.
+    English town page for Mettmenstetten: the German view (UmzugsreinigungMettmenstetten.cshtml) with translated texts; Lovable has
+    no English version. Keep both files in step. Reviews: App_Data/google-reviews.json; review wording stays original.
 *@
 @{
     ViewData["Title"] = "Move-Out Cleaning Mettmenstetten | Fixed Price";
@@ -28,9 +28,16 @@
             "armchair" => "<path d=\"M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3\"/><path d=\"M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z\"/><path d=\"M5 18v2\"/><path d=\"M19 18v2\"/>",
             "building" => "<path d=\"M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z\"/><path d=\"M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2\"/><path d=\"M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2\"/><path d=\"M10 6h4\"/><path d=\"M10 10h4\"/><path d=\"M10 14h4\"/><path d=\"M10 18h4\"/>",
             "stethoscope" => "<path d=\"M11 2v2\"/><path d=\"M5 2v2\"/><path d=\"M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1\"/><path d=\"M8 15a6 6 0 0 0 12 0v-3\"/><circle cx=\"20\" cy=\"10\" r=\"2\"/>",
-            "mappin" => "<path d=\"M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>",
-            "home" => "<path d=\"m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><polyline points=\"9 22 9 12 15 12 15 22\"/>",
+            "mappin" => "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>",
+            "home" => "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>",
             "arrow" => "<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>",
+            "arrowleft" => "<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>",
+            "check" => "<path d=\"M20 6 9 17l-5-5\"/>",
+            "calculator" => "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\"/><line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\"/><path d=\"M16 10h.01\"/><path d=\"M12 10h.01\"/><path d=\"M8 10h.01\"/><path d=\"M12 14h.01\"/><path d=\"M8 14h.01\"/><path d=\"M12 18h.01\"/><path d=\"M8 18h.01\"/>",
+            "phone" => "<path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/>",
+            "mail" => "<rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"/><path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\"/>",
+            "messagecircle" => "<path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"/>",
+            "chevrondown" => "<path d=\"m6 9 6 6 6-6\"/>",
             "chevron" => "<path d=\"m9 18 6-6-6-6\"/>",
             "chevronleft" => "<path d=\"m15 18-6-6 6-6\"/>",
             "shield" => "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/>",
@@ -44,6 +51,10 @@
         return new HtmlString($"<svg class=\"{cls}\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">{inner}</svg>");
     }
 
+    // The town name in brand blue inside headings below the hero; the heading text itself stays unchanged.
+    HtmlString TownBlue(string text) => new HtmlString(System.Net.WebUtility.HtmlEncode(text)
+        .Replace("Mettmenstetten", "<span class=\"text-swiss-blue\">Mettmenstetten</span>"));
+
     // English relative age of a review ("3 weeks ago"), computed at render time.
     string RelEn(long unix)
     {
@@ -55,6 +66,41 @@
         var y = days / 365;
         return y == 1 ? "1 year ago" : $"{y} years ago";
     }
+
+    // HubRatingStars: five decorative stars filled to the rating, partial star included.
+    var starCounter = 0;
+    HtmlString Stars(double value, string cls)
+    {
+        var prefix = $"mm-star-{++starCounter}";
+        var sb = new System.Text.StringBuilder();
+        var fills = EndReinigung.Models.StandorteHubData.StarFills(value);
+        for (var i = 0; i < fills.Length; i++)
+        {
+            var fill = fills[i];
+            var partial = fill > 0 && fill < 1;
+            var gid = $"{prefix}-{i}";
+            var offset = EndReinigung.Models.StandorteHubData.Num(fill);
+            sb.Append($"<svg class=\"{cls}\" viewBox=\"0 0 20 20\" aria-hidden=\"true\">");
+            if (partial)
+            {
+                sb.Append($"<defs><linearGradient id=\"{gid}\"><stop offset=\"{offset}\" stop-color=\"currentColor\"/><stop offset=\"{offset}\" stop-color=\"currentColor\" stop-opacity=\"0.25\"/></linearGradient></defs>");
+            }
+            var fillAttr = partial ? "url(#" + gid + ")" : "currentColor";
+            var opacityAttr = fill == 0 ? " fill-opacity=\"0.25\"" : "";
+            sb.Append("<path d=\"" + EndReinigung.Models.StandorteHubData.StarPath + "\" fill=\"" + fillAttr + "\"" + opacityAttr + "/></svg>");
+        }
+        return new HtmlString(sb.ToString());
+    }
+
+    // Phone hero: the shared base price per exact room count (Lovable lib/endreinigungPricing.ts, calculator.js APARTMENT_PRICES).
+    var roomPrices = new (string Rooms, int Price)[] {
+        ("1", 499), ("1.5", 549), ("2", 599), ("2.5", 649), ("3", 799), ("3.5", 849),
+        ("4", 919), ("4.5", 969), ("5", 1099), ("5.5", 1149), ("6", 1299), ("6.5", 1349)
+    };
+    string FormatChf(int amount) => amount >= 1000 ? $"{amount / 1000}’{amount % 1000:000}" : amount.ToString();
+
+    // The standard cards' shared inclusions, with the same wording as the cards (_FixedPricing).
+    var standardFeatures = new[] { "pricing.f_complete_cleaning", "pricing.f_bathroom", "pricing.f_kitchen_appliances", "pricing.f_windows_blinds_balcony", "pricing.f_basement_broom_clean_mailbox", "pricing.f_guarantee", "pricing.presence" };
 
     // Owner-set visible starting prices for the Mettmenstetten cards only, keyed by first room number.
     var priceLabels = new Dictionary<string, string> {
@@ -82,8 +128,8 @@
     };
 
     var services = new (string To, string Img, string Icon, string Title, string Text)[] {
-        ("/fensterreinigung", "/img/services/fensterreinigung.jpg", "appwindow", "Window cleaning in Mettmenstetten", "Windows inside and out, including frames and sills – for apartments, houses, offices and business premises. Bookable separately; for the quote we need the number of windows, accessibility and photos."),
-        ("/fensterreinigung", "/img/services/storenreinigung.jpg", "blinds", "Blind cleaning in Mettmenstetten", "We clean accessible slat blinds and roller shutters in a material-appropriate way. Can be combined with window cleaning."),
+        ("/fensterreinigung", "/img/mettmenstetten/fensterreinigung.webp", "appwindow", "Window cleaning in Mettmenstetten", "Windows inside and out, including frames and sills – for apartments, houses, offices and business premises. Bookable separately; for the quote we need the number of windows, accessibility and photos."),
+        ("/fensterreinigung", "/img/mettmenstetten/storenreinigung.webp", "blinds", "Blind cleaning in Mettmenstetten", "We clean accessible slat blinds and roller shutters in a material-appropriate way. Can be combined with window cleaning."),
         ("/hochdruckreinigung-zuerich", "/img/services/hochdruckreinigung-zuerich.webp", "droplets", "Pressure washing in Mettmenstetten", "For suitable terraces, balconies, seating areas, entrances and paved surfaces. The method depends on material, condition and joints. Please provide photos and m²; bookable separately or in addition."),
         ("/polsterreinigung", "/img/services/polsterreinigung.avif", "armchair", "Upholstery cleaning in Mettmenstetten", "Sofas and armchairs. For an assessment we need photos and the care label.")
     };
@@ -101,11 +147,13 @@
         ("What do I need to prepare before the move-out cleaning?", "The apartment should be empty, and water and electricity must be available. Please defrost the fridge and freezer 24 hours beforehand and agree access and keys with us.")
     };
 
-    var nearby = new (string To, string Label, bool Active)[] {
-        ("/umzugsreinigung-bezirk-affoltern", "Affoltern district", true),
-        ("/standorte", "Locations", false)
+    // Service area: the chips and the Service areaServed list read the same two lists (the town first, then its localities).
+    var localities = new[] { "Mettmenstetten", "Rossau", "Dachlissen", "Herferswil", "Grossholz", "Wissenbach", "Hübscheren", "Eigi" };
+    var municipalities = new[] { "Knonau", "Maschwanden", "Rifferswil", "Obfelden", "Aeugst am Albis", "Kappel am Albis" };
+    var areaLinks = new (string To, string Label)[] {
+        ("/umzugsreinigung-bezirk-affoltern", "All locations in the Affoltern district"),
+        ("/standorte", "Discover all our locations")
     };
-
 
     var trustItems = new (string Icon, string Title, string Sub)[] {
         ("shield", SharedLocalizer["trust.insured"].Value, SharedLocalizer["trust.insured_sub"].Value),
@@ -114,22 +162,27 @@
         ("clock", SharedLocalizer["trust.booking"].Value, SharedLocalizer["trust.booking_sub"].Value)
     };
 
-    // No owner-confirmed Mettmenstetten jobs or photos yet: cards give enquiry hints and keep labelled reserved photo spaces.
-    var apartments = new (string Rooms, string Heading, string Text, string Accepted)[] {
+
+    // Owner-supplied apartment photos (Lovable components/mettmenstetten/ApartmentGallery.tsx).
+    var apartments = new (string Rooms, string Heading, string Text, string Accepted, (string Src, string Room, int W, int H)[] Photos)[] {
         ("1.5", "Move-out cleaning of a 1.5-room apartment in Mettmenstetten",
             "For the move-out cleaning of a 1.5-room apartment in Mettmenstetten, we need the living area, the handover date and photos of the kitchen and bathroom.",
-            "You receive the agreed fixed price in writing in your booking confirmation."),
+            "You receive the agreed fixed price in writing in your booking confirmation.",
+            new[] { ("wohnung-1-5-wohnzimmer.webp", "Living room", 1168, 880), ("wohnung-1-5-wc.webp", "Toilet", 1200, 896), ("wohnung-1-5-kueche.webp", "Kitchen", 1200, 896) }),
         ("2.5", "End-of-lease cleaning of a 2.5-room apartment in Mettmenstetten",
             "For the end-of-lease cleaning of a 2.5-room apartment in Mettmenstetten, please also tell us about the balcony, blinds and side rooms.",
-            "You receive the terms of the handover guarantee in writing in your booking confirmation."),
+            "You receive the terms of the handover guarantee in writing in your booking confirmation.",
+            new[] { ("wohnung-2-5-wc.webp", "Toilet", 1200, 896), ("wohnung-2-5-wohnzimmer.webp", "Living room", 1006, 896), ("wohnung-2-5-kueche.webp", "Kitchen", 1134, 878) }),
         ("3.5", "Apartment cleaning after moving out of a 3.5-room apartment in Mettmenstetten",
             "For the apartment cleaning after moving out of a 3.5-room apartment in Mettmenstetten, please mention a separate toilet or a second bathroom.",
-            "You only pay once the property management has approved the cleaning.")
+            "You only pay once the property management has approved the cleaning.",
+            new[] { ("wohnung-3-5-wohnzimmer.webp", "Living room", 1200, 896), ("wohnung-3-5-kueche.webp", "Kitchen", 691, 896), ("wohnung-3-5-badezimmer.jpg", "Bathroom", 768, 1024) })
     };
 
-    // Highlighted review: an existing review (original German wording) that really mentions Mettmenstetten (none yet).
+    // Highlighted review: an existing review whose original wording really mentions Mettmenstetten (none yet).
     var localReview = GoogleReviewData.Reviews.FirstOrDefault(r => r.Text.Contains("Mettmenstetten"));
 
+    // Hero rating: only a finite value from 1 to 5 is shown.
     double? ratingValue = GoogleReviewData.Snapshot.Rating >= 1 && GoogleReviewData.Snapshot.Rating <= 5 ? GoogleReviewData.Snapshot.Rating : null;
     var rating = GoogleReviewData.Snapshot.Rating.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture);
     var ratingShort = GoogleReviewData.Snapshot.Rating.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
@@ -158,7 +211,16 @@
         ["url"] = pageUrl,
         ["inLanguage"] = "en",
         ["provider"] = new Dictionary<string, object> { ["@id"] = "https://zurich-endreinigung.ch/#business" },
-        ["areaServed"] = new Dictionary<string, object> { ["@type"] = "City", ["name"] = "Mettmenstetten", ["postalCode"] = plz },
+        ["areaServed"] = new[] { new Dictionary<string, object> { ["@type"] = "City", ["name"] = "Mettmenstetten", ["postalCode"] = plz } }
+            .Concat(localities.Skip(1).Select(l => new Dictionary<string, object> {
+                ["@type"] = "Place", ["name"] = l,
+                ["address"] = new Dictionary<string, object> { ["@type"] = "PostalAddress", ["addressLocality"] = l, ["postalCode"] = plz, ["addressCountry"] = "CH" },
+                ["containedInPlace"] = new Dictionary<string, object> { ["@type"] = "City", ["name"] = "Mettmenstetten" }
+            }))
+            .Concat(municipalities.Select(m => new Dictionary<string, object> {
+                ["@type"] = "City", ["name"] = m,
+                ["containedInPlace"] = new Dictionary<string, object> { ["@type"] = "AdministrativeArea", ["name"] = "Affoltern district" }
+            })).ToList(),
         ["offers"] = new Dictionary<string, object> {
             ["@type"] = "AggregateOffer", ["priceCurrency"] = "CHF", ["lowPrice"] = 499, ["highPrice"] = 1349, ["offerCount"] = 6,
             ["offers"] = offerCards.Select(o => new Dictionary<string, object> {
@@ -168,7 +230,15 @@
     }, jsonOptions);
 
     var goldStarPath = "M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z";
-    const string heroBtn = "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm h-11 px-8 bg-amber-500 text-white font-bold hover:bg-amber-600 shadow-button hover:shadow-hero transition-all duration-300 hover:scale-105";
+    const string heroBtn = "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium h-11 px-8 border border-white! bg-transparent text-white transition-colors hover:bg-[rgba(255,255,255,0.12)] hover:text-white";
+    const string areaChip = "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium text-foreground";
+    // Lovable's Tailwind v3 `container mx-auto px-4`.
+    const string wrapCls ="mx-auto w-full px-4 min-[1400px]:max-w-[1400px]";
+    // Local paragraphs: white cards with an icon on phones, plain dark text on the light desktop panel.
+    const string localCard = "relative rounded-xl border border-border bg-white py-4 pl-16 pr-4 text-sm leading-relaxed text-muted-foreground md:rounded-none md:border-0 md:bg-transparent md:p-0 md:text-base md:leading-6 md:text-muted-foreground";
+    HtmlString LocalIcon(string name) => new HtmlString("<span aria-hidden=\"true\" class=\"absolute left-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-primary md:hidden\">" + Icon(name, "h-5 w-5").Value + "</span>");
+    const string barOption = "mm-bar-option flex min-h-12 items-center gap-3 rounded-lg px-3 text-[15px] font-semibold text-foreground hover:bg-muted";
+    const string galleryArrow = "absolute top-1/2 -translate-y-1/2 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border-0 bg-white/60 text-primary shadow-xs backdrop-blur-xs transition-colors hover:bg-white/80 hover:text-primary";
 }
 
 @section Head {
@@ -178,123 +248,218 @@
 
 <div class="min-h-screen bg-background overflow-x-clip">
 
-
     <!-- Hero -->
     <section class="relative overflow-hidden bg-foreground">
         <div class="absolute inset-0">
             <img src="/img/mettmenstetten/mettmenstetten-hero.webp" alt="View of Mettmenstetten in the Knonaueramt with the Alps in the background" class="w-full h-full object-cover text-transparent" loading="eager" fetchpriority="high" />
-            <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/30 to-black/45"></div>
-            <div class="absolute inset-0 bg-gradient-to-r from-black/40 via-black/10 to-transparent"></div>
+            <div class="absolute inset-0 hidden bg-linear-to-b/srgb from-navy/75 via-navy/40 to-navy/65 md:block"></div>
+            <div class="absolute inset-0 hidden bg-linear-to-r/srgb from-navy/60 via-navy/20 to-transparent md:block"></div>
+            @* Phones only: a single navy gradient so the white text stays legible over the landscape. *@
+            <div class="absolute inset-0 bg-linear-to-b/srgb from-navy/75 via-navy/60 to-navy/65 md:hidden" data-testid="mettmenstetten-mobile-hero-overlay"></div>
         </div>
-        <a href="https://commons.wikimedia.org/wiki/File:Dorf_(116019609).jpeg" target="_blank" rel="noopener noreferrer" class="absolute bottom-1 right-2 z-20 text-[10px] text-primary-foreground/60 hover:text-primary-foreground">Photo: Serkan Yildiz · CC BY 3.0</a>
         <div class="relative z-10 text-primary-foreground">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-10 sm:pt-32 sm:pb-16 w-full">
-                <div class="max-w-3xl mx-auto text-left">
-                    <div class="flex flex-wrap justify-start gap-2 mb-3 sm:mb-4">
-                        <div class="inline-flex items-center px-4 py-2 bg-primary-foreground/10 backdrop-blur-sm rounded-full border border-primary-foreground/20 animate-fade-in">
-                            <span class="text-primary-foreground/90 text-sm font-medium">🌍 Expat-friendly</span>
-                        </div>
-                        <div class="inline-flex items-center px-4 py-2 bg-cleaning-green rounded-full border border-cleaning-green shadow-lg animate-fade-in">
-                            <span class="text-primary-foreground text-sm font-bold">Fixed price</span>
-                        </div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-8 sm:pt-32 sm:pb-16 w-full md:pt-[101px] md:pb-0">
+                <div class="md:grid md:items-center md:gap-8 md:pt-8 md:pb-6 lg:grid-cols-[55fr_45fr] lg:gap-12 lg:pt-10 lg:pb-6">
+                <div class="max-w-3xl mx-auto text-left lg:mx-0 lg:min-w-0">
+                    @* Phones only: place on the left, jump to this page's price section on the right. *@
+                    <div class="mb-3 flex items-center justify-between gap-3 md:hidden">
+                        <p class="flex min-w-0 items-center gap-1.5 text-sm font-semibold text-primary-foreground">
+                            @Icon("mappin", "h-4 w-4 shrink-0")
+                            <span class="truncate">@plz Mettmenstetten</span>
+                        </p>
+                        <a href="#pakete" class="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full border border-primary-foreground/70! px-4 text-sm font-semibold text-primary-foreground hover:bg-primary-foreground/10" data-testid="mettmenstetten-mobile-prices-link">
+                            Prices <span aria-hidden="true">↓</span>
+                        </a>
                     </div>
 
-                    <h1 class="text-3xl md:text-5xl font-bold text-primary-foreground mb-3 md:mb-4 leading-tight font-heading drop-shadow-md">
+                    <div class="hidden md:flex flex-wrap justify-start gap-2 mb-3 sm:mb-4">
+                        <div class="inline-flex items-center px-4 py-2 bg-primary-foreground/10 backdrop-blur-xs rounded-full border border-primary-foreground/20! animate-fade-in">
+                            <span class="text-primary-foreground/90 text-sm font-medium">🌍 Expat-friendly</span>
+                        </div>
+                        <div class="inline-flex items-center px-4 py-2 bg-cleaning-green rounded-full border border-cleaning-green! shadow-lg animate-fade-in">
+                            <span class="text-primary-foreground text-sm font-bold">Fixed price</span>
+                        </div>
+                        <p class="inline-flex items-center gap-2 px-4 py-2 text-primary-foreground text-sm font-semibold">@Icon("mappin", "w-4 h-4 shrink-0")Service area: @plz Mettmenstetten</p>
+                    </div>
+
+                    <h1 class="text-3xl md:text-5xl font-bold text-primary-foreground mb-3 md:mb-4 leading-tight md:leading-none font-heading drop-shadow-md">
                         Move-Out &amp; End-of-Lease Cleaning in Mettmenstetten
                     </h1>
 
-                    <ul class="space-y-1 md:space-y-2 mb-4 md:mb-6">
-                        <li class="flex items-start text-primary-foreground text-[15px] leading-snug md:text-xl drop-shadow-md">
-                            <span aria-hidden="true" class="mr-2 md:mr-3 text-sm md:text-lg flex-shrink-0">✅</span>
-                            <span class="font-medium">Fixed price &amp; handover guarantee confirmed in writing</span>
-                        </li>
-                        <li class="flex items-start text-primary-foreground text-[15px] leading-snug md:text-xl drop-shadow-md">
-                            <span aria-hidden="true" class="mr-2 md:mr-3 text-sm md:text-lg flex-shrink-0">✅</span>
-                            <span class="font-medium">Personal support at the handover</span>
-                        </li>
-                        <li class="flex items-start text-primary-foreground text-[15px] leading-snug md:text-xl drop-shadow-md">
-                            <span aria-hidden="true" class="mr-2 md:mr-3 text-sm md:text-lg flex-shrink-0">✅</span>
-                            <span class="font-medium">Inspection first, then payment</span>
-                        </li>
+                    <ul class="hidden md:block space-y-1 md:space-y-2 mb-4 md:mb-6">
+                        @foreach (var line in new[] { "Fixed price & handover guarantee confirmed in writing", "Personal support at the handover", "Inspection first, then payment" })
+                        {
+                            <li class="flex items-start text-primary-foreground text-[15px] leading-snug md:text-xl md:leading-7 drop-shadow-md">
+                                @Icon("check", "mr-2 md:mr-3 mt-1 h-5 w-5 shrink-0 text-white [stroke-width:2.5]")
+                                <span class="font-medium">@line</span>
+                            </li>
+                        }
                     </ul>
 
-                    <div class="flex items-center mb-12 sm:mb-16">
-                        <a href="#angebot-anfordern" class="@heroBtn">Request a quote @Icon("arrow", "w-4 h-4")</a>
+                    @* Phones only: two short promises, then the validated Google rating and the guarantee. *@
+                    <div class="md:hidden" data-testid="mettmenstetten-mobile-hero-trust">
+                        <ul class="mb-3 space-y-1.5">
+                            @foreach (var line in new[] { "We attend the handover in person", "Payment after the inspection" })
+                            {
+                                <li class="flex items-start gap-2 text-[15px] font-medium leading-snug text-primary-foreground">
+                                    @Icon("check", "mt-0.5 h-4 w-4 shrink-0 text-cleaning-green [stroke-width:3]")
+                                    @line
+                                </li>
+                            }
+                        </ul>
+                        <div class="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1">
+                            <a href="https://share.google/f60Gr7soQQux5lExT" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-2 rounded text-sm text-primary-foreground" data-testid="mettmenstetten-mobile-rating">
+                                @if (ratingValue is double mobileRating)
+                                {
+                                    <span class="inline-flex items-center gap-0.5" aria-hidden="true">@Stars(mobileRating, "h-4 w-4 text-trust-gold")</span>
+                                    <span class="inline-flex items-center gap-1.5 font-semibold">@ratingShort/5 on <img src="/img/google-wordmark.svg" alt="Google" class="h-[18px] w-14 shrink-0" /></span>
+                                }
+                                else
+                                {
+                                    @:View Google reviews
+                                }
+                            </a>
+                            <p class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-foreground">
+                                @Icon("award", "h-4 w-4 shrink-0 text-trust-gold")
+                                With handover guarantee
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="hidden md:flex items-center mb-12 sm:mb-16 lg:mb-0">
+                        <a href="#angebot-anfordern" data-testid="mettmenstetten-offerte-cta" class="@heroBtn">Request a quote @Icon("arrow", "w-4 h-4 text-white")</a>
                     </div>
                 </div>
 
-                <!-- Calculator Mini-Form -->
-                <div class="relative bg-white/40 backdrop-blur-sm rounded-2xl border border-white/20 p-3 sm:p-8 animate-slide-up [animation-delay:600ms] max-w-3xl mx-auto">
-                    <div class="absolute -top-[50px] -right-[0px] sm:-top-[60px] sm:-right-[45px] z-50">
-                        <a href="/calculator?zip=@plz" aria-label="Calculate price instantly" class="relative w-[70px] h-[70px] sm:w-[120px] sm:h-[120px] flex items-center justify-center cursor-pointer">
-                            <span class="absolute inset-0 rounded-full bg-booking-orange/75 animate-ping [animation-duration:1.5s]"></span>
-                            <span class="absolute inset-0 rounded-full bg-booking-orange/50 animate-pulse [animation-duration:2s]"></span>
-                            <div class="relative w-[70px] h-[70px] sm:w-[120px] sm:h-[120px] rounded-full bg-gradient-to-br from-[hsl(25,95%,53%)] to-[hsl(21,90%,48%)] border-2 sm:border-4 border-white shadow-2xl flex flex-col items-center justify-center hover:scale-110 transition-transform duration-200">
-                                <span class="text-xl sm:text-4xl text-yellow-300 animate-pulse [animation-duration:2s] mb-0.5 sm:mb-1">⚡</span>
-                                <span class="text-[8px] sm:text-xs font-black text-white leading-tight text-center uppercase tracking-wide">INSTANT<br />PRICE!</span>
-                            </div>
-                        </a>
+                @* Desktop and tablet: room picker, kept in the address as ?room= (the canonical stays without it); nothing preselected. *@
+                <div id="mettmenstetten-picker" class="hidden rounded-2xl bg-background p-5 text-foreground shadow-xl sm:p-6 md:block" data-testid="mettmenstetten-picker">
+                    <h2 id="mettmenstetten-picker-title" class="text-lg font-bold text-navy">How many rooms does your apartment have?</h2>
+                    <fieldset class="mt-4" aria-labelledby="mettmenstetten-picker-title">
+                        <div class="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-4 xl:grid-cols-6">
+                            @foreach (var rp in roomPrices)
+                            {
+                                <label class="relative">
+                                    <input type="radio" name="mettmenstetten-room" value="@rp.Rooms" data-mm-price="@FormatChf(rp.Price)" aria-label="@rp.Rooms @(rp.Rooms == "1" ? "room" : "rooms")" autocomplete="off" class="peer sr-only" />
+                                    <span class="flex min-h-11 cursor-pointer items-center justify-center rounded-lg border text-base font-semibold tabular-nums motion-safe:transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-booking-orange peer-focus-visible:ring-offset-2 border-swiss-blue/25! bg-background text-navy peer-not-checked:hover:border-swiss-blue! peer-not-checked:hover:bg-swiss-blue/20 peer-checked:border-[#10213B]! peer-checked:bg-[#10213B] peer-checked:text-white">@rp.Rooms</span>
+                                </label>
+                            }
+                        </div>
+                    </fieldset>
+                    <div class="mt-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-t border-border pt-4">
+                        <p aria-live="polite" class="flex min-h-16 flex-col justify-center">
+                            <span data-mm-picker-hint class="text-sm text-navy font-medium">Please choose the number of rooms first.</span>
+                            <span data-mm-picker-price hidden>
+                                <span class="block text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Base price · <span data-mm-price-rooms></span></span>
+                                <span class="block text-4xl font-bold leading-tight text-navy tabular-nums" data-testid="mettmenstetten-picker-price">CHF <span data-mm-price-amount></span></span>
+                            </span>
+                        </p>
+                        <p class="text-sm text-muted-foreground">Incl. travel and materials</p>
                     </div>
-                    <form id="mettmenstetten-form" class="grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1fr] gap-4">
-                        <div class="relative space-y-2">
-                            <label for="mettmenstetten-room" class="text-white/90 text-sm font-medium">Apartment size</label>
-                            @await Html.PartialAsync("_RoomSizeSelect", "mettmenstetten-room")
-                        </div>
-                        <div class="relative space-y-2">
-                            <label for="mettmenstetten-zip" class="text-white/90 text-sm font-medium">Postcode</label>
-                            <div class="relative">
-                                @Icon("mappin", "absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground pointer-events-none")
-                                <input id="mettmenstetten-zip" type="text" placeholder="e.g. 8932" value="@plz" maxlength="4" class="w-full h-14 rounded-2xl border-2 bg-white text-foreground pl-12 pr-4 placeholder:text-muted-foreground focus:ring-2 focus:ring-booking-orange focus:border-booking-orange hover:border-booking-orange/50 transition-all duration-200 outline-none text-base" />
-                            </div>
-                        </div>
-                        <div class="space-y-2">
-                            <label class="text-white/90 text-sm font-medium opacity-0 hidden md:block">Action</label>
-                            <button type="submit" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl font-bold hover:bg-amber-600 shadow-button hover:shadow-hero transition-all duration-300 hover:scale-105 bg-amber-500 text-white w-full h-14 px-8 text-base">See your fixed price now</button>
-                        </div>
-                    </form>
+                    <button type="button" data-mm-picker-cta data-testid="mettmenstetten-picker-cta" class="mt-4 inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-booking-orange px-6 py-3 text-base font-semibold text-navy transition-colors hover:bg-booking-orange-light">
+                        Continue to the price calculator @Icon("arrow", "h-4 w-4 shrink-0")
+                    </button>
+                </div>
                 </div>
 
-                <!-- Google Rating -->
-                <div class="mt-4 sm:mt-8 pt-4 sm:pt-8 border-t border-primary-foreground/20 animate-slide-up [animation-delay:600ms] max-w-3xl mx-auto flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-6">
-                    <a href="https://share.google/f60Gr7soQQux5lExT" target="_blank" rel="noopener noreferrer" class="flex flex-wrap items-center justify-start gap-x-3 gap-y-2 hover:opacity-80 transition-opacity">
+                @* Phones only: tap a room count, see the shared base price, continue to the booking calculator. *@
+                <form id="mettmenstetten-zimmerwahl" class="scroll-mt-24 rounded-2xl bg-white p-4 text-foreground shadow-xl md:hidden" data-testid="mettmenstetten-mobile-calculator">
+                    <p id="mettmenstetten-mobile-rooms-label" class="mb-3 text-base font-bold text-navy">Choose the number of rooms</p>
+                    <div role="group" aria-labelledby="mettmenstetten-mobile-rooms-label" class="grid grid-cols-4 gap-2">
+                        @foreach (var rp in roomPrices)
+                        {
+                            <button type="button" data-mm-room="@rp.Rooms" data-mm-price="@FormatChf(rp.Price)" aria-pressed="false" aria-label="@rp.Rooms @(rp.Rooms == "1" ? "room" : "rooms")" class="min-h-11 cursor-pointer rounded-xl border-2 text-base font-semibold transition-colors border-border! bg-white text-navy hover:border-navy!">@rp.Rooms</button>
+                        }
+                    </div>
+                    <div aria-live="polite">
+                        <div id="mettmenstetten-mobile-price" class="mt-4 rounded-xl bg-muted px-4 py-3" data-testid="mettmenstetten-mobile-price" hidden>
+                            <p class="text-sm font-medium text-muted-foreground">Base price · <span data-mm-price-rooms></span></p>
+                            <p class="text-3xl font-bold leading-tight text-navy">CHF <span data-mm-price-amount></span></p>
+                            <p class="text-sm text-muted-foreground">Incl. travel and materials</p>
+                        </div>
+                    </div>
+                    <button type="submit" aria-disabled="true" class="mt-4 flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-booking-orange text-base font-bold text-navy transition-colors hover:bg-booking-orange-light">
+                        Continue <span aria-hidden="true">→</span>
+                    </button>
+                    <p id="mettmenstetten-mobile-room-hint" role="alert" class="mt-2 text-center text-sm font-semibold text-destructive" data-testid="mettmenstetten-mobile-room-hint" hidden>Please choose the number of rooms first.</p>
+                    <p class="mt-2 text-center text-xs text-muted-foreground">Optional extras in the next step.</p>
+                </form>
+
+                <!-- Google and ProvenExpert rating -->
+                <div class="mt-2 py-4 border-t border-primary-foreground/20! animate-slide-up [animation-delay:600ms] max-w-3xl mx-auto hidden md:flex items-center justify-center whitespace-nowrap" data-testid="mettmenstetten-desktop-rating-row">
+                    <div class="flex items-center gap-4 lg:gap-5">
+                    <a href="https://share.google/f60Gr7soQQux5lExT" target="_blank" rel="noopener noreferrer" class="flex shrink-0 items-center justify-start gap-3 hover:opacity-80 transition-opacity">
                         @if (ratingValue is double rv)
                         {
                             <span class="inline-flex items-center gap-1 shrink-0" aria-hidden="true">
                                 @for (var i = 0; i < 5; i++)
                                 {
                                     var fill = (20 * Math.Max(0, Math.Min(1, rv - i))).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
-                                    <svg class="w-5 h-5 text-trust-gold" viewBox="0 0 20 20" fill="currentColor">
+                                    <svg class="h-[1.625rem] w-[1.625rem] text-trust-gold" viewBox="0 0 20 20" fill="currentColor">
                                         <defs><clipPath id="mettmenstetten-rating-@i"><rect width="@fill" height="20" /></clipPath></defs>
                                         <path class="opacity-25" d="@goldStarPath" />
                                         <path clip-path="url(#mettmenstetten-rating-@i)" d="@goldStarPath" />
                                     </svg>
                                 }
                             </span>
-                            <span class="text-primary-foreground/80 text-sm inline-flex flex-wrap items-center gap-1.5">@ratingShort/5 rating on <img src="/img/google-wordmark.svg" alt="Google" class="w-16 h-5 shrink-0" /></span>
+                            <span class="text-primary-foreground text-lg inline-flex items-center gap-1.5">@ratingShort/5 rating on <img src="/img/google-wordmark.svg" alt="Google" width="84" height="26" class="h-[1.625rem] w-[5.25rem] shrink-0" /></span>
                         }
                         else
                         {
-                            <span class="text-primary-foreground/80 text-sm inline-flex flex-wrap items-center gap-1.5">View Google reviews</span>
+                            <span class="text-primary-foreground text-lg inline-flex items-center gap-1.5">View Google reviews</span>
                         }
                     </a>
-                    <div class="shrink-0 md:text-right">
-                        <p class="flex items-center gap-2 md:justify-end text-primary-foreground text-sm font-semibold mb-1">@Icon("mappin", "w-4 h-4 shrink-0")Service area: 8932 Mettmenstetten</p>
+                    <span aria-hidden="true" class="h-7 shrink-0 border-l border-primary-foreground/30!"></span>
+                    <a href="@EndReinigung.Models.StandorteHubData.ProvenExpertUrl" target="_blank" rel="noopener noreferrer" aria-label="Zürich Endreinigung on ProvenExpert" class="inline-flex min-h-11 shrink-0 items-center gap-2 rounded hover:opacity-80 transition-opacity" data-testid="mettmenstetten-desktop-provenexpert">
+                        <img src="/img/provenexpert-logo.svg" alt="ProvenExpert" width="200" height="24" class="h-6 w-[200px]" />
+                        <span class="flex gap-1" aria-hidden="true">@Stars(5, "h-[1.625rem] w-[1.625rem] text-provenexpert-gold")</span>
+                    </a>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
+    @* Phones only: compact trust strip under the calculator; the full trust bar below stays for desktop. *@
+    <section aria-label="Review profile and insurance" class="border-b border-border bg-white md:hidden" data-testid="mettmenstetten-mobile-trust-strip">
+        <div class="grid grid-cols-[2fr_3fr] divide-x divide-border min-[360px]:grid-cols-[9fr_10fr]">
+            <a href="@EndReinigung.Models.StandorteHubData.ProvenExpertUrl" target="_blank" rel="noopener noreferrer" aria-label="Zürich Endreinigung on ProvenExpert" class="flex min-h-[68px] flex-col items-center justify-center gap-1.5 px-2 py-3 hover:opacity-80">
+                @* The logo has a white wordmark, so it sits unaltered on a navy plate inside the white strip. *@
+                <span class="flex w-full max-w-[155px] items-center justify-center rounded-md bg-navy px-2.5 py-2">
+                    <img src="/img/provenexpert-logo.svg" alt="ProvenExpert" width="200" height="24" loading="lazy" decoding="async" class="h-auto w-full" />
+                </span>
+                <span class="flex gap-0.5" aria-hidden="true">@Stars(5, "h-[17.5px] w-[17.5px] text-provenexpert-gold")</span>
+            </a>
+            <div class="flex min-h-[68px] items-center justify-center gap-2 px-2 py-3">
+                <img src="/img/axa-logo.svg" alt="AXA" width="40" height="40" loading="lazy" decoding="async" class="shrink-0 object-contain h-8 w-8 min-[360px]:h-10 min-[360px]:w-10" />
+                <p class="min-w-0 text-left leading-tight">
+                    <span class="block text-xs font-semibold text-foreground">@SharedLocalizer["trust.insured"]</span>
+                    <span class="block text-xs text-muted-foreground">@SharedLocalizer["trust.insured_sub"]</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    @* One column: the markup keeps the desktop sequence, phones reorder the blocks with order classes only. *@
+    <div class="flex flex-col">
+
     <!-- Trust bar (page-specific guarantee text) -->
+    <div class="hidden md:block">
     <section class="py-6 md:py-12 bg-background border-y border-border">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
                 @foreach (var t in trustItems)
                 {
                     <div class="flex flex-col items-center text-center">
-                        <div class="w-10 h-10 md:w-14 md:h-14 bg-primary/10 rounded-full flex items-center justify-center mb-3 md:mb-4">
-                            @Icon(t.Icon, "w-5 h-5 md:w-7 md:h-7 text-primary")
-                        </div>
+                        @if (t.Icon == "shield")
+                        {
+                            <img src="/img/axa-logo.svg" alt="AXA" width="40" height="40" loading="lazy" decoding="async" class="shrink-0 object-contain w-10 h-10 md:w-14 md:h-14 mb-3 md:mb-4" />
+                        }
+                        else
+                        {
+                            <div class="w-10 h-10 md:w-14 md:h-14 bg-primary/10 rounded-full flex items-center justify-center mb-3 md:mb-4">
+                                @Icon(t.Icon, "w-5 h-5 md:w-7 md:h-7 text-primary")
+                            </div>
+                        }
                         <p class="text-sm md:text-base font-semibold text-foreground">@t.Title</p>
                         <p class="text-xs md:text-sm text-muted-foreground mt-1">@t.Sub</p>
                     </div>
@@ -302,24 +467,53 @@
             </div>
         </div>
     </section>
+    </div>
 
-    <!-- Local -->
-    <section class="bg-black/50 py-14">
+    @* Phones only: the three remaining benefits; the insurance already sits in the strip above. *@
+    <section aria-label="More benefits" class="order-1 border-b border-border bg-background px-4 py-6 md:hidden" data-testid="mettmenstetten-mobile-benefits">
+        <div class="grid grid-cols-2 gap-x-4 gap-y-6 text-center">
+            @foreach (var t in trustItems.Where(t => t.Icon != "shield"))
+            {
+                <div class="@(t.Icon == "award" ? "col-span-2 mx-auto max-w-xs" : null)">
+                    <div class="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">@Icon(t.Icon, "h-5 w-5")</div>
+                    <p class="text-sm font-semibold text-foreground">@t.Title</p>
+                    <p class="mt-1 text-sm text-muted-foreground">@t.Sub</p>
+                </div>
+            }
+        </div>
+    </section>
+
+    @* Phones only: short introduction. *@
+    <section class="order-2 bg-[linear-gradient(160deg,#f3f5f7_0%,#e7f2fc_100%)] py-7 md:hidden" data-testid="mettmenstetten-mobile-intro">
+        <div class="@wrapCls">
+            <h2 class="mb-3 text-xl font-bold text-navy">Your cleaning company for private and commercial customers</h2>
+            <p class="text-sm leading-relaxed text-foreground">
+                We clean apartments, houses and business premises in Mettmenstetten before they are handed back. We agree the scope in advance based on your handover checklist. For houses and commercial premises, we prepare an <a href="#angebot-anfordern" class="font-semibold text-swiss-blue underline underline-offset-4">individual quote</a>.
+            </p>
+        </div>
+    </section>
+
+    <!-- Local: one set of the four paragraphs; light-blue gradient, with white cards on phones -->
+    <section class="order-11 border-y border-border bg-[linear-gradient(160deg,#f3f5f7_0%,#e7f2fc_100%)] py-9 md:order-none md:border-0 md:py-14" data-testid="mettmenstetten-local">
         <div class="w-full px-4 sm:px-6 lg:px-8">
             <div class="w-full flex gap-5">
-                <div class="hidden sm:flex shrink-0 w-14 h-14 rounded-xl bg-white/10 items-center justify-center">@Icon("home", "w-7 h-7 text-white")</div>
+                <div class="hidden md:flex shrink-0 w-14 h-14 rounded-xl bg-swiss-blue/10 items-center justify-center">@Icon("home", "w-7 h-7 text-swiss-blue")</div>
                 <div>
-                    <h2 class="text-2xl font-bold text-white mb-3">Your cleaning company for private and commercial customers in Mettmenstetten</h2>
-                    <p class="text-blue-100 mb-3">Zürich Endreinigung takes care of your move-out cleaning and end-of-lease cleaning in 8932 Mettmenstetten. We handle apartment cleaning when you move out in 8932 Mettmenstetten and also clean houses, offices and business premises before handover. For private and commercial customers we also offer window cleaning and pressure washing in Mettmenstetten. After booking, you receive the agreed fixed price and the terms of the handover guarantee in writing in your booking confirmation. If there are cleaning-related complaints, we re-clean free of charge. You only pay once the property management has approved the cleaning.</p>
-                    <p class="text-blue-100 mb-3">Are you handing back a rental apartment in the village centre, a house in Rossau or business premises on Bahnhofstrasse? We tailor the cleaning to the property and the agreed handover date. Our service area also includes Dachlissen, Herferswil, Grossholz and Wissenbach. We organise our jobs from our head office in Affoltern am Albis.</p>
-                    <p class="text-blue-100 mb-3">For private households, we clarify ancillary areas, additional blinds, balcony and attic before booking. The key handover can be arranged in advance.</p>
-                    <p class="text-blue-100">For offices, practices and shops, we record work rooms, sanitary facilities, kitchenettes, glass surfaces and ancillary rooms based on the handover checklist and any requirements from the property management.</p>
+                    <p class="mb-2 text-xs font-bold tracking-widest text-swiss-blue md:hidden">SERVICE AREA · 8932</p>
+                    <h2 class="mb-5 text-2xl font-bold leading-tight text-navy md:hidden"><span class="text-swiss-blue">Mettmenstetten</span> and surroundings</h2>
+                    <h2 class="hidden md:block text-2xl font-bold text-foreground mb-3">Your cleaning company for private and commercial customers in Mettmenstetten</h2>
+                    <p class="@localCard mb-3">@LocalIcon("sparkles")Zürich Endreinigung takes care of your move-out cleaning and end-of-lease cleaning in 8932 Mettmenstetten. We handle apartment cleaning when you move out in 8932 Mettmenstetten and also clean houses, offices and business premises before handover. For private and commercial customers we also offer window cleaning and pressure washing in Mettmenstetten. After booking, you receive the agreed fixed price and the terms of the handover guarantee in writing in your booking confirmation. If there are cleaning-related complaints, we re-clean free of charge. You only pay once the property management has approved the cleaning.</p>
+                    <p class="@localCard mb-3">@LocalIcon("mappin")Are you handing back a rental apartment in the village centre, a house in Rossau or business premises on Bahnhofstrasse? We tailor the cleaning to the property and the agreed handover date. Our service area also includes <span class="font-semibold text-foreground md:font-normal md:text-inherit">Dachlissen, Herferswil, Grossholz and Wissenbach</span>. We organise our jobs from our head office in Affoltern am Albis.</p>
+                    <p class="@localCard mb-3">@LocalIcon("home")For private households, we clarify ancillary areas, additional blinds, balcony and attic before booking. The key handover can be arranged in advance.</p>
+                    <p class="@localCard">@LocalIcon("building")For offices, practices and shops, we record work rooms, sanitary facilities, kitchenettes, glass surfaces and ancillary rooms based on the handover checklist and any requirements from the property management.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Prices – same cards as homepage -->
+    @* Prices. Desktop: the shared cards. Phones: the cards collapse to their bare #pakete anchor and the compact table below takes their place, so the anchor stays unique. *@
+    <div class="order-4 md:order-none max-md:[&>section]:p-0! max-md:[&>section>*]:hidden">
+    <style>#pakete a.border-swiss-blue{border-color:hsl(var(--swiss-blue))}#pakete a.border-gray-300:not(:hover){border-color:#d1d5db}</style>
     @await Html.PartialAsync("_FixedPricing", null, new Microsoft.AspNetCore.Mvc.ViewFeatures.ViewDataDictionary(ViewData)
     {
         ["PricingTitle"] = "How much does move-out cleaning in Mettmenstetten cost?",
@@ -329,12 +523,71 @@
         ["PricingBasementBroomClean"] = true,
         ["PricingPriceLabels"] = priceLabels
     })
+        <div class="bg-[linear-gradient(160deg,#0e203e_0%,#03407c_100%)] px-4 py-10 md:hidden" data-testid="mettmenstetten-mobile-prices">
+            <div class="mx-auto max-w-xl">
+                <p class="mb-2 text-xs font-bold tracking-widest text-white/80">PRICE OVERVIEW</p>
+                <h2 class="mb-3 text-2xl font-bold text-white">How much does move-out cleaning in Mettmenstetten cost?</h2>
+                <p class="mb-5 text-sm text-white/90">Base prices apply to normal levels of soiling including travel and materials. The final quote depends on area, condition and additional services.</p>
+                <div class="overflow-hidden rounded-xl border border-border bg-card">
+                    <table class="w-full text-sm text-foreground">
+                        <thead class="bg-swiss-blue/10"><tr><th scope="col" class="px-4 py-3 text-left">Apartment size</th><th scope="col" class="px-4 py-3 text-right">From</th></tr></thead>
+                        <tbody>
+                            @foreach (var (band, label) in priceLabels)
+                            {
+                                <tr class="border-t border-border @(band == "3" ? "bg-swiss-blue/5" : null)">
+                                    <th scope="row" class="px-4 py-3 text-left @(band == "3" ? "font-bold" : "font-medium")">@(band)–@(band).5 rooms</th>
+                                    <td class="whitespace-nowrap px-4 py-3 text-right font-bold text-swiss-blue">@label.Replace("from ", "")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-4 rounded-xl border border-border bg-card p-4">
+                    <h3 class="mb-3 font-semibold text-foreground">Included in all standard packages</h3>
+                    <ul class="space-y-2 text-sm text-foreground">
+                        @foreach (var feature in standardFeatures)
+                        {
+                            <li class="flex items-start gap-2">@Icon("check", "mt-0.5 h-4 w-4 shrink-0 text-cleaning-green")@SharedLocalizer[feature]</li>
+                        }
+                    </ul>
+                </div>
+                <a href="#mettmenstetten-zimmerwahl" class="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-booking-orange px-4 text-center text-sm font-bold text-navy transition-colors hover:bg-booking-orange-light">Calculate your fixed price now @Icon("arrow", "h-4 w-4")</a>
+                <p class="mt-4 text-sm font-semibold text-white">7+ rooms, house or business premises?</p>
+                <a href="#haus-und-gewerbe" class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white underline underline-offset-4">Request an individual quote @Icon("arrow", "h-4 w-4")</a>
+            </div>
+        </div>
+    </div>
+
+    @* Phones only: houses and commercial handovers, both by individual quote. *@
+    <section id="haus-und-gewerbe" class="order-5 scroll-mt-20 bg-[linear-gradient(160deg,#f3f5f7_0%,#e7f2fc_100%)] py-12 md:hidden" aria-label="More services for handing back a property" data-testid="mettmenstetten-mobile-haus-gewerbe">
+        <div class="@wrapCls space-y-5">
+            <article class="flex gap-3 rounded-xl border border-border bg-white p-4">
+                @Icon("home", "w-8 h-8 text-swiss-blue shrink-0")
+                <div>
+                    <h2 class="text-lg font-semibold text-foreground mb-2">End-of-lease cleaning for houses in <span class="text-swiss-blue">Mettmenstetten</span></h2>
+                    <p class="text-sm text-muted-foreground mb-3">Are you handing back a detached or terraced house? We clean the living rooms and bedrooms, kitchen, bathrooms and the agreed windows and blinds. Stairs, cellar, attic, garage and other ancillary areas are recorded in the quote.</p>
+                    <p class="text-sm text-muted-foreground mb-3">For your individual quote we need the living area, the number of floors and bathrooms, photos and the handover date. You receive the agreed fixed price and the terms of the handover guarantee in writing after booking.</p>
+                    <a href="#angebot-anfordern" class="text-sm font-semibold text-swiss-blue inline-flex min-h-11 items-center gap-1">Request a quote for a house @Icon("arrow", "w-4 h-4 shrink-0")</a>
+                </div>
+            </article>
+            <article class="flex gap-3 rounded-xl border border-border bg-white p-4">
+                @Icon("building", "w-8 h-8 text-swiss-blue shrink-0")
+                <div>
+                    <h2 class="text-lg font-semibold text-foreground mb-2">Commercial end-of-lease cleaning in <span class="text-swiss-blue">Mettmenstetten</span></h2>
+                    <p class="text-sm text-muted-foreground mb-3">When offices, practices and shops are handed back, we clean the agreed work and sales areas, sanitary facilities, kitchenettes, glass surfaces and ancillary rooms. The scope depends on the handover checklist and any requirements from the property management.</p>
+                    <p class="text-sm text-muted-foreground mb-3">Send us the size of the property, photos and the handover date. We agree access, cleaning scope and inspection in advance and prepare an individual quote.</p>
+                    <a href="#angebot-anfordern" class="text-sm font-semibold text-swiss-blue inline-flex min-h-11 items-center gap-1">Request a commercial quote @Icon("arrow", "w-4 h-4 shrink-0")</a>
+                </div>
+            </article>
+        </div>
+    </section>
 
     <!-- Included + steps -->
-    <section class="py-14">
-        <div class="container mx-auto px-4 grid lg:grid-cols-2 gap-10">
-            <div>
-                <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6">What does our end-of-lease cleaning in Mettmenstetten include?</h2>
+    <section class="order-6 pb-14 md:order-none md:py-14">
+        <div class="@wrapCls grid lg:grid-cols-2 gap-10">
+            @* Phones only: full-width grey band behind the inclusions. *@
+            <div class="max-md:-mx-4 max-md:bg-muted max-md:px-4 max-md:py-12">
+                <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6">What does our end-of-lease cleaning in <span class="text-swiss-blue">Mettmenstetten</span> include?</h2>
                 <div class="grid sm:grid-cols-2 gap-4">
                     @foreach (var item in included)
                     {
@@ -346,7 +599,7 @@
                 </div>
             </div>
             <div>
-                <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6">How the apartment handover in Mettmenstetten works</h2>
+                <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6">How the apartment handover in <span class="text-swiss-blue">Mettmenstetten</span> works</h2>
                 <ol class="grid sm:grid-cols-3 gap-6">
                     @for (var i = 0; i < steps.Length; i++)
                     {
@@ -364,52 +617,85 @@
         </div>
     </section>
 
-    <!-- Photos -->
-    <section class="pb-14">
-        <div class="container mx-auto px-4">
-            <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6">A look at our cleaning work</h2>
-            <div class="grid sm:grid-cols-3 gap-4">
-                @foreach (var ph in photos)
-                {
-                    <img src="@ph.Src" alt="@ph.Alt" loading="lazy" class="w-full aspect-[4/3] object-cover rounded-xl shadow-sm" />
-                }
-            </div>
-        </div>
-    </section>
-
-    <!-- No owner-confirmed Mettmenstetten jobs or photos yet: cards give enquiry hints and keep labelled reserved photo spaces. -->
-    <section class="pb-14" aria-labelledby="mettmenstetten-apartments-heading">
-        <div class="container mx-auto px-4">
+    <!-- Owner-supplied apartment photos -->
+    <section class="order-3 pt-10 pb-10 md:order-none md:pt-0 md:pb-14" aria-labelledby="mettmenstetten-apartments-heading">
+        <div class="@wrapCls">
             <h2 id="mettmenstetten-apartments-heading" class="text-2xl md:text-3xl font-bold text-foreground mb-3">Cleaning projects in <span class="text-swiss-blue">Mettmenstetten</span></h2>
             <p class="text-muted-foreground mb-6">1.5-, 2.5- and 3.5-room apartments: notes for your cleaning enquiry.</p>
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 @foreach (var ap in apartments)
                 {
-                    <article class="overflow-hidden rounded-lg border border-border bg-card">
-                        <div class="aspect-[4/3] bg-muted border-b border-border flex flex-col items-center justify-center gap-3 p-5 text-muted-foreground">
-                            @Icon("image", "w-12 h-12 text-swiss-blue/60")
-                            <span class="text-sm font-medium text-center">Photo slot · @ap.Rooms-room apartment</span>
-                            <span class="text-xs text-center">Project photos not added yet</span>
+                    <article data-testid="mettmenstetten-apartment-@ap.Rooms" class="overflow-hidden rounded-lg border border-border bg-card">
+                        <div data-mm-carousel role="region" aria-roledescription="carousel" aria-label="Photos of the @ap.Rooms-room apartment in Mettmenstetten" class="relative overflow-hidden bg-muted">
+                            <div class="overflow-hidden">
+                                <div data-mm-track class="flex -ml-4 touch-pan-y">
+                                    @for (var p = 0; p < ap.Photos.Length; p++)
+                                    {
+                                        var photo = ap.Photos[p];
+                                        <div role="group" aria-roledescription="slide" aria-label="Photo @(p + 1) of @ap.Photos.Length" class="min-w-0 shrink-0 grow-0 basis-full pl-4">
+                                            <figure>
+                                                <img src="/img/mettmenstetten/@photo.Src" alt="@photo.Room of the @ap.Rooms-room apartment in Mettmenstetten after the move-out cleaning" width="@photo.W" height="@photo.H" loading="lazy" draggable="false" class="aspect-[4/3] w-full object-cover" />
+                                                <figcaption class="px-3 py-2 text-xs text-muted-foreground">@photo.Room · @ap.Rooms-room apartment in Mettmenstetten</figcaption>
+                                            </figure>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                            <button type="button" data-mm-prev aria-label="Previous photo" title="Previous photo" class="@galleryArrow left-3 cursor-pointer">@Icon("arrowleft", "h-5 w-5")</button>
+                            <button type="button" data-mm-next aria-label="Next photo" title="Next photo" class="@galleryArrow right-3 cursor-pointer">@Icon("arrow", "h-5 w-5")</button>
                         </div>
                         <div class="p-5">
-                            <h3 class="text-lg font-semibold text-foreground leading-relaxed mb-3">@ap.Heading</h3>
+                            <h3 class="text-lg font-semibold text-foreground leading-relaxed mb-3">@TownBlue(ap.Heading)</h3>
                             <p class="text-sm text-muted-foreground leading-relaxed">@ap.Text <strong class="font-semibold text-foreground">@ap.Accepted</strong></p>
                         </div>
                     </article>
                 }
             </div>
-            <div class="mt-6">
-                <h3 class="text-lg font-semibold text-foreground mb-3">What details do we need for your apartment cleaning in 8932 Mettmenstetten?</h3>
+        </div>
+    </section>
+
+    <!-- Photos: desktop and tablet only; phones go straight to the Mettmenstetten apartments -->
+    <section class="hidden pb-8 md:block">
+        <div class="@wrapCls">
+            <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6">A look at our cleaning work</h2>
+            <div class="grid sm:grid-cols-3 gap-4">
+                @foreach (var ph in photos)
+                {
+                    <img src="@ph.Src" alt="@ph.Alt" loading="lazy" class="w-full aspect-[4/3] object-cover rounded-xl shadow-xs" />
+                }
+            </div>
+        </div>
+    </section>
+
+    @* Follows the photos on desktop; on phones it moves down to the request area as a card. *@
+    <section class="order-[13] pb-12 md:order-none md:pb-14" data-testid="mettmenstetten-angaben">
+        <div class="@wrapCls">
+            <div class="rounded-xl border border-border bg-card px-5 pt-5 pb-2 md:rounded-none md:border-0 md:bg-transparent md:p-0">
+            <div class="md:mt-6">
+                <h3 class="text-lg font-semibold text-foreground mb-3">What details do we need for your apartment cleaning in 8932 <span class="text-swiss-blue">Mettmenstetten</span>?</h3>
                 <p class="text-sm text-muted-foreground leading-relaxed mb-3">Tell us the address in Mettmenstetten, the living area in m², the number of rooms and your preferred handover date. Add photos of the kitchen, bathrooms, windows and blinds, as well as details about the balcony and ancillary rooms. Please also tell us the floor, lift access and parking or access options, so that we can coordinate the key handover and access to the vacated property with you. Travel and materials are included in the fixed price; additional areas and special requirements are recorded in the quote.</p>
                 <p class="text-sm text-muted-foreground leading-relaxed">After booking, you receive the agreed fixed price and the terms of the handover guarantee in writing in your booking confirmation. If there are cleaning-related complaints, we re-clean free of charge. You only pay once the property management has approved the cleaning.</p>
             </div>
-            <a href="#angebot-anfordern" class="mt-4 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium h-10 py-2 px-0 text-swiss-blue underline-offset-4 hover:underline">Request a quote for your apartment in Mettmenstetten @Icon("arrow", "w-4 h-4")</a>
+            <a href="#angebot-anfordern" class="mt-4 inline-flex items-center justify-center max-md:justify-start gap-2 whitespace-nowrap max-md:whitespace-normal rounded-md text-sm font-medium h-10 max-md:h-auto py-2 px-0 max-md:text-left text-swiss-blue underline-offset-4 hover:underline">Request a quote for your apartment in Mettmenstetten @Icon("arrow", "w-4 h-4 shrink-0")</a>
+            </div>
         </div>
     </section>
 
     <!-- Google Reviews — mirrors GoogleReviewsWidget.tsx -->
-    <section class="pb-14">
-        <div class="container mx-auto px-4">
+    <section id="google-bewertungen" class="order-7 bg-[#f4f4f4] py-12 md:order-none md:bg-transparent md:pt-0 md:pb-14">
+        @* Phones only: neutral grey backdrop, grey divider and dots, white cards. *@
+        <style>
+        @@media (max-width:767px){
+        #google-bewertungen h2{font-size:clamp(1.25rem,6vw,1.875rem);line-height:2.25rem;letter-spacing:.015em}
+        #google-bewertungen h2 + div{background-color:#a5a5a5}
+        #google-bewertungen .max-w-7xl > div:nth-child(2){background-color:#fff}
+        #google-bewertungen button[aria-label^="Reviews page"]{background-color:#999}
+        #google-bewertungen button[aria-label^="Reviews page"].bg-foreground{background-color:#3c4043}
+        #google-bewertungen button[aria-label="Previous reviews"]{left:-1.25rem;background-color:#fff}
+        #google-bewertungen button[aria-label="Next reviews"]{right:-1.25rem;background-color:#fff}
+        }
+        </style>
+        <div class="@wrapCls">
             @if (localReview != null)
             {
                 <figure class="max-w-3xl mx-auto mb-10 rounded-md bg-card p-5 md:p-6 shadow-sm">
@@ -436,7 +722,7 @@
                             @Icon("star", "w-5 h-5 fill-current")
                         }
                     </div>
-                    <blockquote class="text-sm md:text-[15px] text-foreground leading-relaxed" lang="de">«@localReview.Text»</blockquote>
+                    <blockquote class="text-sm md:text-[15px] text-foreground leading-relaxed">«@localReview.Text»</blockquote>
                     <a href="https://share.google/f60Gr7soQQux5lExT" target="_blank" rel="noopener noreferrer" class="inline-block mt-3 text-sm text-swiss-blue hover:underline">View all reviews</a>
                 </figure>
             }
@@ -465,12 +751,12 @@
                     <a href="https://share.google/f60Gr7soQQux5lExT" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-[#1a73e8] hover:bg-[#1765cc] text-white font-medium text-sm md:text-base px-6 py-3 rounded-full transition-colors whitespace-nowrap">Review us on Google</a>
                 </div>
 
-                <div id="google-reviews-widget" class="relative">
-                    <div class="overflow-hidden -ml-4">
-                        <div class="carousel-track flex">
+                <div data-mm-carousel data-autoplay="6000" data-dots="mm-review-dots" class="relative">
+                    <div class="overflow-hidden">
+                        <div data-mm-track class="flex -ml-4 touch-pan-y">
                             @foreach (var review in GoogleReviewData.Reviews)
                             {
-                                <div class="carousel-slide pl-4 flex-shrink-0">
+                                <div class="pl-4 basis-full sm:basis-1/2 lg:basis-1/4 shrink-0">
                                     <div onclick="window.open('@GoogleReviewData.ReviewsUrl', '_blank', 'noopener,noreferrer')" title="Open review on Google" class="bg-white rounded-md p-5 md:p-6 h-full flex flex-col shadow-[0_1px_3px_rgba(0,0,0,0.06)] hover:shadow-[0_4px_12px_rgba(0,0,0,0.1)] transition-shadow cursor-pointer">
                                         <div class="flex items-start gap-3 mb-3">
                                             <div class="relative flex-shrink-0">
@@ -504,31 +790,31 @@
                         </div>
                     </div>
 
-                    <button type="button" aria-label="Previous reviews" class="carousel-prev absolute top-1/2 -translate-y-1/2 -left-2 md:-left-5 w-10 h-10 rounded-full bg-muted/90 hover:bg-muted shadow-md flex items-center justify-center text-muted-foreground transition-colors z-10">
+                    <button type="button" data-mm-prev aria-label="Previous reviews" class="cursor-pointer absolute top-1/2 -translate-y-1/2 -left-2 md:-left-5 w-10 h-10 rounded-full bg-muted/90 hover:bg-muted shadow-md flex items-center justify-center text-muted-foreground transition-colors z-10">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
                     </button>
-                    <button type="button" aria-label="Next reviews" class="carousel-next absolute top-1/2 -translate-y-1/2 -right-2 md:-right-5 w-10 h-10 rounded-full bg-muted/90 hover:bg-muted shadow-md flex items-center justify-center text-muted-foreground transition-colors z-10">
+                    <button type="button" data-mm-next aria-label="Next reviews" class="cursor-pointer absolute top-1/2 -translate-y-1/2 -right-2 md:-right-5 w-10 h-10 rounded-full bg-muted/90 hover:bg-muted shadow-md flex items-center justify-center text-muted-foreground transition-colors z-10">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
                     </button>
                 </div>
-                <div id="google-reviews-widget-dots" class="flex items-center justify-center gap-2 mt-6"></div>
+                <div id="mm-review-dots" class="flex items-center justify-center gap-2 mt-6"></div>
             </div>
         </div>
     </section>
 
     <!-- Services -->
-    <section class="pb-14">
-        <div class="container mx-auto px-4">
-            <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6">More cleaning services in Mettmenstetten</h2>
+    <section class="order-8 pt-10 pb-14 md:order-none md:pt-0">
+        <div class="@wrapCls">
+            <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6">More cleaning services in <span class="text-swiss-blue">Mettmenstetten</span></h2>
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 @foreach (var sv in services)
                 {
                     <a href="@sv.To" class="group rounded-xl border border-border bg-card overflow-hidden hover:shadow-md transition-shadow">
                         <img src="@sv.Img" alt="@sv.Title" loading="lazy" class="w-full aspect-[16/10] object-cover" />
                         <div class="p-4">
-                            <div class="flex items-center gap-2 mb-1">@Icon(sv.Icon, "w-5 h-5 text-swiss-blue")<h3 class="font-semibold text-foreground">@sv.Title</h3></div>
+                            <div class="flex items-center gap-2 mb-1">@Icon(sv.Icon, "w-5 h-5 text-swiss-blue")<h3 class="font-semibold text-foreground">@TownBlue(sv.Title)</h3></div>
                             <p class="text-sm text-muted-foreground mb-2">@sv.Text</p>
-                            <span class="text-sm font-semibold text-booking-orange inline-flex items-center gap-1">Learn more @Icon("arrow", "w-4 h-4")</span>
+                            <span class="text-sm font-semibold text-booking-orange max-md:text-swiss-blue inline-flex items-center gap-1">Learn more @Icon("arrow", "w-4 h-4")</span>
                         </div>
                     </a>
                 }
@@ -536,8 +822,8 @@
         </div>
     </section>
 
-    <section class="bg-muted py-14">
-        <div class="container mx-auto px-4">
+    <section class="order-9 bg-muted py-14 md:order-none">
+        <div class="@wrapCls">
             <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6">Cleaning for businesses</h2>
             <div class="grid md:grid-cols-2 gap-5">
                 @foreach (var b in business)
@@ -547,9 +833,9 @@
                         <div class="p-6 flex gap-4">
                             @Icon(b.Icon, "w-9 h-9 text-swiss-blue shrink-0")
                             <div>
-                                <h3 class="text-lg font-semibold text-foreground mb-1">@b.Title</h3>
+                                <h3 class="text-lg font-semibold text-foreground mb-1">@TownBlue(b.Title)</h3>
                                 <p class="text-muted-foreground mb-3">@b.Text</p>
-                                <span class="font-semibold text-booking-orange inline-flex items-center gap-1">Learn more @Icon("arrow", "w-4 h-4")</span>
+                                <span class="font-semibold text-booking-orange max-md:text-swiss-blue inline-flex items-center gap-1">Learn more @Icon("arrow", "w-4 h-4")</span>
                             </div>
                         </div>
                     </a>
@@ -559,18 +845,18 @@
     </section>
 
     <!-- FAQ -->
-    <section class="py-14">
-        <div class="container mx-auto px-4 max-w-4xl">
-            <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6">Frequently asked questions about end-of-lease cleaning in Mettmenstetten</h2>
+    <section class="order-10 bg-[linear-gradient(160deg,#e2e8f0_0%,#d9eaf9_100%)] py-14 md:order-none">
+        <div class="mx-auto w-full px-4 max-w-4xl">
+            <h2 class="text-2xl md:text-3xl font-bold text-navy md:text-foreground mb-6">Frequently asked questions about end-of-lease cleaning in <span class="text-swiss-blue">Mettmenstetten</span></h2>
             <div class="space-y-2">
                 @foreach (var f in faqs)
                 {
                     <div class="faq-item rounded-xl border border-border bg-card px-4">
-                        <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left font-semibold py-4">
-                            <span>@f.Q</span>
+                        <h3 class="flex"><button type="button" class="faq-trigger w-full flex items-center justify-between text-left font-semibold py-4 cursor-pointer hover:underline">
+                            <span>@TownBlue(f.Q)</span>
                             <svg class="faq-chevron w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-                        </button>
-                        <div class="faq-answer text-muted-foreground">
+                        </button></h3>
+                        <div class="faq-answer text-sm text-muted-foreground">
                             <div class="pb-4">@f.A</div>
                         </div>
                     </div>
@@ -580,14 +866,35 @@
     </section>
 
     <!-- Nearby -->
-    <section class="pb-14">
-        <div class="container mx-auto px-4">
-            <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6">More locations nearby</h2>
-            <nav aria-label="More locations" class="grid grid-cols-2 md:grid-cols-4 gap-3">
-                @foreach (var n in nearby)
+    <section class="order-12 pt-12 pb-14 md:order-none md:pt-8">
+        <div class="@wrapCls">
+            <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-3">Our service area in <span class="text-swiss-blue">Mettmenstetten and surroundings</span></h2>
+            <p class="max-w-3xl text-muted-foreground">We offer professional move-out cleaning, end-of-lease cleaning and other cleaning services in Mettmenstetten and in the surrounding villages, hamlets and municipalities.</p>
+            <div class="mt-6 grid gap-x-10 gap-y-6 lg:grid-cols-2" data-testid="mettmenstetten-einsatzgebiet">
+                <div>
+                    <h3 id="mettmenstetten-ortsteile" class="mb-3 text-base font-semibold text-foreground">8932 Mettmenstetten &amp; its villages</h3>
+                    <ul aria-labelledby="mettmenstetten-ortsteile" class="flex flex-wrap gap-2">
+                        @foreach (var locality in localities)
+                        {
+                            <li class="@areaChip border-swiss-blue/20! bg-swiss-blue/10">@Icon("mappin", "h-3.5 w-3.5 shrink-0 text-swiss-blue")@locality</li>
+                        }
+                    </ul>
+                </div>
+                <div>
+                    <h3 id="mettmenstetten-gemeinden" class="mb-3 text-base font-semibold text-foreground">Surrounding municipalities</h3>
+                    <ul aria-labelledby="mettmenstetten-gemeinden" class="flex flex-wrap gap-2">
+                        @foreach (var municipality in municipalities)
+                        {
+                            <li class="@areaChip border-border bg-white">@Icon("mappin", "h-3.5 w-3.5 shrink-0 text-swiss-blue")@municipality</li>
+                        }
+                    </ul>
+                </div>
+            </div>
+            <nav aria-label="More locations" class="mt-6 flex flex-col gap-x-8 gap-y-1 border-t border-border pt-4 sm:flex-row sm:flex-wrap">
+                @foreach (var link in areaLinks)
                 {
-                    <a href="@n.To" class="flex items-center gap-2 rounded-lg border p-3 text-sm font-semibold transition-colors @(n.Active ? "bg-swiss-blue/10 border-swiss-blue text-swiss-blue" : "border-border bg-card text-foreground hover:border-swiss-blue")">
-                        @Icon("mappin", "w-4 h-4 text-swiss-blue")@n.Label
+                    <a href="@link.To" class="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-swiss-blue underline-offset-4 hover:underline">
+                        @link.Label @Icon("arrow", "h-4 w-4 shrink-0")
                     </a>
                 }
             </nav>
@@ -595,32 +902,247 @@
     </section>
 
     <!-- CTA -->
-    <section class="pb-16">
-        <div class="container mx-auto px-4">
-            <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-4">Request a quote for Mettmenstetten now</h2>
-            <p class="text-muted-foreground max-w-3xl">Let us know whether you need move-out cleaning, window cleaning, pressure washing or commercial cleaning in Mettmenstetten. Send us the address, your preferred date and a few photos. After booking, you receive the agreed fixed price and the terms of the handover guarantee in writing in your booking confirmation. If there are cleaning-related complaints, we re-clean free of charge. You only pay once the property management has approved the cleaning.</p>
+    <section class="order-[14] pb-16 md:order-none">
+        <div class="@wrapCls">
+            <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-4">Request a quote for <span class="text-swiss-blue">Mettmenstetten</span> now</h2>
+            <p class="text-muted-foreground max-w-3xl">Let us know whether you need move-out cleaning, window cleaning, pressure washing or commercial cleaning in Mettmenstetten. Send us the address, your preferred date and a few photos.<span class="hidden md:inline"> After booking, you receive the agreed fixed price and the terms of the handover guarantee in writing in your booking confirmation. If there are cleaning-related complaints, we re-clean free of charge. You only pay once the property management has approved the cleaning.</span></p>
         </div>
     </section>
 
-    <div id="angebot-anfordern" class="scroll-mt-24">
+    <div id="angebot-anfordern" class="order-[15] scroll-mt-24 md:order-none">
+        @* This page only: Lovable's label, icon and placeholder rendering for the shared form, which itself stays untouched.
+           Phones: its send button takes the page's one primary action colour. *@
+        <style>
+        #angebot-anfordern form label{display:inline}
+        #angebot-anfordern form > p{margin-bottom:0}
+        #angebot-anfordern form ::placeholder{color:#9ca3af}
+        #angebot-anfordern button[type="submit"] svg{width:1rem;height:1rem;margin-right:1rem}
+        @@media (max-width:767px){
+        #angebot-anfordern button[type="submit"]{background-color:hsl(var(--booking-orange));color:hsl(var(--navy-bg))}
+        #angebot-anfordern button[type="submit"]:hover{background-color:hsl(var(--booking-orange-light))}
+        #angebot-anfordern button[type="submit"]:focus-visible{outline:2px solid hsl(var(--navy-bg));outline-offset:2px}
+        }
+        </style>
         @await Html.PartialAsync("_AngebotForm", "Umzugsreinigung Mettmenstetten")
     </div>
+    </div>
 
+    @* The hero photo is CC BY: its credit stays on the page, away from the hero. *@
+    <p class="px-4 py-3 text-right text-[11px] text-muted-foreground">
+        <a href="https://commons.wikimedia.org/wiki/File:Dorf_(116019609).jpeg" target="_blank" rel="noopener noreferrer">Photo: Serkan Yildiz · CC BY 3.0</a>
+    </p>
 </div>
 
 @await Html.PartialAsync("~/Views/Shared/_Footer.cshtml")
 
+@* Phones only: call, WhatsApp or quote form, plus a jump back to the room picker (Lovable MobileContactBar). It steps aside
+   while a form field has focus, and lifts the cookie notice above itself on phones. *@
+<style>
+@@media (max-width:767px){
+footer{padding-bottom:calc(4.5rem + env(safe-area-inset-bottom))}
+#cookie-consent{bottom:calc(4rem + env(safe-area-inset-bottom)) !important}
+}
+</style>
+<div id="mm-mobile-bar" data-testid="mettmenstetten-mobile-bar" class="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-white px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-[0_-4px_12px_rgba(0,0,0,0.08)] md:hidden">
+    <ul id="mm-mobile-bar-options" aria-label="Contact options" class="absolute inset-x-3 bottom-full mb-2 space-y-1 rounded-xl border border-border bg-white p-2 shadow-xl" hidden>
+        <li><a href="tel:+41765017738" class="@barOption">@Icon("phone", "h-5 w-5 shrink-0 text-swiss-blue")<span class="min-w-0">Call: 076 501 77 38</span></a></li>
+        <li><a href="https://wa.me/41765017738" target="_blank" rel="noopener noreferrer" class="@barOption">@Icon("messagecircle", "h-5 w-5 shrink-0 text-swiss-blue")Message on WhatsApp</a></li>
+        <li><a href="#angebot-anfordern" class="@barOption">@Icon("mail", "h-5 w-5 shrink-0 text-swiss-blue")Go to the quote form</a></li>
+    </ul>
+    <div class="flex gap-2">
+        <button type="button" id="mm-mobile-bar-toggle" aria-expanded="false" aria-controls="mm-mobile-bar-options" class="flex min-h-12 min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-swiss-blue! bg-white px-2 text-[15px] font-semibold text-swiss-blue">
+            @Icon("phone", "h-4 w-4 shrink-0")Contact
+            @Icon("chevrondown", "mm-bar-chevron h-4 w-4 shrink-0 transition-transform rotate-180")
+        </button>
+        <a href="#mettmenstetten-zimmerwahl" class="flex min-h-12 min-w-0 flex-[1.4] items-center justify-center gap-2 rounded-xl bg-booking-orange px-2 text-center text-[15px] font-bold leading-tight text-navy">
+            @Icon("calculator", "h-4 w-4 shrink-0")Calculate price
+        </a>
+    </div>
+</div>
+
 <script>
     (function () {
-        var form = document.getElementById('mettmenstetten-form');
-        if (form) {
-            var zipInput = document.getElementById('mettmenstetten-zip');
-            zipInput.addEventListener('input', function () { this.value = this.value.replace(/\D/g, '').slice(0, 4); });
-            form.addEventListener('submit', function (e) {
-                e.preventDefault();
-                var room = document.getElementById('mettmenstetten-room').value;
-                window.location.href = '/en/calculator?zip=' + encodeURIComponent(zipInput.value) + (room ? '&room=' + room : '');
+        var toCalculator = function (rooms) {
+            window.location.href = '/en/calculator?zip=@plz&room=' + encodeURIComponent(rooms);
+        };
+
+        // Desktop hero: room picker with the shared base price; the choice is kept in the address (?room=).
+        var picker = document.getElementById('mettmenstetten-picker');
+        var pickerHint = picker.querySelector('[data-mm-picker-hint]');
+        var pickerPrice = picker.querySelector('[data-mm-picker-price]');
+        var radios = picker.querySelectorAll('input[type="radio"]');
+        var pickerRoom = '';
+        var showPickerRoom = function (radio) {
+            pickerRoom = radio.value;
+            radio.checked = true;
+            pickerPrice.querySelector('[data-mm-price-rooms]').textContent = radio.value + (radio.value === '1' ? ' room' : ' rooms');
+            pickerPrice.querySelector('[data-mm-price-amount]').textContent = radio.getAttribute('data-mm-price');
+            pickerPrice.hidden = false;
+            pickerHint.hidden = true;
+        };
+        var roomFromUrl = new URLSearchParams(window.location.search).get('room');
+        radios.forEach(function (radio) {
+            if (radio.value === roomFromUrl) showPickerRoom(radio);
+            radio.addEventListener('change', function () {
+                showPickerRoom(radio);
+                var url = new URL(window.location.href);
+                url.searchParams.set('room', radio.value);
+                window.history.replaceState(window.history.state, '', url);
             });
-        }
+        });
+        picker.querySelector('[data-mm-picker-cta]').addEventListener('click', function () {
+            if (pickerRoom) { toCalculator(pickerRoom); return; }
+            pickerHint.setAttribute('role', 'alert');
+            pickerHint.className = 'text-sm text-navy font-bold underline decoration-swiss-blue underline-offset-4';
+        });
+
+        // Phone hero: the room choice stays on the page.
+        var phoneForm = document.getElementById('mettmenstetten-zimmerwahl');
+        var roomButtons = phoneForm.querySelectorAll('[data-mm-room]');
+        var priceBox = document.getElementById('mettmenstetten-mobile-price');
+        var roomHint = document.getElementById('mettmenstetten-mobile-room-hint');
+        var room = '';
+        var setRoom = function (value) {
+            room = value;
+            var price = null;
+            roomButtons.forEach(function (b) {
+                var active = b.getAttribute('data-mm-room') === value;
+                if (active) price = b.getAttribute('data-mm-price');
+                b.setAttribute('aria-pressed', active ? 'true' : 'false');
+                ['border-navy!', 'bg-navy', 'text-white'].forEach(function (c) { b.classList.toggle(c, active); });
+                ['border-border!', 'bg-white', 'text-navy', 'hover:border-navy!'].forEach(function (c) { b.classList.toggle(c, !active); });
+            });
+            priceBox.hidden = price === null;
+            if (price !== null) {
+                priceBox.querySelector('[data-mm-price-rooms]').textContent = value + (value === '1' ? ' room' : ' rooms');
+                priceBox.querySelector('[data-mm-price-amount]').textContent = price;
+                roomHint.hidden = true;
+            }
+            phoneForm.querySelector('button[type="submit"]').setAttribute('aria-disabled', price === null ? 'true' : 'false');
+        };
+        roomButtons.forEach(function (b) { b.addEventListener('click', function () { setRoom(b.getAttribute('data-mm-room')); }); });
+        phoneForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (room) toCalculator(room); else roomHint.hidden = false;
+        });
+
+        // Looping carousels (apartment galleries, reviews): one slide per step.
+        document.querySelectorAll('[data-mm-carousel]').forEach(function (root) {
+            var track = root.querySelector('[data-mm-track]');
+            var originals = Array.prototype.slice.call(track.children);
+            var count = originals.length;
+            if (count < 2) return;
+            // A second set of slides lets the row wrap around; it is hidden from assistive tech and the tab order.
+            originals.forEach(function (slide) {
+                var copy = slide.cloneNode(true);
+                copy.setAttribute('aria-hidden', 'true');
+                copy.querySelectorAll('a,button').forEach(function (el) { el.tabIndex = -1; });
+                track.appendChild(copy);
+            });
+            var dotsBox = document.getElementById(root.getAttribute('data-dots') || '');
+            var dots = [];
+            var index = 0;
+            var step = function () { return originals[0].getBoundingClientRect().width; };
+            var place = function (animate, offset) {
+                track.style.transition = animate ? 'transform 0.4s ease' : 'none';
+                track.style.transform = 'translate3d(' + (-index * step() + (offset || 0)) + 'px,0,0)';
+            };
+            var mark = function () {
+                dots.forEach(function (d, i) {
+                    d.className = 'w-2 h-2 rounded-full transition-colors cursor-pointer ' + (i === index % count ? 'bg-foreground' : 'bg-muted-foreground/30 hover:bg-muted-foreground/50');
+                });
+            };
+            // Jump to the same slide in the other set (no visible change) when the next move would leave the row.
+            var settle = function (delta, offset) {
+                if (index >= count) index -= count;
+                if (index + delta < 0) index += count;
+                place(false, offset);
+                track.getBoundingClientRect();
+            };
+            var move = function (delta, offset) { settle(delta, offset); index += delta; place(true); mark(); };
+            root.querySelector('[data-mm-prev]').addEventListener('click', function () { move(-1); });
+            root.querySelector('[data-mm-next]').addEventListener('click', function () { move(1); });
+            root.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowLeft') { e.preventDefault(); move(-1); }
+                else if (e.key === 'ArrowRight') { e.preventDefault(); move(1); }
+            });
+            if (dotsBox) {
+                originals.forEach(function (_, i) {
+                    var dot = document.createElement('button');
+                    dot.type = 'button';
+                    dot.setAttribute('aria-label', 'Reviews page ' + (i + 1));
+                    dot.addEventListener('click', function () { settle(0); index = i; place(true); mark(); });
+                    dotsBox.appendChild(dot);
+                    dots.push(dot);
+                });
+            }
+            // Swipe / drag; a drag must not count as a click on the card.
+            var startX = null, dx = 0, dragged = false;
+            track.addEventListener('pointerdown', function (e) {
+                if (e.button !== 0) return;
+                startX = e.clientX; dx = 0; dragged = false;
+            });
+            window.addEventListener('pointermove', function (e) {
+                if (startX === null) return;
+                dx = e.clientX - startX;
+                if (!dragged && Math.abs(dx) > 8) { dragged = true; settle(-1); }
+                if (dragged) place(false, dx);
+            });
+            var release = function () {
+                if (startX === null) return;
+                startX = null;
+                if (!dragged) return;
+                if (Math.abs(dx) > 40) { index += dx < 0 ? 1 : -1; mark(); }
+                place(true);
+            };
+            window.addEventListener('pointerup', release);
+            window.addEventListener('pointercancel', release);
+            track.addEventListener('click', function (e) {
+                if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; }
+            }, true);
+            window.addEventListener('resize', function () { place(false); });
+            var autoplay = Number(root.getAttribute('data-autoplay'));
+            if (autoplay) {
+                var timer = null;
+                var start = function () { clearInterval(timer); timer = setInterval(function () { if (startX === null) move(1); }, autoplay); };
+                root.addEventListener('mouseenter', function () { clearInterval(timer); });
+                root.addEventListener('mouseleave', start);
+                start();
+            }
+            mark();
+        });
+
+        // Phone contact bar.
+        var bar = document.getElementById('mm-mobile-bar');
+        var toggle = document.getElementById('mm-mobile-bar-toggle');
+        var menu = document.getElementById('mm-mobile-bar-options');
+        var chevron = toggle.querySelector('.mm-bar-chevron');
+        var setOpen = function (open) {
+            menu.hidden = !open;
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            bar.classList.toggle('z-40', !open);
+            bar.classList.toggle('z-[60]', open);
+            chevron.classList.toggle('rotate-180', !open);
+            if (open) menu.querySelector('a').focus();
+        };
+        toggle.addEventListener('click', function () { setOpen(menu.hidden); });
+        menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !menu.hidden) { setOpen(false); toggle.focus(); }
+        });
+        document.addEventListener('pointerdown', function (e) {
+            if (!menu.hidden && !bar.contains(e.target)) setOpen(false);
+        });
+        var isTextField = function (el) {
+            return !!el && (el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' ||
+                (el.tagName === 'INPUT' && ['checkbox', 'radio', 'button', 'submit'].indexOf(el.type) < 0));
+        };
+        var sync = function () {
+            var typing = isTextField(document.activeElement);
+            bar.hidden = typing;
+            if (typing) setOpen(false);
+        };
+        document.addEventListener('focusin', sync);
+        document.addEventListener('focusout', function () { setTimeout(sync, 0); });
     })();
 </script>

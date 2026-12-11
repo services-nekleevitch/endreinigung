@@ -364,6 +364,12 @@
         window.scrollTo({ top, behavior: 'smooth' });
     }
 
+    // Move-out cleaning also covers 8932 Mettmenstetten, which is missing from the shared Zurich list (site.js);
+    // scoped to this calculator so other service gates stay unchanged (Lovable lib/moveOutServiceArea.ts).
+    function isServedPlz(zip) {
+        return zip === '8932' || typeof window.isValidZurichPlz !== 'function' || window.isValidZurichPlz(zip);
+    }
+
     function validateStep1() {
         let ok = true;
         const roomErr = $('[data-room-error]');
@@ -380,7 +386,7 @@
         if (!zip) {
             if (zipErr) { zipErr.textContent = T('Bitte geben Sie Ihre Postleitzahl ein.', 'Please enter your postal code.'); zipErr.classList.remove('hidden'); }
             ok = false;
-        } else if (zip.length !== 4 || (typeof window.isValidZurichPlz === 'function' && !window.isValidZurichPlz(zip))) {
+        } else if (zip.length !== 4 || !isServedPlz(zip)) {
             if (zipErr) { zipErr.textContent = T('Diese Postleitzahl liegt nicht in unserem Servicegebiet (Kanton Zürich).', 'This postal code is not in our service area (Canton Zürich).'); zipErr.classList.remove('hidden'); }
             ok = false;
         } else if (zipErr) {
@@ -717,8 +723,7 @@
         wireProgressClicks();
 
         // Auto-advance to step 2 if both zip + room came in valid from URL
-        const zipValid = state.zipCode.length === 4 &&
-            (typeof window.isValidZurichPlz !== 'function' || window.isValidZurichPlz(state.zipCode));
+        const zipValid = state.zipCode.length === 4 && isServedPlz(state.zipCode);
         if (zipValid && state.selectedRoom) {
             state.step = 2;
         }

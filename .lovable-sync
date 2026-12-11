@@ -27,7 +27,10 @@ last_migrated_commit=c4dd6c4f7bf65910d6dc48a629fa31682fd7d3ee
 #   Lovable's metadata + English for this page (owner decision). Production-specific: EN URL /en/cleaning-company-zurich (own canonical,
 #   og:url and English JSON-LD URLs); quote buttons -> /kontakt#contact-form (working form); rating/reviews from App_Data/google-reviews.json.
 #   Owner deviation: Lovable's "Über Nekleevitch Services" block (company text + handover links) is removed here; do not re-add it.
-#   pending: Mettmenstetten mobile colours (154c62f UmzugsreinigungMettmenstetten.tsx)
+# 2026-12-11: PARTIAL migration of /umzugsreinigung-mettmenstetten (German + English) up to df839b4 (baseline still NOT moved): the approved
+#   "Mettmenstetten2" page, now components/city/CityLandingPage.tsx + content/mettmenstetten.tsx. calculator.js accepts 8932 (move-out only).
+#   Owner decision: the apartment photos are served as compressed WebP instead of Lovable's PNGs.
+#   pending: new Knonau town page (incl. 8934 in the calculator)
 lovable_repo=https://github.com/services-nekleevitch/rich-lease-shine.git
 
 # Previous baselines:
