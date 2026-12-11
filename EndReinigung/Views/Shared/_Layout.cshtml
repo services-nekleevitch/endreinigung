@@ -46,15 +46,20 @@
     <meta property="og:description" content="@(ViewData["Description"] ?? (EndReinigung.Models.LocalizedRoutes.IsEnglish ? "Professional end-of-lease & move-out cleaning in Zurich with a 100% handover guarantee." : "Professionelle Endreinigung & Umzugsreinigung in Zürich mit 100% Abnahmegarantie."))" />
     <meta property="og:url" content="@canonicalBase" />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image" content="@(siteUrl)/og-image.png" />
     }
 
-    <!-- Favicon -->
-    <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=2" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+    <!-- Favicon. Keep the file names stable (Google re-reads icons rarely); bump ?v= when the picture changes.
+         Google wants a square icon in a multiple of 48px: 48, 96 and 192 are below. -->
+    <link rel="icon" href="/favicon.ico?v=3" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" sizes="any" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png?v=3" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=3" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=3" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=3" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=3" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3" />
+    <link rel="manifest" href="/site.webmanifest?v=3" />
 
     <!-- Google Analytics: stub functions + Consent Mode v2 defaults only.
          The gtag.js script itself is injected by _CookieConsent.cshtml after the
@@ -129,7 +134,7 @@
                 "url": "https://zurich-endreinigung.ch/",
                 "logo": "https://zurich-endreinigung.ch/img/endreinigung_zuerich_logo.png",
                 "image": "https://zurich-endreinigung.ch/og-image.png",
-                "description": "@(EndReinigung.Models.LocalizedRoutes.IsEnglish ? "End-of-lease and move-out cleaning in the canton of Zurich with a 100% handover guarantee at a fixed price incl. travel and materials – fixed prices start at CHF 499. We attend the apartment handover in person and re-clean free of charge if needed." : "Endreinigung und Umzugsreinigung im Kanton Zürich mit 100% Abnahmegarantie zum Fixpreis inkl. Anfahrt und Material – Fixpreise beginnen bei CHF 499. Persönliche Anwesenheit bei der Wohnungsübergabe und kostenlose Nachbesserung inklusive.")",
+                "description": "@Html.Raw(EndReinigung.Models.LocalizedRoutes.IsEnglish ? "End-of-lease and move-out cleaning in the canton of Zurich with a 100% handover guarantee at a fixed price incl. travel and materials – fixed prices start at CHF 499. We attend the apartment handover in person and re-clean free of charge if needed." : "Endreinigung und Umzugsreinigung im Kanton Zürich mit 100% Abnahmegarantie zum Fixpreis inkl. Anfahrt und Material – Fixpreise beginnen bei CHF 499. Persönliche Anwesenheit bei der Wohnungsübergabe und kostenlose Nachbesserung inklusive.")",
                 "telephone": "+41765017738",
                 "email": "info@zurich-endreinigung.ch",
                 "priceRange": "CHF 499 – CHF 1'349",
@@ -147,7 +152,7 @@
                 "geo": { "@@type": "GeoCoordinates", "latitude": 47.2785, "longitude": 8.4518 },
                 "areaServed": [
                     { "@@type": "City", "name": "Zürich" },
-                    { "@@type": "AdministrativeArea", "name": "@(EndReinigung.Models.LocalizedRoutes.IsEnglish ? "Canton of Zurich" : "Kanton Zürich")" }
+                    { "@@type": "AdministrativeArea", "name": "@Html.Raw(EndReinigung.Models.LocalizedRoutes.IsEnglish ? "Canton of Zurich" : "Kanton Zürich")" }
                 ],
                 "openingHoursSpecification": [
                     { "@@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "19:00" },

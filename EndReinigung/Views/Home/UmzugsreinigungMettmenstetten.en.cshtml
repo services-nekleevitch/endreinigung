@@ -5,7 +5,7 @@
 *@
 @{
     ViewData["Title"] = "Move-Out Cleaning Mettmenstetten | Fixed Price";
-    ViewData["Description"] = "Move-out cleaning in 8932 Mettmenstetten. Fixed price and handover guarantee in writing, pay only after the handover inspection. Also window and pressure washing.";
+    ViewData["Description"] = "Move-out cleaning in 8932 Mettmenstetten. Fixed price and handover guarantee in writing, pay only after approval. Also window and pressure washing.";
     ViewData["Keywords"] = "move-out cleaning Mettmenstetten, end-of-lease cleaning Mettmenstetten, apartment cleaning Mettmenstetten, cleaning company Mettmenstetten, move-out cleaning 8932, move-out cleaning Affoltern district";
     ViewData["Canonical"] = "https://zurich-endreinigung.ch/en/move-out-cleaning-mettmenstetten";
 
@@ -99,6 +99,9 @@
     };
     string FormatChf(int amount) => amount >= 1000 ? $"{amount / 1000}’{amount % 1000:000}" : amount.ToString();
 
+    // Extras the calculator preselects from 4 / 5 rooms, with its own prices, so the page says what the price box leaves out.
+    var presetNote = $"From 4 rooms the calculator preselects a separate WC (+ CHF {EndReinigung.Services.PriceCalculator.PriceWc:0}), from 5 rooms also a second bathroom (+ CHF {EndReinigung.Services.PriceCalculator.PriceBath:0}); you can change both.";
+
     // The standard cards' shared inclusions, with the same wording as the cards (_FixedPricing).
     var standardFeatures = new[] { "pricing.f_complete_cleaning", "pricing.f_bathroom", "pricing.f_kitchen_appliances", "pricing.f_windows_blinds_balcony", "pricing.f_basement_broom_clean_mailbox", "pricing.f_guarantee", "pricing.presence" };
 
@@ -143,7 +146,7 @@
         ("How much does end-of-lease cleaning in Mettmenstetten cost?", "The base price starts at CHF 499 for 1 room (1.5 rooms: CHF 549) and at CHF 799 for 3 rooms (3.5 rooms: CHF 849), for normal levels of soiling including travel and materials. You receive the agreed fixed price in writing in your booking confirmation after booking. You only pay once the property management has approved the cleaning."),
         ("Are end-of-lease cleaning, move-out cleaning and moving cleaning the same thing?", "Yes. All three terms describe the cleaning of the rented property before it is handed back. The scope of services in your quote is what counts."),
         ("Do you work directly in Mettmenstetten?", "Yes, 8932 Mettmenstetten is part of our service area. Our head office is at Seewadelstrasse 5 in 8910 Affoltern am Albis; from there we organise our jobs in Mettmenstetten."),
-        ("What does the handover guarantee cover, and do I have to be present at the handover?", "The handover guarantee covers free re-cleaning for cleaning-related complaints within the agreed scope. You receive the terms in writing in your booking confirmation. You do not necessarily have to be present yourself. Our personal attendance at the apartment handover is included in the fixed price. We can arrange the key handover in advance if you are not present at the handover yourself."),
+        ("What does the handover guarantee cover, and do I have to be present at the handover?", "The handover guarantee covers free re-cleaning for cleaning-related complaints within the agreed scope. We resolve justified complaints within 48 hours; the guarantee applies until the handover report is signed. You receive the terms in writing in your booking confirmation. You do not necessarily have to be present yourself. Our personal attendance at the apartment handover is included in the fixed price. We can arrange the key handover in advance if you are not present at the handover yourself."),
         ("What do I need to prepare before the move-out cleaning?", "The apartment should be empty, and water and electricity must be available. Please defrost the fridge and freezer 24 hours beforehand and agree access and keys with us.")
     };
 
@@ -159,7 +162,7 @@
         ("shield", SharedLocalizer["trust.insured"].Value, SharedLocalizer["trust.insured_sub"].Value),
         ("award", "100% Handover Guarantee", "In writing – free re-cleaning for cleaning-related complaints"),
         ("users", SharedLocalizer["trust.expat"].Value, SharedLocalizer["trust.expat_sub"].Value),
-        ("clock", SharedLocalizer["trust.booking"].Value, SharedLocalizer["trust.booking_sub"].Value)
+        ("clock", "Online Booking", "Request in 2 minutes, confirmation within 24 hours")
     };
 
 
@@ -180,6 +183,8 @@
     };
 
     // Highlighted review: an existing review whose original wording really mentions Mettmenstetten (none yet).
+    // Reviews keep their original wording; German ones are marked as such (they carry no language field of their own).
+    bool IsGerman(string text) => System.Text.RegularExpressions.Regex.IsMatch(text, @"\b(und|nach|sehr|wir|für)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
     var localReview = GoogleReviewData.Reviews.FirstOrDefault(r => r.Text.Contains("Mettmenstetten"));
 
     // Hero rating: only a finite value from 1 to 5 is shown.
@@ -198,10 +203,6 @@
             ["acceptedAnswer"] = new Dictionary<string, object> { ["@type"] = "Answer", ["text"] = f.A }
         }).ToList()
     }, jsonOptions);
-    var offerCards = new (string Size, int Price)[] {
-        ("1–1.5 rooms", 499), ("2–2.5 rooms", 599), ("3–3.5 rooms", 799),
-        ("4–4.5 rooms", 919), ("5–5.5 rooms", 1099), ("6–6.5 rooms", 1299)
-    };
     var serviceSchemaJson = System.Text.Json.JsonSerializer.Serialize(new Dictionary<string, object> {
         ["@context"] = "https://schema.org",
         ["@type"] = "Service",
@@ -222,9 +223,9 @@
                 ["containedInPlace"] = new Dictionary<string, object> { ["@type"] = "AdministrativeArea", ["name"] = "Affoltern district" }
             })).ToList(),
         ["offers"] = new Dictionary<string, object> {
-            ["@type"] = "AggregateOffer", ["priceCurrency"] = "CHF", ["lowPrice"] = 499, ["highPrice"] = 1349, ["offerCount"] = 6,
-            ["offers"] = offerCards.Select(o => new Dictionary<string, object> {
-                ["@type"] = "Offer", ["name"] = o.Size, ["price"] = o.Price, ["priceCurrency"] = "CHF", ["url"] = pageUrl + "#pakete"
+            ["@type"] = "AggregateOffer", ["priceCurrency"] = "CHF", ["lowPrice"] = 499, ["highPrice"] = 1349, ["offerCount"] = roomPrices.Length,
+            ["offers"] = roomPrices.Select(r => new Dictionary<string, object> {
+                ["@type"] = "Offer", ["name"] = (r.Rooms == "1" ? "1 room" : $"{r.Rooms} rooms"), ["price"] = r.Price, ["priceCurrency"] = "CHF", ["url"] = pageUrl + "#pakete"
             }).ToList()
         }
     }, jsonOptions);
@@ -251,7 +252,10 @@
     <!-- Hero -->
     <section class="relative overflow-hidden bg-foreground">
         <div class="absolute inset-0">
-            <img src="/img/mettmenstetten/mettmenstetten-hero.webp" alt="View of Mettmenstetten in the Knonaueramt with the Alps in the background" class="w-full h-full object-cover text-transparent" loading="eager" fetchpriority="high" />
+            <picture class="contents">
+                <source media="(max-width: 767px)" srcset="/img/mettmenstetten/mettmenstetten-hero-mobile.webp" type="image/webp" />
+                <img src="/img/mettmenstetten/mettmenstetten-hero.webp" alt="View of Mettmenstetten in the Knonaueramt with the Alps in the background" class="w-full h-full object-cover text-transparent" loading="eager" fetchpriority="high" />
+            </picture>
             <div class="absolute inset-0 hidden bg-linear-to-b/srgb from-navy/75 via-navy/40 to-navy/65 md:block"></div>
             <div class="absolute inset-0 hidden bg-linear-to-r/srgb from-navy/60 via-navy/20 to-transparent md:block"></div>
             @* Phones only: a single navy gradient so the white text stays legible over the landscape. *@
@@ -287,7 +291,7 @@
                     </h1>
 
                     <ul class="hidden md:block space-y-1 md:space-y-2 mb-4 md:mb-6">
-                        @foreach (var line in new[] { "Fixed price & handover guarantee confirmed in writing", "Personal support at the handover", "Inspection first, then payment" })
+                        @foreach (var line in new[] { "Fixed price & handover guarantee confirmed in writing", "Personal support at the handover", "Approval first, then payment" })
                         {
                             <li class="flex items-start text-primary-foreground text-[15px] leading-snug md:text-xl md:leading-7 drop-shadow-md">
                                 @Icon("check", "mr-2 md:mr-3 mt-1 h-5 w-5 shrink-0 text-white [stroke-width:2.5]")
@@ -299,7 +303,7 @@
                     @* Phones only: two short promises, then the validated Google rating and the guarantee. *@
                     <div class="md:hidden" data-testid="mettmenstetten-mobile-hero-trust">
                         <ul class="mb-3 space-y-1.5">
-                            @foreach (var line in new[] { "We attend the handover in person", "Payment after the inspection" })
+                            @foreach (var line in new[] { "We attend the handover in person", "Payment after approval" })
                             {
                                 <li class="flex items-start gap-2 text-[15px] font-medium leading-snug text-primary-foreground">
                                     @Icon("check", "mt-0.5 h-4 w-4 shrink-0 text-cleaning-green [stroke-width:3]")
@@ -307,7 +311,7 @@
                                 </li>
                             }
                         </ul>
-                        <div class="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1">
+                        <div class="mb-4 flex flex-col items-start gap-y-1">
                             <a href="https://share.google/f60Gr7soQQux5lExT" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-2 rounded text-sm text-primary-foreground" data-testid="mettmenstetten-mobile-rating">
                                 @if (ratingValue is double mobileRating)
                                 {
@@ -358,6 +362,7 @@
                     <button type="button" data-mm-picker-cta data-testid="mettmenstetten-picker-cta" class="mt-4 inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-booking-orange px-6 py-3 text-base font-semibold text-navy transition-colors hover:bg-booking-orange-light">
                         Continue to the price calculator @Icon("arrow", "h-4 w-4 shrink-0")
                     </button>
+                    <p class="mt-3 text-xs text-muted-foreground">@presetNote</p>
                 </div>
                 </div>
 
@@ -381,7 +386,7 @@
                         Continue <span aria-hidden="true">→</span>
                     </button>
                     <p id="mettmenstetten-mobile-room-hint" role="alert" class="mt-2 text-center text-sm font-semibold text-destructive" data-testid="mettmenstetten-mobile-room-hint" hidden>Please choose the number of rooms first.</p>
-                    <p class="mt-2 text-center text-xs text-muted-foreground">Optional extras in the next step.</p>
+                    <p class="mt-2 text-center text-xs text-muted-foreground">Optional extras in the next step. @presetNote</p>
                 </form>
 
                 <!-- Google and ProvenExpert rating -->
@@ -556,6 +561,18 @@
                 <a href="#haus-und-gewerbe" class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white underline underline-offset-4">Request an individual quote @Icon("arrow", "h-4 w-4")</a>
             </div>
         </div>
+        <div class="bg-white px-4 py-10 sm:px-6 md:bg-gray-50 md:pt-0 md:pb-16 lg:px-8" data-testid="mettmenstetten-extras">
+            <div class="mx-auto max-w-5xl">
+                <h3 class="mb-3 text-lg font-semibold text-foreground">Optional extras in the calculator</h3>
+                <ul class="grid gap-x-10 text-sm sm:grid-cols-2">
+                    @foreach (var e in EndReinigung.Models.PreiseHubData.EndExtras)
+                    {
+                        <li class="flex justify-between gap-4 border-b border-border py-2"><span class="text-muted-foreground">@(e.Label["en"])</span><span class="whitespace-nowrap font-semibold text-foreground">+ CHF @e.Price</span></li>
+                    }
+                </ul>
+                <p class="mt-4 text-sm text-muted-foreground">One bathroom and one balcony are included in the fixed price. @presetNote <a href="/preise" class="text-swiss-blue underline underline-offset-4">See all prices</a></p>
+            </div>
+        </div>
     </div>
 
     @* Phones only: houses and commercial handovers, both by individual quote. *@
@@ -635,7 +652,7 @@
                                         <div role="group" aria-roledescription="slide" aria-label="Photo @(p + 1) of @ap.Photos.Length" class="min-w-0 shrink-0 grow-0 basis-full pl-4">
                                             <figure>
                                                 <img src="/img/mettmenstetten/@photo.Src" alt="@photo.Room of the @ap.Rooms-room apartment in Mettmenstetten after the move-out cleaning" width="@photo.W" height="@photo.H" loading="lazy" draggable="false" class="aspect-[4/3] w-full object-cover" />
-                                                <figcaption class="px-3 py-2 text-xs text-muted-foreground">@photo.Room · @ap.Rooms-room apartment in Mettmenstetten</figcaption>
+                                                <figcaption class="px-3 py-2 text-xs text-[hsl(210,15%,38%)]">@photo.Room · @ap.Rooms-room apartment in Mettmenstetten</figcaption>
                                             </figure>
                                         </div>
                                     }
@@ -711,7 +728,7 @@
                             }
                             <div class="min-w-0">
                                 <span class="block font-semibold text-foreground">@localReview.AuthorName</span>
-                                <span class="block text-xs text-muted-foreground mt-0.5">@RelEn(localReview.ReviewTime)</span>
+                                <span class="block text-xs text-muted-foreground mt-0.5">@RelEn(localReview.ReviewTime)@(IsGerman(localReview.Text) ? " · in German" : "")</span>
                             </div>
                         </div>
                         <img src="/img/google-wordmark.svg" alt="Google" class="w-16 h-6 object-contain shrink-0" />
@@ -722,7 +739,7 @@
                             @Icon("star", "w-5 h-5 fill-current")
                         }
                     </div>
-                    <blockquote class="text-sm md:text-[15px] text-foreground leading-relaxed">«@localReview.Text»</blockquote>
+                    <blockquote lang="@(IsGerman(localReview.Text) ? "de" : "en")" class="text-sm md:text-[15px] text-foreground leading-relaxed">«@localReview.Text»</blockquote>
                     <a href="https://share.google/f60Gr7soQQux5lExT" target="_blank" rel="noopener noreferrer" class="inline-block mt-3 text-sm text-swiss-blue hover:underline">View all reviews</a>
                 </figure>
             }
@@ -774,7 +791,7 @@
                                                     <span class="font-semibold text-foreground truncate">@review.AuthorName</span>
                                                     <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="#1a73e8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>
                                                 </div>
-                                                <div class="text-xs text-muted-foreground mt-0.5">@RelEn(review.ReviewTime)</div>
+                                                <div class="text-xs text-muted-foreground mt-0.5">@RelEn(review.ReviewTime)@(IsGerman(review.Text) ? " · in German" : "")</div>
                                             </div>
                                         </div>
                                         <div class="flex items-center gap-0.5 mb-3">
@@ -782,7 +799,7 @@
                                                 <span class="relative inline-block w-5 h-5"><svg class="w-5 h-5 text-[#fbbc04]" fill="currentColor" viewBox="0 0 20 20"><path d="@goldStarPath"/></svg></span>
                                             }
                                         </div>
-                                        <p class="text-sm md:text-[15px] text-foreground leading-relaxed line-clamp-3">@review.Text</p>
+                                        <p lang="@(IsGerman(review.Text) ? "de" : "en")" class="text-sm md:text-[15px] text-foreground leading-relaxed line-clamp-3">@review.Text</p>
                                         <button type="button" onclick="event.stopPropagation(); var p = this.previousElementSibling; var open = p.classList.toggle('line-clamp-3'); this.textContent = open ? 'Read more' : 'Show less';" class="text-sm text-[#1a73e8] hover:underline mt-1 self-start">Read more</button>
                                     </div>
                                 </div>
@@ -797,7 +814,7 @@
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
                     </button>
                 </div>
-                <div id="mm-review-dots" class="flex items-center justify-center gap-2 mt-6"></div>
+                <div id="mm-review-dots" class="flex items-center justify-center mt-4 -mb-2"></div>
             </div>
         </div>
     </section>
@@ -862,6 +879,7 @@
                     </div>
                 }
             </div>
+            <p class="mt-4 text-sm text-foreground">You can find all terms of the handover guarantee in our <a href="/agb" class="text-swiss-blue underline underline-offset-4">terms and conditions</a> and on the <a href="/abnahmegarantie" class="text-swiss-blue underline underline-offset-4">handover guarantee</a> page.</p>
         </div>
     </section>
 
@@ -1049,7 +1067,7 @@ footer{padding-bottom:calc(4.5rem + env(safe-area-inset-bottom))}
             };
             var mark = function () {
                 dots.forEach(function (d, i) {
-                    d.className = 'w-2 h-2 rounded-full transition-colors cursor-pointer ' + (i === index % count ? 'bg-foreground' : 'bg-muted-foreground/30 hover:bg-muted-foreground/50');
+                    d.className = 'w-6 h-6 p-2 bg-clip-content rounded-full transition-colors cursor-pointer ' + (i === index % count ? 'bg-foreground' : 'bg-muted-foreground/30 hover:bg-muted-foreground/50');
                 });
             };
             // Jump to the same slide in the other set (no visible change) when the next move would leave the row.

@@ -28,7 +28,14 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // FAQ Accordion
-    document.querySelectorAll('.faq-item .faq-trigger').forEach(function (trigger) {
+    const faqTriggers = document.querySelectorAll('.faq-item .faq-trigger');
+    // Tell screen readers which answer is open
+    const syncFaqState = function () {
+        faqTriggers.forEach(function (t) {
+            t.setAttribute('aria-expanded', t.closest('.faq-item').classList.contains('open') ? 'true' : 'false');
+        });
+    };
+    faqTriggers.forEach(function (trigger) {
         trigger.addEventListener('click', function () {
             const item = this.closest('.faq-item');
             const wasOpen = item.classList.contains('open');
@@ -40,8 +47,10 @@ document.addEventListener('DOMContentLoaded', function () {
             if (!wasOpen) {
                 item.classList.add('open');
             }
+            syncFaqState();
         });
     });
+    syncFaqState();
 
     // Hero Form
     const heroForm = document.getElementById('hero-form');

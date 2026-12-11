@@ -238,7 +238,7 @@ namespace EndReinigung.Controllers
             }
 
             sb.Append("<div style=\"margin-top:24px;padding:16px;background:#ecfdf5;border-left:4px solid #0a7a2f;border-radius:4px;\">");
-            sb.Append($"<div style=\"font-size:13px;color:#065f2b;margin-bottom:4px;\">{T("Fixpreis inkl. MwSt. &amp; Abnahmegarantie", "Fixed price incl. VAT &amp; handover guarantee")}</div>");
+            sb.Append($"<div style=\"font-size:13px;color:#065f2b;margin-bottom:4px;\">{T("Fixpreis inkl. Abnahmegarantie", "Fixed price incl. handover guarantee")}</div>");
             sb.Append($"<div style=\"font-size:24px;font-weight:700;color:#065f2b;\">CHF {total:N0}</div>");
             sb.Append("</div>");
 
@@ -261,9 +261,10 @@ namespace EndReinigung.Controllers
 
         private static string PaymentLabel(string method, bool en = false) => method switch
         {
-            "twint" => "TWINT",
-            "bank" => en ? "Bank transfer (prepayment)" : "Banküberweisung (Vorauszahlung)",
-            "cash" => en ? "Cash at handover" : "Barzahlung bei Übergabe",
+            // Customers pay after the cleaning has been approved (AGB § 4).
+            "twint" => en ? "TWINT, after approval" : "TWINT, nach der Abnahme",
+            "bank" => en ? "Bank transfer, after approval" : "Banküberweisung, nach der Abnahme",
+            "cash" => en ? "Cash, after approval" : "Barzahlung, nach der Abnahme",
             _ => method ?? "-"
         };
 

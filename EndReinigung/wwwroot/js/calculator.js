@@ -263,8 +263,8 @@
     }
 
     function renderStep2Summary() {
-        const prices = getActivePrices();
-        const price = prices[state.selectedRoom] || 0;
+        // The running total: the "Inkl." line below counts preselected extras (separate WC, second bathroom) too.
+        const price = computeTotal();
         const typeLabel = state.propertyType === 'house' ? T('Haus', 'House') : T('Wohnung', 'Apartment');
         const roomLabel = getRoomLabel(state.selectedRoom);
 
@@ -364,10 +364,11 @@
         window.scrollTo({ top, behavior: 'smooth' });
     }
 
-    // Move-out cleaning also covers 8932 Mettmenstetten, which is missing from the shared Zurich list (site.js);
-    // scoped to this calculator so other service gates stay unchanged (Lovable lib/moveOutServiceArea.ts).
+    // Move-out cleaning also covers these Knonaueramt postcodes, which are missing from the shared Zurich list (site.js):
+    // Kappel am Albis, Mettmenstetten, Maschwanden, Knonau. Scoped to this calculator so other service gates stay unchanged.
+    const MOVE_OUT_PLZ = ['8926', '8932', '8933', '8934'];
     function isServedPlz(zip) {
-        return zip === '8932' || typeof window.isValidZurichPlz !== 'function' || window.isValidZurichPlz(zip);
+        return MOVE_OUT_PLZ.indexOf(zip) >= 0 || typeof window.isValidZurichPlz !== 'function' || window.isValidZurichPlz(zip);
     }
 
     function validateStep1() {
@@ -465,6 +466,7 @@
                 if (state.selectedAddOns.has(id)) state.selectedAddOns.delete(id);
                 else state.selectedAddOns.add(id);
                 renderExtras();
+                renderStep2Summary();
             });
         });
 
@@ -481,6 +483,7 @@
                     if (countBtn) {
                         state.extraCounts[key] = parseInt(countBtn.getAttribute('data-count'), 10);
                         renderExtras();
+                        renderStep2Summary();
                     }
                     e.stopPropagation();
                 });
@@ -491,6 +494,7 @@
                 const current = state.extraCounts[key] || 0;
                 state.extraCounts[key] = current > 0 ? 0 : 1;
                 renderExtras();
+                renderStep2Summary();
             });
         });
 

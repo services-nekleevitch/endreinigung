@@ -4,6 +4,8 @@
     page; ported at df839b4, German verbatim): components/city/CityLandingPage.tsx + content/mettmenstetten.tsx. Desktop keeps the source order of the sections, phones reorder them with order-* classes.
     Also ports components/mettmenstetten/ApartmentGallery.tsx and components/MobileContactBar.tsx, page-local.
     Reviews: App_Data/google-reviews.json (snapshot of Lovable's google_reviews table).
+    Owner-approved additions to Lovable's page (audit 2026-12-11): extras price list, note on preselected extras, guarantee limits
+    and terms links, "Online-Buchung" instead of "Sofort-Buchung".
 
     Tailwind v3 (Lovable) -> v4 (here) adjustments, so the page renders identically:
     - Border colours other than the default carry "!": the layout's unlayered `*{border-color:...}` rule would win otherwise.
@@ -94,6 +96,9 @@
     };
     string FormatChf(int amount) => amount >= 1000 ? $"{amount / 1000}’{amount % 1000:000}" : amount.ToString();
 
+    // Extras the calculator preselects from 4 / 5 rooms, with its own prices, so the page says what the price box leaves out.
+    var presetNote = $"Ab 4 Zimmern wählt der Rechner ein separates WC vor (+ CHF {EndReinigung.Services.PriceCalculator.PriceWc:0}), ab 5 Zimmern zusätzlich ein zweites Badezimmer (+ CHF {EndReinigung.Services.PriceCalculator.PriceBath:0}); Sie können beides anpassen.";
+
     // The standard cards' shared inclusions, with the same wording as the cards (_FixedPricing).
     var standardFeatures = new[] { "pricing.f_complete_cleaning", "pricing.f_bathroom", "pricing.f_kitchen_appliances", "pricing.f_windows_blinds_balcony", "pricing.f_basement_broom_clean_mailbox", "pricing.f_guarantee", "pricing.presence" };
 
@@ -138,7 +143,7 @@
         ("Was kostet eine Endreinigung in Mettmenstetten?", "Der Basispreis beginnt bei CHF 499 für 1 Zimmer (1.5 Zimmer: CHF 549) und bei CHF 799 für 3 Zimmer (3.5 Zimmer: CHF 849), bei normalem Verschmutzungsgrad inklusive Anfahrt und Material. Den vereinbarten Fixpreis erhalten Sie nach der Buchung schriftlich in Ihrer Buchungsbestätigung. Sie zahlen erst, nachdem die Hausverwaltung die Reinigung abgenommen hat."),
         ("Sind Endreinigung, Umzugsreinigung und Zügelreinigung dasselbe?", "Ja. Alle drei Begriffe bezeichnen die Reinigung des Mietobjekts vor der Rückgabe. Massgebend ist der Leistungsumfang gemäss Ihrer Offerte."),
         ("Arbeiten Sie direkt in Mettmenstetten?", "Ja, 8932 Mettmenstetten gehört zu unserem Einsatzgebiet. Unser Firmensitz befindet sich an der Seewadelstrasse 5 in 8910 Affoltern am Albis; von dort aus organisieren wir die Einsätze in Mettmenstetten."),
-        ("Was deckt die Abnahmegarantie ab und muss ich bei der Abgabe dabei sein?", "Die Abnahmegarantie umfasst die kostenlose Nachreinigung bei reinigungsbezogenen Beanstandungen im vereinbarten Umfang. Die Bedingungen erhalten Sie schriftlich in Ihrer Buchungsbestätigung. Sie selbst müssen nicht zwingend anwesend sein. Unsere persönliche Anwesenheit bei der Wohnungsabgabe ist im Fixpreis enthalten. Die Schlüsselübergabe können wir vorab organisieren, falls Sie bei der Abgabe nicht selbst anwesend sind."),
+        ("Was deckt die Abnahmegarantie ab und muss ich bei der Abgabe dabei sein?", "Die Abnahmegarantie umfasst die kostenlose Nachreinigung bei reinigungsbezogenen Beanstandungen im vereinbarten Umfang. Berechtigte Beanstandungen beheben wir innerhalb von 48 Stunden; die Garantie gilt bis zur Unterzeichnung des Abgabeprotokolls. Die Bedingungen erhalten Sie schriftlich in Ihrer Buchungsbestätigung. Sie selbst müssen nicht zwingend anwesend sein. Unsere persönliche Anwesenheit bei der Wohnungsabgabe ist im Fixpreis enthalten. Die Schlüsselübergabe können wir vorab organisieren, falls Sie bei der Abgabe nicht selbst anwesend sind."),
         ("Was muss ich vor der Umzugsreinigung vorbereiten?", "Die Wohnung sollte leer sein, Wasser und Strom müssen verfügbar sein. Kühlschrank und Gefrierfach bitte 24 Stunden vorher abtauen sowie Zugang und Schlüssel mit uns absprechen.")
     };
 
@@ -154,7 +159,7 @@
         ("shield", SharedLocalizer["trust.insured"].Value, SharedLocalizer["trust.insured_sub"].Value),
         ("award", "100% Abnahmegarantie", "Schriftlich – kostenlose Nachreinigung bei reinigungsbezogenen Beanstandungen"),
         ("users", SharedLocalizer["trust.expat"].Value, SharedLocalizer["trust.expat_sub"].Value),
-        ("clock", SharedLocalizer["trust.booking"].Value, SharedLocalizer["trust.booking_sub"].Value)
+        ("clock", "Online-Buchung", "In 2 Minuten anfragen, Bestätigung innert 24 Stunden")
     };
 
 
@@ -193,10 +198,6 @@
             ["acceptedAnswer"] = new Dictionary<string, object> { ["@type"] = "Answer", ["text"] = f.A }
         }).ToList()
     }, jsonOptions);
-    var offerCards = new (string Size, int Price)[] {
-        ("1-1.5 Zimmer", 499), ("2-2.5 Zimmer", 599), ("3-3.5 Zimmer", 799),
-        ("4-4.5 Zimmer", 919), ("5-5.5 Zimmer", 1099), ("6-6.5 Zimmer", 1299)
-    };
     var serviceSchemaJson = System.Text.Json.JsonSerializer.Serialize(new Dictionary<string, object> {
         ["@context"] = "https://schema.org",
         ["@type"] = "Service",
@@ -217,9 +218,9 @@
                 ["containedInPlace"] = new Dictionary<string, object> { ["@type"] = "AdministrativeArea", ["name"] = "Bezirk Affoltern" }
             })).ToList(),
         ["offers"] = new Dictionary<string, object> {
-            ["@type"] = "AggregateOffer", ["priceCurrency"] = "CHF", ["lowPrice"] = 499, ["highPrice"] = 1349, ["offerCount"] = 6,
-            ["offers"] = offerCards.Select(o => new Dictionary<string, object> {
-                ["@type"] = "Offer", ["name"] = o.Size, ["price"] = o.Price, ["priceCurrency"] = "CHF", ["url"] = pageUrl + "#pakete"
+            ["@type"] = "AggregateOffer", ["priceCurrency"] = "CHF", ["lowPrice"] = 499, ["highPrice"] = 1349, ["offerCount"] = roomPrices.Length,
+            ["offers"] = roomPrices.Select(r => new Dictionary<string, object> {
+                ["@type"] = "Offer", ["name"] = $"{r.Rooms} Zimmer", ["price"] = r.Price, ["priceCurrency"] = "CHF", ["url"] = pageUrl + "#pakete"
             }).ToList()
         }
     }, jsonOptions);
@@ -246,7 +247,10 @@
     <!-- Hero -->
     <section class="relative overflow-hidden bg-foreground">
         <div class="absolute inset-0">
-            <img src="/img/mettmenstetten/mettmenstetten-hero.webp" alt="Blick auf Mettmenstetten im Knonaueramt mit den Alpen im Hintergrund" class="w-full h-full object-cover text-transparent" loading="eager" fetchpriority="high" />
+            <picture class="contents">
+                <source media="(max-width: 767px)" srcset="/img/mettmenstetten/mettmenstetten-hero-mobile.webp" type="image/webp" />
+                <img src="/img/mettmenstetten/mettmenstetten-hero.webp" alt="Blick auf Mettmenstetten im Knonaueramt mit den Alpen im Hintergrund" class="w-full h-full object-cover text-transparent" loading="eager" fetchpriority="high" />
+            </picture>
             <div class="absolute inset-0 hidden bg-linear-to-b/srgb from-navy/75 via-navy/40 to-navy/65 md:block"></div>
             <div class="absolute inset-0 hidden bg-linear-to-r/srgb from-navy/60 via-navy/20 to-transparent md:block"></div>
             @* Phones only: a single navy gradient so the white text stays legible over the landscape. *@
@@ -302,7 +306,7 @@
                                 </li>
                             }
                         </ul>
-                        <div class="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1">
+                        <div class="mb-4 flex flex-col items-start gap-y-1">
                             <a href="https://share.google/f60Gr7soQQux5lExT" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-2 rounded text-sm text-primary-foreground" data-testid="mettmenstetten-mobile-rating">
                                 @if (ratingValue is double mobileRating)
                                 {
@@ -353,6 +357,7 @@
                     <button type="button" data-mm-picker-cta data-testid="mettmenstetten-picker-cta" class="mt-4 inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-booking-orange px-6 py-3 text-base font-semibold text-navy transition-colors hover:bg-booking-orange-light">
                         Weiter zur Preisberechnung @Icon("arrow", "h-4 w-4 shrink-0")
                     </button>
+                    <p class="mt-3 text-xs text-muted-foreground">@presetNote</p>
                 </div>
                 </div>
 
@@ -376,7 +381,7 @@
                         Weiter <span aria-hidden="true">→</span>
                     </button>
                     <p id="mettmenstetten-mobile-room-hint" role="alert" class="mt-2 text-center text-sm font-semibold text-destructive" data-testid="mettmenstetten-mobile-room-hint" hidden>Bitte wählen Sie zuerst die Zimmerzahl.</p>
-                    <p class="mt-2 text-center text-xs text-muted-foreground">Extras im nächsten Schritt optional.</p>
+                    <p class="mt-2 text-center text-xs text-muted-foreground">Extras im nächsten Schritt optional. @presetNote</p>
                 </form>
 
                 <!-- Google and ProvenExpert rating -->
@@ -551,6 +556,18 @@
                 <a href="#haus-und-gewerbe" class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white underline underline-offset-4">Individuelle Offerte anfragen @Icon("arrow", "h-4 w-4")</a>
             </div>
         </div>
+        <div class="bg-white px-4 py-10 sm:px-6 md:bg-gray-50 md:pt-0 md:pb-16 lg:px-8" data-testid="mettmenstetten-extras">
+            <div class="mx-auto max-w-5xl">
+                <h3 class="mb-3 text-lg font-semibold text-foreground">Optionale Zusatzleistungen im Rechner</h3>
+                <ul class="grid gap-x-10 text-sm sm:grid-cols-2">
+                    @foreach (var e in EndReinigung.Models.PreiseHubData.EndExtras)
+                    {
+                        <li class="flex justify-between gap-4 border-b border-border py-2"><span class="text-muted-foreground">@e.Label.De</span><span class="whitespace-nowrap font-semibold text-foreground">+ CHF @e.Price</span></li>
+                    }
+                </ul>
+                <p class="mt-4 text-sm text-muted-foreground">Ein Badezimmer und ein Balkon sind im Fixpreis enthalten. @presetNote <a href="/preise" class="text-swiss-blue underline underline-offset-4">Alle Preise ansehen</a></p>
+            </div>
+        </div>
     </div>
 
     @* Phones only: houses and commercial handovers, both by individual quote. *@
@@ -630,7 +647,7 @@
                                         <div role="group" aria-roledescription="slide" aria-label="Bild @(p + 1) von @ap.Photos.Length" class="min-w-0 shrink-0 grow-0 basis-full pl-4">
                                             <figure>
                                                 <img src="/img/mettmenstetten/@photo.Src" alt="@photo.Room der @ap.Rooms-Zimmer-Wohnung in Mettmenstetten nach der Umzugsreinigung" width="@photo.W" height="@photo.H" loading="lazy" draggable="false" class="aspect-[4/3] w-full object-cover" />
-                                                <figcaption class="px-3 py-2 text-xs text-muted-foreground">@photo.Room · @ap.Rooms-Zimmer-Wohnung in Mettmenstetten</figcaption>
+                                                <figcaption class="px-3 py-2 text-xs text-[hsl(210,15%,38%)]">@photo.Room · @ap.Rooms-Zimmer-Wohnung in Mettmenstetten</figcaption>
                                             </figure>
                                         </div>
                                     }
@@ -792,7 +809,7 @@
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
                     </button>
                 </div>
-                <div id="mm-review-dots" class="flex items-center justify-center gap-2 mt-6"></div>
+                <div id="mm-review-dots" class="flex items-center justify-center mt-4 -mb-2"></div>
             </div>
         </div>
     </section>
@@ -857,6 +874,7 @@
                     </div>
                 }
             </div>
+            <p class="mt-4 text-sm text-foreground">Alle Bedingungen der Abnahmegarantie finden Sie in unseren <a href="/agb" class="text-swiss-blue underline underline-offset-4">AGB</a> und auf der Seite <a href="/abnahmegarantie" class="text-swiss-blue underline underline-offset-4">Abnahmegarantie</a>.</p>
         </div>
     </section>
 
@@ -1044,7 +1062,7 @@ footer{padding-bottom:calc(4.5rem + env(safe-area-inset-bottom))}
             };
             var mark = function () {
                 dots.forEach(function (d, i) {
-                    d.className = 'w-2 h-2 rounded-full transition-colors cursor-pointer ' + (i === index % count ? 'bg-foreground' : 'bg-muted-foreground/30 hover:bg-muted-foreground/50');
+                    d.className = 'w-6 h-6 p-2 bg-clip-content rounded-full transition-colors cursor-pointer ' + (i === index % count ? 'bg-foreground' : 'bg-muted-foreground/30 hover:bg-muted-foreground/50');
                 });
             };
             // Jump to the same slide in the other set (no visible change) when the next move would leave the row.

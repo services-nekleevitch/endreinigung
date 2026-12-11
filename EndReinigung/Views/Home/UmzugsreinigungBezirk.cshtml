@@ -359,7 +359,7 @@
                 <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
                     @foreach (var g in gemeinden)
                     {
-                        <a href="@(bezirkSlug == "affoltern" && g.Name == "Affoltern am Albis" ? "/umzugsreinigung-affoltern-am-albis" : bezirkSlug == "affoltern" && g.Name == "Hedingen" ? "/umzugsreinigung-hedingen" : "/calculator?zip=" + g.Plz)"
+                        <a href="@(bezirkSlug == "affoltern" && g.Name == "Affoltern am Albis" ? "/umzugsreinigung-affoltern-am-albis" : bezirkSlug == "affoltern" && g.Name == "Hedingen" ? "/umzugsreinigung-hedingen" : bezirkSlug == "affoltern" && g.Name == "Mettmenstetten" ? "/umzugsreinigung-mettmenstetten" : "/calculator?zip=" + g.Plz)"
                            class="flex items-center justify-between p-4 rounded-xl border border-border bg-card hover:border-swiss-blue hover:shadow-md transition-all duration-200 text-left group">
                             <div>
                                 <span class="font-semibold text-foreground group-hover:text-swiss-blue transition-colors">@g.Name</span>
