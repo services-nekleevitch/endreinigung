@@ -1,0 +1,1184 @@
+@using Microsoft.AspNetCore.Html
+@*
+    Town page for Knonau. 1:1 port of Lovable's page (990a11c, German verbatim): components/city/CityLandingPage.tsx +
+    content/knonau.tsx; built from UmzugsreinigungMettmenstetten.cshtml, which renders the same Lovable template. Desktop keeps the
+    source order of the sections, phones reorder them with order-* classes.
+    The owner confirmed the apartment photos and the prices for Cham and Steinhausen (2026-12-11).
+    Reviews: App_Data/google-reviews.json (snapshot of Lovable's google_reviews table).
+    Owner-approved additions to Lovable's page (audit 2026-12-11): extras price list, note on preselected extras, guarantee limits
+    and terms links, "Online-Buchung" instead of "Sofort-Buchung".
+
+    Tailwind v3 (Lovable) -> v4 (here) adjustments, so the page renders identically:
+    - Border colours other than the default carry "!": the layout's unlayered `*{border-color:...}` rule would win otherwise.
+    - Explicit md:leading-* where Lovable combines leading-* with a responsive text-* size.
+    - Lovable's `container mx-auto px-4` is written out (full width, 1400px from 1400px up); v4's container has other widths.
+*@
+@{
+    ViewData["Title"] = "Umzugsreinigung Knonau (8934) | Fixpreis mit Abnahmegarantie";
+    ViewData["Description"] = "Wohnungsabgabe in 8934 Knonau? Endreinigung zum Fixpreis inkl. Anfahrt und Material, mit Abnahmegarantie. Wir begleiten die Übergabe – Zahlung nach der Abnahme.";
+    ViewData["Keywords"] = "Umzugsreinigung Knonau, Endreinigung Knonau, Wohnungsreinigung Knonau, Reinigungsfirma Knonau, Zügelreinigung Knonau, Umzugsreinigung 8934, Umzugsreinigung Bezirk Affoltern";
+    ViewData["Canonical"] = "https://zurich-endreinigung.ch/umzugsreinigung-knonau";
+
+    var pageUrl = "https://zurich-endreinigung.ch/umzugsreinigung-knonau";
+    const string plz = "8934";
+
+    HtmlString Icon(string name, string cls)
+    {
+        var inner = name switch
+        {
+            "sofa" => "<path d=\"M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3\"/><path d=\"M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z\"/><path d=\"M4 18v2\"/><path d=\"M20 18v2\"/><path d=\"M12 4v9\"/>",
+            "cookingpot" => "<path d=\"M2 12h20\"/><path d=\"M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\"/><path d=\"m4 8 16-4\"/><path d=\"m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8\"/>",
+            "showerhead" => "<path d=\"m4 4 2.5 2.5\"/><path d=\"M13.5 6.5a4.95 4.95 0 0 0-7 7\"/><path d=\"M15 5 5 15\"/><path d=\"M14 17v.01\"/><path d=\"M10 16v.01\"/><path d=\"M13 13v.01\"/><path d=\"M16 10v.01\"/><path d=\"M11 20v.01\"/><path d=\"M17 14v.01\"/><path d=\"M20 11v.01\"/>",
+            "appwindow" => "<rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/><path d=\"M10 4v4\"/><path d=\"M2 8h20\"/><path d=\"M6 4v4\"/>",
+            "clipboard" => "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>",
+            "sparkles" => "<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"/><path d=\"M20 3v4\"/><path d=\"M22 5h-4\"/><path d=\"M4 17v2\"/><path d=\"M5 18H3\"/>",
+            "key" => "<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"/><circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>",
+            "blinds" => "<path d=\"M3 3h18\"/><path d=\"M20 7H8\"/><path d=\"M20 11H8\"/><path d=\"M10 19h10\"/><path d=\"M8 15h12\"/><path d=\"M4 3v14\"/><circle cx=\"4\" cy=\"19\" r=\"2\"/>",
+            "droplets" => "<path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z\"/><path d=\"M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\"/>",
+            "armchair" => "<path d=\"M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3\"/><path d=\"M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z\"/><path d=\"M5 18v2\"/><path d=\"M19 18v2\"/>",
+            "building" => "<path d=\"M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z\"/><path d=\"M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2\"/><path d=\"M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2\"/><path d=\"M10 6h4\"/><path d=\"M10 10h4\"/><path d=\"M10 14h4\"/><path d=\"M10 18h4\"/>",
+            "stethoscope" => "<path d=\"M11 2v2\"/><path d=\"M5 2v2\"/><path d=\"M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1\"/><path d=\"M8 15a6 6 0 0 0 12 0v-3\"/><circle cx=\"20\" cy=\"10\" r=\"2\"/>",
+            "mappin" => "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>",
+            "home" => "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>",
+            "arrow" => "<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>",
+            "arrowleft" => "<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>",
+            "check" => "<path d=\"M20 6 9 17l-5-5\"/>",
+            "calculator" => "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\"/><line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\"/><path d=\"M16 10h.01\"/><path d=\"M12 10h.01\"/><path d=\"M8 10h.01\"/><path d=\"M12 14h.01\"/><path d=\"M8 14h.01\"/><path d=\"M12 18h.01\"/><path d=\"M8 18h.01\"/>",
+            "phone" => "<path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/>",
+            "mail" => "<rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"/><path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\"/>",
+            "messagecircle" => "<path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"/>",
+            "chevrondown" => "<path d=\"m6 9 6 6 6-6\"/>",
+            "chevron" => "<path d=\"m9 18 6-6-6-6\"/>",
+            "chevronleft" => "<path d=\"m15 18-6-6 6-6\"/>",
+            "shield" => "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/>",
+            "award" => "<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\"/><circle cx=\"12\" cy=\"8\" r=\"6\"/>",
+            "users" => "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>",
+            "clock" => "<circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/>",
+            "image" => "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\"/>",
+            "star" =>"<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>",
+            _ => ""
+        };
+        return new HtmlString($"<svg class=\"{cls}\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">{inner}</svg>");
+    }
+
+    // The town name in brand blue inside headings below the hero; the heading text itself stays unchanged.
+    HtmlString TownBlue(string text) => new HtmlString(System.Net.WebUtility.HtmlEncode(text)
+        .Replace("Knonau", "<span class=\"text-swiss-blue\">Knonau</span>"));
+
+    // HubRatingStars: five decorative stars filled to the rating, partial star included.
+    var starCounter = 0;
+    HtmlString Stars(double value, string cls)
+    {
+        var prefix = $"mm-star-{++starCounter}";
+        var sb = new System.Text.StringBuilder();
+        var fills = EndReinigung.Models.StandorteHubData.StarFills(value);
+        for (var i = 0; i < fills.Length; i++)
+        {
+            var fill = fills[i];
+            var partial = fill > 0 && fill < 1;
+            var gid = $"{prefix}-{i}";
+            var offset = EndReinigung.Models.StandorteHubData.Num(fill);
+            sb.Append($"<svg class=\"{cls}\" viewBox=\"0 0 20 20\" aria-hidden=\"true\">");
+            if (partial)
+            {
+                sb.Append($"<defs><linearGradient id=\"{gid}\"><stop offset=\"{offset}\" stop-color=\"currentColor\"/><stop offset=\"{offset}\" stop-color=\"currentColor\" stop-opacity=\"0.25\"/></linearGradient></defs>");
+            }
+            var fillAttr = partial ? "url(#" + gid + ")" : "currentColor";
+            var opacityAttr = fill == 0 ? " fill-opacity=\"0.25\"" : "";
+            sb.Append("<path d=\"" + EndReinigung.Models.StandorteHubData.StarPath + "\" fill=\"" + fillAttr + "\"" + opacityAttr + "/></svg>");
+        }
+        return new HtmlString(sb.ToString());
+    }
+
+    // Phone hero: the shared base price per exact room count (Lovable lib/endreinigungPricing.ts, calculator.js APARTMENT_PRICES).
+    var roomPrices = new (string Rooms, int Price)[] {
+        ("1", 499), ("1.5", 549), ("2", 599), ("2.5", 649), ("3", 799), ("3.5", 849),
+        ("4", 919), ("4.5", 969), ("5", 1099), ("5.5", 1149), ("6", 1299), ("6.5", 1349)
+    };
+    string FormatChf(int amount) => amount >= 1000 ? $"{amount / 1000}’{amount % 1000:000}" : amount.ToString();
+
+    string Chf(string rooms) => $"CHF {FormatChf(roomPrices.First(r => r.Rooms == rooms).Price)}";
+
+    // Extras the calculator preselects from 4 / 5 rooms, with its own prices, so the page says what the price box leaves out.
+    var presetNote = $"Ab 4 Zimmern wählt der Rechner ein separates WC vor (+ CHF {EndReinigung.Services.PriceCalculator.PriceWc:0}), ab 5 Zimmern zusätzlich ein zweites Badezimmer (+ CHF {EndReinigung.Services.PriceCalculator.PriceBath:0}); Sie können beides anpassen.";
+
+    // The standard cards' shared inclusions, with the same wording as the cards (_FixedPricing).
+    var standardFeatures = new[] { "pricing.f_complete_cleaning", "pricing.f_bathroom", "pricing.f_kitchen_appliances", "pricing.f_windows_blinds_balcony", "pricing.f_basement_broom_clean_mailbox", "pricing.f_guarantee", "pricing.presence" };
+
+    // Visible starting prices: the lower price of each room band, keyed by first room number.
+    var priceLabels = new Dictionary<string, string> {
+        ["1"] = "ab CHF 499", ["2"] = "ab CHF 599", ["3"] = "ab CHF 799",
+        ["4"] = "ab CHF 919", ["5"] = "ab CHF 1’099", ["6"] = "ab CHF 1’299"
+    };
+
+    var included = new (string Icon, string Title, string Text)[] {
+        ("sofa", "Zimmer, Böden und Einbauschränke", "Wir reinigen alle Wohn- und Schlafzimmer samt Böden, Oberflächen und den leeren, zugänglichen Einbauschränken. Keller ausfegen und Briefkasten reinigen sind im Fixpreis dabei; andere Nebenräume nehmen wir in die Offerte auf."),
+        ("cookingpot", "Küche inklusive Geräte", "Backofen, Kochfeld, Kühlschrank und Dampfabzug mit den zugänglichen Filtern, dazu die Fronten sowie die leeren Schränke und Schubladen."),
+        ("showerhead", "Bad, Dusche und WC", "Lavabo, WC, Badewanne und Dusche werden gereinigt, geeignete Armaturen entkalkt, Duschwände und Plättli geputzt. Gibt es ein separates WC, vermerken Sie es bitte in der Anfrage."),
+        ("appwindow", "Fenster, Storen und Rollläden", "Die vereinbarten, zugänglichen Fenster reinigen wir mit Rahmen und Fensterbank, ebenso Storen und Rollläden. Für hohe oder schwer erreichbare Verglasungen brauchen wir vorab Fotos.")
+    };
+
+    var steps = new (string Icon, string Title, string Text)[] {
+        ("clipboard", "Wohnungsgrösse angeben", "Wählen Sie die Zimmerzahl Ihrer Wohnung. Die Postleitzahl 8934 ist im Preisrechner bereits eingetragen."),
+        ("sparkles", "Fixpreis ansehen und buchen", "Der Rechner zeigt Ihnen direkt den Preis inklusive Anfahrt und Material. Zusatzleistungen wählen Sie nach Bedarf dazu."),
+        ("key", "Schlüssel übergeben, Abnahme mit uns", "Am vereinbarten Tag reinigen wir das Objekt und begleiten die Wohnungsübergabe persönlich, bis die Reinigung abgenommen ist.")
+    };
+
+    var photos = new (string Src, string Alt)[] {
+        ("/img/projects/kueche.webp", "Gereinigte Küche mit Kochfeld und Arbeitsfläche"),
+        ("/img/projects/bad-dusche.webp", "Gereinigtes Badezimmer mit Dusche"),
+        ("/img/projects/wohnzimmer.webp", "Leeres, gereinigtes Wohnzimmer")
+    };
+
+    var services = new (string To, string Img, string Icon, string Title, string Text)[] {
+        ("/fensterreinigung", "/img/mettmenstetten/fensterreinigung.webp", "appwindow", "Fensterreinigung in Knonau", "Glas, Rahmen und Fensterbänke, innen wie aussen – in Wohnungen, Einfamilienhäusern und Geschäftsräumen. Auch ohne Umzug buchbar. Nennen Sie uns die Anzahl Fenster und wie gut sie erreichbar sind, am besten mit Fotos."),
+        ("/fensterreinigung", "/img/mettmenstetten/storenreinigung.webp", "blinds", "Storen und Rollläden in Knonau", "Zugängliche Lamellenstoren und Rollläden reinigen wir schonend und passend zum Material – einzeln oder zusammen mit den Fenstern."),
+        ("/hochdruckreinigung-zuerich", "/img/services/hochdruckreinigung-zuerich.webp", "droplets", "Hochdruckreinigung in Knonau", "Sitzplatz, Terrasse, Balkon, Eingangsbereich oder Verbundsteine: Ob und wie wir mit Hochdruck arbeiten, hängt von Belag, Fugen und Zustand ab. Für die Offerte brauchen wir Fotos und die Fläche in m²."),
+        ("/polsterreinigung", "/img/services/polsterreinigung.avif", "armchair", "Polsterreinigung in Knonau", "Sofa oder Sessel auffrischen: Schicken Sie uns Fotos und das Pflegeetikett, dann sagen wir Ihnen, was möglich ist.")
+    };
+
+    var business = new (string To, string Img, string Icon, string Title, string Text)[] {
+        ("/bueroreinigung", "/img/services/bueroreinigung-zuerich.webp", "building", "Büroreinigung in Knonau", "Arbeitsplätze, Sitzungszimmer, Teeküche und WC-Anlagen – als wiederkehrender Auftrag oder einmalig, wenn Ihr Unternehmen umzieht."),
+        ("/praxisreinigung-zuerich", "/img/services/praxisreinigung-zuerich.webp", "stethoscope", "Praxisreinigung in Knonau", "Empfang, Wartezimmer, Sanitärräume und die vereinbarten Praxisräume. Einsatzzeiten und Vorgaben zu den Oberflächen legen wir vorab mit Ihnen fest.")
+    };
+
+    var faqs = new (string Q, string A)[] {
+        ("Wie viel kostet die Endreinigung einer Wohnung in Knonau?", $"Für eine normal verschmutzte Wohnung gilt: 2.5 Zimmer kosten {Chf("2.5")}, 3.5 Zimmer {Chf("3.5")} und 4.5 Zimmer {Chf("4.5")} – jeweils als Fixpreis inkl. Anfahrt, Material. Ihren verbindlichen Preis finden Sie in der Buchungsbestätigung; fällig wird er erst, wenn die Verwaltung die Reinigung abgenommen hat. {presetNote}"),
+        ("Kommen Sie auch in die Weiler Uttenberg und Baaregg?", "Ja. Neben dem Dorf Knonau fahren wir auch Vorderuttenberg, Hinteruttenberg und Baaregg an. Die Anfahrt ist auch dort im Fixpreis enthalten."),
+        ("Reinigen Sie auch jenseits der Kantonsgrenze in Cham oder Steinhausen?", "Ja. Knonau grenzt an die Zuger Gemeinden Cham und Steinhausen; Umzugsreinigungen übernehmen wir auch dort. Geben Sie im Preisrechner einfach die Postleitzahl der Wohnung ein, die Sie abgeben."),
+        ("Wer ist bei der Wohnungsabgabe in Knonau anwesend?", "Eine Person aus unserem Team begleitet die Übergabe persönlich; das ist im Fixpreis enthalten. Beanstandet die Verwaltung etwas an der Reinigung, bessern wir im Rahmen der Abnahmegarantie kostenlos nach. Berechtigte Beanstandungen beheben wir innerhalb von 48 Stunden; die Garantie gilt bis zur Unterzeichnung des Abgabeprotokolls. Sie selbst müssen nicht dabei sein, wenn die Schlüsselübergabe vorher geregelt ist."),
+        ("Wie bereite ich die Wohnung auf den Reinigungstag vor?", "Räumen Sie die Wohnung vollständig, tauen Sie Kühlschrank und Gefrierfach einen Tag vorher ab und stellen Sie sicher, dass Strom und Wasser noch laufen. Zugang und Schlüssel besprechen wir mit Ihnen vor dem Termin."),
+        ("Von wo aus kommt Zürich Endreinigung nach Knonau?", "Unser Firmensitz liegt an der Seewadelstrasse 5 in 8910 Affoltern am Albis, im selben Bezirk wie Knonau. Von dort planen wir die Einsätze im Knonaueramt.")
+    };
+
+    // Service area: the chips and the Service areaServed list read the same two lists (the town first, then its localities).
+    var localities = new[] { "Knonau", "Vorderuttenberg", "Hinteruttenberg", "Baaregg" };
+    var municipalities = new (string Name, string Region, string? To)[] {
+        ("Mettmenstetten", "Bezirk Affoltern", "/umzugsreinigung-mettmenstetten"), ("Maschwanden", "Bezirk Affoltern", null),
+        ("Kappel am Albis", "Bezirk Affoltern", null), ("Cham", "Kanton Zug", null), ("Steinhausen", "Kanton Zug", null)
+    };
+    var areaLinks = new (string To, string Label)[] {
+        ("/umzugsreinigung-mettmenstetten", "Umzugsreinigung im benachbarten Mettmenstetten"),
+        ("/umzugsreinigung-bezirk-affoltern", "Alle Gemeinden im Bezirk Affoltern"),
+        ("/standorte", "Zur Standortübersicht")
+    };
+
+    var trustItems = new (string Icon, string Title, string Sub)[] {
+        ("shield", SharedLocalizer["trust.insured"].Value, SharedLocalizer["trust.insured_sub"].Value),
+        ("award", "100% Abnahmegarantie", "Schriftlich – kostenlose Nachreinigung bei reinigungsbezogenen Beanstandungen"),
+        ("users", SharedLocalizer["trust.expat"].Value, SharedLocalizer["trust.expat_sub"].Value),
+        ("clock", "Online-Buchung", "In 2 Minuten anfragen, Bestätigung innert 24 Stunden")
+    };
+
+
+    // Apartment photos (Lovable content/knonau.tsx).
+    var apartments = new (string Rooms, string Heading, string Text, string Accepted, (string Src, string Room, int W, int H, string Alt)[] Photos)[] {
+        ("2.5", "2.5-Zimmer-Wohnung in Knonau: Endreinigung vor der Abgabe",
+            "Bei einer 2.5-Zimmer-Wohnung reichen uns die Quadratmeter, das Abgabedatum und je ein Foto von Küche und Bad.",
+            $"Der Grundpreis beträgt {Chf("2.5")} inklusive Anfahrt und Material.",
+            new[] {
+                ("endreinigung-knonau-2-5-zimmer-wohnung-kueche.webp", "Küche", 1024, 765, "Küche der 2.5-Zimmer-Wohnung in Knonau mit weissen Fronten und Parkettboden"),
+                ("endreinigung-knonau-2-5-zimmer-wohnung-badezimmer.webp", "Badezimmer", 1024, 572, "Badezimmer der 2.5-Zimmer-Wohnung in Knonau mit Glasdusche, Lavabo und WC"),
+                ("endreinigung-knonau-2-5-zimmer-wohnung-wohnzimmer.webp", "Wohnzimmer", 1024, 765, "Wohnzimmer der 2.5-Zimmer-Wohnung in Knonau mit Parkettboden und grossem Fenster") }),
+        ("3.5", "3.5-Zimmer-Wohnung in Knonau: Umzugsreinigung mit Abnahmegarantie",
+            "Geben Sie bei 3.5 Zimmern an, ob ein Balkon, ein zweites WC oder ein Kellerabteil dazugehört.",
+            "Die Abnahmegarantie bestätigen wir Ihnen schriftlich mit der Buchung.",
+            new[] {
+                ("endreinigung-knonau-3-5-zimmer-wohnung-wohnzimmer.webp", "Wohnzimmer", 1024, 765, "Wohnzimmer der 3.5-Zimmer-Wohnung in Knonau mit Parkettboden und Zugang zur Terrasse"),
+                ("endreinigung-knonau-3-5-zimmer-wohnung-kueche.webp", "Küche", 1024, 765, "Küche der 3.5-Zimmer-Wohnung in Knonau mit weissen Schränken, Backofen und Parkettboden"),
+                ("endreinigung-knonau-3-5-zimmer-wohnung-schlafzimmer.webp", "Schlafzimmer", 1024, 765, "Schlafzimmer der 3.5-Zimmer-Wohnung in Knonau mit Parkettboden und Fenster"),
+                ("endreinigung-knonau-3-5-zimmer-wohnung-wc.webp", "WC", 1024, 765, "Separates WC der 3.5-Zimmer-Wohnung in Knonau mit Lavabo, Fenster und grauen Bodenplatten") }),
+        ("4.5", "4.5-Zimmer-Wohnung in Knonau: Reinigung beim Auszug",
+            "Grössere Wohnungen haben oft zwei Nasszellen und viele Fensterflächen. Nennen Sie uns beides, damit die Offerte stimmt.",
+            "Bezahlt wird erst nach der Abnahme durch die Verwaltung.",
+            new[] {
+                ("endreinigung-knonau-4-5-zimmer-wohnung-kueche.webp", "Küche", 1024, 765, "Küche der 4.5-Zimmer-Wohnung in Knonau mit grauen Hochglanzfronten, Backofen und grossem Fenster"),
+                ("endreinigung-knonau-4-5-zimmer-wohnung-wohnzimmer.webp", "Wohnzimmer", 1024, 765, "Wohnzimmer der 4.5-Zimmer-Wohnung in Knonau mit hellem Holzboden und Aussicht ins Grüne"),
+                ("endreinigung-knonau-4-5-zimmer-wohnung-schlafzimmer.webp", "Schlafzimmer", 1024, 765, "Schlafzimmer der 4.5-Zimmer-Wohnung in Knonau mit Holzboden und Blick über die ländliche Umgebung"),
+                ("endreinigung-knonau-4-5-zimmer-wohnung-wc.webp", "WC", 1024, 765, "Badezimmer mit WC in der 4.5-Zimmer-Wohnung in Knonau, mit Lavabo und begehbarer Glasdusche") })
+    };
+
+    // Highlighted review: an existing review whose original wording really mentions Knonau (none yet).
+    var localReview = GoogleReviewData.Reviews.FirstOrDefault(r => r.Text.Contains("Knonau"));
+
+    // Hero rating: only a finite value from 1 to 5 is shown.
+    double? ratingValue = GoogleReviewData.Snapshot.Rating >= 1 && GoogleReviewData.Snapshot.Rating <= 5 ? GoogleReviewData.Snapshot.Rating : null;
+    var rating = GoogleReviewData.Snapshot.Rating.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture);
+    var ratingShort = GoogleReviewData.Snapshot.Rating.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
+
+    var jsonOptions = new System.Text.Json.JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
+    var faqSchemaJson = System.Text.Json.JsonSerializer.Serialize(new Dictionary<string, object> {
+        ["@context"] = "https://schema.org",
+        ["@type"] = "FAQPage",
+        ["inLanguage"] = "de-CH",
+        ["mainEntity"] = faqs.Select(f => new Dictionary<string, object> {
+            ["@type"] = "Question",
+            ["name"] = f.Q,
+            ["acceptedAnswer"] = new Dictionary<string, object> { ["@type"] = "Answer", ["text"] = f.A }
+        }).ToList()
+    }, jsonOptions);
+    var serviceSchemaJson = System.Text.Json.JsonSerializer.Serialize(new Dictionary<string, object> {
+        ["@context"] = "https://schema.org",
+        ["@type"] = "Service",
+        ["name"] = "Endreinigung & Umzugsreinigung in Knonau",
+        ["serviceType"] = "Umzugsreinigung und Endreinigung",
+        ["description"] = "Endreinigung und Umzugsreinigung in 8934 Knonau, einschliesslich der Weiler Vorderuttenberg, Hinteruttenberg und Baaregg. Fixpreis inkl. Anfahrt und Material, Abnahmegarantie schriftlich bestätigt, Zahlung nach der Abnahme. Zusätzlich Fenster-, Storen- und Hochdruckreinigung.",
+        ["url"] = pageUrl,
+        ["inLanguage"] = "de-CH",
+        ["provider"] = new Dictionary<string, object> { ["@id"] = "https://zurich-endreinigung.ch/#business" },
+        ["areaServed"] = new[] { new Dictionary<string, object> { ["@type"] = "City", ["name"] = "Knonau", ["postalCode"] = plz } }
+            .Concat(localities.Skip(1).Select(l => new Dictionary<string, object> {
+                ["@type"] = "Place", ["name"] = l,
+                ["address"] = new Dictionary<string, object> { ["@type"] = "PostalAddress", ["addressLocality"] = l, ["postalCode"] = plz, ["addressCountry"] = "CH" },
+                ["containedInPlace"] = new Dictionary<string, object> { ["@type"] = "City", ["name"] = "Knonau" }
+            }))
+            .Concat(municipalities.Select(m => new Dictionary<string, object> {
+                ["@type"] = "City", ["name"] = m.Name,
+                ["containedInPlace"] = new Dictionary<string, object> { ["@type"] = "AdministrativeArea", ["name"] = m.Region }
+            })).ToList(),
+        ["offers"] = new Dictionary<string, object> {
+            ["@type"] = "AggregateOffer", ["priceCurrency"] = "CHF", ["lowPrice"] = 499, ["highPrice"] = 1349, ["offerCount"] = roomPrices.Length,
+            ["offers"] = roomPrices.Select(r => new Dictionary<string, object> {
+                ["@type"] = "Offer", ["name"] = $"{r.Rooms} Zimmer", ["price"] = r.Price, ["priceCurrency"] = "CHF", ["url"] = pageUrl + "#pakete"
+            }).ToList()
+        }
+    }, jsonOptions);
+
+    var goldStarPath = "M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z";
+    const string heroBtn = "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium h-11 px-8 border border-white! bg-transparent text-white transition-colors hover:bg-[rgba(255,255,255,0.12)] hover:text-white";
+    const string areaChip = "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium text-foreground";
+    // Lovable's Tailwind v3 `container mx-auto px-4`.
+    const string wrapCls ="mx-auto w-full px-4 min-[1400px]:max-w-[1400px]";
+    // Local paragraphs: white cards with an icon on phones, plain dark text on the light desktop panel.
+    const string localCard = "relative rounded-xl border border-border bg-white py-4 pl-16 pr-4 text-sm leading-relaxed text-muted-foreground md:rounded-none md:border-0 md:bg-transparent md:p-0 md:text-base md:leading-6 md:text-muted-foreground";
+    HtmlString LocalIcon(string name) => new HtmlString("<span aria-hidden=\"true\" class=\"absolute left-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-primary md:hidden\">" + Icon(name, "h-5 w-5").Value + "</span>");
+    const string barOption = "mm-bar-option flex min-h-12 items-center gap-3 rounded-lg px-3 text-[15px] font-semibold text-foreground hover:bg-muted";
+    const string galleryArrow = "absolute top-1/2 -translate-y-1/2 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border-0 bg-white/60 text-primary shadow-xs backdrop-blur-xs transition-colors hover:bg-white/80 hover:text-primary";
+}
+
+@section Head {
+    <script type="application/ld+json">@Html.Raw(serviceSchemaJson)</script>
+    <script type="application/ld+json">@Html.Raw(faqSchemaJson)</script>
+}
+
+<div class="min-h-screen bg-background overflow-x-clip">
+
+    <!-- Hero -->
+    <section class="relative overflow-hidden bg-foreground">
+        <div class="absolute inset-0">
+            <picture class="contents">
+                <source media="(max-width: 767px)" srcset="/img/knonau/knonau-hero-mobile.webp" type="image/webp" />
+                <img src="/img/knonau/knonau-hero.webp" alt="Reformierte Kirche von Knonau mit herbstlich gefärbten Bäumen" class="w-full h-full object-cover text-transparent" loading="eager" fetchpriority="high" />
+            </picture>
+            @* Lovable CITY_HERO_GRADIENT: one navy-to-blue overlay at every screen size. *@
+            <div class="absolute inset-0" style="background:linear-gradient(115deg, rgba(14,32,62,0.94) 0%, rgba(3,64,124,0.78) 50%, rgba(14,32,62,0.38) 100%)" data-testid="knonau-hero-gradient"></div>
+        </div>
+        <div class="relative z-10 text-primary-foreground">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-8 sm:pt-32 sm:pb-16 w-full md:pt-[101px] md:pb-0">
+                <div class="md:grid md:items-center md:gap-8 md:pt-8 md:pb-6 lg:grid-cols-[55fr_45fr] lg:gap-12 lg:pt-10 lg:pb-6">
+                <div class="max-w-3xl mx-auto text-left lg:mx-0 lg:min-w-0">
+                    @* Phones only: place on the left, jump to this page's price section on the right. *@
+                    <div class="mb-3 flex items-center justify-between gap-3 md:hidden">
+                        <p class="flex min-w-0 items-center gap-1.5 text-sm font-semibold text-primary-foreground">
+                            @Icon("mappin", "h-4 w-4 shrink-0")
+                            <span class="truncate">@plz Knonau</span>
+                        </p>
+                        <a href="#pakete" class="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full border border-primary-foreground/70! px-4 text-sm font-semibold text-primary-foreground hover:bg-primary-foreground/10" data-testid="knonau-mobile-prices-link">
+                            Preise <span aria-hidden="true">↓</span>
+                        </a>
+                    </div>
+
+                    <div class="hidden md:flex flex-wrap justify-start gap-2 mb-3 sm:mb-4">
+                        <div class="inline-flex items-center px-4 py-2 bg-primary-foreground/10 backdrop-blur-xs rounded-full border border-primary-foreground/20! animate-fade-in">
+                            <span class="text-primary-foreground/90 text-sm font-medium">🌍 Expat-freundlich</span>
+                        </div>
+                        <div class="inline-flex items-center px-4 py-2 bg-cleaning-green rounded-full border border-cleaning-green! shadow-lg animate-fade-in">
+                            <span class="text-primary-foreground text-sm font-bold">Fixpreis</span>
+                        </div>
+                        <p class="inline-flex items-center gap-2 px-4 py-2 text-primary-foreground text-sm font-semibold">@Icon("mappin", "w-4 h-4 shrink-0")Einsatzgebiet: @plz Knonau</p>
+                    </div>
+
+                    <h1 class="text-3xl md:text-5xl font-bold text-primary-foreground mb-3 md:mb-4 leading-tight md:leading-none font-heading drop-shadow-md">
+                        Umzugsreinigung in Knonau mit Abnahmegarantie
+                    </h1>
+
+                    <ul class="hidden md:block space-y-1 md:space-y-2 mb-4 md:mb-6">
+                        @foreach (var line in new[] { "Fixpreis inkl. Anfahrt, Material – schriftlich bestätigt", "Mit Abnahmegarantie: Wir sind bei der Übergabe dabei", "Bezahlt wird erst nach der Abnahme" })
+                        {
+                            <li class="flex items-start text-primary-foreground text-[15px] leading-snug md:text-xl md:leading-7 drop-shadow-md">
+                                @Icon("check", "mr-2 md:mr-3 mt-1 h-5 w-5 shrink-0 text-white [stroke-width:2.5]")
+                                <span class="font-medium">@line</span>
+                            </li>
+                        }
+                    </ul>
+
+                    @* Phones only: two short promises, then the validated Google rating and the guarantee. *@
+                    <div class="md:hidden" data-testid="knonau-mobile-hero-trust">
+                        <ul class="mb-3 space-y-1.5">
+                            @foreach (var line in new[] { "Bei der Übergabe an Ihrer Seite", "Bezahlung erst nach der Abnahme" })
+                            {
+                                <li class="flex items-start gap-2 text-[15px] font-medium leading-snug text-primary-foreground">
+                                    @Icon("check", "mt-0.5 h-4 w-4 shrink-0 text-cleaning-green [stroke-width:3]")
+                                    @line
+                                </li>
+                            }
+                        </ul>
+                        <div class="mb-4 flex flex-col items-start gap-y-1">
+                            <a href="https://share.google/f60Gr7soQQux5lExT" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-2 rounded text-sm text-primary-foreground" data-testid="knonau-mobile-rating">
+                                @if (ratingValue is double mobileRating)
+                                {
+                                    <span class="inline-flex items-center gap-0.5" aria-hidden="true">@Stars(mobileRating, "h-4 w-4 text-trust-gold")</span>
+                                    <span class="inline-flex items-center gap-1.5 font-semibold">@ratingShort/5 auf <img src="/img/google-wordmark.svg" alt="Google" class="h-[18px] w-14 shrink-0" /></span>
+                                }
+                                else
+                                {
+                                    @:Google-Bewertungen ansehen
+                                }
+                            </a>
+                            <p class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-foreground">
+                                @Icon("award", "h-4 w-4 shrink-0 text-trust-gold")
+                                Mit Abnahmegarantie
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="hidden md:flex items-center mb-12 sm:mb-16 lg:mb-0">
+                        <a href="#angebot-anfordern" data-testid="knonau-offerte-cta" class="@heroBtn">Offerte anfragen @Icon("arrow", "w-4 h-4 text-white")</a>
+                    </div>
+                </div>
+
+                @* Desktop and tablet: room picker, kept in the address as ?room= (the canonical stays without it); nothing preselected. *@
+                <div id="knonau-picker" class="hidden rounded-2xl bg-background p-5 text-foreground shadow-xl sm:p-6 md:block" data-testid="knonau-picker">
+                    <h2 id="knonau-picker-title" class="text-lg font-bold text-navy">Wie viele Zimmer hat Ihre Wohnung?</h2>
+                    <fieldset class="mt-4" aria-labelledby="knonau-picker-title">
+                        <div class="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-4 xl:grid-cols-6">
+                            @foreach (var rp in roomPrices)
+                            {
+                                <label class="relative">
+                                    <input type="radio" name="knonau-room" value="@rp.Rooms" data-mm-price="@FormatChf(rp.Price)" aria-label="@rp.Rooms Zimmer" autocomplete="off" class="peer sr-only" />
+                                    <span class="flex min-h-11 cursor-pointer items-center justify-center rounded-lg border text-base font-semibold tabular-nums motion-safe:transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-booking-orange peer-focus-visible:ring-offset-2 border-swiss-blue/25! bg-background text-navy peer-not-checked:hover:border-swiss-blue! peer-not-checked:hover:bg-swiss-blue/20 peer-checked:border-[#10213B]! peer-checked:bg-[#10213B] peer-checked:text-white">@rp.Rooms</span>
+                                </label>
+                            }
+                        </div>
+                    </fieldset>
+                    <div class="mt-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-t border-border pt-4">
+                        <p aria-live="polite" class="flex min-h-16 flex-col justify-center">
+                            <span data-mm-picker-hint class="text-sm text-navy font-medium">Bitte wählen Sie zuerst die Zimmerzahl.</span>
+                            <span data-mm-picker-price hidden>
+                                <span class="block text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Grundpreis · <span data-mm-price-rooms></span> Zimmer</span>
+                                <span class="block text-4xl font-bold leading-tight text-navy tabular-nums" data-testid="knonau-picker-price">CHF <span data-mm-price-amount></span></span>
+                            </span>
+                        </p>
+                        <p class="text-sm text-muted-foreground">Inkl. Anfahrt und Material</p>
+                    </div>
+                    <button type="button" data-mm-picker-cta data-testid="knonau-picker-cta" class="mt-4 inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-booking-orange px-6 py-3 text-base font-semibold text-navy transition-colors hover:bg-booking-orange-light">
+                        Weiter zur Preisberechnung @Icon("arrow", "h-4 w-4 shrink-0")
+                    </button>
+                    <p class="mt-3 text-xs text-muted-foreground">@presetNote</p>
+                </div>
+                </div>
+
+                @* Phones only: tap a room count, see the shared base price, continue to the booking calculator. *@
+                <form id="knonau-zimmerwahl" class="scroll-mt-24 rounded-2xl bg-white p-4 text-foreground shadow-xl md:hidden" data-testid="knonau-mobile-calculator">
+                    <p id="knonau-mobile-rooms-label" class="mb-3 text-base font-bold text-navy">Zimmerzahl wählen</p>
+                    <div role="group" aria-labelledby="knonau-mobile-rooms-label" class="grid grid-cols-4 gap-2">
+                        @foreach (var rp in roomPrices)
+                        {
+                            <button type="button" data-mm-room="@rp.Rooms" data-mm-price="@FormatChf(rp.Price)" aria-pressed="false" aria-label="@rp.Rooms Zimmer" class="min-h-11 cursor-pointer rounded-xl border-2 text-base font-semibold transition-colors border-border! bg-white text-navy hover:border-navy!">@rp.Rooms</button>
+                        }
+                    </div>
+                    <div aria-live="polite">
+                        <div id="knonau-mobile-price" class="mt-4 rounded-xl bg-muted px-4 py-3" data-testid="knonau-mobile-price" hidden>
+                            <p class="text-sm font-medium text-muted-foreground">Grundpreis · <span data-mm-price-rooms></span> Zimmer</p>
+                            <p class="text-3xl font-bold leading-tight text-navy">CHF <span data-mm-price-amount></span></p>
+                            <p class="text-sm text-muted-foreground">Inkl. Anfahrt und Material</p>
+                        </div>
+                    </div>
+                    <button type="submit" aria-disabled="true" class="mt-4 flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-booking-orange text-base font-bold text-navy transition-colors hover:bg-booking-orange-light">
+                        Weiter <span aria-hidden="true">→</span>
+                    </button>
+                    <p id="knonau-mobile-room-hint" role="alert" class="mt-2 text-center text-sm font-semibold text-destructive" data-testid="knonau-mobile-room-hint" hidden>Bitte wählen Sie zuerst die Zimmerzahl.</p>
+                    <p class="mt-2 text-center text-xs text-muted-foreground">Extras im nächsten Schritt optional. @presetNote</p>
+                </form>
+
+                <!-- Google and ProvenExpert rating -->
+                <div class="mt-2 py-4 border-t border-primary-foreground/20! animate-slide-up [animation-delay:600ms] max-w-3xl mx-auto hidden md:flex items-center justify-center whitespace-nowrap" data-testid="knonau-desktop-rating-row">
+                    <div class="flex items-center gap-4 lg:gap-5">
+                    <a href="https://share.google/f60Gr7soQQux5lExT" target="_blank" rel="noopener noreferrer" class="flex shrink-0 items-center justify-start gap-3 hover:opacity-80 transition-opacity">
+                        @if (ratingValue is double rv)
+                        {
+                            <span class="inline-flex items-center gap-1 shrink-0" aria-hidden="true">
+                                @for (var i = 0; i < 5; i++)
+                                {
+                                    var fill = (20 * Math.Max(0, Math.Min(1, rv - i))).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+                                    <svg class="h-[1.625rem] w-[1.625rem] text-trust-gold" viewBox="0 0 20 20" fill="currentColor">
+                                        <defs><clipPath id="knonau-rating-@i"><rect width="@fill" height="20" /></clipPath></defs>
+                                        <path class="opacity-25" d="@goldStarPath" />
+                                        <path clip-path="url(#knonau-rating-@i)" d="@goldStarPath" />
+                                    </svg>
+                                }
+                            </span>
+                            <span class="text-primary-foreground text-lg inline-flex items-center gap-1.5">@ratingShort/5 Bewertung auf <img src="/img/google-wordmark.svg" alt="Google" width="84" height="26" class="h-[1.625rem] w-[5.25rem] shrink-0" /></span>
+                        }
+                        else
+                        {
+                            <span class="text-primary-foreground text-lg inline-flex items-center gap-1.5">Google-Bewertungen ansehen</span>
+                        }
+                    </a>
+                    <span aria-hidden="true" class="h-7 shrink-0 border-l border-primary-foreground/30!"></span>
+                    <a href="@EndReinigung.Models.StandorteHubData.ProvenExpertUrl" target="_blank" rel="noopener noreferrer" aria-label="Zürich Endreinigung auf ProvenExpert" class="inline-flex min-h-11 shrink-0 items-center gap-2 rounded hover:opacity-80 transition-opacity" data-testid="knonau-desktop-provenexpert">
+                        <img src="/img/provenexpert-logo.svg" alt="ProvenExpert" width="200" height="24" class="h-6 w-[200px]" />
+                        <span class="flex gap-1" aria-hidden="true">@Stars(5, "h-[1.625rem] w-[1.625rem] text-provenexpert-gold")</span>
+                    </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    @* Phones only: compact trust strip under the calculator; the full trust bar below stays for desktop. *@
+    <section aria-label="Bewertungsprofil und Versicherung" class="border-b border-border bg-white md:hidden" data-testid="knonau-mobile-trust-strip">
+        <div class="grid grid-cols-[2fr_3fr] divide-x divide-border min-[360px]:grid-cols-[9fr_10fr]">
+            <a href="@EndReinigung.Models.StandorteHubData.ProvenExpertUrl" target="_blank" rel="noopener noreferrer" aria-label="Zürich Endreinigung auf ProvenExpert" class="flex min-h-[68px] flex-col items-center justify-center gap-1.5 px-2 py-3 hover:opacity-80">
+                @* The logo has a white wordmark, so it sits unaltered on a navy plate inside the white strip. *@
+                <span class="flex w-full max-w-[155px] items-center justify-center rounded-md bg-navy px-2.5 py-2">
+                    <img src="/img/provenexpert-logo.svg" alt="ProvenExpert" width="200" height="24" loading="lazy" decoding="async" class="h-auto w-full" />
+                </span>
+                <span class="flex gap-0.5" aria-hidden="true">@Stars(5, "h-[17.5px] w-[17.5px] text-provenexpert-gold")</span>
+            </a>
+            <div class="flex min-h-[68px] items-center justify-center gap-2 px-2 py-3">
+                <img src="/img/axa-logo.svg" alt="AXA" width="40" height="40" loading="lazy" decoding="async" class="shrink-0 object-contain h-8 w-8 min-[360px]:h-10 min-[360px]:w-10" />
+                <p class="min-w-0 text-left leading-tight">
+                    <span class="block text-xs font-semibold text-foreground">Haftpflichtversichert</span>
+                    <span class="block text-xs text-muted-foreground">5 Mio. CHF Deckung</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    @* One column: the markup keeps the desktop sequence, phones reorder the blocks with order classes only. *@
+    <div class="flex flex-col">
+
+    <!-- Trust bar (page-specific guarantee text) -->
+    <div class="hidden md:block">
+    <section class="py-6 md:py-12 bg-background border-y border-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
+                @foreach (var t in trustItems)
+                {
+                    <div class="flex flex-col items-center text-center">
+                        @if (t.Icon == "shield")
+                        {
+                            <img src="/img/axa-logo.svg" alt="AXA" width="40" height="40" loading="lazy" decoding="async" class="shrink-0 object-contain w-10 h-10 md:w-14 md:h-14 mb-3 md:mb-4" />
+                        }
+                        else
+                        {
+                            <div class="w-10 h-10 md:w-14 md:h-14 bg-primary/10 rounded-full flex items-center justify-center mb-3 md:mb-4">
+                                @Icon(t.Icon, "w-5 h-5 md:w-7 md:h-7 text-primary")
+                            </div>
+                        }
+                        <p class="text-sm md:text-base font-semibold text-foreground">@t.Title</p>
+                        <p class="text-xs md:text-sm text-muted-foreground mt-1">@t.Sub</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+    </div>
+
+    @* Phones only: the three remaining benefits; the insurance already sits in the strip above. *@
+    <section aria-label="Weitere Vorteile" class="order-1 border-b border-border bg-background px-4 py-6 md:hidden" data-testid="knonau-mobile-benefits">
+        <div class="grid grid-cols-2 gap-x-4 gap-y-6 text-center">
+            @foreach (var t in trustItems.Where(t => t.Icon != "shield"))
+            {
+                <div class="@(t.Icon == "award" ? "col-span-2 mx-auto max-w-xs" : null)">
+                    <div class="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">@Icon(t.Icon, "h-5 w-5")</div>
+                    <p class="text-sm font-semibold text-foreground">@t.Title</p>
+                    <p class="mt-1 text-sm text-muted-foreground">@t.Sub</p>
+                </div>
+            }
+        </div>
+    </section>
+
+    @* Phones only: short introduction. *@
+    <section class="order-2 bg-[linear-gradient(160deg,#f3f5f7_0%,#e7f2fc_100%)] py-7 md:hidden" data-testid="knonau-mobile-intro">
+        <div class="@wrapCls">
+            <h2 class="mb-3 text-xl font-bold text-navy">Reinigung vor der Schlüsselabgabe in Knonau</h2>
+            <p class="text-sm leading-relaxed text-foreground">
+                Ob Mietwohnung, Einfamilienhaus oder Büro: Wir bereiten Ihr Objekt in Knonau auf die Rückgabe vor. Was gereinigt wird, legen wir vor dem Termin gemeinsam fest. Häuser und Gewerberäume kalkulieren wir in einer <a href="#angebot-anfordern" class="font-semibold text-swiss-blue underline underline-offset-4">individuellen Offerte</a>.
+            </p>
+        </div>
+    </section>
+
+    <!-- Local: one set of the paragraphs; light-blue gradient, with white cards on phones -->
+    <section class="order-11 border-y border-border bg-[linear-gradient(160deg,#f3f5f7_0%,#e7f2fc_100%)] py-9 md:order-none md:border-0 md:py-14" data-testid="knonau-local">
+        <div class="w-full px-4 sm:px-6 lg:px-8">
+            <div class="w-full flex gap-5">
+                <div class="hidden md:flex shrink-0 w-14 h-14 rounded-xl bg-swiss-blue/10 items-center justify-center">@Icon("home", "w-7 h-7 text-swiss-blue")</div>
+                <div>
+                    <p class="mb-2 text-xs font-bold tracking-widest text-swiss-blue md:hidden">EINSATZGEBIET · 8934</p>
+                    <h2 class="mb-5 text-2xl font-bold leading-tight text-navy md:hidden"><span class="text-swiss-blue">Knonau</span> und Umgebung</h2>
+                    <h2 class="hidden md:block text-2xl font-bold text-foreground mb-3">Umzugsreinigung in Knonau – vom Team aus dem Knonaueramt</h2>
+                    <p class="@localCard mb-3">@LocalIcon("mappin")Für Ihre Umzugsreinigung in 8934 Knonau steht Ihnen unser Team von Zürich Endreinigung aus dem nahe gelegenen Affoltern am Albis zur Seite. Wir reinigen Wohnungen und Häuser im Dorf Knonau ebenso wie in <span class="font-semibold text-foreground md:font-normal md:text-inherit">Vorderuttenberg, Hinteruttenberg und Baaregg</span> zuverlässig für die Übergabe.</p>
+                    <p class="@localCard mb-3">@LocalIcon("home")Vor der Buchung klären wir mit Ihnen, ob wir auch den Estrich, die Garage, den Sitzplatz oder zusätzliche Storen reinigen sollen. In Ihrer Buchungsbestätigung stehen der vereinbarte Fixpreis inklusive Anfahrt und Material sowie die Bedingungen der Abnahmegarantie.</p>
+                    <p class="@localCard">@LocalIcon("key")Bei der Übergabe sind wir persönlich dabei. Beanstandet die Verwaltung oder die Eigentümerschaft eine vereinbarte Reinigungsleistung, reinigen wir kostenlos nach. Sie bezahlen nach der Abnahme. Sind Sie am Reinigungstag bereits umgezogen, vereinbaren wir die Schlüsselübergabe im Voraus.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    @* Prices. Desktop: the shared cards. Phones: the cards collapse to their bare #pakete anchor and the compact table below takes their place, so the anchor stays unique. *@
+    <div class="order-4 md:order-none max-md:[&>section]:p-0! max-md:[&>section>*]:hidden">
+    <style>#pakete a.border-swiss-blue{border-color:hsl(var(--swiss-blue))}#pakete a.border-gray-300:not(:hover){border-color:#d1d5db}</style>
+    @await Html.PartialAsync("_FixedPricing", null, new Microsoft.AspNetCore.Mvc.ViewFeatures.ViewDataDictionary(ViewData)
+    {
+        ["PricingTitle"] = "Endreinigung in Knonau: Preise nach Zimmerzahl",
+        ["PricingSubtitle"] = "Sie sehen den Fixpreis inkl. Anfahrt, Material für eine normal verschmutzte Wohnung. Grösse, Zustand und gewählte Zusatzleistungen bestimmen den Betrag in Ihrer Offerte. Einfamilienhäuser, Gewerbeflächen und Sonderwünsche offerieren wir einzeln.",
+        ["PricingServiceLabel"] = "Endreinigung in Knonau",
+        ["PricingHideIncluded"] = true,
+        ["PricingBasementBroomClean"] = true,
+        ["PricingPriceLabels"] = priceLabels
+    })
+        <div class="bg-[linear-gradient(160deg,#0e203e_0%,#03407c_100%)] px-4 py-10 md:hidden" data-testid="knonau-mobile-prices">
+            <div class="mx-auto max-w-xl">
+                <p class="mb-2 text-xs font-bold tracking-widest text-white/80">PREISÜBERSICHT</p>
+                <h2 class="mb-3 text-2xl font-bold text-white">Endreinigung in Knonau: Preise nach Zimmerzahl</h2>
+                <p class="mb-5 text-sm text-white/90">Sie sehen den Fixpreis inkl. Anfahrt, Material für eine normal verschmutzte Wohnung. Grösse, Zustand und gewählte Zusatzleistungen bestimmen den Betrag in Ihrer Offerte.</p>
+                <div class="overflow-hidden rounded-xl border border-border bg-card">
+                    <table class="w-full text-sm text-foreground">
+                        <thead class="bg-swiss-blue/10"><tr><th scope="col" class="px-4 py-3 text-left">Wohnungsgrösse</th><th scope="col" class="px-4 py-3 text-right">Ab-Preis</th></tr></thead>
+                        <tbody>
+                            @foreach (var (band, label) in priceLabels)
+                            {
+                                <tr class="border-t border-border @(band == "3" ? "bg-swiss-blue/5" : null)">
+                                    <th scope="row" class="px-4 py-3 text-left @(band == "3" ? "font-bold" : "font-medium")">@(band)–@(band).5 Zimmer</th>
+                                    <td class="whitespace-nowrap px-4 py-3 text-right font-bold text-swiss-blue">@label.Replace("ab ", "")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-4 rounded-xl border border-border bg-card p-4">
+                    <h3 class="mb-3 font-semibold text-foreground">Bei allen Standardpaketen inklusive</h3>
+                    <ul class="space-y-2 text-sm text-foreground">
+                        @foreach (var feature in standardFeatures)
+                        {
+                            <li class="flex items-start gap-2">@Icon("check", "mt-0.5 h-4 w-4 shrink-0 text-cleaning-green")@SharedLocalizer[feature]</li>
+                        }
+                    </ul>
+                </div>
+                <a href="#knonau-zimmerwahl" class="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-booking-orange px-4 text-center text-sm font-bold text-navy transition-colors hover:bg-booking-orange-light">Jetzt Fixpreis berechnen @Icon("arrow", "h-4 w-4")</a>
+                <p class="mt-4 text-sm font-semibold text-white">7+ Zimmer, Haus oder Gewerbe?</p>
+                <a href="#haus-und-gewerbe" class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white underline underline-offset-4">Individuelle Offerte anfragen @Icon("arrow", "h-4 w-4")</a>
+            </div>
+        </div>
+        <div class="bg-white px-4 py-10 sm:px-6 md:bg-gray-50 md:pt-0 md:pb-16 lg:px-8" data-testid="knonau-extras">
+            <div class="mx-auto max-w-5xl">
+                <h3 class="mb-3 text-lg font-semibold text-foreground">Optionale Zusatzleistungen im Rechner</h3>
+                <ul class="grid gap-x-10 text-sm sm:grid-cols-2">
+                    @foreach (var e in EndReinigung.Models.PreiseHubData.EndExtras)
+                    {
+                        <li class="flex justify-between gap-4 border-b border-border py-2"><span class="text-muted-foreground">@e.Label.De</span><span class="whitespace-nowrap font-semibold text-foreground">+ CHF @e.Price</span></li>
+                    }
+                </ul>
+                <p class="mt-4 text-sm text-muted-foreground">Ein Badezimmer und ein Balkon sind im Fixpreis enthalten. @presetNote <a href="/preise" class="text-swiss-blue underline underline-offset-4">Alle Preise ansehen</a></p>
+            </div>
+        </div>
+    </div>
+
+    @* Phones only: houses and commercial handovers, both by individual quote. *@
+    <section id="haus-und-gewerbe" class="order-5 scroll-mt-20 bg-[linear-gradient(160deg,#f3f5f7_0%,#e7f2fc_100%)] py-12 md:hidden" aria-label="Weitere Angebote für die Objektübergabe" data-testid="knonau-mobile-haus-gewerbe">
+        <div class="@wrapCls space-y-5">
+            <article class="flex gap-3 rounded-xl border border-border bg-white p-4">
+                @Icon("home", "w-8 h-8 text-swiss-blue shrink-0")
+                <div>
+                    <h2 class="text-lg font-semibold text-foreground mb-2">Hausreinigung vor der Übergabe in <span class="text-swiss-blue">Knonau</span></h2>
+                    <p class="text-sm text-muted-foreground mb-3">Bei einem Einfamilien- oder Reihenhaus kommen zu den Wohnräumen meist mehrere Etagen, Treppen, Keller, Estrich und Garage hinzu. Welche dieser Flächen wir reinigen, steht Punkt für Punkt in Ihrer Offerte.</p>
+                    <p class="text-sm text-muted-foreground mb-3">Schicken Sie uns die Wohnfläche, die Zahl der Stockwerke und Nasszellen, einige Fotos und das Abgabedatum. Fixpreis und Bedingungen der Abnahmegarantie bestätigen wir Ihnen nach der Buchung schriftlich.</p>
+                    <a href="#angebot-anfordern" class="text-sm font-semibold text-swiss-blue inline-flex min-h-11 items-center gap-1">Haus in Knonau offerieren lassen @Icon("arrow", "w-4 h-4 shrink-0")</a>
+                </div>
+            </article>
+            <article class="flex gap-3 rounded-xl border border-border bg-white p-4">
+                @Icon("building", "w-8 h-8 text-swiss-blue shrink-0")
+                <div>
+                    <h2 class="text-lg font-semibold text-foreground mb-2">Rückgabe von Gewerberäumen in <span class="text-swiss-blue">Knonau</span></h2>
+                    <p class="text-sm text-muted-foreground mb-3">Endet der Mietvertrag für Ihr Büro, Ihre Praxis oder Ihr Ladenlokal, reinigen wir die Flächen so, wie es das Übergabeprotokoll verlangt: Arbeits- und Verkaufsräume, Sanitäranlagen, Teeküche, Glasflächen und Nebenräume.</p>
+                    <p class="text-sm text-muted-foreground mb-3">Für die Offerte genügen die Quadratmeter, Fotos und der Termin der Rückgabe. Zugang, Umfang und Ablauf der Abnahme stimmen wir vorher mit Ihnen ab.</p>
+                    <a href="#angebot-anfordern" class="text-sm font-semibold text-swiss-blue inline-flex min-h-11 items-center gap-1">Offerte für Gewerberäume anfragen @Icon("arrow", "w-4 h-4 shrink-0")</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Included + steps -->
+    <section class="order-6 pb-14 md:order-none md:py-14">
+        <div class="@wrapCls grid lg:grid-cols-2 gap-10">
+            @* Phones only: full-width grey band behind the inclusions. *@
+            <div class="max-md:-mx-4 max-md:bg-muted max-md:px-4 max-md:py-12">
+                <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6">Das gehört zur Endreinigung in <span class="text-swiss-blue">Knonau</span></h2>
+                <div class="grid sm:grid-cols-2 gap-4">
+                    @foreach (var item in included)
+                    {
+                        <div class="flex gap-3 rounded-xl border border-border bg-card p-4">
+                            @Icon(item.Icon, "w-8 h-8 text-swiss-blue shrink-0")
+                            <div><h3 class="font-semibold text-foreground">@item.Title</h3><p class="text-sm text-muted-foreground">@item.Text</p></div>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div>
+                <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6">In drei Schritten zur sauberen Abgabe in <span class="text-swiss-blue">Knonau</span></h2>
+                <ol class="grid sm:grid-cols-3 gap-6">
+                    @for (var i = 0; i < steps.Length; i++)
+                    {
+                        var step = steps[i];
+                        <li class="text-center">
+                            <span class="inline-flex w-7 h-7 rounded-full bg-cleaning-green text-primary-foreground text-sm font-bold items-center justify-center mb-2">@(i + 1)</span>
+                            <div class="mx-auto w-16 h-16 rounded-full bg-swiss-blue/10 flex items-center justify-center mb-3">@Icon(step.Icon, "w-8 h-8 text-swiss-blue")</div>
+                            <h3 class="font-semibold text-foreground">@step.Title</h3>
+                            <p class="text-sm text-muted-foreground">@step.Text</p>
+                        </li>
+                    }
+                </ol>
+                <p class="text-sm text-muted-foreground mt-6">Für die Vorbereitung von Unterlagen, Schlüsseln und Übergabeprotokoll hilft Ihnen unsere <a href="/ratgeber/wohnungsuebergabe-checkliste-zuerich-2026" class="text-swiss-blue underline underline-offset-4 hover:text-swiss-blue/80">Checkliste zur Wohnungsübergabe in Zürich</a>.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Apartments -->
+    <section class="order-3 pt-10 pb-10 md:order-none md:pt-0 md:pb-14" aria-labelledby="knonau-apartments-heading">
+        <div class="@wrapCls">
+            <h2 id="knonau-apartments-heading" class="text-2xl md:text-3xl font-bold text-foreground mb-3">Wohnungsgrössen in <span class="text-swiss-blue">Knonau</span>: Das brauchen wir für Ihre Offerte</h2>
+            <p class="text-muted-foreground mb-6">2.5, 3.5 oder 4.5 Zimmer – mit diesen Angaben können wir Ihre Anfrage rasch beantworten.</p>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                @foreach (var ap in apartments)
+                {
+                    <article data-testid="knonau-apartment-@ap.Rooms" class="overflow-hidden rounded-lg border border-border bg-card">
+                        <div data-mm-carousel role="region" aria-roledescription="carousel" aria-label="Fotos der @ap.Rooms-Zimmer-Wohnung in Knonau" class="relative overflow-hidden bg-muted">
+                            <div class="overflow-hidden">
+                                <div data-mm-track class="flex -ml-4 touch-pan-y">
+                                    @for (var p = 0; p < ap.Photos.Length; p++)
+                                    {
+                                        var photo = ap.Photos[p];
+                                        <div role="group" aria-roledescription="slide" aria-label="Bild @(p + 1) von @ap.Photos.Length" class="min-w-0 shrink-0 grow-0 basis-full pl-4">
+                                            <figure>
+                                                <img src="/img/knonau/@photo.Src" srcset="/img/knonau/@(photo.Src.Replace(".webp", "-768.webp")) 768w, /img/knonau/@photo.Src 1024w" sizes="(max-width: 1023px) calc(100vw - 34px), 33vw" alt="@photo.Alt" width="@photo.W" height="@photo.H" loading="lazy" draggable="false" class="aspect-[4/3] w-full object-cover" />
+                                                <figcaption class="px-3 py-2 text-xs text-[hsl(210,15%,38%)]">@photo.Room · @ap.Rooms-Zimmer-Wohnung in Knonau</figcaption>
+                                            </figure>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                            <button type="button" data-mm-prev aria-label="Vorheriges Bild" title="Vorheriges Bild" class="@galleryArrow left-3 cursor-pointer">@Icon("arrowleft", "h-5 w-5")</button>
+                            <button type="button" data-mm-next aria-label="Nächstes Bild" title="Nächstes Bild" class="@galleryArrow right-3 cursor-pointer">@Icon("arrow", "h-5 w-5")</button>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-lg font-semibold text-foreground leading-relaxed mb-3">@TownBlue(ap.Heading)</h3>
+                            <p class="text-sm text-muted-foreground leading-relaxed">@ap.Text <strong class="font-semibold text-foreground">@ap.Accepted</strong></p>
+                        </div>
+                    </article>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- Photos: desktop and tablet only; phones go straight to the Knonau apartments -->
+    <section class="hidden pb-8 md:block">
+        <div class="@wrapCls">
+            <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6">Einblicke in unsere Reinigungsarbeiten</h2>
+            <div class="grid sm:grid-cols-3 gap-4">
+                @foreach (var ph in photos)
+                {
+                    <img src="@ph.Src" alt="@ph.Alt" loading="lazy" class="w-full aspect-[4/3] object-cover rounded-xl shadow-xs" />
+                }
+            </div>
+        </div>
+    </section>
+
+    @* Follows the photos on desktop; on phones it moves down to the request area as a card. *@
+    <section class="order-[13] pb-12 md:order-none md:pb-14" data-testid="knonau-angaben">
+        <div class="@wrapCls">
+            <div class="rounded-xl border border-border bg-card px-5 pt-5 pb-2 md:rounded-none md:border-0 md:bg-transparent md:p-0">
+            <div class="md:mt-6">
+                <h3 class="text-lg font-semibold text-foreground mb-3">Checkliste für Ihre Anfrage in 8934 <span class="text-swiss-blue">Knonau</span></h3>
+                <p class="text-sm text-muted-foreground leading-relaxed mb-3">Je genauer Ihre Angaben, desto verbindlicher die Offerte: Strasse und Hausnummer in Knonau, Wohnfläche, Anzahl Zimmer und der Tag der Abgabe. Hilfreich sind Bilder von Küche, Bad, Fenstern und Storen sowie ein Hinweis auf Balkon, Keller oder Estrich. Sagen Sie uns ausserdem, in welchem Stock die Wohnung liegt, ob es einen Lift gibt und wo wir parkieren können.</p>
+                <p class="text-sm text-muted-foreground leading-relaxed">Anfahrt und Material sind im Fixpreis inbegriffen. Zusätzliche Flächen und Sonderwünsche führen wir in der Offerte einzeln auf, damit bei der Abnahme keine Fragen offenbleiben.</p>
+            </div>
+            <a href="#angebot-anfordern" class="mt-4 inline-flex items-center justify-center max-md:justify-start gap-2 whitespace-nowrap max-md:whitespace-normal rounded-md text-sm font-medium h-10 max-md:h-auto py-2 px-0 max-md:text-left text-swiss-blue underline-offset-4 hover:underline">Jetzt Offerte für Knonau anfordern @Icon("arrow", "w-4 h-4 shrink-0")</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Google Reviews — mirrors GoogleReviewsWidget.tsx -->
+    <section id="google-bewertungen" class="order-7 bg-[#f4f4f4] py-12 md:order-none md:bg-transparent md:pt-0 md:pb-14">
+        @* Phones only: neutral grey backdrop, grey divider and dots, white cards. *@
+        <style>
+        @@media (max-width:767px){
+        #google-bewertungen h2{font-size:clamp(1.25rem,6vw,1.875rem);line-height:2.25rem;letter-spacing:.015em}
+        #google-bewertungen h2 + div{background-color:#a5a5a5}
+        #google-bewertungen .max-w-7xl > div:nth-child(2){background-color:#fff}
+        #google-bewertungen button[aria-label^="Bewertungen Seite"]{background-color:#999}
+        #google-bewertungen button[aria-label^="Bewertungen Seite"].bg-foreground{background-color:#3c4043}
+        #google-bewertungen button[aria-label="Vorherige Bewertungen"]{left:-1.25rem;background-color:#fff}
+        #google-bewertungen button[aria-label="Nächste Bewertungen"]{right:-1.25rem;background-color:#fff}
+        }
+        </style>
+        <div class="@wrapCls">
+            @if (localReview != null)
+            {
+                <figure class="max-w-3xl mx-auto mb-10 rounded-md bg-card p-5 md:p-6 shadow-sm">
+                    <figcaption class="flex items-start justify-between gap-3 mb-3">
+                        <div class="flex items-start gap-3 min-w-0">
+                            @if (!string.IsNullOrEmpty(localReview.ProfilePhotoUrl))
+                            {
+                                <img src="@localReview.ProfilePhotoUrl" alt="@localReview.AuthorName" loading="lazy" referrerpolicy="no-referrer" onerror="var s=document.createElement('span');s.className='w-11 h-11 rounded-full flex items-center justify-center bg-swiss-blue text-primary-foreground font-medium text-lg shrink-0';s.setAttribute('aria-hidden','true');s.textContent='@localReview.Initial';this.replaceWith(s)" class="w-11 h-11 rounded-full object-cover shrink-0" />
+                            }
+                            else
+                            {
+                                <span class="w-11 h-11 rounded-full flex items-center justify-center bg-swiss-blue text-primary-foreground font-medium text-lg shrink-0" aria-hidden="true">@localReview.Initial</span>
+                            }
+                            <div class="min-w-0">
+                                <span class="block font-semibold text-foreground">@localReview.AuthorName</span>
+                                <span class="block text-xs text-muted-foreground mt-0.5">@localReview.RelativeTimeDe</span>
+                            </div>
+                        </div>
+                        <img src="/img/google-wordmark.svg" alt="Google" class="w-16 h-6 object-contain shrink-0" />
+                    </figcaption>
+                    <div class="flex items-center gap-0.5 mb-3 text-gold-rating" aria-label="@localReview.Rating/5 auf Google">
+                        @for (var s = 0; s < localReview.Rating; s++)
+                        {
+                            @Icon("star", "w-5 h-5 fill-current")
+                        }
+                    </div>
+                    <blockquote class="text-sm md:text-[15px] text-foreground leading-relaxed">«@localReview.Text»</blockquote>
+                    <a href="https://share.google/f60Gr7soQQux5lExT" target="_blank" rel="noopener noreferrer" class="inline-block mt-3 text-sm text-swiss-blue hover:underline">Alle Bewertungen ansehen</a>
+                </figure>
+            }
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10 md:mb-14">
+                    <h2 class="text-3xl md:text-5xl font-medium tracking-wide text-foreground uppercase">Kundenbewertungen</h2>
+                    <div class="w-16 h-1 bg-foreground mx-auto mt-4"></div>
+                </div>
+
+                <div class="bg-muted/50 rounded-lg px-6 md:px-10 py-6 md:py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                    <div>
+                        <div class="flex items-center gap-1.5 text-2xl md:text-3xl font-semibold text-foreground">
+                            <span class="font-medium"><span class="text-[#4285F4]">G</span><span class="text-[#EA4335]">o</span><span class="text-[#FBBC05]">o</span><span class="text-[#4285F4]">g</span><span class="text-[#34A853]">l</span><span class="text-[#EA4335]">e</span></span>
+                            <span>Reviews</span>
+                        </div>
+                        <div class="flex items-center gap-2 mt-2">
+                            <span class="text-xl md:text-2xl font-bold text-foreground">@rating</span>
+                            <span class="flex items-center">
+                                @for (var s = 0; s < 5; s++) {
+                                    <span class="relative inline-block w-5 h-5"><svg class="w-5 h-5 text-[#fbbc04]" fill="currentColor" viewBox="0 0 20 20"><path d="@goldStarPath"/></svg></span>
+                                }
+                            </span>
+                        </div>
+                    </div>
+                    <a href="https://share.google/f60Gr7soQQux5lExT" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-[#1a73e8] hover:bg-[#1765cc] text-white font-medium text-sm md:text-base px-6 py-3 rounded-full transition-colors whitespace-nowrap">Bewerten Sie uns auf Google</a>
+                </div>
+
+                <div data-mm-carousel data-autoplay="6000" data-dots="mm-review-dots" class="relative">
+                    <div class="overflow-hidden">
+                        <div data-mm-track class="flex -ml-4 touch-pan-y">
+                            @foreach (var review in GoogleReviewData.Reviews)
+                            {
+                                <div class="pl-4 basis-full sm:basis-1/2 lg:basis-1/4 shrink-0">
+                                    <div onclick="window.open('@GoogleReviewData.ReviewsUrl', '_blank', 'noopener,noreferrer')" title="Bewertung auf Google öffnen" class="bg-white rounded-md p-5 md:p-6 h-full flex flex-col shadow-[0_1px_3px_rgba(0,0,0,0.06)] hover:shadow-[0_4px_12px_rgba(0,0,0,0.1)] transition-shadow cursor-pointer">
+                                        <div class="flex items-start gap-3 mb-3">
+                                            <div class="relative flex-shrink-0">
+                                                <div class="w-11 h-11 rounded-full flex items-center justify-center text-white font-medium text-lg" style="background-color: @review.AvatarColor">@review.Initial</div>
+                                                @if (!string.IsNullOrEmpty(review.ProfilePhotoUrl))
+                                                {
+                                                    <img src="@review.ProfilePhotoUrl" alt="@review.AuthorName" class="absolute inset-0 w-11 h-11 rounded-full object-cover" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" />
+                                                }
+                                                <span class="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full bg-white shadow flex items-center justify-center">
+                                                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                                                </span>
+                                            </div>
+                                            <div class="min-w-0">
+                                                <div class="flex items-center gap-1">
+                                                    <span class="font-semibold text-foreground truncate">@review.AuthorName</span>
+                                                    <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="#1a73e8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>
+                                                </div>
+                                                <div class="text-xs text-muted-foreground mt-0.5">@review.RelativeTimeDe</div>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center gap-0.5 mb-3">
+                                            @for (var s = 0; s < review.Rating; s++) {
+                                                <span class="relative inline-block w-5 h-5"><svg class="w-5 h-5 text-[#fbbc04]" fill="currentColor" viewBox="0 0 20 20"><path d="@goldStarPath"/></svg></span>
+                                            }
+                                        </div>
+                                        <p class="text-sm md:text-[15px] text-foreground leading-relaxed line-clamp-3">@review.Text</p>
+                                        <button type="button" onclick="event.stopPropagation(); var p = this.previousElementSibling; var open = p.classList.toggle('line-clamp-3'); this.textContent = open ? 'Mehr lesen' : 'Weniger anzeigen';" class="text-sm text-[#1a73e8] hover:underline mt-1 self-start">Mehr lesen</button>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <button type="button" data-mm-prev aria-label="Vorherige Bewertungen" class="cursor-pointer absolute top-1/2 -translate-y-1/2 -left-2 md:-left-5 w-10 h-10 rounded-full bg-muted/90 hover:bg-muted shadow-md flex items-center justify-center text-muted-foreground transition-colors z-10">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                    </button>
+                    <button type="button" data-mm-next aria-label="Nächste Bewertungen" class="cursor-pointer absolute top-1/2 -translate-y-1/2 -right-2 md:-right-5 w-10 h-10 rounded-full bg-muted/90 hover:bg-muted shadow-md flex items-center justify-center text-muted-foreground transition-colors z-10">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+                </div>
+                <div id="mm-review-dots" class="flex items-center justify-center mt-4 -mb-2"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="order-8 pt-10 pb-14 md:order-none md:pt-0">
+        <div class="@wrapCls">
+            <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6">Auch in <span class="text-swiss-blue">Knonau</span> buchbar: weitere Reinigungen</h2>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                @foreach (var sv in services)
+                {
+                    <a href="@sv.To" class="group rounded-xl border border-border bg-card overflow-hidden hover:shadow-md transition-shadow">
+                        <img src="@sv.Img" alt="@sv.Title" loading="lazy" class="w-full aspect-[16/10] object-cover" />
+                        <div class="p-4">
+                            <div class="flex items-center gap-2 mb-1">@Icon(sv.Icon, "w-5 h-5 text-swiss-blue")<h3 class="font-semibold text-foreground">@TownBlue(sv.Title)</h3></div>
+                            <p class="text-sm text-muted-foreground mb-2">@sv.Text</p>
+                            <span class="text-sm font-semibold text-booking-orange max-md:text-swiss-blue inline-flex items-center gap-1">Mehr erfahren @Icon("arrow", "w-4 h-4")</span>
+                        </div>
+                    </a>
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="order-9 bg-muted py-14 md:order-none">
+        <div class="@wrapCls">
+            <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-6">Für Unternehmen in Knonau</h2>
+            <div class="grid md:grid-cols-2 gap-5">
+                @foreach (var b in business)
+                {
+                    <a href="@b.To" class="flex flex-col sm:flex-row rounded-xl border border-border bg-card overflow-hidden hover:shadow-md transition-shadow">
+                        <img src="@b.Img" alt="@b.Title" loading="lazy" class="w-full h-48 sm:h-auto sm:w-56 md:w-64 object-cover" />
+                        <div class="p-6 flex gap-4">
+                            @Icon(b.Icon, "w-9 h-9 text-swiss-blue shrink-0")
+                            <div>
+                                <h3 class="text-lg font-semibold text-foreground mb-1">@TownBlue(b.Title)</h3>
+                                <p class="text-muted-foreground mb-3">@b.Text</p>
+                                <span class="font-semibold text-booking-orange max-md:text-swiss-blue inline-flex items-center gap-1">Mehr erfahren @Icon("arrow", "w-4 h-4")</span>
+                            </div>
+                        </div>
+                    </a>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="order-10 bg-[linear-gradient(160deg,#e2e8f0_0%,#d9eaf9_100%)] py-14 md:order-none">
+        <div class="mx-auto w-full px-4 max-w-4xl">
+            <h2 class="text-2xl md:text-3xl font-bold text-navy md:text-foreground mb-6">Fragen und Antworten zur Umzugsreinigung in <span class="text-swiss-blue">Knonau</span></h2>
+            <div class="space-y-2">
+                @foreach (var f in faqs)
+                {
+                    <div class="faq-item rounded-xl border border-border bg-card px-4">
+                        <h3 class="flex"><button type="button" class="faq-trigger w-full flex items-center justify-between text-left font-semibold py-4 cursor-pointer hover:underline">
+                            <span>@TownBlue(f.Q)</span>
+                            <svg class="faq-chevron w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button></h3>
+                        <div class="faq-answer text-sm text-muted-foreground">
+                            <div class="pb-4">@f.A</div>
+                        </div>
+                    </div>
+                }
+            </div>
+            <p class="mt-4 text-sm text-foreground">Alle Bedingungen der Abnahmegarantie finden Sie in unseren <a href="/agb" class="text-swiss-blue underline underline-offset-4">AGB</a> und auf der Seite <a href="/abnahmegarantie" class="text-swiss-blue underline underline-offset-4">Abnahmegarantie</a>.</p>
+        </div>
+    </section>
+
+    <!-- Nearby -->
+    <section class="order-12 pt-12 pb-14 md:order-none md:pt-8">
+        <div class="@wrapCls">
+            <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-3"><span class="text-swiss-blue">Knonau und Umgebung</span>: Hier reinigen wir</h2>
+            <p class="max-w-3xl text-muted-foreground">Vom Dorf über die Weiler bis über die Kantonsgrenze: In diesen Orten übernehmen wir Endreinigungen, Umzugsreinigungen und weitere Reinigungsarbeiten.</p>
+            <div class="mt-6 grid gap-x-10 gap-y-6 lg:grid-cols-2" data-testid="knonau-einsatzgebiet">
+                <div>
+                    <h3 id="knonau-ortsteile" class="mb-3 text-base font-semibold text-foreground">8934 Knonau &amp; Weiler</h3>
+                    <ul aria-labelledby="knonau-ortsteile" class="flex flex-wrap gap-2">
+                        @foreach (var locality in localities)
+                        {
+                            <li class="@areaChip border-swiss-blue/20! bg-swiss-blue/10">@Icon("mappin", "h-3.5 w-3.5 shrink-0 text-swiss-blue")@locality</li>
+                        }
+                    </ul>
+                </div>
+                <div>
+                    <h3 id="knonau-gemeinden" class="mb-3 text-base font-semibold text-foreground">Umliegende Gemeinden</h3>
+                    <ul aria-labelledby="knonau-gemeinden" class="flex flex-wrap gap-2">
+                        @foreach (var municipality in municipalities)
+                        {
+                            if (municipality.To != null)
+                            {
+                                <li><a href="@municipality.To" class="@areaChip border-border bg-white hover:border-swiss-blue! hover:text-swiss-blue">@Icon("mappin", "h-3.5 w-3.5 shrink-0 text-swiss-blue")@municipality.Name</a></li>
+                            }
+                            else
+                            {
+                                <li class="@areaChip border-border bg-white">@Icon("mappin", "h-3.5 w-3.5 shrink-0 text-swiss-blue")@municipality.Name</li>
+                            }
+                        }
+                    </ul>
+                </div>
+            </div>
+            <nav aria-label="Weitere Standorte" class="mt-6 flex flex-col gap-x-8 gap-y-1 border-t border-border pt-4 sm:flex-row sm:flex-wrap">
+                @foreach (var link in areaLinks)
+                {
+                    <a href="@link.To" class="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-swiss-blue underline-offset-4 hover:underline">
+                        @link.Label @Icon("arrow", "h-4 w-4 shrink-0")
+                    </a>
+                }
+            </nav>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="order-[14] pb-16 md:order-none">
+        <div class="@wrapCls">
+            <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-4">Offerte für Ihre Reinigung in <span class="text-swiss-blue">Knonau</span></h2>
+            <p class="text-muted-foreground max-w-3xl">Schreiben Sie uns, worum es geht – Endreinigung, Fenster, Hochdruck oder Gewerberäume in Knonau – und nennen Sie Adresse, Wunschtermin und wenn möglich ein paar Bilder.<span class="hidden md:inline"> Fixpreis und Abnahmegarantie bestätigen wir Ihnen schriftlich. Bezahlt wird nach der Abnahme durch die Verwaltung.</span></p>
+        </div>
+    </section>
+
+    <div id="angebot-anfordern" class="order-[15] scroll-mt-24 md:order-none">
+        @* This page only: Lovable's label, icon and placeholder rendering for the shared form, which itself stays untouched.
+           Phones: its send button takes the page's one primary action colour. *@
+        <style>
+        #angebot-anfordern form label{display:inline}
+        #angebot-anfordern form > p{margin-bottom:0}
+        #angebot-anfordern form ::placeholder{color:#9ca3af}
+        #angebot-anfordern button[type="submit"] svg{width:1rem;height:1rem;margin-right:1rem}
+        @@media (max-width:767px){
+        #angebot-anfordern button[type="submit"]{background-color:hsl(var(--booking-orange));color:hsl(var(--navy-bg))}
+        #angebot-anfordern button[type="submit"]:hover{background-color:hsl(var(--booking-orange-light))}
+        #angebot-anfordern button[type="submit"]:focus-visible{outline:2px solid hsl(var(--navy-bg));outline-offset:2px}
+        }
+        </style>
+        @await Html.PartialAsync("_AngebotForm", "Umzugsreinigung Knonau")
+    </div>
+    </div>
+
+    @* The hero photo is CC BY-SA: its credit stays on the page, away from the hero. *@
+    <p class="px-4 py-3 text-right text-[11px] text-muted-foreground">
+        <a href="https://commons.wikimedia.org/wiki/File:Knonau_Kirche_01.jpg" target="_blank" rel="noopener noreferrer">Foto: Badener</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.de" target="_blank" rel="license noopener noreferrer">CC BY-SA 3.0</a> · bearbeitet
+    </p>
+</div>
+
+@await Html.PartialAsync("~/Views/Shared/_Footer.cshtml")
+
+@* Phones only: call, WhatsApp or quote form, plus a jump back to the room picker (Lovable MobileContactBar). It steps aside
+   while a form field has focus, and lifts the cookie notice above itself on phones. *@
+<style>
+@@media (max-width:767px){
+footer{padding-bottom:calc(4.5rem + env(safe-area-inset-bottom))}
+#cookie-consent{bottom:calc(4rem + env(safe-area-inset-bottom)) !important}
+}
+</style>
+<div id="mm-mobile-bar" data-testid="knonau-mobile-bar" class="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-white px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-[0_-4px_12px_rgba(0,0,0,0.08)] md:hidden">
+    <ul id="mm-mobile-bar-options" aria-label="Kontaktmöglichkeiten" class="absolute inset-x-3 bottom-full mb-2 space-y-1 rounded-xl border border-border bg-white p-2 shadow-xl" hidden>
+        <li><a href="tel:+41765017738" class="@barOption">@Icon("phone", "h-5 w-5 shrink-0 text-swiss-blue")<span class="min-w-0">Anrufen: 076 501 77 38</span></a></li>
+        <li><a href="https://wa.me/41765017738" target="_blank" rel="noopener noreferrer" class="@barOption">@Icon("messagecircle", "h-5 w-5 shrink-0 text-swiss-blue")WhatsApp schreiben</a></li>
+        <li><a href="#angebot-anfordern" class="@barOption">@Icon("mail", "h-5 w-5 shrink-0 text-swiss-blue")Zum Offertenformular</a></li>
+    </ul>
+    <div class="flex gap-2">
+        <button type="button" id="mm-mobile-bar-toggle" aria-expanded="false" aria-controls="mm-mobile-bar-options" class="flex min-h-12 min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-swiss-blue! bg-white px-2 text-[15px] font-semibold text-swiss-blue">
+            @Icon("phone", "h-4 w-4 shrink-0")Kontakt
+            @Icon("chevrondown", "mm-bar-chevron h-4 w-4 shrink-0 transition-transform rotate-180")
+        </button>
+        <a href="#knonau-zimmerwahl" class="flex min-h-12 min-w-0 flex-[1.4] items-center justify-center gap-2 rounded-xl bg-booking-orange px-2 text-center text-[15px] font-bold leading-tight text-navy">
+            @Icon("calculator", "h-4 w-4 shrink-0")Preis berechnen
+        </a>
+    </div>
+</div>
+
+<script>
+    (function () {
+        var toCalculator = function (rooms) {
+            window.location.href = '/calculator?zip=@plz&room=' + encodeURIComponent(rooms);
+        };
+
+        // Desktop hero: room picker with the shared base price; the choice is kept in the address (?room=).
+        var picker = document.getElementById('knonau-picker');
+        var pickerHint = picker.querySelector('[data-mm-picker-hint]');
+        var pickerPrice = picker.querySelector('[data-mm-picker-price]');
+        var radios = picker.querySelectorAll('input[type="radio"]');
+        var pickerRoom = '';
+        var showPickerRoom = function (radio) {
+            pickerRoom = radio.value;
+            radio.checked = true;
+            pickerPrice.querySelector('[data-mm-price-rooms]').textContent = radio.value;
+            pickerPrice.querySelector('[data-mm-price-amount]').textContent = radio.getAttribute('data-mm-price');
+            pickerPrice.hidden = false;
+            pickerHint.hidden = true;
+        };
+        var roomFromUrl = new URLSearchParams(window.location.search).get('room');
+        radios.forEach(function (radio) {
+            if (radio.value === roomFromUrl) showPickerRoom(radio);
+            radio.addEventListener('change', function () {
+                showPickerRoom(radio);
+                var url = new URL(window.location.href);
+                url.searchParams.set('room', radio.value);
+                window.history.replaceState(window.history.state, '', url);
+            });
+        });
+        picker.querySelector('[data-mm-picker-cta]').addEventListener('click', function () {
+            if (pickerRoom) { toCalculator(pickerRoom); return; }
+            pickerHint.setAttribute('role', 'alert');
+            pickerHint.className = 'text-sm text-navy font-bold underline decoration-swiss-blue underline-offset-4';
+        });
+
+        // Phone hero: the room choice stays on the page.
+        var phoneForm = document.getElementById('knonau-zimmerwahl');
+        var roomButtons = phoneForm.querySelectorAll('[data-mm-room]');
+        var priceBox = document.getElementById('knonau-mobile-price');
+        var roomHint = document.getElementById('knonau-mobile-room-hint');
+        var room = '';
+        var setRoom = function (value) {
+            room = value;
+            var price = null;
+            roomButtons.forEach(function (b) {
+                var active = b.getAttribute('data-mm-room') === value;
+                if (active) price = b.getAttribute('data-mm-price');
+                b.setAttribute('aria-pressed', active ? 'true' : 'false');
+                ['border-navy!', 'bg-navy', 'text-white'].forEach(function (c) { b.classList.toggle(c, active); });
+                ['border-border!', 'bg-white', 'text-navy', 'hover:border-navy!'].forEach(function (c) { b.classList.toggle(c, !active); });
+            });
+            priceBox.hidden = price === null;
+            if (price !== null) {
+                priceBox.querySelector('[data-mm-price-rooms]').textContent = value;
+                priceBox.querySelector('[data-mm-price-amount]').textContent = price;
+                roomHint.hidden = true;
+            }
+            phoneForm.querySelector('button[type="submit"]').setAttribute('aria-disabled', price === null ? 'true' : 'false');
+        };
+        roomButtons.forEach(function (b) { b.addEventListener('click', function () { setRoom(b.getAttribute('data-mm-room')); }); });
+        phoneForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (room) toCalculator(room); else roomHint.hidden = false;
+        });
+
+        // Looping carousels (apartment galleries, reviews): one slide per step.
+        document.querySelectorAll('[data-mm-carousel]').forEach(function (root) {
+            var track = root.querySelector('[data-mm-track]');
+            var originals = Array.prototype.slice.call(track.children);
+            var count = originals.length;
+            if (count < 2) return;
+            // A second set of slides lets the row wrap around; it is hidden from assistive tech and the tab order.
+            originals.forEach(function (slide) {
+                var copy = slide.cloneNode(true);
+                copy.setAttribute('aria-hidden', 'true');
+                copy.querySelectorAll('a,button').forEach(function (el) { el.tabIndex = -1; });
+                track.appendChild(copy);
+            });
+            var dotsBox = document.getElementById(root.getAttribute('data-dots') || '');
+            var dots = [];
+            var index = 0;
+            var step = function () { return originals[0].getBoundingClientRect().width; };
+            var place = function (animate, offset) {
+                track.style.transition = animate ? 'transform 0.4s ease' : 'none';
+                track.style.transform = 'translate3d(' + (-index * step() + (offset || 0)) + 'px,0,0)';
+            };
+            var mark = function () {
+                dots.forEach(function (d, i) {
+                    d.className = 'w-6 h-6 p-2 bg-clip-content rounded-full transition-colors cursor-pointer ' + (i === index % count ? 'bg-foreground' : 'bg-muted-foreground/30 hover:bg-muted-foreground/50');
+                });
+            };
+            // Jump to the same slide in the other set (no visible change) when the next move would leave the row.
+            var settle = function (delta, offset) {
+                if (index >= count) index -= count;
+                if (index + delta < 0) index += count;
+                place(false, offset);
+                track.getBoundingClientRect();
+            };
+            var move = function (delta, offset) { settle(delta, offset); index += delta; place(true); mark(); };
+            root.querySelector('[data-mm-prev]').addEventListener('click', function () { move(-1); });
+            root.querySelector('[data-mm-next]').addEventListener('click', function () { move(1); });
+            root.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowLeft') { e.preventDefault(); move(-1); }
+                else if (e.key === 'ArrowRight') { e.preventDefault(); move(1); }
+            });
+            if (dotsBox) {
+                originals.forEach(function (_, i) {
+                    var dot = document.createElement('button');
+                    dot.type = 'button';
+                    dot.setAttribute('aria-label', 'Bewertungen Seite ' + (i + 1));
+                    dot.addEventListener('click', function () { settle(0); index = i; place(true); mark(); });
+                    dotsBox.appendChild(dot);
+                    dots.push(dot);
+                });
+            }
+            // Swipe / drag; a drag must not count as a click on the card.
+            var startX = null, dx = 0, dragged = false;
+            track.addEventListener('pointerdown', function (e) {
+                if (e.button !== 0) return;
+                startX = e.clientX; dx = 0; dragged = false;
+            });
+            window.addEventListener('pointermove', function (e) {
+                if (startX === null) return;
+                dx = e.clientX - startX;
+                if (!dragged && Math.abs(dx) > 8) { dragged = true; settle(-1); }
+                if (dragged) place(false, dx);
+            });
+            var release = function () {
+                if (startX === null) return;
+                startX = null;
+                if (!dragged) return;
+                if (Math.abs(dx) > 40) { index += dx < 0 ? 1 : -1; mark(); }
+                place(true);
+            };
+            window.addEventListener('pointerup', release);
+            window.addEventListener('pointercancel', release);
+            track.addEventListener('click', function (e) {
+                if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; }
+            }, true);
+            window.addEventListener('resize', function () { place(false); });
+            var autoplay = Number(root.getAttribute('data-autoplay'));
+            if (autoplay) {
+                var timer = null;
+                var start = function () { clearInterval(timer); timer = setInterval(function () { if (startX === null) move(1); }, autoplay); };
+                root.addEventListener('mouseenter', function () { clearInterval(timer); });
+                root.addEventListener('mouseleave', start);
+                start();
+            }
+            mark();
+        });
+
+        // Phone contact bar.
+        var bar = document.getElementById('mm-mobile-bar');
+        var toggle = document.getElementById('mm-mobile-bar-toggle');
+        var menu = document.getElementById('mm-mobile-bar-options');
+        var chevron = toggle.querySelector('.mm-bar-chevron');
+        var setOpen = function (open) {
+            menu.hidden = !open;
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            bar.classList.toggle('z-40', !open);
+            bar.classList.toggle('z-[60]', open);
+            chevron.classList.toggle('rotate-180', !open);
+            if (open) menu.querySelector('a').focus();
+        };
+        toggle.addEventListener('click', function () { setOpen(menu.hidden); });
+        menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !menu.hidden) { setOpen(false); toggle.focus(); }
+        });
+        document.addEventListener('pointerdown', function (e) {
+            if (!menu.hidden && !bar.contains(e.target)) setOpen(false);
+        });
+        var isTextField = function (el) {
+            return !!el && (el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' ||
+                (el.tagName === 'INPUT' && ['checkbox', 'radio', 'button', 'submit'].indexOf(el.type) < 0));
+        };
+        var sync = function () {
+            var typing = isTextField(document.activeElement);
+            bar.hidden = typing;
+            if (typing) setOpen(false);
+        };
+        document.addEventListener('focusin', sync);
+        document.addEventListener('focusout', function () { setTimeout(sync, 0); });
+    })();
+</script>

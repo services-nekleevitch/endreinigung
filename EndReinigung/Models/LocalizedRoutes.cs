@@ -28,6 +28,7 @@ namespace EndReinigung.Models
             ("/umzugsreinigung-hedingen", "/en/move-out-cleaning-hedingen"),
             ("/umzugsreinigung-adliswil", "/en/move-out-cleaning-adliswil"),
             ("/umzugsreinigung-mettmenstetten", "/en/move-out-cleaning-mettmenstetten"),
+            ("/umzugsreinigung-knonau", "/en/move-out-cleaning-knonau"),
             ("/abnahmegarantie", "/en/handover-guarantee"),
             ("/calculator", "/en/calculator"),
             ("/fensterreinigung", "/en/window-cleaning-zurich"),

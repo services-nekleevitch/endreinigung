@@ -30,7 +30,8 @@ last_migrated_commit=c4dd6c4f7bf65910d6dc48a629fa31682fd7d3ee
 # 2026-12-11: PARTIAL migration of /umzugsreinigung-mettmenstetten (German + English) up to df839b4 (baseline still NOT moved): the approved
 #   "Mettmenstetten2" page, now components/city/CityLandingPage.tsx + content/mettmenstetten.tsx. calculator.js accepts 8932 (move-out only).
 #   Owner decision: the apartment photos are served as compressed WebP instead of Lovable's PNGs.
-#   pending: new Knonau town page (incl. 8934 in the calculator)
+# 2026-12-11: PARTIAL migration of /umzugsreinigung-knonau (German + English) up to 990a11c (baseline still NOT moved). calculator.js also
+#   accepts Cham 6330 and Steinhausen 6312 (move-out only); the other AG/ZG postcodes of moveOutServiceArea.ts are still rejected.
 lovable_repo=https://github.com/services-nekleevitch/rich-lease-shine.git
 
 # Previous baselines:

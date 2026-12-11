@@ -108,6 +108,7 @@ namespace EndReinigung.Models
             new Municipality("Adliswil", "8134", "/umzugsreinigung-adliswil", "horgen"),
             new Municipality("Affoltern am Albis", "8910", "/umzugsreinigung-affoltern-am-albis", "affoltern"),
             new Municipality("Hedingen", "8908", "/umzugsreinigung-hedingen", "affoltern"),
+            new Municipality("Knonau", "8934", "/umzugsreinigung-knonau", "affoltern"),
             new Municipality("Mettmenstetten", "8932", "/umzugsreinigung-mettmenstetten", "affoltern"),
         };
 

@@ -286,6 +286,10 @@ namespace EndReinigung.Controllers
         [Route("umzugsreinigung-mettmenstetten")]
         public IActionResult UmzugsreinigungMettmenstetten() => View();
 
+        // Town page for Knonau (Lovable UmzugsreinigungKnonau.tsx, 2026-12-11).
+        [Route("umzugsreinigung-knonau")]
+        public IActionResult UmzugsreinigungKnonau() => View();
+
         [Route("umzugsreinigung-stadt-zuerich")]
         public IActionResult UmzugsreinigungStadtZuerich() => View("Umzugsreinigung");
 

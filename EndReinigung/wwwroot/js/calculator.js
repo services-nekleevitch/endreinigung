@@ -364,9 +364,9 @@
         window.scrollTo({ top, behavior: 'smooth' });
     }
 
-    // Move-out cleaning also covers these Knonaueramt postcodes, which are missing from the shared Zurich list (site.js):
-    // Kappel am Albis, Mettmenstetten, Maschwanden, Knonau. Scoped to this calculator so other service gates stay unchanged.
-    const MOVE_OUT_PLZ = ['8926', '8932', '8933', '8934'];
+    // Move-out cleaning also covers these postcodes, which are missing from the shared Zurich list (site.js): Cham and Steinhausen
+    // (Kanton Zug, promised on the Knonau page), Kappel am Albis, Mettmenstetten, Maschwanden, Knonau. Scoped to this calculator.
+    const MOVE_OUT_PLZ = ['6312', '6330', '8926', '8932', '8933', '8934'];
     function isServedPlz(zip) {
         return MOVE_OUT_PLZ.indexOf(zip) >= 0 || typeof window.isValidZurichPlz !== 'function' || window.isValidZurichPlz(zip);
     }
@@ -388,7 +388,7 @@
             if (zipErr) { zipErr.textContent = T('Bitte geben Sie Ihre Postleitzahl ein.', 'Please enter your postal code.'); zipErr.classList.remove('hidden'); }
             ok = false;
         } else if (zip.length !== 4 || !isServedPlz(zip)) {
-            if (zipErr) { zipErr.textContent = T('Diese Postleitzahl liegt nicht in unserem Servicegebiet (Kanton Zürich).', 'This postal code is not in our service area (Canton Zürich).'); zipErr.classList.remove('hidden'); }
+            if (zipErr) { zipErr.textContent = T('Diese Postleitzahl liegt nicht in unserem Servicegebiet (Kanton Zürich und Umgebung).', 'This postal code is not in our service area (Canton of Zurich and surroundings).'); zipErr.classList.remove('hidden'); }
             ok = false;
         } else if (zipErr) {
             zipErr.classList.add('hidden');
